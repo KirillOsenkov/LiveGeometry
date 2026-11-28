@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drawn by hand (not by tools/catrionadrawings.cs): a ruler-and-compass construction with the library's styles.
+     Two squares ABEF and BCDE side by side, 10 wide together: ABEF is built on AB with the Square tool (E and F are the
+     tool's points by coordinates), C is the reflection of A through B and D the reflection of F through E. O, the
+     midpoint of BE, is the center of the pair. The handle Q is a point on the upper half of the left side AF. The left
+     rectangle EQRS has its corner E at the top of the shared side and its corner Q on the left side, and its far side RS
+     is on the line through O parallel to EQ: R and S are where the perpendiculars to EQ through Q and E cut that line.
+     The right rectangle BQ1R1S1 is its image through O (Q1, R1 and S1 are the reflections of Q, R and S through O, and
+     the image of E is B), so the two are congruent, Q1 is on the right side CD, and each rectangle has a corner on the
+     other's long side, as in her picture. Each rectangle is twice the triangle EQO (base EO 2.5, height 5), so the
+     shaded area is 25 wherever Q is, half of the two squares. With Q at F the rectangles are the top half of the left
+     square and the bottom half of the right one. With Q less than about 1.76 above A (not a point the tools construct)
+     the corner R is below the square, so the handle's range ends at the midpoint of AF. -->
+<Drawing Version="1">
+  <Viewport Left="-0.5" Top="5.5" Right="10.5" Bottom="-1.2" />
+  <Scene Left="-0.5" Top="5.5" Right="10.5" Bottom="-1.2" />
+  <Styles>
+    <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
+    </PointStyle>
+    <ShapeStyle Name="Orange" Color="#FFFD9608" StrokeWidth="2" Fill="#FFFAC272" Texture="Crayon">
+      <Dark Color="#FFFAD39E" Texture="None">
+        <Fill>
+          <LinearGradientBrush>
+            <GradientStop Color="#FFE9A84B" />
+            <GradientStop Color="#FFCB8A2D" Offset="1" />
+          </LinearGradientBrush>
+        </Fill>
+      </Dark>
+    </ShapeStyle>
+    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3" IsFilled="false">
+      <Dark Color="#FFE6E6E6" />
+    </ShapeStyle>
+    <LineStyle Name="Arrow" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <TextStyle Name="Mark" FontSize="28" Color="#FF1E1E1E" FontFamily="Segoe UI" Bold="true">
+      <Dark Color="#FFE6E6E6" />
+    </TextStyle>
+    <PointStyle Name="Anchor" Size="1" Fill="#00000000" Color="#00000000" StrokeWidth="0" />
+  </Styles>
+  <Figures>
+    <FreePoint Name="A" Visible="false" X="0" Y="0" />
+    <FreePoint Name="B" Visible="false" X="5" Y="0" />
+    <PointByCoordinates Name="E" Visible="false" X="A.Y + B.X - B.Y" Y="-A.X + B.X + B.Y">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </PointByCoordinates>
+    <PointByCoordinates Name="F" Visible="false" X="A.X + A.Y - B.Y" Y="-A.X + A.Y + B.X">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </PointByCoordinates>
+    <ReflectedPoint Name="C" Visible="false">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </ReflectedPoint>
+    <ReflectedPoint Name="D" Visible="false">
+      <Dependency Name="F" />
+      <Dependency Name="E" />
+    </ReflectedPoint>
+    <MidPoint Name="O" Visible="false">
+      <Dependency Name="B" />
+      <Dependency Name="E" />
+    </MidPoint>
+    <!-- the handle: a point on the upper half of the left side -->
+    <MidPoint Name="M" Visible="false">
+      <Dependency Name="A" />
+      <Dependency Name="F" />
+    </MidPoint>
+    <Segment Name="MF" Visible="false">
+      <Dependency Name="M" />
+      <Dependency Name="F" />
+    </Segment>
+    <PointOnFigure Name="Q" Style="Handle" X="0" Y="3.75" Parameter="0.5">
+      <Dependency Name="MF" />
+    </PointOnFigure>
+    <!-- the left rectangle: its far side on the parallel to EQ through the center -->
+    <LineTwoPoints Name="EQ" Visible="false">
+      <Dependency Name="E" />
+      <Dependency Name="Q" />
+    </LineTwoPoints>
+    <ParallelLine Name="l" Visible="false">
+      <Dependency Name="EQ" />
+      <Dependency Name="O" />
+    </ParallelLine>
+    <PerpendicularLine Name="q" Visible="false">
+      <Dependency Name="EQ" />
+      <Dependency Name="Q" />
+    </PerpendicularLine>
+    <PerpendicularLine Name="e" Visible="false">
+      <Dependency Name="EQ" />
+      <Dependency Name="E" />
+    </PerpendicularLine>
+    <IntersectionPoint Name="R" Visible="false" Algorithm="IntersectLineAndLine">
+      <Dependency Name="q" />
+      <Dependency Name="l" />
+    </IntersectionPoint>
+    <IntersectionPoint Name="S" Visible="false" Algorithm="IntersectLineAndLine">
+      <Dependency Name="e" />
+      <Dependency Name="l" />
+    </IntersectionPoint>
+    <Polygon Name="EQRS" Style="Orange">
+      <Dependency Name="E" />
+      <Dependency Name="Q" />
+      <Dependency Name="R" />
+      <Dependency Name="S" />
+    </Polygon>
+    <!-- the right rectangle: the left one's image through the center -->
+    <ReflectedPoint Name="Q1" Visible="false">
+      <Dependency Name="Q" />
+      <Dependency Name="O" />
+    </ReflectedPoint>
+    <ReflectedPoint Name="R1" Visible="false">
+      <Dependency Name="R" />
+      <Dependency Name="O" />
+    </ReflectedPoint>
+    <ReflectedPoint Name="S1" Visible="false">
+      <Dependency Name="S" />
+      <Dependency Name="O" />
+    </ReflectedPoint>
+    <Polygon Name="BQ1R1S1" Style="Orange">
+      <Dependency Name="B" />
+      <Dependency Name="Q1" />
+      <Dependency Name="R1" />
+      <Dependency Name="S1" />
+    </Polygon>
+    <!-- the squares are inked over the rectangles (Z 1), as she drew them -->
+    <Polygon Name="ABEF" Style="Frame" Z="1">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+      <Dependency Name="E" />
+      <Dependency Name="F" />
+    </Polygon>
+    <Polygon Name="BCDE" Style="Frame" Z="1">
+      <Dependency Name="B" />
+      <Dependency Name="C" />
+      <Dependency Name="D" />
+      <Dependency Name="E" />
+    </Polygon>
+    <!-- the width: two arrows out from the 10 to the ends of the pair -->
+    <FreePoint Name="Left" Visible="false" X="0" Y="-0.6" />
+    <FreePoint Name="Right" Visible="false" X="10" Y="-0.6" />
+    <FreePoint Name="LeftStart" Visible="false" X="4.3" Y="-0.6" />
+    <FreePoint Name="RightStart" Visible="false" X="5.7" Y="-0.6" />
+    <Vector Name="LeftArrow" Style="Arrow">
+      <Dependency Name="LeftStart" />
+      <Dependency Name="Left" />
+    </Vector>
+    <Vector Name="RightArrow" Style="Arrow">
+      <Dependency Name="RightStart" />
+      <Dependency Name="Right" />
+    </Vector>
+    <MidPoint Name="At" Style="Anchor">
+      <Dependency Name="Left" />
+      <Dependency Name="Right" />
+    </MidPoint>
+    <AttachedLabel Name="Width" Style="Mark" Z="1" OffsetX="-19.12" OffsetY="-19.55" Text="10">
+      <Dependency Name="At" />
+    </AttachedLabel>
+  </Figures>
+</Drawing>

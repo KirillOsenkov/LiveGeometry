@@ -2,6 +2,17 @@
   "source": "https://notes.mathforge.org/notes/published/HomePage",
   "puzzles": [
     {
+      "slug": "two-congruent-rectangles-in-two-squares",
+      "title": "Two Congruent Rectangles in Two Squares",
+      "date": "2026-11-28",
+      "statement": "Two congruent rectangles inside two squares. What’s the shaded area?",
+      "thread": "https://bsky.app/profile/catrionaagg.bsky.social/post/3n3ei2rluoc2k",
+      "categories": [],
+      "techniques": [],
+      "drawing": "two-congruent-rectangles-in-two-squares.lgf",
+      "live": true
+    },
+    {
       "slug": "a-square-and-a-hexagon-ii",
       "title": "A Square and a Hexagon II",
       "date": "2026-11-21",
