@@ -61,8 +61,12 @@ page shows it), never copied.
   keeps the entry as it is until Mathforge lists the puzzle. Once it does under the same slug,
   the tool's entry takes over and the hand-written fields are carried over; under another
   name, rename the drawing to his slug and drop the hand-written entry. The slug and title are
-  a guess at his naming (his series go "Subdivided Hexagon", "... II", "... III"; 2026-11-07,
-  the first: `subdivided-hexagon-v`). Each is her diagram as a
+  a guess at his naming, and the guesses tend to miss: of the first three (2026-11-07 to 21),
+  none matched, since he names a puzzle by what it shows, not by the series it seems to
+  continue ("Subdivided Hexagon V" was listed as "Three Triangles in a Hexagon II"; renamed
+  2026-11-28). To check, read the year page's source (`/notes/source/Catriona+Agg%27s+puzzles+2026`),
+  delete its cached copy, and rerun the tool: no `--refresh`, which fetches every page again.
+  Each is her diagram as a
   construction over one or two handles (points on hidden segments or arcs that keep them in
   range) so that what the puzzle says holds while it is dragged - for an invariance puzzle the
   answer stays put. Hidden points by coordinates over the handles carry the geometry; a puzzle

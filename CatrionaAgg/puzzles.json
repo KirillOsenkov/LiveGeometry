@@ -13,35 +13,44 @@
       "live": true
     },
     {
-      "slug": "a-square-and-a-hexagon-ii",
-      "title": "A Square and a Hexagon II",
+      "slug": "overlapping-hexagon-and-square",
+      "name": "overlapping hexagon and square",
+      "title": "Overlapping Hexagon and Square",
       "date": "2026-11-21",
       "statement": "The green lines meet at the centre of the regular hexagon. What fraction of the square is shaded?",
       "thread": "https://bsky.app/profile/catrionaagg.bsky.social/post/3n2spvmm5js2y",
       "categories": [],
       "techniques": [],
-      "drawing": "a-square-and-a-hexagon-ii.lgf"
+      "drawing": "overlapping-hexagon-and-square.lgf"
     },
     {
-      "slug": "two-quarter-circles-and-a-semi-circle-iii",
-      "title": "Two Quarter Circles and a Semi-Circle III",
+      "slug": "a-semi-circle-and-a-quarter-circle-in-a-quarter-circle",
+      "name": "a semi-circle and a quarter circle in a quarter circle",
+      "title": "A Semi-Circle and a Quarter Circle in a Quarter Circle",
       "date": "2026-11-14",
       "statement": "The red and yellow areas are equal. Altogether, what fraction of the large quarter circle do they cover?",
       "thread": "https://bsky.app/profile/catrionaagg.bsky.social/post/3n2bc2t3un22w",
       "categories": [],
       "techniques": [],
-      "drawing": "two-quarter-circles-and-a-semi-circle-iii.lgf",
+      "drawing": "a-semi-circle-and-a-quarter-circle-in-a-quarter-circle.lgf",
       "live": true
     },
     {
-      "slug": "subdivided-hexagon-v",
-      "title": "Subdivided Hexagon V",
+      "slug": "three-triangles-in-a-hexagon-ii",
+      "name": "three triangles in a hexagon ii",
+      "title": "Three Triangles in a Hexagon II",
       "date": "2026-11-07",
       "statement": "What fraction of this regular hexagon is shaded?",
       "thread": "https://bsky.app/profile/catrionaagg.bsky.social/post/3mzpojhmwp22n",
-      "categories": [],
-      "techniques": [],
-      "drawing": "subdivided-hexagon-v.lgf",
+      "categories": [
+        "Measures",
+        "Other Techniques"
+      ],
+      "techniques": [
+        "dissection",
+        "invariance principle"
+      ],
+      "drawing": "three-triangles-in-a-hexagon-ii.lgf",
       "live": true
     },
     {
