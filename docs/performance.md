@@ -14,8 +14,8 @@
   in its environment, close it normally, and read the stacks with the TraceEvent package
   (`TraceLog.CreateFromEventPipeDataFile`, then `CallStack()` of each `Thread/Sample` event).
 - Better, with an elevated shell (ETW needs admin on Windows; not on a Mac): the Ultra
-  profiler (`dotnet tool install -g Ultra`) and the UltraMcp server (`dotnet tool install -g
-  ultramcp`, an MCP server that reads its traces). Build Release, then
+  profiler (`dotnet tool install -g Ultra`) and its MCP server (`ultra mcp`, part of the same
+  tool, which reads its traces). Build Release, then
   `ultra profile --duration 15 -o <name> -- <...>/bin/Release/net11.0/LiveGeometry.Desktop.exe [--gallery <slug>]`
   in a scratch folder: it samples every thread 8190 times a second (kernel, native and
   managed stacks, JIT and GC markers) and writes `<name>.json.gz` in the Firefox Profiler
