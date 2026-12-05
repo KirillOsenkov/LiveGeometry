@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drawn by hand (not by tools/catrionadrawings.cs): a ruler-and-compass construction with the library's styles.
+     The large semicircle on LR (center O) is there for decoration, as she says in the thread: only its base matters.
+     The handle P is a point inside the upper left quarter of it (the quarter is cut off by the perpendicular to LR at
+     O). P is a corner of both colored shapes: the end of the blue semicircle's diameter LP and the end of the purple
+     quarter circle's arc PR. She says in the thread that the two shapes share that corner and overlap a little; they
+     are not tangent, which her picture could suggest. The blue semicircle is the half of the circle on LP on the
+     base's side, and X is where that circle cuts the base a second time. The corner Q of the quarter circle is where
+     the perpendicular bisector of PR cuts the circle on PR as a diameter, on the side away from the base. Then XQ
+     makes 45° with the base wherever P is: the angles at X and at Q both stand on PR and are right angles, so P, X,
+     R and Q are on one circle, and the angle QXR stands on the same arc as the angle QPR, 45°. The puzzle is
+     https://bsky.app/profile/catrionaagg.bsky.social/post/3n3w2vksexc2k (2026-12-05). -->
+<Drawing Version="1">
+  <Viewport Left="-5.7" Top="6.3" Right="5.7" Bottom="-2.7" />
+  <Scene Left="-5.7" Top="6.3" Right="5.7" Bottom="-2.7" />
+  <Styles>
+    <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
+    </PointStyle>
+    <ShapeStyle Name="Blue" Color="#00000000" StrokeWidth="2.5" Fill="#FF5EC1F5" Texture="Crayon">
+      <Dark Texture="None">
+        <Fill>
+          <LinearGradientBrush>
+            <GradientStop Color="#FF48B0E6" />
+            <GradientStop Color="#FF2A91C8" Offset="1" />
+          </LinearGradientBrush>
+        </Fill>
+      </Dark>
+    </ShapeStyle>
+    <ShapeStyle Name="Purple" Color="#00000000" StrokeWidth="2.5" Fill="#FFDDCBF8" Texture="Crayon">
+      <Dark Texture="None">
+        <Fill>
+          <LinearGradientBrush>
+            <GradientStop Color="#FF9E7ECD" />
+            <GradientStop Color="#FF7F60AF" Offset="1" />
+          </LinearGradientBrush>
+        </Fill>
+      </Dark>
+    </ShapeStyle>
+    <ShapeStyle Name="BlueOutline" Color="#FF1636CE" StrokeWidth="2.5" IsFilled="false">
+      <Dark Color="#FFA3B1F5" />
+    </ShapeStyle>
+    <ShapeStyle Name="PurpleOutline" Color="#FF8C2BE9" StrokeWidth="2.5" IsFilled="false">
+      <Dark Color="#FFCDA3F5" />
+    </ShapeStyle>
+    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3" IsFilled="false">
+      <Dark Color="#FFE6E6E6" />
+    </ShapeStyle>
+    <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="3">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <LineStyle Name="Thin" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <TextStyle Name="Mark" FontSize="28" Color="#FF1E1E1E" FontFamily="Segoe UI" Bold="true">
+      <Dark Color="#FFE6E6E6" />
+    </TextStyle>
+    <PointStyle Name="Anchor" Size="1" Fill="#00000000" Color="#00000000" StrokeWidth="0" />
+  </Styles>
+  <Figures>
+    <FreePoint Name="L" Visible="false" X="-5" Y="0" />
+    <FreePoint Name="R" Visible="false" X="5" Y="0" />
+    <Segment Name="LR" Visible="false">
+      <Dependency Name="L" />
+      <Dependency Name="R" />
+    </Segment>
+    <MidPoint Name="O" Visible="false">
+      <Dependency Name="L" />
+      <Dependency Name="R" />
+    </MidPoint>
+    <Circle Name="c" Visible="false">
+      <Dependency Name="O" />
+      <Dependency Name="R" />
+    </Circle>
+    <!-- the handle: a point inside the upper left quarter of the large semicircle -->
+    <PerpendicularLine Name="o" Visible="false">
+      <Dependency Name="LR" />
+      <Dependency Name="O" />
+    </PerpendicularLine>
+    <IntersectionPoint Name="T" Visible="false" Algorithm="IntersectLineAndEllipse1">
+      <Dependency Name="o" />
+      <Dependency Name="c" />
+    </IntersectionPoint>
+    <CircleSector Name="quarter" Visible="false">
+      <Dependency Name="O" />
+      <Dependency Name="T" />
+      <Dependency Name="L" />
+    </CircleSector>
+    <PointInRegion Name="P" Style="Handle" X="-1.24" Y="2.55">
+      <Dependency Name="quarter" />
+    </PointInRegion>
+    <!-- the blue semicircle on LP, and X, where its circle cuts the base again -->
+    <MidPoint Name="K" Visible="false">
+      <Dependency Name="L" />
+      <Dependency Name="P" />
+    </MidPoint>
+    <Circle Name="k" Visible="false">
+      <Dependency Name="K" />
+      <Dependency Name="P" />
+    </Circle>
+    <IntersectionPoint Name="X" Style="Anchor" Algorithm="IntersectLineAndEllipse2">
+      <Dependency Name="LR" />
+      <Dependency Name="k" />
+    </IntersectionPoint>
+    <CircleSegment Name="blue" Style="Blue">
+      <Dependency Name="K" />
+      <Dependency Name="L" />
+      <Dependency Name="P" />
+    </CircleSegment>
+    <!-- the purple quarter circle: its corner Q on the perpendicular bisector of PR and on the circle on PR -->
+    <Segment Name="PR" Visible="false">
+      <Dependency Name="P" />
+      <Dependency Name="R" />
+    </Segment>
+    <MidPoint Name="N" Visible="false">
+      <Dependency Name="P" />
+      <Dependency Name="R" />
+    </MidPoint>
+    <PerpendicularLine Name="n" Visible="false">
+      <Dependency Name="PR" />
+      <Dependency Name="N" />
+    </PerpendicularLine>
+    <Circle Name="m" Visible="false">
+      <Dependency Name="N" />
+      <Dependency Name="P" />
+    </Circle>
+    <IntersectionPoint Name="Q" Visible="false" Algorithm="IntersectLineAndEllipse1">
+      <Dependency Name="n" />
+      <Dependency Name="m" />
+    </IntersectionPoint>
+    <CircleSector Name="purple" Style="Purple">
+      <Dependency Name="Q" />
+      <Dependency Name="P" />
+      <Dependency Name="R" />
+    </CircleSector>
+    <!-- the outlines of both colored shapes over both fills, so that the edge of each shows where they overlap -->
+    <CircleSegment Name="blueOutline" Style="BlueOutline" Z="1">
+      <Dependency Name="K" />
+      <Dependency Name="L" />
+      <Dependency Name="P" />
+    </CircleSegment>
+    <CircleSector Name="purpleOutline" Style="PurpleOutline" Z="1">
+      <Dependency Name="Q" />
+      <Dependency Name="P" />
+      <Dependency Name="R" />
+    </CircleSector>
+    <!-- the large semicircle, inked over the colored shapes as she drew it -->
+    <CircleSegment Name="large" Style="Frame" Z="1">
+      <Dependency Name="O" />
+      <Dependency Name="R" />
+      <Dependency Name="L" />
+    </CircleSegment>
+    <!-- the line and the angle asked for -->
+    <Segment Name="XQ" Style="Ink" Z="1">
+      <Dependency Name="X" />
+      <Dependency Name="Q" />
+    </Segment>
+    <AngleArc Name="angle" Style="Thin" Z="1" Radius="22">
+      <Dependency Name="X" />
+      <Dependency Name="R" />
+      <Dependency Name="Q" />
+    </AngleArc>
+    <AttachedLabel Name="Question" Style="Mark" Z="1" OffsetX="26" OffsetY="-38" Text="?">
+      <Dependency Name="X" />
+    </AttachedLabel>
+  </Figures>
+</Drawing>

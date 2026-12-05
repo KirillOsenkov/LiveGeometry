@@ -2,6 +2,17 @@
   "source": "https://notes.mathforge.org/notes/published/HomePage",
   "puzzles": [
     {
+      "slug": "two-semi-circles-and-a-quarter-circle",
+      "title": "Two Semi-Circles and a Quarter Circle",
+      "date": "2026-12-05",
+      "statement": "Two semicircles and a quarter circle. What’s the angle?",
+      "thread": "https://bsky.app/profile/catrionaagg.bsky.social/post/3n3w2vksexc2k",
+      "categories": [],
+      "techniques": [],
+      "drawing": "two-semi-circles-and-a-quarter-circle.lgf",
+      "live": true
+    },
+    {
       "slug": "two-congruent-rectangles-in-two-squares",
       "title": "Two Congruent Rectangles in Two Squares",
       "date": "2026-11-28",

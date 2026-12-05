@@ -88,7 +88,8 @@ page shows it), never copied.
   shown point in a style that draws nothing (`Anchor`); and nothing built on a handle may be
   `Locked` - a point counts as locked when anything built on it is, and the handle froze. An
   angle mark (`AngleArc`) draws a square at 90°, which tells the answer when it is 90°: such a
-  mark is a plain arc (`ArcMark`). Check them all at once in the page's console (load, then
+  mark is a plain arc (`ArcMark`). An `AngleArc`'s first dependency is the vertex, then the
+  two sides. Check them all at once in the page's console (load, then
   sweep every handle and look for visible figures that don't exist).
   More traps, met drawing the 420: polygons and regions are drawn in a layer under circles,
   arcs, sectors and segments whatever their order, so an outline inked over arcs is `Inked`
