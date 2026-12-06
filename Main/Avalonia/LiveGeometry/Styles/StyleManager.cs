@@ -764,10 +764,19 @@ public partial class StyleManager
             }
         }
 
+        // the area under a graph: outlined in green, a gradient inside
+        if (typeof(GraphArea).IsAssignableFrom(figureType))
+        {
+            var green = supportedStyles.FirstOrDefault(style => style.Name == GradientOutlineStyleNameOf(StyleHue.Green));
+            if (green != null)
+            {
+                return green;
+            }
+        }
+
         // a region lies over the shapes it is made of, and in the polygon's yellow it was
         // not to be told from them: the blue fill, as a textbook shades the region asked for
-        // (and the area under a graph)
-        if (typeof(Region).IsAssignableFrom(figureType) || typeof(GraphArea).IsAssignableFrom(figureType))
+        if (typeof(Region).IsAssignableFrom(figureType))
         {
             var blue = supportedStyles.FirstOrDefault(style => style.Name == "BlueShape");
             if (blue != null)

@@ -121,7 +121,7 @@ How figures are built and worked out: the dependency graph, crossings, regions, 
   and the x-axis, or between two graphs, from one end to the other, each end as a graph's
   (an expression or a point). A figure with an inside (`IRegion`, `IShapeWithInterior`):
   the region tools, a point inside, the Area tool and the page's Area row take it; letter
-  S, the regions' `BlueShape` by default. `Area` is the integral of |f - g|, never negative,
+  S, `GradientGreenOutline` by default (2026-12-05; it was the regions' `BlueShape`). `Area` is the integral of |f - g|, never negative,
   the same whichever end comes first; `Integral` (a row of the page beside Area, and
   `S.Integral` in expressions) is the integral of f - g from From to To, negative under the
   axis and negative again from right to left. Worked out by `GraphAreaSampler`, which the

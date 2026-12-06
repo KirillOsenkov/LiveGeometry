@@ -327,8 +327,16 @@ class StyleManager {
             }
         }
 
-        // a region, and the area under a graph, in the blue fill, as a textbook shades the region asked for
-        if (figure.isRegionFigure === true || figure.isGraphArea === true) {
+        // the area under a graph: outlined in green, a gradient inside (StyleManager.GetDefaultStyle)
+        if (figure.isGraphArea === true) {
+            const green = supportedStyles.find(style => style.name === "GradientGreenOutline");
+            if (green != null) {
+                return green;
+            }
+        }
+
+        // a region in the blue fill, as a textbook shades the region asked for
+        if (figure.isRegionFigure === true) {
             const blue = supportedStyles.find(style => style.name === "BlueShape");
             if (blue != null) {
                 return blue;
