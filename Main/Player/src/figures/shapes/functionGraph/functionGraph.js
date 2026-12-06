@@ -1,5 +1,6 @@
 // Port of Main/Avalonia/LiveGeometry/Figures/Shapes/FunctionGraph/FunctionGraph.cs: the
-// graph of y = f(x) over the window, with gaps where the function has no value or jumps.
+// graph of y = f(x) over the window, or between its ends (From, To), with gaps where the
+// function has no value or jumps.
 
 class FunctionGraph extends Curve {
     /** Units up for one across: a step of the graph steeper than this is looked into */
@@ -12,6 +13,8 @@ class FunctionGraph extends Curve {
         super();
         this.mFunction = null;
         this.functionTextValue = null;
+        this.from = new IntervalBound(this);
+        this.to = new IntervalBound(this);
     }
 
     get isFunctionGraph() {
@@ -34,6 +37,8 @@ class FunctionGraph extends Curve {
     readXml(element) {
         super.readXml(element);
         this.functionTextValue = element.getAttribute("Function");
+        this.from.setText(element.getAttribute("From"));
+        this.to.setText(element.getAttribute("To"));
     }
 
     get functionText() {
@@ -51,10 +56,13 @@ class FunctionGraph extends Curve {
         }
     }
 
+    /** The function and the ends compiled again */
     compile() {
         const result = Compiler.instance.compileFunction(this.drawing, this.functionText, figure => !figure.dependsOn(this));
+        const fromCompiled = this.from.compile();
+        const toCompiled = this.to.compile();
         if (result.isSuccess) {
-            this.setFunction(result);
+            this.setFunction(result, fromCompiled && toCompiled);
         } else {
             // what it compiled to before goes too: it held the figures it named then
             this.mFunction = null;
@@ -63,24 +71,68 @@ class FunctionGraph extends Curve {
         return result;
     }
 
-    recalculate() {
-        if (this.function == null) {
+    /** The function, or an end, not compiled yet */
+    ensureCompiled() {
+        if (this.function == null || !this.from.isCompiled || !this.to.isCompiled) {
             this.compile();
         }
+    }
 
+    recalculate() {
+        this.ensureCompiled();
         super.recalculate();
     }
 
-    setFunction(result) {
+    /** Not while an end has no value (a point it names doesn't exist) */
+    updateExistence() {
+        this.ensureCompiled();
+        super.updateExistence();
+        if (this.exists && (!this.from.isOpen && !isValidValue(this.from.value) || !this.to.isOpen && !isValidValue(this.to.value))) {
+            this.exists = false;
+        }
+    }
+
+    /** The graph depends on what the function and the ends name; while an end doesn't compile yet the dependencies stay as the file has them */
+    setFunction(result, endsCompiled) {
         this.mFunction = result.function;
+        if (!endsCompiled) {
+            return;
+        }
+
+        // each once: the compile lists a figure as often as the text names it
+        const dependencies = [];
+        for (const dependency of [...result.dependencies, ...this.from.dependencies, ...this.to.dependencies]) {
+            if (!dependencies.includes(dependency)) {
+                dependencies.push(dependency);
+            }
+        }
+
         this.unregisterFromDependencies();
-        this.dependencies = [...result.dependencies];
+        this.dependencies = dependencies;
 
         // see DrawingExpression.recalculate
         if (this.drawing.figures.contains(this)) {
             this.registerWithDependencies();
             this.recalculateAllDependents();
         }
+    }
+
+    /** Whether the graph has an end on either side */
+    get isBounded() {
+        return !this.from.isOpen || !this.to.isOpen;
+    }
+
+    /** The x the graph is drawn over, the smaller end first, an open side infinite: [low, high] */
+    get interval() {
+        const start = this.from.isOpen ? -Infinity : this.from.value;
+        const end = this.to.isOpen ? Infinity : this.to.value;
+        return start <= end ? [start, end] : [end, start];
+    }
+
+    /** Whether the graph goes on past the window on the left, and on the right: { low, high } */
+    get openEnds() {
+        const [low, high] = this.interval;
+        return { low: low === -Infinity, high: high === Infinity };
     }
 
     /** No value where there is no function, and where it throws */
@@ -97,14 +149,27 @@ class FunctionGraph extends Curve {
     }
 
     getPoints(result) {
-        const stepCount = this.stepCount;
+        let stepCount = this.stepCount;
         if (stepCount === 0 || this.function == null) {
             return;
         }
 
         const coordinates = this.drawing.coordinateSystem;
-        const minX = coordinates.minimalVisibleX;
-        const maxX = coordinates.maximalVisibleX;
+        let minX = coordinates.minimalVisibleX;
+        let maxX = coordinates.maximalVisibleX;
+
+        // between the ends, where it has them: the samples as dense as across the window
+        if (this.isBounded) {
+            const [low, high] = this.interval;
+            if (!(low <= high) || low > maxX || high < minX) {
+                return;
+            }
+
+            const visibleWidth = maxX - minX;
+            minX = Math.max(minX, low);
+            maxX = Math.min(maxX, high);
+            stepCount = Math.max(2, Math.ceil(stepCount * (maxX - minX) / visibleWidth));
+        }
 
         // far beyond the window one value is as good as another
         const height = coordinates.maximalVisibleY - coordinates.minimalVisibleY;
@@ -200,17 +265,31 @@ class FunctionGraph extends Curve {
         return Math.abs(y2 - y1) > change / 8;
     }
 
+    /** x, kept between the ends */
     getNearestParameterFromPoint(point) {
-        return point.x;
+        const [low, high] = this.interval;
+        return this.isBounded && low <= high ? Math.max(low, Math.min(high, point.x)) : point.x;
     }
 
+    /** Nowhere past an end */
     getPointFromParameter(parameter) {
+        if (this.isBounded) {
+            const [low, high] = this.interval;
+            if (!(parameter >= low && parameter <= high)) {
+                return new Point(parameter, NaN);
+            }
+        }
+
         return new Point(parameter, this.callFunction(parameter));
     }
 
+    /** The window across, but an end where the graph has one */
     getParameterDomain() {
         const coordinates = this.drawing.coordinateSystem;
-        return [coordinates.minimalVisibleX, coordinates.maximalVisibleX];
+        const [low, high] = this.interval;
+        const start = low === -Infinity ? coordinates.minimalVisibleX : low;
+        const end = high === Infinity ? coordinates.maximalVisibleX : high;
+        return [start, end];
     }
 }
 

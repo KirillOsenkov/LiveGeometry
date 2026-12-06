@@ -375,10 +375,9 @@ public class Locus : Curve, ILinearFigure
     /// </summary>
     static void GetOpenEnds(ILinearFigure figure, out bool low, out bool high)
     {
-        if (figure is FunctionGraph)
+        if (figure is FunctionGraph graph)
         {
-            low = true;
-            high = true;
+            (low, high) = graph.OpenEnds;
         }
         else if (figure is LineBase && !(figure is Segment))
         {

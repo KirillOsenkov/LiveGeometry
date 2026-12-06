@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Drawing Version="1">
+  <Viewport Left="-2" Top="4.2" Right="8.2" Bottom="-4.2" Grid="true" Axes="true" />
+  <Styles>
+    <LineStyle Name="Wave" Color="#FF3B3B58" StrokeWidth="3.5">
+      <Dark Color="#FFE6E6F0" />
+    </LineStyle>
+    <LineStyle Name="FaintWave" Color="#593B3B58" StrokeWidth="2">
+      <Dark Color="#66E6E6F0" />
+    </LineStyle>
+    <ShapeStyle Name="Above" Color="#00000000">
+      <Fill>
+        <LinearGradientBrush>
+          <GradientStop Color="#D98FD3FF" />
+          <GradientStop Color="#D92F7BD6" Offset="1" />
+        </LinearGradientBrush>
+      </Fill>
+      <Dark>
+        <Fill>
+          <LinearGradientBrush>
+            <GradientStop Color="#D96AC8FF" />
+            <GradientStop Color="#D91B4FA0" Offset="1" />
+          </LinearGradientBrush>
+        </Fill>
+      </Dark>
+    </ShapeStyle>
+    <ShapeStyle Name="Below" Color="#00000000">
+      <Fill>
+        <LinearGradientBrush>
+          <GradientStop Color="#D9FFD27A" />
+          <GradientStop Color="#D9F07A1E" Offset="1" />
+        </LinearGradientBrush>
+      </Fill>
+      <Dark>
+        <Fill>
+          <LinearGradientBrush>
+            <GradientStop Color="#D9FFC24D" />
+            <GradientStop Color="#D9B0480A" Offset="1" />
+          </LinearGradientBrush>
+        </Fill>
+      </Dark>
+    </ShapeStyle>
+    <LineStyle Name="Track" Color="#FFB8B8B8" StrokeWidth="5" />
+    <PointStyle Name="Lift" Size="14" Fill="#FF7CE38B" Color="#FF2E7D32" StrokeWidth="2">
+      <Dark Color="#FF8AD48E" />
+    </PointStyle>
+  </Styles>
+  <Figures>
+    <AxisLine Name="x-axis" Axis="X" />
+    <AxisLine Name="y-axis" Axis="Y" />
+    <FreePoint Name="T1" Visible="false" Locked="true" X="-1.2" Y="-2.5" />
+    <FreePoint Name="T2" Visible="false" Locked="true" X="-1.2" Y="2.5" />
+    <Segment Name="Track" Style="Track">
+      <Dependency Name="T1" />
+      <Dependency Name="T2" />
+    </Segment>
+    <PointOnFigure Name="K" Style="Lift" X="-1.2" Y="0" Parameter="0.5">
+      <Dependency Name="Track" />
+    </PointOnFigure>
+    <FunctionGraph Name="f" Style="FaintWave" Function="2 * sin(x) + K.Y">
+      <Dependency Name="K" />
+    </FunctionGraph>
+    <PointOnFigure Name="A" X="0" Y="0" Parameter="0">
+      <Dependency Name="x-axis" />
+    </PointOnFigure>
+    <PointOnFigure Name="B" X="5" Y="0" Parameter="5">
+      <Dependency Name="x-axis" />
+    </PointOnFigure>
+    <GraphArea Name="S" Style="Above" From="A" To="B">
+      <Below Style="Below" />
+      <Dependency Name="f" />
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </GraphArea>
+    <FunctionGraph Name="g" Style="Wave" Function="2 * sin(x) + K.Y" From="A" To="B">
+      <Dependency Name="K" />
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </FunctionGraph>
+    <PointLabel Name="LabelA" OffsetX="-16" OffsetY="6">
+      <Dependency Name="A" />
+    </PointLabel>
+    <PointLabel Name="LabelB" OffsetX="6" OffsetY="6">
+      <Dependency Name="B" />
+    </PointLabel>
+    <Label Name="Title" Style="Heading" Text="Above and Below" Pin="TopRight" OffsetX="16" OffsetY="16" WrapWidth="400" Backdrop="true" />
+    <Label Name="Description" Style="Explanation" Text="The wave is filled from A to B: blue where it is above the x-axis, orange where it is below.\n\nBlue: [(S.Area + S.Integral) / 2]\nOrange: [(S.Area - S.Integral) / 2]\nThe area, blue plus orange: [S.Area]\nThe integral, blue minus orange: [S.Integral]\n\nAn area is never negative. The integral counts what is under the axis as negative, so the orange part takes away from it. Drag B, or lift the wave with the green point: can you make the integral exactly 0?\n\nThen drag A to the right past B. The area stays the same, and the integral changes its sign: from right to left, the integral counts the other way round." Pin="TopRight" OffsetX="16" OffsetY="64" WrapWidth="400" Backdrop="true">
+      <Dependency Name="S" />
+    </Label>
+  </Figures>
+</Drawing>

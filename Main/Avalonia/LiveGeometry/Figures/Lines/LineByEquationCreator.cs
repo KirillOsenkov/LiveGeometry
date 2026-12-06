@@ -8,7 +8,7 @@ using Avalonia.Layout;
 namespace LiveGeometry;
 
 [Category(BehaviorCategories.Coordinates)]
-[Order(2)]
+[Order(3)]
 public class LineByEquationCreator : Behavior
 {
     [PropertyGridName("y = mx + b")]

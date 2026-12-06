@@ -214,7 +214,7 @@ public class SelectionRegion
     /// <summary>A figure that goes on past the window, which no region holds whole</summary>
     static bool IsEndless(IFigure figure)
     {
-        return (figure is LineBase && !(figure is Segment)) || figure is FunctionGraph;
+        return (figure is LineBase && !(figure is Segment)) || figure is FunctionGraph graph && graph.OpenEnds != (false, false);
     }
 
     /// <summary>

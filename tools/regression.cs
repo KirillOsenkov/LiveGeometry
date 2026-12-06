@@ -18,8 +18,9 @@ namespace LiveGeometryRegression;
 
 public class Program
 {
+    /// <summary>With an argument, only the cases whose names contain it (case ignored)</summary>
     [STAThread]
-    public static int Main()
+    public static int Main(string[] args)
     {
         App.UseInvariantCulture();
         AppBuilder.Configure<App>().UsePlatformDetect().WithInterFont().WithMathFont().SetupWithoutStarting();
@@ -136,11 +137,17 @@ public class Program
             ("Completion: where a word is, what can go there, what a word selects", Completion),
             ("Regions: the classic shaded areas come out exact, with their identities, round trip, undo, transforms and a point inside", Regions),
             ("Regions stay closed while a yin-yang of circular segments spins", RegionsStayClosed),
+            ("Areas under graphs: integrals, ends either way, poles, graphs with ends, Xor, round trip, the tool", GraphAreas),
             ("LGF partial load", PartialLoad),
             ("LGF rejects abstract figures", AbstractFigureLoad),
             ("LGF leaves out a figure built on too few figures", TooFewDependenciesLoad),
             ("Gallery LGF round trips", GalleryRoundTrips)
         };
+        if (args.Length > 0)
+        {
+            tests = tests.Where(test => test.Name.Contains(args[0], StringComparison.OrdinalIgnoreCase)).ToArray();
+        }
+
         int failures = 0;
         foreach (var test in tests)
         {
@@ -6781,6 +6788,170 @@ public class Program
         Actions.Add(drawing, measurement);
         NearTo(measurement.Measure, reuleaux.Area, 1e-10, "the area measurement of a region");
         Require(AreaMeasurement.IsMeasurable(reuleaux) && LengthMeasurement.IsMeasurable(reuleaux), "A region is not measurable.");
+
+        // Xor: what one of two overlapping circles covers and the other doesn't
+        NearTo(Make(RegionOperation.Xor, left, right).Area, 2 * pi - 2 * lens.Area, 1e-10, "xor of two circles");
+        NearTo(Make(RegionOperation.Xor, left, right, top).Area, 3 * pi - 6 * lens.Area + 4 * reuleaux.Area, 1e-9, "xor of three circles: what one or all three cover");
+    }
+
+    static void GraphAreas()
+    {
+        var drawing = NewDrawing();
+        using var window = new TestWindow(drawing.Canvas);
+        var system = drawing.CoordinateSystem;
+        double pi = System.Math.PI;
+
+        FunctionGraph Graph(string function, string from = null, string to = null)
+        {
+            var graph = new FunctionGraph { Drawing = drawing, FunctionText = function };
+            if (from != null)
+            {
+                graph.From = from;
+            }
+
+            if (to != null)
+            {
+                graph.To = to;
+            }
+
+            Actions.Add(drawing, graph);
+            return graph;
+        }
+
+        GraphArea Area(FunctionGraph upper, FunctionGraph lower, string from, string to)
+        {
+            var area = GraphArea.Create(drawing, upper, lower, from, to);
+            Actions.Add(drawing, area);
+            return area;
+        }
+
+        static void NearTo(double actual, double expected, double tolerance, string what)
+        {
+            Require(double.IsFinite(actual) && System.Math.Abs(actual - expected) <= tolerance, what + $": expected {expected:R}, got {actual:R}.");
+        }
+
+        // a parabola from 0 to 2 and back: the same area, the integral the other way
+        var square = Graph("x^2");
+        var forward = Area(square, null, "0", "2");
+        NearTo(forward.Area, 8.0 / 3, 1e-9, "x² from 0 to 2");
+        NearTo(forward.Integral, 8.0 / 3, 1e-9, "its integral");
+        var backward = Area(square, null, "2", "0");
+        NearTo(backward.Area, 8.0 / 3, 1e-9, "x² from 2 to 0");
+        NearTo(backward.Integral, -8.0 / 3, 1e-9, "its integral, negative");
+        Require(forward.Construction == "under function f from 0 to 2", "Construction: " + forward.Construction);
+
+        // a whole wave of the sine: area 4, integral 0, half of it below
+        var sine = Graph("sin(x)");
+        var wave = Area(sine, null, "0", "2 * pi");
+        NearTo(wave.Area, 4, 1e-9, "a whole wave of the sine");
+        NearTo(wave.Integral, 0, 1e-9, "its integral");
+        Require(wave.Parts.Count == 2 && wave.Parts.Count(part => part.IsBelow) == 1, "The wave is " + wave.Parts.Count + " parts.");
+        Require(wave.ContainsPoint(new Point(pi / 2, 0.5)) && wave.ContainsPoint(new Point(3 * pi / 2, -0.5)) && !wave.ContainsPoint(new Point(pi / 2, -0.5)), "Inside is between the graph and the axis.");
+
+        // between two graphs that cross: the area of |f - g|, the integral of f - g
+        var line = Graph("x");
+        var lens = Area(line, square, "0", "1");
+        NearTo(lens.Area, 1.0 / 6, 1e-9, "between x and x² from 0 to 1");
+        // x - x² is -5/6 over [-1, 0], 1/6 over [0, 1] and -5/6 over [1, 2]
+        var crossing = Area(line, square, "-1", "2");
+        NearTo(crossing.Integral, -1.5, 1e-9, "the integral of x - x² from -1 to 2");
+        NearTo(crossing.Area, 11.0 / 6, 1e-9, "|x - x²| from -1 to 2");
+        Require(crossing.Parts.Count == 3 && crossing.Parts.Count(part => part.IsBelow) == 2, "Between x and x² from -1 to 2 is " + crossing.Parts.Count + " parts.");
+
+        // a pole: no area; a stretch away from it, the logarithm
+        var hyperbola = Graph("1 / x");
+        var acrossPole = Area(hyperbola, null, "-1", "1");
+        Require(acrossPole.Exists && !double.IsFinite(acrossPole.Area) && !double.IsFinite(acrossPole.Integral), "The area across the pole of 1/x has a value: " + acrossPole.Area);
+        NearTo(Area(hyperbola, null, "0.5", "2").Area, System.Math.Log(4), 1e-9, "1/x from 1/2 to 2");
+
+        // where the function has no value the area has none: √x from -1 to 4
+        // (Simpson's rule is off by some 1e-4 at the root's vertical tangent)
+        NearTo(Area(Graph("sqrt(x)"), null, "-1", "4").Area, 16.0 / 3, 2e-4, "√x from -1 to 4");
+
+        // a jump: the floor from 0 to 3 is 0 + 1 + 2
+        NearTo(Area(Graph("floor(x)"), null, "0", "3").Area, 3, 1e-6, "the floor from 0 to 3");
+
+        // ends at points: the area follows them, and the graph's own ends cut it
+        var start = AddPoint(drawing, 0, 0);
+        var end = AddPoint(drawing, 1, 0);
+        var byPoints = Area(square, null, start.Name, end.Name);
+        NearTo(byPoints.Area, 1.0 / 3, 1e-9, "x² from A to B");
+        Require(byPoints.Dependencies.Contains(start) && byPoints.Dependencies.Contains(end), "The area does not depend on its end points.");
+        end.MoveTo(new Point(3, 0));
+        drawing.Recalculate();
+        NearTo(byPoints.Area, 9, 1e-9, "x² from A to B, B moved to 3");
+        var bounded = Graph("x^2", from: "1", to: "2");
+        NearTo(Area(bounded, null, "0", "3").Area, 7.0 / 3, 1e-9, "under a graph drawn from 1 to 2 only");
+        Require(!bounded.GetPointFromParameter(2.5).Exists() && bounded.GetPointFromParameter(1.5).Exists(), "A graph with ends has values past them.");
+        NearTo(bounded.GetNearestParameterFromPoint(new Point(5, 0)), 2, 0, "a point on a graph with ends stops at the end");
+        Require(bounded.Construction == "y = x^2 for 1 ≤ x ≤ 2", "Construction: " + bounded.Construction);
+
+        // the region tools take it: Xor of the areas under two graphs is the area between them
+        var parabola = Graph("x^2 - 2");
+        var underLine = Area(line, null, "-2", "3");
+        var underParabola = Area(parabola, null, "-2", "3");
+        var between = Area(line, parabola, "-2", "3");
+        var xor = Factory.CreateRegion(drawing, RegionOperation.Xor, new List<IFigure> { underLine, underParabola });
+        Actions.Add(drawing, xor);
+        NearTo(xor.Area, between.Area, 1e-4 * between.Area, "xor of the areas under two graphs");
+
+        // the file keeps the ends, the second graph and the style below
+        Set(drawing, wave, nameof(GraphArea.BelowStyle), drawing.StyleManager.GetStyle("RedShape"));
+        Require(wave.HasOwnBelowStyle, "The style below was not set.");
+        var text = drawing.SaveAsText();
+        var loaded = ReadLgf(text);
+        Require(loaded.LoadErrors == null, "Reload: " + loaded.LoadErrors);
+        var loadedCrossing = loaded.Figures.OfType<GraphArea>().Single(area => area.Name == crossing.Name);
+        Require(loadedCrossing.Lower != null, "The second graph was not kept.");
+        NearTo(loadedCrossing.Integral, crossing.Integral, 1e-12, "the area between two graphs read back");
+        Require(loaded.Figures.OfType<GraphArea>().Single(area => area.Name == wave.Name).BelowStyle.Name == "RedShape", "The style below was not kept.");
+        Require(loaded.SaveAsText() == text, "The drawing with areas under graphs doesn't round trip.");
+        Set(drawing, wave, nameof(GraphArea.BelowStyle), wave.Style);
+        Require(!wave.HasOwnBelowStyle, "The area's own style picked below does not make it follow again.");
+
+        // an end typed, and undone
+        Set(drawing, forward, nameof(GraphArea.To), "3");
+        NearTo(forward.Area, 9, 1e-9, "x² from 0 to 3");
+        drawing.ActionManager.Undo();
+        NearTo(forward.Area, 8.0 / 3, 1e-9, "undo of the end");
+
+        // a point kept inside: made by a click, dragged out it stops at the edge, and an end
+        // moved past it carries it inside, also below the axis and back on undo
+        var hump = Graph("1 - (x - 51)^2");
+        var humpStart = AddPoint(drawing, 50, 3);
+        var humpEnd = AddPoint(drawing, 52.5, 3);
+        var humpArea = Area(hump, null, humpStart.Name, humpEnd.Name);
+        bool IsIn(Point point) => humpArea.ContainsPoint(point) || humpArea.NearestPointInside(point).Distance(point) < 1e-9;
+        drawing.Behavior = new PointInRegionCreator();
+        Click(drawing, system.ToPhysical(new Point(50.3, 0.2)));
+        var kept = drawing.Figures.OfType<PointInRegion>().SingleOrDefault();
+        Require(kept != null && kept.Dependencies[0] == humpArea, "A click inside the area under a graph made no point inside it.");
+        drawing.Behavior = new Dragger();
+        Drag(drawing, system.ToPhysical(kept.Coordinates), system.ToPhysical(new Point(50.5, 3)));
+        NearTo(kept.Coordinates.Y, 1 - System.Math.Pow(kept.Coordinates.X - 51, 2), 1e-3, "the point dragged up stops on the graph, at the nearest place");
+        Require(IsIn(kept.Coordinates), "The point dragged out is not inside: " + kept.Coordinates);
+        Drag(drawing, system.ToPhysical(kept.Coordinates), system.ToPhysical(new Point(52.3, -0.2)));
+        Require(humpArea.Parts.Any(part => part.IsBelow) && IsIn(kept.Coordinates) && kept.Coordinates.Y < 0, "The point is not inside the part below the axis: " + kept.Coordinates);
+        humpEnd.MoveTo(new Point(51.5, 3));
+        drawing.Recalculate();
+        Require(IsIn(kept.Coordinates) && kept.Coordinates.X <= 51.5 + 1e-9, "The end moved past the point left it outside: " + kept.Coordinates);
+        humpEnd.MoveTo(new Point(52.5, 3));
+        drawing.Recalculate();
+        Require(IsIn(kept.Coordinates) && kept.Coordinates.Y < 0, "The end moved back did not give the point its place back: " + kept.Coordinates);
+
+        // the tool: the graph, then two places on the paper, which become points on the x-axis
+        var toolGraph = Graph("0.5 * x + 1");
+        drawing.Behavior = new GraphAreaCreator();
+        Click(drawing, system.ToPhysical(new Point(1, 1.5)));
+        Click(drawing, system.ToPhysical(new Point(-1, 3)));
+        Click(drawing, system.ToPhysical(new Point(2, 3)));
+        var made = drawing.Figures.OfType<GraphArea>().Last();
+        Require(made.Upper == toolGraph && made.Lower == null, "The tool did not make the area under the graph: " + made.Construction);
+        NearTo(made.Area, 3.75, 1e-6, "the tool's area under 0.5x + 1 from -1 to 2");
+        Require(made.Dependencies.OfType<PointOnFigure>().Count() == 2
+            && made.Dependencies.OfType<PointOnFigure>().All(point => point.LinearFigure == drawing.GetAxisLine(AxisDirection.X)), "The tool's ends are not on the x-axis.");
+        drawing.ActionManager.Undo();
+        Require(!drawing.Figures.Contains(made), "Undo did not take the area away.");
     }
 
     /// <summary>

@@ -1,6 +1,6 @@
 // Port of Main/Avalonia/LiveGeometry/Figures/Regions/BoundaryPiece.cs and RegionBoundary.cs:
 // the boundary of a set made of other regions by an operation (difference, intersection,
-// union), traced from the operands' boundaries. Every operand's boundary is cut into pieces
+// union, xor), traced from the operands' boundaries. Every operand's boundary is cut into pieces
 // at the crossings with the others, and a piece is kept when the result lies on one side of
 // it and not the other, judged at its middle. The kept pieces, the result on their left,
 // give the area (Green's theorem, exact for segments and arcs), the perimeter, the loops to
@@ -9,7 +9,8 @@
 const RegionOperation = {
     Difference: "Difference",
     Intersection: "Intersection",
-    Union: "Union"
+    Union: "Union",
+    Xor: "Xor"
 };
 
 /** A stretch of a boundary: straight or an arc of an ellipse, parameter 0 at its start to 1 at its end */
@@ -308,6 +309,8 @@ class RegionBoundary {
                 return true;
             case RegionOperation.Intersection:
                 return memberships.every(m => m);
+            case RegionOperation.Xor:
+                return memberships.filter(m => m).length % 2 === 1;
             default:
                 return memberships.some(m => m);
         }
@@ -468,6 +471,10 @@ class RegionBoundary {
                 if (hole.exists && hole.pieceCount > 0) {
                     RegionBoundary.addPolygon(result, hole.outlinePolygon());
                 }
+            }
+        } else if (figure.isGraphArea === true) {
+            for (const part of figure.parts) {
+                RegionBoundary.addPolygon(result, part.outline);
             }
         }
 

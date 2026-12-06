@@ -16,7 +16,14 @@ public enum RegionOperation
     Intersection,
 
     /// <summary>All the operands together</summary>
-    Union
+    Union,
+
+    /// <summary>
+    /// What an odd number of the operands cover: of two, what is in one and not in the
+    /// other (the area between two graphs is the Xor of the areas under them, whichever
+    /// side of the axis they are on)
+    /// </summary>
+    Xor
 }
 
 /// <summary>
@@ -29,7 +36,8 @@ public enum RegionOperation
 /// with the result on their left, come the area (Green's theorem, exact for segments and
 /// arcs), the perimeter, the loops to draw, the centroid and the nearest point of the edge.
 /// Nothing is flattened but a Bezier path, whose inside is already the polygon through its
-/// samples (<see cref="BezierPath.Area"/>).
+/// samples (<see cref="BezierPath.Area"/>), and the area under a graph, whose inside is the
+/// polygons through its samples (<see cref="GraphArea.Parts"/>).
 /// </summary>
 public class RegionBoundary
 {
@@ -114,6 +122,8 @@ public class RegionBoundary
                 return true;
             case RegionOperation.Intersection:
                 return memberships.All(m => m);
+            case RegionOperation.Xor:
+                return memberships.Count(m => m) % 2 == 1;
             default:
                 return memberships.Any(m => m);
         }
@@ -351,6 +361,13 @@ public class RegionBoundary
                     {
                         AddPolygon(result, hole.OutlinePolygon());
                     }
+                }
+
+                break;
+            case GraphArea area:
+                foreach (var part in area.Parts)
+                {
+                    AddPolygon(result, part.Outline);
                 }
 
                 break;

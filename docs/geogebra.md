@@ -50,6 +50,10 @@ so do the hidden labels made for angles (`[deg(...)]`, read in expressions as `r
 GeoGebra's `log` is e's and ours 10's: `log`, `lg`, `ld`, `sgn`, `nroot` are renamed
 (`ln`, `log`, `log_2`, `sign`, `nthroot`); its `If` and comparisons are ours as they are.
 Centroid uses the polygon's area-weighted centroid, not the average of its vertices.
+`Integral[f, a, b]` and `IntegralBetween[f, g, a, b]` become a `GraphArea` (2026-12-05, see
+"Areas under graphs"), the ends translated as expressions (a point's name is its X);
+`Integral[f]`, a function, is left out. `Function[f, a, b]` is a graph of f's text with
+the ends a and b.
 A bare `°` (Rotate[C, °, A]) is one degree, as in GeoGebra. Helpers are built from the
 points, not from expressions over their names, where they can be (the center of a regular
 polygon is a rotated and dilated point: written as expressions over A', it stood at the

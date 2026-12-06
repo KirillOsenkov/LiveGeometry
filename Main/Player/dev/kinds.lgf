@@ -245,5 +245,21 @@
       <Dependency Name="c" />
       <Dependency Name="r" />
     </Region>
+    <Region Name="u" Operation="Xor">
+      <Dependency Name="Lens" />
+      <Dependency Name="c2" />
+    </Region>
+    <FunctionGraph Name="w" Function="sin(x) - 6" From="-11" To="J1" />
+    <FreePoint Name="M1" X="-10" Y="-7" />
+    <GraphArea Name="Under" From="M1" To="-4">
+      <Dependency Name="w" />
+      <Dependency Name="M1" />
+      <Below Style="Gold" />
+    </GraphArea>
+    <FunctionGraph Name="wave" Function="2 * cos(x) - 4" />
+    <GraphArea Name="Between" From="2" To="8" Between="true">
+      <Dependency Name="f" />
+      <Dependency Name="wave" />
+    </GraphArea>
   </Figures>
 </Drawing>

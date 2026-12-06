@@ -9,7 +9,7 @@ using Avalonia.Media;
 namespace LiveGeometry;
 
 /// <summary>
-/// The three tools that make a <see cref="Region"/>: Difference, Intersection and Union.
+/// The four tools that make a <see cref="Region"/>: Difference, Intersection, Union and Xor.
 /// Each click takes a figure with an inside (a click inside it, or on its edge; the
 /// smallest of nested ones first, Tab for the next); Enter, a right click, a click on the
 /// paper or a click on a shape taken already makes the region of what was clicked, once
@@ -241,6 +241,7 @@ public abstract class RegionCreator : FigureCreator
         var right = new EllipseGeometry(new Rect(size * (rightX - radius), size * (0.5 - radius), size * 2 * radius, size * 2 * radius));
         var mode = operation == RegionOperation.Difference ? GeometryCombineMode.Exclude
             : operation == RegionOperation.Intersection ? GeometryCombineMode.Intersect
+            : operation == RegionOperation.Xor ? GeometryCombineMode.Xor
             : GeometryCombineMode.Union;
         var fill = new Path() { Data = new CombinedGeometry(mode, left, right) };
         fill.BindTheme(Shape.FillProperty, nameof(AppTheme.ShapeIconFill));
@@ -312,5 +313,26 @@ public class RegionUnionCreator : RegionCreator
     public override FrameworkElement CreateIcon()
     {
         return CreateVennIcon(RegionOperation.Union);
+    }
+}
+
+[Category(BehaviorCategories.Shapes)]
+[Order(10)]
+public class RegionXorCreator : RegionCreator
+{
+    protected override RegionOperation Operation => RegionOperation.Xor;
+
+    public override string Name => "Xor";
+
+    public override string HintText => "Click the shapes: the region is all of them but where they overlap. Enter when done.";
+
+    protected override string NextShapeHint(IFigure first)
+    {
+        return "Now click the shapes that overlap " + ConstructionText.Of(first) + ": the overlap is left out.";
+    }
+
+    public override FrameworkElement CreateIcon()
+    {
+        return CreateVennIcon(RegionOperation.Xor);
     }
 }

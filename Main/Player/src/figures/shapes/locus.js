@@ -230,7 +230,7 @@ class Locus extends Curve {
     /** Which ends of the parameters of the figure are only where the window cuts it: { low, high } */
     static getOpenEnds(figure) {
         if (figure.isFunctionGraph === true) {
-            return { low: true, high: true };
+            return figure.openEnds;
         }
 
         if (figure instanceof LineBase && !(figure instanceof Segment)) {

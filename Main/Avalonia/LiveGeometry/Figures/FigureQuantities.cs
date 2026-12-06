@@ -91,9 +91,19 @@ public static class FigureQuantities
 
         AddLengths(figure, result);
         AddArea(figure, result);
+        AddIntegral(figure, result);
         AddCentralAngle(figure, result);
         AddSlope(figure, result);
         return result;
+    }
+
+    /// <summary>The signed integral of the area under a graph, beside its area (no measurement figure says it: a label can, with [S.Integral])</summary>
+    static void AddIntegral(IFigure figure, List<FigureQuantity> result)
+    {
+        if (figure is GraphArea graphArea)
+        {
+            result.Add(new FigureQuantity("Integral", () => graphArea.Integral));
+        }
     }
 
     static void AddLengths(IFigure figure, List<FigureQuantity> result)

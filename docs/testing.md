@@ -26,7 +26,7 @@ a segment or ray, and sides of a polygon that don't cross - legitimately absent.
 `dotnet run tools\regression.cs` runs focused construction, property/editor, dragging,
 undo/redo, expression-cycle, and LGF/GGB regression cases against the desktop libraries,
 including loading and reloading every gallery drawing. Pointer cases briefly open test
-windows. This is not an exhaustive UI or importer compatibility suite.
+windows. An argument runs only the cases whose names contain it (`-- "under graphs"`). This is not an exhaustive UI or importer compatibility suite.
 
 Screenshots are PNGs; image pixels are the click coordinates in both tools.
 

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Drawing Version="1">
+  <Viewport Left="-5.5" Top="7" Right="6.5" Bottom="-1.5" Grid="true" Axes="true" />
+  <Styles>
+    <LineStyle Name="Parabola" Color="#FF2F7BD6" StrokeWidth="3.5">
+      <Dark Color="#FF6AA5FF" />
+    </LineStyle>
+    <LineStyle Name="Chord" Color="#FFD83B3B" StrokeWidth="3">
+      <Dark Color="#FFFF7A7A" />
+    </LineStyle>
+    <LineStyle Name="Side" Color="#FF8854D0" StrokeWidth="2">
+      <Dark Color="#FFB48CFF" />
+    </LineStyle>
+  </Styles>
+  <Figures>
+    <AxisLine Name="x-axis" Axis="X" />
+    <AxisLine Name="y-axis" Axis="Y" />
+    <FunctionGraph Name="f" Style="Parabola" Function="x^2 / 4" />
+    <PointOnFigure Name="P" X="-3" Y="2.25" Parameter="-3">
+      <Dependency Name="f" />
+    </PointOnFigure>
+    <PointOnFigure Name="Q" X="4" Y="4" Parameter="4">
+      <Dependency Name="f" />
+    </PointOnFigure>
+    <FunctionGraph Name="g" Style="Chord" Function="P.Y + (Q.Y - P.Y) / (Q.X - P.X) * (x - P.X)" From="P" To="Q">
+      <Dependency Name="P" />
+      <Dependency Name="Q" />
+    </FunctionGraph>
+    <GraphArea Name="S" Style="GradientOrangeOutline" From="P" To="Q" Between="true">
+      <Dependency Name="g" />
+      <Dependency Name="f" />
+      <Dependency Name="P" />
+      <Dependency Name="Q" />
+    </GraphArea>
+    <MidPoint Name="M" Visible="false">
+      <Dependency Name="P" />
+      <Dependency Name="Q" />
+    </MidPoint>
+    <PerpendicularLine Name="Down" Visible="false" RightAngleCorner="0">
+      <Dependency Name="x-axis" />
+      <Dependency Name="M" />
+    </PerpendicularLine>
+    <IntersectionPoint Name="R" Parameter="0.5">
+      <Dependency Name="f" />
+      <Dependency Name="Down" />
+    </IntersectionPoint>
+    <Polygon Name="PQR" Style="GradientPurpleOutline">
+      <Dependency Name="P" />
+      <Dependency Name="Q" />
+      <Dependency Name="R" />
+    </Polygon>
+    <Segment Name="PR" Style="Side">
+      <Dependency Name="P" />
+      <Dependency Name="R" />
+    </Segment>
+    <Segment Name="QR" Style="Side">
+      <Dependency Name="R" />
+      <Dependency Name="Q" />
+    </Segment>
+    <PointLabel Name="LabelP" OffsetX="-22" OffsetY="-12">
+      <Dependency Name="P" />
+    </PointLabel>
+    <PointLabel Name="LabelQ" OffsetX="10" OffsetY="-12">
+      <Dependency Name="Q" />
+    </PointLabel>
+    <PointLabel Name="LabelR" OffsetX="-6" OffsetY="8">
+      <Dependency Name="R" />
+    </PointLabel>
+    <Label Name="Title" Style="Heading" Text="Four Thirds of a Triangle" Pin="TopRight" OffsetX="16" OffsetY="16" WrapWidth="400" Backdrop="true" />
+    <Label Name="Description" Style="Explanation" Text="The red chord PQ cuts a piece off the parabola. R is the point of the parabola straight below the middle of the chord, where the parabola is farthest from it. Drag P and Q along the parabola.\n\nThe piece of the parabola: [S.Area]\nThe purple triangle PQR: [PQR.Area]\nThe piece divided by the triangle: [S.Area / PQR.Area]\n\nWherever P and Q are, the piece is 4/3 of the triangle. Archimedes proved this 2,200 years ago, with no algebra: he filled the piece with triangles, two in the gaps beside PQR, then four in the gaps beside those, each new row 1/4 of the row before, and added 1 + 1/4 + 1/16 + 1/64 + ... = 4/3." Pin="TopRight" OffsetX="16" OffsetY="64" WrapWidth="400" Backdrop="true">
+      <Dependency Name="S" />
+      <Dependency Name="PQR" />
+    </Label>
+  </Figures>
+</Drawing>

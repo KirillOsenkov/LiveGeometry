@@ -55,8 +55,10 @@ How figures are built and worked out: the dependency graph, crossings, regions, 
   saw one; and a rule in the Dragger would miss every move that isn't a drag.
 - **Regions** (`Figures/Regions/`, 2026-10-23): a `Region` is a set made of figures with an
   inside (`IRegion`: polygons, circles, ellipses, sectors, circular segments, Bezier paths,
-  other regions) by an `Operation` - Difference (the first without the others), Intersection,
-  Union - with no edge of its own: the inside alone, filled (the palette's `BlueShape` by
+  areas under graphs, other regions) by an `Operation` - Difference (the first without the
+  others), Intersection, Union, Xor (2026-12-05: what an odd number of the operands cover;
+  the Xor of the areas under two graphs is the area between them, whichever side of the
+  axis they are on) - with no edge of its own: the inside alone, filled (the palette's `BlueShape` by
   default, so that it is told from the yellow polygon it lies over; an outlined style
   draws its true edge), in the Polygons layer, `<Region Operation="Union">` with its
   operands as dependencies. Disjoint parts are one region (a union of two circles apart);
@@ -99,6 +101,49 @@ How figures are built and worked out: the dependency graph, crossings, regions, 
   (`r.Area`, `r.Perimeter`), and holds its operands' kinds (`IsUsedForArea`: no Convert to
   arc under a region). The player has the twin (`regions/regionBoundary.js`, `region.js`;
   `Main/Player/dev/kinds.lgf` has three), and `playerparity` compares areas and perimeters.
+- **A graph's ends** (2026-12-05): a `FunctionGraph` may have `From` and `To`
+  (`IntervalBound`, saved as attributes, left out when empty): each an expression for x, or
+  the name of a point alone, which stands for its X (`A` compiles as `A.X` when `A` alone
+  doesn't compile; `E`, `e`, `pi` and `x` stay the constants and the variable, so a point
+  named E is written in backticks, as everywhere). Either may be the greater; an empty one
+  is no end on that side (From on the left, To on the right). The graph depends on what
+  the function and the ends name, each figure once (the compile lists a figure as often as
+  the text names it, and the file had it as many times). Between the ends: the samples are
+  taken there, as dense as across the window; a point on the graph is dragged up to an end
+  and doesn't exist past one (as past the end of an arc); a crossing past an end doesn't
+  exist; a locus or a box selection takes an end as the graph's end. A graph whose end has
+  no value (a point it names doesn't exist) doesn't exist. The Construction says them:
+  "y = x^2 for 1 ≤ x ≤ 2", "for x ≥ 1". The grid's rows are From x = and To x =
+  (`IntervalBoundEditor`: a click on a point puts its X in).
+- **Areas under graphs** (`Figures/Shapes/FunctionGraph/GraphArea.cs`, 2026-12-05;
+  `<GraphArea From="A" To="2">` with the graph as the first dependency, `Between="true"`
+  when the second is a second graph, then what the ends name): the area between a graph
+  and the x-axis, or between two graphs, from one end to the other, each end as a graph's
+  (an expression or a point). A figure with an inside (`IRegion`, `IShapeWithInterior`):
+  the region tools, a point inside, the Area tool and the page's Area row take it; letter
+  S, the regions' `BlueShape` by default. `Area` is the integral of |f - g|, never negative,
+  the same whichever end comes first; `Integral` (a row of the page beside Area, and
+  `S.Integral` in expressions) is the integral of f - g from From to To, negative under the
+  axis and negative again from right to left. Worked out by `GraphAreaSampler`, which the
+  player has sample for sample: 256 steps of the interval find where both functions have
+  values (an edge bisected 40 times) and where either jumps (`FunctionGraph.IsJump`, closed
+  in by bisection); each stretch is cut where the graphs cross (a sign change of f - g,
+  bisected 60 times), and each piece gets its integral by Simpson's rule (512 steps over
+  the whole interval, shared by width) and a polygon through samples of the upper graph and
+  back along the lower one or the axis (64 steps over the interval, halved up to 8 times
+  where the middle is more than 1e-4 of the area's size off the chord), clamped at 1e4
+  widths up or down. A piece never crosses itself, so the parts (`Parts`) are what a region
+  takes (the polygons, as for a Bezier path) and what a click hits (even-odd over them,
+  the same polygons the tracer orients by). At a pole - a stretch that ends at a gap or a
+  jump where a value is past the clamp (1/x across 0, tan x) - Area and Integral have no
+  value; the shape is drawn clamped. A piece where the upper graph is under the lower one
+  (the axis) is drawn in `BelowStyle` (row "Style below"; saved as a `<Below Style="..."/>`
+  child, so that the file keeps the style with the ones it uses, and a paste brings it):
+  the area's own style until another is picked, and picking the area's own again makes it
+  follow that one once more. Its second shape (`belowShape`) takes the visibility and the
+  opacity of the first by binding, and has a selection halo of its own. The tool: Area
+  under graph (Coordinates tab, see `docs/tools.md`). The GeoGebra reader takes
+  `Integral[f, a, b]`, `IntegralBetween[f, g, a, b]` and `Function[f, a, b]`.
 - **Touching is decided with a relative tolerance** (`Math.TangencyTolerance`, 1e-9 of the size
   of the numbers): a line and a circle, or two circles, that touch by construction come out a
   hair apart or overlapping at random, and the point there would blink as the figures move. A

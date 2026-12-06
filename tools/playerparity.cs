@@ -318,6 +318,11 @@ public class Program
                 entry["area"] = Number(region.Area);
                 entry["perimeter"] = Number(region.Perimeter);
             }
+            else if (figure is GraphArea graphArea)
+            {
+                entry["area"] = Number(graphArea.Area);
+                entry["integral"] = Number(graphArea.Integral);
+            }
 
             result.Add(entry);
         }

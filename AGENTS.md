@@ -119,8 +119,8 @@ topic gets a file of its own, listed here.
   releasing points, dragging, tool letters, Z order, selection halos.
 - `docs/figures.md` - the dependency graph and its order; crossings with curves, points inside
   shapes, regions, tolerances, squares and regular polygons, lengths, ellipses, arcs, sectors
-  and their sweep, curves with gaps, vectors, segment and right angle marks, angles, parts of
-  a figure.
+  and their sweep, curves with gaps, a graph's ends, areas under graphs, vectors, segment and
+  right angle marks, angles, parts of a figure.
 - `docs/bezier-paths.md` - Bezier paths: anchors, handles, automatic smoothing, holes, images.
 - `docs/values.md` - setting and fixing lengths and directions, Numbers, sliders, tied values,
   translated points.

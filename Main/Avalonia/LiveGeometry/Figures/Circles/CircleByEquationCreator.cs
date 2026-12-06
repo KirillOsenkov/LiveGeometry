@@ -6,7 +6,7 @@ using Avalonia.Input;
 namespace LiveGeometry;
 
 [Category(BehaviorCategories.Coordinates)]
-[Order(3)]
+[Order(4)]
 public class CircleByEquationCreator : Behavior
 {
     [PropertyGridName("Circle equation")]

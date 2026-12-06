@@ -308,6 +308,9 @@ class Drawing {
             } else if (figure.isRegionFigure === true) {
                 entry.area = number(figure.area);
                 entry.perimeter = number(figure.perimeter);
+            } else if (figure.isGraphArea === true) {
+                entry.area = number(figure.area);
+                entry.integral = number(figure.integral);
             }
 
             result.push(entry);

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Drawing Version="1">
+  <Viewport Left="-0.8" Top="9.4" Right="9.6" Bottom="-1.2" Grid="true" Axes="true" />
+  <Styles>
+    <LineStyle Name="Curve" Color="#FF3B3B58" StrokeWidth="3.5">
+      <Dark Color="#FFE6E6F0" />
+    </LineStyle>
+    <LineStyle Name="Track" Color="#FFB8B8B8" StrokeWidth="5" />
+    <ShapeStyle Name="Strip1" Color="#FFC2185B" StrokeWidth="1.5">
+      <Fill>
+        <LinearGradientBrush>
+          <GradientStop Color="#E6FF8FB1" />
+          <GradientStop Color="#E6E0457B" Offset="1" />
+        </LinearGradientBrush>
+      </Fill>
+      <Dark Color="#FFFF8FB1" />
+    </ShapeStyle>
+    <ShapeStyle Name="Strip2" Color="#FFE08A00" StrokeWidth="1.5">
+      <Fill>
+        <LinearGradientBrush>
+          <GradientStop Color="#E6FFDA85" />
+          <GradientStop Color="#E6FF9F1C" Offset="1" />
+        </LinearGradientBrush>
+      </Fill>
+      <Dark Color="#FFFFC24D" />
+    </ShapeStyle>
+    <ShapeStyle Name="Strip3" Color="#FF2E9E4F" StrokeWidth="1.5">
+      <Fill>
+        <LinearGradientBrush>
+          <GradientStop Color="#E6A8EBB0" />
+          <GradientStop Color="#E640B868" Offset="1" />
+        </LinearGradientBrush>
+      </Fill>
+      <Dark Color="#FF6FE08F" />
+    </ShapeStyle>
+    <ShapeStyle Name="Strip4" Color="#FF2F7BD6" StrokeWidth="1.5">
+      <Fill>
+        <LinearGradientBrush>
+          <GradientStop Color="#E69FD8FF" />
+          <GradientStop Color="#E64A90E8" Offset="1" />
+        </LinearGradientBrush>
+      </Fill>
+      <Dark Color="#FF6AA5FF" />
+    </ShapeStyle>
+    <TextStyle Name="StripArea" FontSize="15" Color="#FF2B2B3A" FontFamily="Segoe UI">
+      <Dark Color="#FFF0F0F0" />
+    </TextStyle>
+  </Styles>
+  <Figures>
+    <AxisLine Name="x-axis" Axis="X" />
+    <AxisLine Name="y-axis" Axis="Y" />
+    <FreePoint Name="T1" Visible="false" Locked="true" X="0.4" Y="0" />
+    <FreePoint Name="T2" Visible="false" Locked="true" X="1.1" Y="0" />
+    <Segment Name="Track" Style="Track">
+      <Dependency Name="T1" />
+      <Dependency Name="T2" />
+    </Segment>
+    <PointOnFigure Name="A" X="0.5" Y="0" Parameter="0.14285714285714285">
+      <Dependency Name="Track" />
+    </PointOnFigure>
+    <PointByCoordinates Name="A2" X="2 * A.X" Y="0">
+      <Dependency Name="A" />
+    </PointByCoordinates>
+    <PointByCoordinates Name="A4" X="4 * A.X" Y="0">
+      <Dependency Name="A" />
+    </PointByCoordinates>
+    <PointByCoordinates Name="A8" X="8 * A.X" Y="0">
+      <Dependency Name="A" />
+    </PointByCoordinates>
+    <PointByCoordinates Name="A16" X="16 * A.X" Y="0">
+      <Dependency Name="A" />
+    </PointByCoordinates>
+    <FunctionGraph Name="f" Style="Curve" Function="2 / x" From="0.2" To="18" />
+    <GraphArea Name="S1" Style="Strip1" From="A" To="A2">
+      <Dependency Name="f" />
+      <Dependency Name="A" />
+      <Dependency Name="A2" />
+    </GraphArea>
+    <GraphArea Name="S2" Style="Strip2" From="A2" To="A4">
+      <Dependency Name="f" />
+      <Dependency Name="A2" />
+      <Dependency Name="A4" />
+    </GraphArea>
+    <GraphArea Name="S3" Style="Strip3" From="A4" To="A8">
+      <Dependency Name="f" />
+      <Dependency Name="A4" />
+      <Dependency Name="A8" />
+    </GraphArea>
+    <GraphArea Name="S4" Style="Strip4" From="A8" To="A16">
+      <Dependency Name="f" />
+      <Dependency Name="A8" />
+      <Dependency Name="A16" />
+    </GraphArea>
+    <AreaMeasurement Name="Area1" Style="StripArea" OffsetX="-15" OffsetY="-10">
+      <Dependency Name="S1" />
+    </AreaMeasurement>
+    <AreaMeasurement Name="Area2" Style="StripArea" OffsetX="-15" OffsetY="-10">
+      <Dependency Name="S2" />
+    </AreaMeasurement>
+    <AreaMeasurement Name="Area3" Style="StripArea" OffsetX="-15" OffsetY="-10">
+      <Dependency Name="S3" />
+    </AreaMeasurement>
+    <AreaMeasurement Name="Area4" Style="StripArea" OffsetX="-15" OffsetY="-10">
+      <Dependency Name="S4" />
+    </AreaMeasurement>
+    <PointLabel Name="LabelA" OffsetX="-6" OffsetY="8">
+      <Dependency Name="A" />
+    </PointLabel>
+    <Label Name="Title" Style="Heading" Text="Wider but Thinner" Pin="TopRight" OffsetX="16" OffsetY="16" WrapWidth="400" Backdrop="true" />
+    <Label Name="Description" Style="Explanation" Text="The curve is y = 2/x. Each colored strip under it starts where the one before it ends and is twice as wide, from A to 2A, then to 4A, 8A and 16A. Each strip is the one before it stretched to twice the width and squashed to half the height.\n\nDrag A along the gray track. The strips get wider or narrower, and every one of them still has the same area: [S1.Area].\n\nTwice as wide and half as tall come out even, at any place under the curve. This is what makes the area under 1/x a logarithm: from 1 to any number n it is ln n, and ln 2 = [S1.Area / 2]." Pin="TopRight" OffsetX="16" OffsetY="64" WrapWidth="400" Backdrop="true">
+      <Dependency Name="S1" />
+    </Label>
+  </Figures>
+</Drawing>

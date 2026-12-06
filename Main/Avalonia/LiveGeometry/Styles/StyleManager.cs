@@ -766,7 +766,8 @@ public partial class StyleManager
 
         // a region lies over the shapes it is made of, and in the polygon's yellow it was
         // not to be told from them: the blue fill, as a textbook shades the region asked for
-        if (typeof(Region).IsAssignableFrom(figureType))
+        // (and the area under a graph)
+        if (typeof(Region).IsAssignableFrom(figureType) || typeof(GraphArea).IsAssignableFrom(figureType))
         {
             var blue = supportedStyles.FirstOrDefault(style => style.Name == "BlueShape");
             if (blue != null)

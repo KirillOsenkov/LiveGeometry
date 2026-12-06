@@ -317,13 +317,21 @@ class StyleManager {
         return figure.isBezierPath === true && figure.interior != null ? figure.interior : figure;
     }
 
-    /** The outlined shape for a figure drawn as an outline around an inside, else the line for a figure a point can be on, the default fill for a shape that is none (a polygon), else either, else the first style that fits */
+    /** The outlined shape for a figure drawn as an outline around an inside, the blue fill for a region, else the line for a figure a point can be on, the default fill for a shape that is none (a polygon), else either, else the first style that fits */
     getDefaultStyle(figure) {
         const supportedStyles = this.getSupportedStyles(figure);
         if (StyleManager.isOutlinedShape(figure)) {
             const outlined = supportedStyles.find(style => style.name === StyleManager.OutlinedShapeStyleName);
             if (outlined != null) {
                 return outlined;
+            }
+        }
+
+        // a region, and the area under a graph, in the blue fill, as a textbook shades the region asked for
+        if (figure.isRegionFigure === true || figure.isGraphArea === true) {
+            const blue = supportedStyles.find(style => style.name === "BlueShape");
+            if (blue != null) {
+                return blue;
             }
         }
 

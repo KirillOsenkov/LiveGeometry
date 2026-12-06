@@ -357,6 +357,20 @@
   first point, `2` the one past the second; `IntersectCircleAndCircle1` is to the right
   of the way from the first center to the second); the caption tells the reader to keep
   a the smallest, since with another circle smallest the shrunk circles change kind.
+- **The areas-under-graphs batch** (2026-12-05, three hand-written drawings at the end of
+  the gallery, for the graph's ends and the area under a graph, see "Areas under graphs"):
+  Wider but Thinner (`WiderButThinner.lgf`: four strips under 2/x from A to 2A, 4A, 8A and
+  16A, A on a gray track, each strip's area on it - all 2 ln 2; the doubled points are
+  named A2 to A16, since a bound or expression reading `E` is the constant e), Four Thirds
+  of a Triangle (`FourThirdsOfATriangle.lgf`: Archimedes' parabolic segment - the chord is
+  a graph through P and Q with its ends at P and Q, the area between it and the parabola,
+  R the parabola's crossing with the perpendicular to the x-axis through the chord's
+  middle, the ratio of the two areas in the caption), Above and Below
+  (`AboveAndBelow.lgf`: 2 sin x + K.Y with K on a track, filled from A to B on the x-axis
+  in a blue style above and an orange one below, the bold wave a second graph with its
+  ends at A and B over a faint copy of the whole; the caption gives blue and orange as
+  (Area ± Integral) / 2). Their fills are gradient styles of the files, with Dark
+  overrides written by hand.
 - **Steps authored** (2026-11-03, see "Steps" in `docs/app.md`; the checker's report lists
   them): Circle in the Corner, Circumscribed Circle, Inscribed Circle, Circle Touching Three
   Lines, Simson Line, Regular Pentagon, Tangents to a Circle, Parabola, Conic Through Five

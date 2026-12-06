@@ -189,6 +189,9 @@ public static class GalleryCatalog
         Item("square-in-triangle", "Inscribed Square in a Triangle", stackedFigureShare: 0.5),
         Item("circle-in-the-corner", "Fit a Circle in the Corner"),
         Item("circle-touching-three-circles", "Circle Touching Three Circles", stackedFigureShare: 0.5),
+        Item("wider-but-thinner", "Wider but Thinner", stackedFigureShare: 0.5),
+        Item("four-thirds-of-a-triangle", "Four Thirds of a Triangle", stackedFigureShare: 0.5),
+        Item("above-and-below", "Above and Below", stackedFigureShare: 0.5),
     };
 
     /// <summary>

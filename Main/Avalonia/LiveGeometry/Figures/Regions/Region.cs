@@ -8,9 +8,9 @@ namespace LiveGeometry;
 
 /// <summary>
 /// A set made of other figures with an inside (<see cref="IRegion"/>: polygons, circles,
-/// ellipses, sectors, circular segments, Bezier paths, other regions) by a
-/// <see cref="RegionOperation"/>: the first without the others, what they all share, or all
-/// of them together. The inside alone, with no edge of its own: it is filled, and its
+/// ellipses, sectors, circular segments, Bezier paths, areas under graphs, other regions)
+/// by a <see cref="RegionOperation"/>: the first without the others, what they all share,
+/// all of them together, or what an odd number of them cover. The inside alone, with no edge of its own: it is filled, and its
 /// boundary is traced from the operands' (<see cref="RegionBoundary"/>) for the fill, the
 /// area, the perimeter and the point kept inside it. Disjoint parts are one region, and a
 /// set that comes to nothing (two circles pulled apart under an intersection) is a region
@@ -26,7 +26,7 @@ public class Region : ShapeBase<Path>, IShapeWithInterior, IPerimeter, IRegion
     /// <summary>Region r, s... (p is a polygon's)</summary>
     protected override string FirstLetter => "r";
 
-    /// <summary>"c without ABCD", "intersection of c and d", "union of c, d and e"</summary>
+    /// <summary>"c without ABCD", "intersection of c and d", "union of c, d and e", "c xor d"</summary>
     public override string Construction => Describe(operation, Dependencies);
 
     /// <summary>What a region of the operands would say of itself (the tool's panel says it before the region is made); null without any</summary>
@@ -44,6 +44,8 @@ public class Region : ShapeBase<Path>, IShapeWithInterior, IPerimeter, IRegion
                 return names.Count == 1 ? names[0] : names[0] + " without " + Join(names.Skip(1).ToList());
             case RegionOperation.Intersection:
                 return "intersection of " + Join(names);
+            case RegionOperation.Xor:
+                return string.Join(" xor ", names);
             default:
                 return "union of " + Join(names);
         }

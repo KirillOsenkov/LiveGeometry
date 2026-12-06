@@ -71,7 +71,9 @@ figures/shapes/polygon.js
 figures/shapes/polyline.js
 figures/shapes/bezier.js
 figures/shapes/curve.js
+figures/shapes/functionGraph/intervalBound.js
 figures/shapes/functionGraph/functionGraph.js
+figures/shapes/functionGraph/graphArea.js
 figures/shapes/locus.js
 figures/shapes/arrow.js
 figures/lines/vector.js

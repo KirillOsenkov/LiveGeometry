@@ -103,7 +103,8 @@ defines go onto Misc. Non-tool commands are added in `MainView.InitializeCommand
   already (`FindLine`; not any line that depends on both - a perpendicular bisector of the
   two took the side's place and left it undrawn). (Polygon intersection
   exists but is `[Ignore]`d.) Bezier path (no letter): see "Bezier paths". Difference,
-  Intersection, Union (U) (2026-10-23; `RegionCreator` and its three subclasses, Venn icons):
+  Intersection, Union (U), Xor (2026-10-23, Xor 2026-12-05; `RegionCreator` and its four
+  subclasses, Venn icons):
   a click on each shape with an inside (inside it, the smallest of nested ones first and Tab
   for the next, or on its edge), then Enter, a right click, a click on the paper or on a
   shape taken already makes a `Region` of them (see "Regions"), once there are two; the
@@ -152,7 +153,14 @@ defines go onto Misc. Non-tool commands are added in `MainView.InitializeCommand
   GeoGebra reader says `sideSegments: false`: a file has the image's sides as objects
   of their own, and the copies came out hidden.
 - **Coordinates**: Grid (G) (command; a split button, its arrow a menu of Axes and Grid
-  lines: `Command.DropDown`, `ButtonGrid.AddDropDown`); Function - an expression in x; Line - by
+  lines: `Command.DropDown`, `ButtonGrid.AddDropDown`); Function - an expression in x (its
+  ends, From and To, are rows of the graph's page: see "A graph's ends"); Area under graph
+  (2026-12-05, `GraphAreaCreator`) - a click on a graph, then where the area starts and
+  where it ends: a point there is, a point on a figure, else a new point on the x-axis
+  under the click (`PointPlacement.OnFigure` on the axis line, which comes into the list
+  with it), only its X counting; a click on a second graph before the first end makes the
+  area between the two; from the first end on the area is previewed; the area's page shows
+  after it (see "Areas under graphs"); Line - by
   slope and intercept expressions; Circle - by center and radius expressions; Point by
   coordinates (toggle: gives the point tools an X/Y panel).
 - **Measure**: Length (2026-10-15; replaced Distance and Perimeter) - two points, or a

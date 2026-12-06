@@ -87,7 +87,8 @@ else - no ribbon, grid, list or gallery, no undo, no selection.
   and a status line with the figure count, the load time and the load errors.
   `Main/Player/dev/kinds.lgf` has the kinds no gallery drawing uses (a regular hexagon of
   points by coordinates, a polyline, lines and a circle by equation, a line at an angle, segment marks, a
-  name label, a sector, an ellipse arc and segment, a horizontal angle). To check every
+  name label, a sector, an ellipse arc and segment, a horizontal angle, a Xor region, a
+  graph with ends, an area under a graph with a style below and one between two graphs). To check every
   drawing at once, in the page's console: for each file of the listing, `new
   Drawing(player.canvas).addFromXml(text)` and look at `loadErrors` and the visible figures
   that don't exist (Fireworks, Pump Up the Balloon and Poke the Blob have some by design).

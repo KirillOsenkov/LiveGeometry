@@ -1474,6 +1474,14 @@ public class GeoGebraReader
                 return One(PointInCommand(inputs));
             case "Intersect":
                 return IntersectCommand(inputs, outputs);
+            case "Integral":
+                // Integral[f, a, b]: the area under f from a to b (Integral[f] is a function, not read)
+                return inputs.Length >= 3 ? One(GraphAreaCommand(inputs[0], null, inputs[1], inputs[2])) : null;
+            case "IntegralBetween":
+                return inputs.Length >= 4 ? One(GraphAreaCommand(inputs[0], inputs[1], inputs[2], inputs[3])) : null;
+            case "Function":
+                // Function[f, a, b]: f drawn from a to b only
+                return inputs.Length == 3 ? One(RestrictedFunctionCommand(inputs)) : null;
             case "Root":
             case "Roots":
                 // where the graph crosses the x-axis (Roots[f, a, b] looks only between a and b,
@@ -2107,6 +2115,38 @@ public class GeoGebraReader
     {
         Actions.Add(drawing, figure);
         return figure;
+    }
+
+    /// <summary>Integral[f, a, b], IntegralBetween[f, g, a, b]: the area under f (between f and g) from a to b, each end a number or a point</summary>
+    IFigure GraphAreaCommand(string upperName, string lowerName, string from, string to)
+    {
+        if (!(Resolve(upperName) is FunctionGraph upper))
+        {
+            return null;
+        }
+
+        FunctionGraph lower = null;
+        if (lowerName != null && (lower = Resolve(lowerName) as FunctionGraph) == null)
+        {
+            return null;
+        }
+
+        return Add(GraphArea.Create(drawing, upper, lower, TranslateExpression(from), TranslateExpression(to)));
+    }
+
+    /// <summary>Function[f, a, b]: a graph of the same function with ends</summary>
+    IFigure RestrictedFunctionCommand(string[] inputs)
+    {
+        if (!(Resolve(inputs[0]) is FunctionGraph source))
+        {
+            return null;
+        }
+
+        var graph = new FunctionGraph() { Drawing = drawing };
+        graph.FunctionText = source.FunctionText;
+        graph.From = TranslateExpression(inputs[1]);
+        graph.To = TranslateExpression(inputs[2]);
+        return Add(graph);
     }
 
     /// <summary>The figure takes the file's name as it is: A_1 shows as A₁ here too (<see cref="NameDisplay"/>)</summary>
