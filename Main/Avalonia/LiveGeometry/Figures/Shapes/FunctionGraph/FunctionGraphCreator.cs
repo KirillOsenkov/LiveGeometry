@@ -31,6 +31,7 @@ public class FunctionGraphCreator : Behavior
         [PropertyGridFocus]
         [PropertyGridEvent("KeyDown", "Func_KeyDown")]
         [PropertyGridName("f(x) = ")]
+        [PropertyGridPreferredEditor("Function")]
         public string Func { get; set; }
 
         /// <summary>Where the graph starts, as on its page (<see cref="FunctionGraph.From"/>); empty, it has no end on the left</summary>
