@@ -55,12 +55,17 @@ public class FigureQuantity
     /// <summary>Whether a measurement of it can be added now</summary>
     public bool CanMeasure => Measure != null && IsMeasured != null && !IsMeasured() && Value().IsValidValue();
 
-    /// <summary>The value as the grid writes numbers ("12.57", "45°"), "undefined" without one</summary>
+    /// <summary>The value as the grid writes numbers ("12.57", "45°", "∞"), "undefined" without one</summary>
     public string Text
     {
         get
         {
             double value = Value();
+            if (double.IsInfinity(value))
+            {
+                return LabelBase.InfinityText(value);
+            }
+
             if (!value.IsValidValue())
             {
                 return LabelBase.UndefinedText;

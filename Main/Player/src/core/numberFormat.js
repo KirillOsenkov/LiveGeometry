@@ -99,6 +99,11 @@ const NumberFormat = {
 
     /** LabelBase.NumberText: a caption's number with every decimal it shows (56.30), a whole number whole (90) */
     numberText(value, decimals) {
+        // an infinite area under a graph with no end (LabelBase.InfinityText)
+        if (value === Infinity || value === -Infinity) {
+            return value > 0 ? "∞" : "−∞";
+        }
+
         const rounded = NumberFormat.round(value, decimals);
         return !isValidValue(rounded) || Number.isInteger(rounded)
             ? NumberFormat.toString(rounded)

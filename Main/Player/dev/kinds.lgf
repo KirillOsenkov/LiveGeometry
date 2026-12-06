@@ -261,5 +261,15 @@
       <Dependency Name="f" />
       <Dependency Name="wave" />
     </GraphArea>
+    <GraphArea Name="Own">
+      <Dependency Name="w" />
+    </GraphArea>
+    <FunctionGraph Name="decay" Function="3 * e^(10 - x)" From="10" />
+    <GraphArea Name="Tail">
+      <Dependency Name="decay" />
+    </GraphArea>
+    <AreaMeasurement Name="TailArea">
+      <Dependency Name="Tail" />
+    </AreaMeasurement>
   </Figures>
 </Drawing>

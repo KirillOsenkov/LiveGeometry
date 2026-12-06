@@ -138,6 +138,7 @@ public class Program
             ("Regions: the classic shaded areas come out exact, with their identities, round trip, undo, transforms and a point inside", Regions),
             ("Regions stay closed while a yin-yang of circular segments spins", RegionsStayClosed),
             ("Areas under graphs: integrals, ends either way, poles, graphs with ends, Xor, round trip, the tool", GraphAreas),
+            ("Areas under graphs without ends: the graph's own, out to infinity, ∞ and no value, Done with no end or one", GraphAreasWithoutEnds),
             ("LGF partial load", PartialLoad),
             ("LGF rejects abstract figures", AbstractFigureLoad),
             ("LGF leaves out a figure built on too few figures", TooFewDependenciesLoad),
@@ -6952,6 +6953,132 @@ public class Program
             && made.Dependencies.OfType<PointOnFigure>().All(point => point.LinearFigure == drawing.GetAxisLine(AxisDirection.X)), "The tool's ends are not on the x-axis.");
         drawing.ActionManager.Undo();
         Require(!drawing.Figures.Contains(made), "Undo did not take the area away.");
+    }
+
+    /// <summary>
+    /// An end left out is the graph's own; where the graph has none the area is drawn to the
+    /// edge of the window, and its values are those out to infinity: finite where the
+    /// integral converges, ∞ where it grows, none where it swings. The tool's Done makes the
+    /// area with no end clicked, or one.
+    /// </summary>
+    static void GraphAreasWithoutEnds()
+    {
+        var drawing = NewDrawing();
+        using var window = new TestWindow(drawing.Canvas);
+        var system = drawing.CoordinateSystem;
+
+        FunctionGraph Graph(string function, string from = null, string to = null)
+        {
+            var graph = new FunctionGraph { Drawing = drawing, FunctionText = function };
+            if (from != null)
+            {
+                graph.From = from;
+            }
+
+            if (to != null)
+            {
+                graph.To = to;
+            }
+
+            Actions.Add(drawing, graph);
+            return graph;
+        }
+
+        GraphArea Area(FunctionGraph upper, FunctionGraph lower, string from, string to)
+        {
+            var area = GraphArea.Create(drawing, upper, lower, from, to);
+            Actions.Add(drawing, area);
+            return area;
+        }
+
+        static void NearTo(double actual, double expected, double tolerance, string what)
+        {
+            Require(double.IsFinite(actual) && System.Math.Abs(actual - expected) <= tolerance, what + $": expected {expected:R}, got {actual:R}.");
+        }
+
+        // the graph's own ends
+        var bounded = Graph("x^2", from: "1", to: "2");
+        var whole = Area(bounded, null, "", "");
+        NearTo(whole.Area, 7.0 / 3, 1e-9, "under x² drawn from 1 to 2, no ends of its own");
+        Require(whole.Name == "S", "The first area under a graph is named " + whole.Name + ", not S.");
+        Require(whole.Construction == "under " + ConstructionText.Of(bounded), "Construction: " + whole.Construction);
+        var halfOpen = Area(bounded, null, "1.5", "");
+        NearTo(halfOpen.Area, (8 - 1.5 * 1.5 * 1.5) / 3, 1e-9, "under x² from 1.5 to where it is drawn to");
+        Require(halfOpen.Construction == "under " + ConstructionText.Of(bounded) + " from 1.5", "Construction: " + halfOpen.Construction);
+        Require(halfOpen.Name == "S1", "The second area under a graph is named " + halfOpen.Name + ", not S1.");
+
+        // out to infinity: converging, growing, swinging
+        var decay = Area(Graph("e^(-x)"), null, "0", "");
+        NearTo(decay.Area, 1, 1e-6, "e^(-x) from 0 to ∞");
+        NearTo(decay.Integral, 1, 1e-6, "its integral");
+        Require(decay.Parts.Count > 0 && decay.Parts.All(part => part.Outline.All(point => point.X <= system.MaximalVisibleX + 1e-9)), "The area out to infinity is not drawn to the edge of the window.");
+        NearTo(Area(Graph("1 / x^2"), null, "1", "").Area, 1, 1e-5, "1/x² from 1 to ∞");
+        NearTo(Area(Graph("1 / (1 + x^2)"), null, "", "").Area, System.Math.PI, 1e-5, "1/(1 + x²) over all x");
+        var hyperbola = Area(Graph("1 / x"), null, "1", "");
+        Require(double.IsPositiveInfinity(hyperbola.Area) && double.IsPositiveInfinity(hyperbola.Integral), $"1/x from 1 to ∞ is {hyperbola.Area}, {hyperbola.Integral}.");
+        var below = Area(Graph("-x^2"), null, "", "0");
+        Require(double.IsPositiveInfinity(below.Area) && double.IsNegativeInfinity(below.Integral), $"-x² from -∞ to 0 is {below.Area}, {below.Integral}.");
+        var growing = Area(Graph("e^x"), null, "0", "");
+        Require(double.IsPositiveInfinity(growing.Area), "e^x from 0 to ∞ is " + growing.Area);
+        var sine = Area(Graph("sin(x)"), null, "", "");
+        Require(sine.Parts.Count > 0 && double.IsPositiveInfinity(sine.Area) && double.IsNaN(sine.Integral), $"sin x over all x is {sine.Area}, {sine.Integral}: the integral has no value.");
+        var sineTo3 = Area(sine.Upper, null, "", "3");
+        Require(double.IsPositiveInfinity(sineTo3.Area) && double.IsNaN(sineTo3.Integral), $"sin x from -∞ to 3 is {sineTo3.Area}, {sineTo3.Integral}: the integral has no value.");
+
+        // ∞ as the page and a measurement say it
+        Require(LabelBase.NumberText(double.PositiveInfinity, 2) == "∞" && LabelBase.NumberText(double.NegativeInfinity, 2) == "−∞", "∞ is not written ∞.");
+        var measurement = Factory.CreateAreaMeasurement(drawing, new IFigure[] { hyperbola });
+        Actions.Add(drawing, measurement);
+        Require(measurement.Exists, "The measurement of an infinite area does not exist.");
+        Require(FigureQuantities.Of(below).Single(quantity => quantity.Caption == "Integral").Text == "−∞", "The page's Integral row of -x² from -∞ to 0 does not say −∞.");
+
+        // the file leaves the empty ends out
+        var text = drawing.SaveAsText();
+        Require(!text.Contains("From=\"\"") && !text.Contains("To=\"\""), "Empty ends are written to the file.");
+        var loaded = ReadLgf(text);
+        Require(loaded.LoadErrors == null, "Reload: " + loaded.LoadErrors);
+        NearTo(loaded.Figures.OfType<GraphArea>().Single(area => area.Name == decay.Name).Area, 1, 1e-6, "e^(-x) from 0 read back");
+        Require(loaded.SaveAsText() == text, "The drawing with areas without ends doesn't round trip.");
+
+        // the tool: a graph and Done; a graph, one end and Done
+        var toolDrawing = NewDrawing();
+        using var toolWindow = new TestWindow(toolDrawing.Canvas);
+        var toolSystem = toolDrawing.CoordinateSystem;
+        var toolGraph = new FunctionGraph { Drawing = toolDrawing, FunctionText = "e^(-x)", From = "0" };
+        Actions.Add(toolDrawing, toolGraph);
+        var tool = new GraphAreaCreator();
+        toolDrawing.Behavior = tool;
+        Require(tool.PropertyBag == null, "The tool offers Done before a graph is clicked.");
+        Click(toolDrawing, toolSystem.ToPhysical(new Point(0.5, System.Math.Exp(-0.5))));
+        var panel = tool.PropertyBag as GraphAreaCreator.GraphAreaPanel;
+        Require(panel != null, "The tool offers no Done after a graph is clicked.");
+        Require(panel.PlaceholderOf("From") == "0" && panel.PlaceholderOf("To") == "∞", $"The empty boxes say {panel.PlaceholderOf("From")} and {panel.PlaceholderOf("To")}, not the graph's ends 0 and ∞.");
+        panel.Done();
+        var noEnds = toolDrawing.Figures.OfType<GraphArea>().LastOrDefault();
+        Require(noEnds != null && noEnds.From == "" && noEnds.To == "", "Done after the graph made no area without ends.");
+        NearTo(noEnds.Area, 1, 1e-6, "the tool's area under e^(-x) drawn from 0");
+        Click(toolDrawing, toolSystem.ToPhysical(new Point(0.5, System.Math.Exp(-0.5))));
+        Click(toolDrawing, toolSystem.ToPhysical(new Point(1, 3)));
+        tool.KeyDown(toolDrawing.Canvas, new KeyEventArgs { Key = Key.Enter });
+        var oneEnd = toolDrawing.Figures.OfType<GraphArea>().Last();
+        Require(oneEnd != noEnds && oneEnd.From != "" && oneEnd.To == "", "Enter after one end made no area from it: " + oneEnd.Construction);
+        NearTo(oneEnd.Area, System.Math.Exp(-1), 1e-6, "the tool's area under e^(-x) from 1");
+        Require(!toolDrawing.Figures.Any(figure => figure.Name == "TempPoint"), "The point following the cursor was left in the drawing.");
+        Require(oneEnd.From == Scanner.NameInExpression(oneEnd.Dependencies.OfType<IPoint>().First().Name), "The end clicked is not the area's From: " + oneEnd.From);
+
+        // an end typed into the panel; one that doesn't compile keeps the construction going
+        Click(toolDrawing, toolSystem.ToPhysical(new Point(0.5, System.Math.Exp(-0.5))));
+        panel = (GraphAreaCreator.GraphAreaPanel)tool.PropertyBag;
+        Require(panel.From == "" && panel.To == "", "A new construction does not start with empty boxes.");
+        panel.To = "nowhere";
+        int before = toolDrawing.Figures.OfType<GraphArea>().Count();
+        panel.Done();
+        Require(toolDrawing.Figures.OfType<GraphArea>().Count() == before && tool.PropertyBag == panel, "Done with an end that doesn't compile made an area.");
+        panel.To = "2";
+        panel.Done();
+        var typed = toolDrawing.Figures.OfType<GraphArea>().Last();
+        Require(typed.From == "" && typed.To == "2", $"The ends typed are {typed.From} and {typed.To}.");
+        NearTo(typed.Area, 1 - System.Math.Exp(-2), 1e-9, "the tool's area under e^(-x) from where it starts to 2");
     }
 
     /// <summary>

@@ -12,16 +12,188 @@ namespace LiveGeometry;
 /// and where it ends - a point there is, a point on a figure, or else a new point on the
 /// x-axis under the click, since only its X counts. A click on a second graph before the
 /// first end makes the area between the two. From the first end on, the area follows the
-/// cursor.
+/// cursor. The ends may also be typed, or left out: from the first graph on, the side panel
+/// has From and To, which show the graph's own ends grayed while they are empty (that is what
+/// an empty end stands for), take the name of an end clicked, and Done (Enter and a right
+/// click do the same) makes the area with what they hold.
 /// </summary>
 [Category(BehaviorCategories.Coordinates)]
 [Order(2)]
 public class GraphAreaCreator : FigureCreator
 {
+    GraphAreaPanel panel;
+
     IReadOnlyList<FunctionGraph> Graphs => FoundDependencies.OfType<FunctionGraph>().ToList();
 
     // the clicked ends, and the point following the cursor
     int PointCount => FoundDependencies.Count(found => found is IPoint);
+
+    /// <summary>The ends clicked, without the point following the cursor</summary>
+    IReadOnlyList<IPoint> ClickedEnds => FoundDependencies.OfType<IPoint>().Where(point => point != TempPoint).ToList();
+
+    /// <summary>
+    /// The tool's panel from the first graph on: the same one through the construction, so
+    /// that what was typed stays, showing the names of the ends clicked so far
+    /// </summary>
+    public override object PropertyBag
+    {
+        get
+        {
+            if (Transaction == null || Graphs.Count == 0)
+            {
+                panel = null;
+                return null;
+            }
+
+            panel ??= new GraphAreaPanel(this);
+            panel.ShowClickedEnds(ClickedEnds.Select(point => Scanner.NameInExpression(point.Name)).ToList());
+            return panel;
+        }
+    }
+
+    [PropertyGridName("Area under graph")]
+    public class GraphAreaPanel : ToolPanel, INotifyPropertyChanged, IIntervalBoundPlaceholders
+    {
+        readonly GraphAreaCreator tool;
+
+        public GraphAreaPanel(GraphAreaCreator tool)
+        {
+            this.tool = tool;
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        /// <summary>Where the area starts, as on its page; empty, where the graph starts</summary>
+        [PropertyGridVisible]
+        [PropertyGridEvent("KeyDown", "Bound_KeyDown")]
+        [PropertyGridName("From x = ")]
+        [PropertyGridPreferredEditor("IntervalBound")]
+        public string From { get; set; } = "";
+
+        /// <summary>Where the area ends; empty, where the graph ends</summary>
+        [PropertyGridVisible]
+        [PropertyGridEvent("KeyDown", "Bound_KeyDown")]
+        [PropertyGridName("To x = ")]
+        [PropertyGridPreferredEditor("IntervalBound")]
+        public string To { get; set; } = "";
+
+        internal void Bound_KeyDown(object sender, Avalonia.Input.KeyEventArgs e)
+        {
+            if (e.Key == Avalonia.Input.Key.Enter)
+            {
+                Done();
+                e.Handled = true;
+            }
+        }
+
+        /// <summary>Makes the area with the ends in the boxes: the graph's own end for each left empty</summary>
+        [PropertyGridVisible]
+        [PropertyGridIcon(PropertyGridIcon.Check)]
+        public void Done()
+        {
+            tool.TryFinish();
+        }
+
+        /// <summary>The ends of the graphs clicked so far, grayed in the empty boxes</summary>
+        public string PlaceholderOf(string propertyName)
+        {
+            return propertyName == nameof(From) ? GraphArea.EndPlaceholder(tool.Graphs, low: true)
+                : propertyName == nameof(To) ? GraphArea.EndPlaceholder(tool.Graphs, low: false)
+                : null;
+        }
+
+        /// <summary>An end clicked goes into its box: the first into From, the second into To</summary>
+        public void ShowClickedEnds(IReadOnlyList<string> names)
+        {
+            if (names.Count > 0 && From != names[0])
+            {
+                From = names[0];
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(From)));
+            }
+
+            if (names.Count > 1 && To != names[1])
+            {
+                To = names[1];
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(To)));
+            }
+        }
+
+        /// <summary>Whether both ends compile or are empty, with what is wrong under a box that doesn't</summary>
+        public bool Check()
+        {
+            return CheckBound(nameof(From), From) & CheckBound(nameof(To), To);
+        }
+
+        bool CheckBound(string propertyName, string text)
+        {
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                ReportError(propertyName, null);
+                return true;
+            }
+
+            var result = IntervalBound.Compile(tool.Drawing, text, isFigureAllowed: null);
+            ReportError(propertyName, result.GetErrorText());
+            return result.IsSuccess;
+        }
+
+        /// <summary>The panel's title: the tool's name</summary>
+        public override string ToString()
+        {
+            return tool.Name;
+        }
+    }
+
+    /// <summary>A new construction starts with empty boxes</summary>
+    public override void Started()
+    {
+        base.Started();
+        panel = null;
+    }
+
+    /// <summary>
+    /// Makes the area with the graphs clicked and the ends in the panel (or clicked); false
+    /// before a graph is clicked. An end that doesn't compile keeps the construction going,
+    /// with what is wrong under its box.
+    /// </summary>
+    bool TryFinish()
+    {
+        if (Transaction == null || Graphs.Count == 0)
+        {
+            return false;
+        }
+
+        if (panel != null && !panel.Check())
+        {
+            return true;
+        }
+
+        RemoveTempPointIfNecessary();
+        RemoveIntermediateFigureIfNecessary();
+        AddFiguresAndRestart();
+        return true;
+    }
+
+    public override void MouseRightClick(object sender, MouseButtonEventArgs e)
+    {
+        if (TryFinish())
+        {
+            return;
+        }
+
+        base.MouseRightClick(sender, e);
+    }
+
+    public override void KeyDown(object sender, Avalonia.Input.KeyEventArgs e)
+    {
+        if (e.Key == Avalonia.Input.Key.Enter && TryFinish())
+        {
+            e.Handled = true;
+            return;
+        }
+
+        base.KeyDown(sender, e);
+    }
 
     protected override DependencyList InitExpectedDependencies()
     {
@@ -96,14 +268,16 @@ public class GraphAreaCreator : FigureCreator
 
     protected override IEnumerable<IFigure> CreateFigures()
     {
+        // an end clicked (or the point following the cursor, for the preview), else what the
+        // panel's box holds: empty is the graph's own end
         var graphs = Graphs;
         var points = FoundDependencies.OfType<IPoint>().ToList();
         yield return GraphArea.Create(
             Drawing,
             graphs[0],
             graphs.Count > 1 ? graphs[1] : null,
-            Scanner.NameInExpression(points[0].Name),
-            Scanner.NameInExpression(points[1].Name));
+            points.Count > 0 ? Scanner.NameInExpression(points[0].Name) : panel?.From ?? "",
+            points.Count > 1 ? Scanner.NameInExpression(points[1].Name) : panel?.To ?? "");
     }
 
     /// <summary>The area's page: its area and integral are right there, and the ends can be typed</summary>
@@ -131,20 +305,20 @@ public class GraphAreaCreator : FigureCreator
 
         if (PointCount <= 1 && graphs.Count == 1)
         {
-            return "Click where the area starts, or a second graph for the area between the two.";
+            return "Click where the area starts, or a second graph for the area between the two. Done (or Enter) makes the area as far as the graph goes.";
         }
 
         if (PointCount <= 1)
         {
-            return "Click where the area starts.";
+            return "Click where the area starts. Done (or Enter) makes the area as far as the graphs go.";
         }
 
-        return "Click where the area ends.";
+        return "Click where the area ends. Done (or Enter) leaves the end out: the area goes as far as the graph does.";
     }
 
     public override string Name => "Area under graph";
 
-    public override string HintText => "Click a graph, then where the area under it starts and where it ends.";
+    public override string HintText => "Click a graph, then where the area under it starts and where it ends, or Done to leave an end out.";
 
     /// <summary>A hump of a graph over the axis, filled down to the axis between two vertical edges</summary>
     public override FrameworkElement CreateIcon()

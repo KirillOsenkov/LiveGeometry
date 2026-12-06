@@ -31,7 +31,8 @@ public class GraphAreaPart
 /// The area between a function graph and the x-axis, or between two graphs, over an
 /// interval of x: a figure with an inside, filled, which the region tools take as they take
 /// a polygon. Each end of the interval is an expression or a point (whose X it is,
-/// <see cref="IntervalBound"/>), and either may be the greater. Where the graph is under the
+/// <see cref="IntervalBound"/>), and either may be the greater; an empty end is the graph's
+/// own, and infinite where the graph has none (<see cref="Ends"/>). Where the graph is under the
 /// axis (under the second graph) the area is filled in a style of its own, the same as
 /// above unless another is picked (<see cref="BelowStyle"/>). The area is the integral of
 /// |f - g|, never negative and the same whichever end comes first; the integral is
@@ -39,7 +40,7 @@ public class GraphAreaPart
 /// taken negative. Where a function has no value the area has none either (a gap), and at a
 /// pole, where the function grows past any bound, the area and the integral have no value.
 /// </summary>
-public class GraphArea : ShapeBase<Path>, IShapeWithInterior, IRegion, IRenamableExpressions
+public class GraphArea : ShapeBase<Path>, IShapeWithInterior, IRegion, IRenamableExpressions, IIntervalBoundPlaceholders
 {
     /// <summary>Samples of the interval looked at for where the functions have values, jump and cross</summary>
     public const int GridSteps = 256;
@@ -109,7 +110,9 @@ public class GraphArea : ShapeBase<Path>, IShapeWithInterior, IRegion, IRenamabl
             string graphs = Lower == null
                 ? "under " + ConstructionText.Of(Upper)
                 : "between " + ConstructionText.Of(Upper) + " and " + ConstructionText.Of(Lower);
-            return graphs + " from " + from.Text + " to " + to.Text;
+            return graphs
+                + (from.IsOpen ? "" : " from " + from.Text)
+                + (to.IsOpen ? "" : " to " + to.Text);
         }
     }
 
@@ -134,7 +137,11 @@ public class GraphArea : ShapeBase<Path>, IShapeWithInterior, IRegion, IRenamabl
 
     #region The ends
 
-    /// <summary>Where the area starts: an expression for x, or a point, whose X it is ("A")</summary>
+    /// <summary>
+    /// Where the area starts: an expression for x, or a point, whose X it is ("A"); empty,
+    /// where the graph starts (both graphs, for the area between two), and where the graph
+    /// has no start, the area has none either: it is drawn to the edge of the window
+    /// </summary>
     [PropertyGridVisible]
     [PropertyGridName("From x = ")]
     [PropertyGridPreferredEditor("IntervalBound")]
@@ -145,7 +152,7 @@ public class GraphArea : ShapeBase<Path>, IShapeWithInterior, IRegion, IRenamabl
         set => SetBound(from, value);
     }
 
-    /// <summary>Where the area ends (see <see cref="From"/>); it may be left of the start, which turns the integral's sign</summary>
+    /// <summary>Where the area ends (see <see cref="From"/>; empty, where the graph ends); it may be left of the start, which turns the integral's sign</summary>
     [PropertyGridVisible]
     [PropertyGridName("To x = ")]
     [PropertyGridPreferredEditor("IntervalBound")]
@@ -154,6 +161,38 @@ public class GraphArea : ShapeBase<Path>, IShapeWithInterior, IRegion, IRenamabl
     {
         get => to.Text;
         set => SetBound(to, value);
+    }
+
+    /// <summary>An empty end is the graph's own: its end shows grayed in the box</summary>
+    public string PlaceholderOf(string propertyName)
+    {
+        var graphs = new[] { Upper, Lower }.Where(graph => graph != null).ToList();
+        return propertyName == nameof(From) ? EndPlaceholder(graphs, low: true)
+            : propertyName == nameof(To) ? EndPlaceholder(graphs, low: false)
+            : null;
+    }
+
+    /// <summary>
+    /// What an empty From (low) or To of an area under these graphs stands for: the end of
+    /// the graph that ends the area on that side (of two, the one whose end comes first going
+    /// in), as typed for it; −∞ or ∞ where no graph has one
+    /// </summary>
+    public static string EndPlaceholder(IEnumerable<FunctionGraph> graphs, bool low)
+    {
+        FunctionGraph ending = null;
+        double best = low ? double.NegativeInfinity : double.PositiveInfinity;
+        foreach (var graph in graphs)
+        {
+            var (graphLow, graphHigh) = graph.Interval;
+            double end = low ? graphLow : graphHigh;
+            if (low ? end > best : end < best)
+            {
+                best = end;
+                ending = graph;
+            }
+        }
+
+        return ending?.EndText(low) ?? (low ? "−∞" : "∞");
     }
 
     void SetBound(IntervalBound bound, string text)
@@ -245,20 +284,47 @@ public class GraphArea : ShapeBase<Path>, IShapeWithInterior, IRegion, IRenamabl
 
     #region Working it out
 
-    /// <summary>Not while an end has no value, nor while a graph is missing</summary>
+    /// <summary>Not while an end typed has no value, nor while a graph is missing</summary>
     public override void UpdateExistence()
     {
         EnsureCompiled();
         base.UpdateExistence();
         if (Exists && (Upper == null
             || lowerIsGraph && Lower == null
-            || !from.Value.IsValidValue()
-            || !to.Value.IsValidValue()))
+            || !from.IsOpen && !from.Value.IsValidValue()
+            || !to.IsOpen && !to.Value.IsValidValue()))
         {
             Exists = false;
         }
     }
 
+    /// <summary>
+    /// From and To as numbers. An empty end is the graphs' own on its side: From the left
+    /// end of where both graphs are drawn, To the right end; infinite where a graph has no
+    /// end there. Not a number for an end that has no value now.
+    /// </summary>
+    public (double Start, double End) Ends
+    {
+        get
+        {
+            var (low, high) = Upper.Interval;
+            if (Lower != null)
+            {
+                var (lowerLow, lowerHigh) = Lower.Interval;
+                low = System.Math.Max(low, lowerLow);
+                high = System.Math.Min(high, lowerHigh);
+            }
+
+            return (from.IsOpen ? low : from.Value, to.IsOpen ? high : to.Value);
+        }
+    }
+
+    /// <summary>
+    /// The parts as drawn, and the area and the integral. An infinite end is drawn at the
+    /// edge of the window (a pan or a zoom recalculates the drawing), and the values are then
+    /// those of the whole area out to infinity (<see cref="ImproperValues"/>), whatever is in
+    /// the window.
+    /// </summary>
     public override void Recalculate()
     {
         parts = new List<GraphAreaPart>();
@@ -269,18 +335,151 @@ public class GraphArea : ShapeBase<Path>, IShapeWithInterior, IRegion, IRenamabl
             return;
         }
 
-        double start = from.Value;
-        double end = to.Value;
-        if (!start.IsValidValue() || !end.IsValidValue())
+        var (start, end) = Ends;
+        if (double.IsNaN(start) || double.IsNaN(end))
         {
             return;
         }
 
+        double low = System.Math.Min(start, end);
+        double high = System.Math.Max(start, end);
+        var coordinates = Drawing.CoordinateSystem;
         var sampler = new GraphAreaSampler(Upper, Lower);
-        sampler.Trace(System.Math.Min(start, end), System.Math.Max(start, end));
+        sampler.Trace(
+            double.IsNegativeInfinity(low) ? coordinates.MinimalVisibleX : low,
+            double.IsPositiveInfinity(high) ? coordinates.MaximalVisibleX : high);
         parts = sampler.Parts;
+        if (double.IsInfinity(low) || double.IsInfinity(high))
+        {
+            // an infinite end is -∞ on the left or +∞ on the right: from left to right
+            (area, integral) = ImproperValues(low, high);
+            return;
+        }
+
         area = sampler.Area;
         integral = end >= start ? sampler.Integral : -sampler.Integral;
+    }
+
+    /// <summary>
+    /// Of the area with an infinite end, out to infinity: stretches taken one after another
+    /// from the last finite end (from 0 when both are infinite), the first 1 wide, then out
+    /// to 10, 100... a million away (<see cref="TailDecades"/>), and their values added up
+    /// (<see cref="SumOfTail"/>). The area and the integral of e^(-x) from 0 come out 1, of
+    /// 1/x² from 1 they come out 1, of 1/x and x² infinite, and the integral of sin x has
+    /// no value (its area is infinite).
+    /// </summary>
+    (double Area, double Integral) ImproperValues(double low, double high)
+    {
+        bool leftOpen = double.IsNegativeInfinity(low);
+        bool rightOpen = double.IsPositiveInfinity(high);
+        double areaSum = 0;
+        double integralSum = 0;
+        if (leftOpen)
+        {
+            var (tailArea, tailIntegral) = Tail(rightOpen ? 0 : high, direction: -1);
+            areaSum += tailArea;
+            integralSum += tailIntegral;
+        }
+
+        if (rightOpen)
+        {
+            var (tailArea, tailIntegral) = Tail(leftOpen ? 0 : low, direction: 1);
+            areaSum += tailArea;
+            integralSum += tailIntegral;
+        }
+
+        return (areaSum, integralSum);
+    }
+
+    /// <summary>How many times ten the last stretch of a tail ends away from where the tail starts: a million</summary>
+    public const int TailDecades = 6;
+
+    /// <summary>The area and the integral (left to right) from the anchor out to infinity on one side, direction -1 or 1</summary>
+    (double Area, double Integral) Tail(double anchor, int direction)
+    {
+        var areas = new List<double>();
+        var integrals = new List<double>();
+        bool integralFollowed = true;
+        double near = 0;
+        for (int decade = 0; decade <= TailDecades; decade++)
+        {
+            double far = System.Math.Pow(10, decade);
+            double a = anchor + direction * near;
+            double b = anchor + direction * far;
+            var sampler = new GraphAreaSampler(Upper, Lower);
+            sampler.Trace(System.Math.Min(a, b), System.Math.Max(a, b), withOutlines: false);
+            areas.Add(sampler.Area);
+
+            // a stretch whose steps don't follow the function (one that swings faster than
+            // they come) ends the integral's terms with no value: the area's go on, as what
+            // they say of how it grows holds
+            if (integralFollowed)
+            {
+                integralFollowed = System.Math.Abs(sampler.Integral - sampler.IntegralCheck) <= 1e-3 * sampler.Area + 1e-12;
+                integrals.Add(integralFollowed ? sampler.Integral : double.NaN);
+            }
+
+            if (double.IsNaN(sampler.Area))
+            {
+                break;
+            }
+
+            near = far;
+        }
+
+        return (SumOfTail(areas), SumOfTail(integrals));
+    }
+
+    /// <summary>
+    /// What stretches of a tail, each ten times as far out as the one before, add up to.
+    /// When the last ones shrink (each less than 0.9 of the one before), the sum converges:
+    /// with one sign they shrink like a geometric series (1/x² by tenths), and the rest of it
+    /// is added; changing signs, the sum is taken as it is. When they don't shrink, it is
+    /// infinite with their sign (1/x, x²), or has no value when the sign changes. A stretch
+    /// with no value (a pole, past what a number holds, as e^x is, or one whose steps don't
+    /// follow the function, as with sin x far out) ends the tail: infinite when the stretches
+    /// before it grew with one sign.
+    /// </summary>
+    public static double SumOfTail(IReadOnlyList<double> terms)
+    {
+        int count = terms.Count;
+        if (count == 0)
+        {
+            return double.NaN;
+        }
+
+        if (double.IsNaN(terms[count - 1]))
+        {
+            if (count >= 3 && terms[count - 2] != 0 && terms[count - 3] != 0
+                && System.Math.Sign(terms[count - 2]) == System.Math.Sign(terms[count - 3])
+                && System.Math.Abs(terms[count - 2]) > System.Math.Abs(terms[count - 3]))
+            {
+                return terms[count - 2] > 0 ? double.PositiveInfinity : double.NegativeInfinity;
+            }
+
+            return double.NaN;
+        }
+
+        double sum = terms.Sum();
+        double last = terms[count - 1];
+        if (System.Math.Abs(last) <= 1e-12 * System.Math.Max(1, System.Math.Abs(sum)) || count < 3)
+        {
+            return sum;
+        }
+
+        double first = terms[count - 3];
+        double middle = terms[count - 2];
+        double ratio1 = System.Math.Abs(middle / first);
+        double ratio2 = System.Math.Abs(last / middle);
+        bool oneSign = first != 0 && middle != 0
+            && System.Math.Sign(first) == System.Math.Sign(middle)
+            && System.Math.Sign(middle) == System.Math.Sign(last);
+        if (ratio1 < 0.9 && ratio2 < 0.9)
+        {
+            return oneSign ? sum + last * ratio2 / (1 - ratio2) : sum;
+        }
+
+        return !oneSign ? double.NaN : last > 0 ? double.PositiveInfinity : double.NegativeInfinity;
     }
 
     /// <summary>The area between the graph and the axis (or the second graph): never negative</summary>
@@ -487,17 +686,41 @@ public class GraphArea : ShapeBase<Path>, IShapeWithInterior, IRegion, IRenamabl
         }
 
         var coordinates = Drawing.CoordinateSystem;
-        Shape.Data = CreateGeometry(coordinates, below: false);
-        belowShape.Data = CreateGeometry(coordinates, below: true);
+        var box = BoxOfParts(coordinates);
+        Shape.Data = CreateGeometry(coordinates, below: false, box);
+        belowShape.Data = CreateGeometry(coordinates, below: true, box);
     }
 
-    StreamGeometry CreateGeometry(CoordinateSystem coordinates, bool below)
+    /// <summary>On the canvas, the box of all the parts, above and below</summary>
+    Rect BoxOfParts(CoordinateSystem coordinates)
+    {
+        var corners = parts.SelectMany(part => part.Outline).Select(coordinates.ToPhysical).ToList();
+        if (corners.Count == 0)
+        {
+            return default;
+        }
+
+        return new Rect(
+            new Point(corners.Min(corner => corner.X), corners.Min(corner => corner.Y)),
+            new Point(corners.Max(corner => corner.X), corners.Max(corner => corner.Y)));
+    }
+
+    /// <summary>
+    /// The parts above, or those below, and two empty figures at the corners of the box of the
+    /// whole area: a gradient is laid over the bounds of the geometry, and they make those the
+    /// box of the whole area for both shapes. Over the box of the parts alone, the gradient
+    /// moved on a part that stayed the same when another was added or removed (sin x from -1
+    /// to 5, the left end moved past 0). An empty figure is neither filled nor stroked.
+    /// </summary>
+    StreamGeometry CreateGeometry(CoordinateSystem coordinates, bool below, Rect box)
     {
         var geometry = new StreamGeometry();
         using (var context = geometry.Open())
         {
+            bool any = false;
             foreach (var part in parts.Where(part => part.IsBelow == below))
             {
+                any = true;
                 context.BeginFigure(coordinates.ToPhysical(part.Outline[0]), isFilled: true);
                 for (int i = 1; i < part.Outline.Count; i++)
                 {
@@ -505,6 +728,15 @@ public class GraphArea : ShapeBase<Path>, IShapeWithInterior, IRegion, IRenamabl
                 }
 
                 context.EndFigure(isClosed: true);
+            }
+
+            if (any)
+            {
+                foreach (var corner in new[] { box.TopLeft, box.BottomRight })
+                {
+                    context.BeginFigure(corner, isFilled: false);
+                    context.EndFigure(isClosed: false);
+                }
             }
         }
 
@@ -551,8 +783,16 @@ public class GraphArea : ShapeBase<Path>, IShapeWithInterior, IRegion, IRenamabl
     public override void WriteXml(System.Xml.XmlWriter writer)
     {
         base.WriteXml(writer);
-        writer.WriteAttributeString("From", from.Text);
-        writer.WriteAttributeString("To", to.Text);
+        if (!from.IsOpen)
+        {
+            writer.WriteAttributeString("From", from.Text);
+        }
+
+        if (!to.IsOpen)
+        {
+            writer.WriteAttributeString("To", to.Text);
+        }
+
         if (lowerIsGraph)
         {
             writer.WriteAttributeBool("Between", true);
@@ -585,6 +825,7 @@ public class GraphAreaSampler
     double tolerance;
     double clamp;
     bool diverges;
+    bool withOutlines;
 
     public GraphAreaSampler(FunctionGraph upper, FunctionGraph lower)
     {
@@ -600,6 +841,13 @@ public class GraphAreaSampler
     /// <summary>The integral of f - g from left to right; not a number at a pole</summary>
     public double Integral { get; private set; } = double.NaN;
 
+    /// <summary>
+    /// Without outlines: the integral again, by a quarter more steps. Far from it, the steps
+    /// don't follow the function (sin x a million away, sampled every 1758): the two then
+    /// disagree, as the steps would with any other count.
+    /// </summary>
+    public double IntegralCheck { get; private set; }
+
     /// <summary>f where the graph has a value (its own ends kept: past them it has none)</summary>
     double Upper(double x) => upper.GetPointFromParameter(x).Y;
 
@@ -608,12 +856,15 @@ public class GraphAreaSampler
 
     bool HasValues(double x) => Upper(x).IsValidValue() && Lower(x).IsValidValue();
 
-    public void Trace(double low, double high)
+    /// <summary>The parts, the area and the integral between low and high; without outlines, the values alone (the tail of an area with an infinite end)</summary>
+    public void Trace(double low, double high, bool withOutlines = true)
     {
         this.low = low;
         this.high = high;
+        this.withOutlines = withOutlines;
         Area = 0;
         Integral = 0;
+        IntegralCheck = 0;
         if (!(high > low))
         {
             return;
@@ -624,7 +875,7 @@ public class GraphAreaSampler
 
         // how far the outline may stray: of the size of the area, its width and its height
         double height = 0;
-        for (int i = 0; i <= GraphArea.GridSteps; i++)
+        for (int i = 0; withOutlines && i <= GraphArea.GridSteps; i++)
         {
             double x = GridX(i);
             foreach (double y in new[] { Upper(x), Lower(x) })
@@ -798,6 +1049,21 @@ public class GraphAreaSampler
         }
     }
 
+    /// <summary>The integral of f - g from start to end by Simpson's rule over an even count of steps</summary>
+    double Simpson(double start, double end, int steps)
+    {
+        double h = (end - start) / steps;
+        double sum = 0;
+        for (int i = 0; i <= steps; i++)
+        {
+            double x = i == steps ? end : start + h * i;
+            double weight = i == 0 || i == steps ? 1 : i % 2 == 1 ? 4 : 2;
+            sum += weight * (Upper(x) - Lower(x));
+        }
+
+        return sum * h / 3;
+    }
+
     /// <summary>Which side of the lower graph the upper one is: 1 above, -1 under, 0 on it or where either has no value (Math.Sign throws on NaN)</summary>
     int SignAt(double x)
     {
@@ -833,16 +1099,7 @@ public class GraphAreaSampler
 
         // the integral, by Simpson's rule over an even count of steps
         int steps = 2 * System.Math.Max(4, (int)System.Math.Ceiling(GraphArea.SimpsonSteps * (end - start) / (high - low) / 2));
-        double h = (end - start) / steps;
-        double sum = 0;
-        for (int i = 0; i <= steps; i++)
-        {
-            double x = i == steps ? end : start + h * i;
-            double weight = i == 0 || i == steps ? 1 : i % 2 == 1 ? 4 : 2;
-            sum += weight * (Upper(x) - Lower(x));
-        }
-
-        double piece = sum * h / 3;
+        double piece = Simpson(start, end, steps);
         if (piece.IsValidValue())
         {
             Integral += piece;
@@ -851,6 +1108,14 @@ public class GraphAreaSampler
         else
         {
             diverges = true;
+        }
+
+        if (!withOutlines)
+        {
+            // the values alone, of a stretch of a tail: the integral once more, with a
+            // quarter more steps, to tell whether the steps follow the function
+            IntegralCheck += Simpson(start, end, 2 * (int)System.Math.Ceiling(steps * 5 / 8.0));
+            return;
         }
 
         // the outline: along the upper graph, then back along the lower one

@@ -88,7 +88,20 @@ public abstract partial class FigureBase :
     /// </summary>
     public static string GenerateLetterName(IFigure figure, string firstLetter, List<string> blacklist)
     {
-        int start = System.Math.Max(0, Letters.IndexOf(firstLetter, StringComparison.Ordinal));
+        // a letter of its own, not of the list (S for an area under a graph): S, S1, S2...
+        if (!Letters.Contains(firstLetter, StringComparison.Ordinal))
+        {
+            for (int i = 0; ; i++)
+            {
+                var candidate = i == 0 ? firstLetter : firstLetter + i.ToString();
+                if (figure.NameAvailable(candidate) && (blacklist == null || !blacklist.Contains(candidate)))
+                {
+                    return candidate;
+                }
+            }
+        }
+
+        int start = Letters.IndexOf(firstLetter, StringComparison.Ordinal);
         for (int i = 0; ; i++)
         {
             for (int j = start; j < Letters.Length; j++)

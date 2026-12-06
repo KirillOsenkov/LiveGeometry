@@ -5,8 +5,9 @@ namespace LiveGeometry;
 /// <summary>
 /// Picked by <c>[PropertyGridPreferredEditor("IntervalBound")]</c> on a string: an end of the
 /// interval of a function graph or of the area under one (<see cref="IntervalBound"/>). An
-/// expression for x or the name of a point; a click on a point puts its X in. A graph's
-/// end may be left empty (no end on that side), an area's may not.
+/// expression for x or the name of a point; a click on a point puts its X in. Either end may
+/// be left empty: a graph has no end on that side, an area takes the graph's. While the box
+/// is empty it shows, grayed, what that means (<see cref="IIntervalBoundPlaceholders"/>).
 /// </summary>
 public class IntervalBoundEditorFactory : BaseValueEditorFactory<IntervalBoundEditor, string>
 {
@@ -19,8 +20,6 @@ public class IntervalBoundEditorFactory : BaseValueEditorFactory<IntervalBoundEd
 
 public class IntervalBoundEditor : StringEditor, IExpressionHost
 {
-    public const string EmptyError = "Type a number, or the name of a point.";
-
     protected override TextBox CreateTextBoxCore()
     {
         return new ExpressionTextBox() { Host = this };
@@ -31,6 +30,12 @@ public class IntervalBoundEditor : StringEditor, IExpressionHost
     public Drawing Drawing => Owner?.Drawing;
 
     public InsertContext Context => InsertContext.PointX;
+
+    public override void UpdateEditor()
+    {
+        base.UpdateEditor();
+        TextBox.PlaceholderText =(Value?.Parent as IIntervalBoundPlaceholders)?.PlaceholderOf(Value.Name);
+    }
 
     protected override void OnEnter()
     {
@@ -47,11 +52,7 @@ public class IntervalBoundEditor : StringEditor, IExpressionHost
         }
 
         string error = null;
-        if (source.Trim().Length == 0)
-        {
-            error = owner is GraphArea ? EmptyError : null;
-        }
-        else
+        if (source.Trim().Length > 0)
         {
             var result = IntervalBound.Compile(owner.Drawing, source, figure => !figure.DependsOn(owner));
             error = result.IsSuccess ? null : result.GetErrorText();
@@ -64,4 +65,14 @@ public class IntervalBoundEditor : StringEditor, IExpressionHost
             Error = error
         };
     }
+}
+
+/// <summary>
+/// What an empty end of an interval stands for, shown grayed in its box while it is empty:
+/// −∞ and ∞ for a graph, the graph's own end for an area under it
+/// </summary>
+public interface IIntervalBoundPlaceholders
+{
+    /// <summary>For the row of a property ("From", "To"); null for none</summary>
+    string PlaceholderOf(string propertyName);
 }

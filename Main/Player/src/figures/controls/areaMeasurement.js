@@ -13,10 +13,10 @@ class AreaMeasurement extends Measurement {
         return this.origin;
     }
 
-    /** Not while there is no area: a path opened and unfilled after it was measured */
+    /** Not while there is no area: a path opened and unfilled after it was measured; an infinite one says ∞ */
     updateExistence() {
         super.updateExistence();
-        if (this.exists && this.dependencies.length > 0 && !isValidValue(this.measure)) {
+        if (this.exists && this.dependencies.length > 0 && Number.isNaN(this.measure)) {
             this.exists = false;
         }
     }

@@ -236,6 +236,12 @@ public abstract partial class LabelBase : ControlBase, IRenamableExpressions
     /// <summary>What an expression that has no value shows (the square root of a negative number, 0 / 0)</summary>
     public const string UndefinedText = "undefined";
 
+    /// <summary>An infinite value as a measurement or a page's row says it (an area under a graph with no end): ∞, −∞</summary>
+    public static string InfinityText(double value)
+    {
+        return value > 0 ? "∞" : "−∞";
+    }
+
     /// <summary>
     /// The [...] parts of a text, each with its brackets: from a [ to the next ], over a
     /// name in backticks whole (`a]b`, whose ] ends nothing). A [ before the ] starts the
@@ -408,6 +414,11 @@ public abstract partial class LabelBase : ControlBase, IRenamableExpressions
     /// </summary>
     public static string NumberText(double value, int decimals)
     {
+        if (double.IsInfinity(value))
+        {
+            return InfinityText(value);
+        }
+
         double rounded = Math.Round(value, decimals);
         return rounded == System.Math.Floor(rounded)
             ? rounded.ToString(CultureInfo.InvariantCulture)

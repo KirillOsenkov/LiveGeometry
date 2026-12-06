@@ -11,6 +11,7 @@ class GraphArea extends ShapeBase {
     static Flatness = 1e-4;
     static MaxDepth = 8;
     static ClampFactor = 1e4;
+    static TailDecades = 6;
 
     constructor() {
         super();
@@ -107,18 +108,31 @@ class GraphArea extends ShapeBase {
         this.compile();
     }
 
-    /** Not while an end has no value, nor while a graph is missing */
+    /** Not while an end typed has no value, nor while a graph is missing */
     updateExistence() {
         this.ensureCompiled();
         super.updateExistence();
         if (this.exists && (this.upper == null
             || this.lowerIsGraph && this.lower == null
-            || !isValidValue(this.from.value)
-            || !isValidValue(this.to.value))) {
+            || !this.from.isOpen && !isValidValue(this.from.value)
+            || !this.to.isOpen && !isValidValue(this.to.value))) {
             this.exists = false;
         }
     }
 
+    /** From and To as numbers: an empty end is the graphs' own on its side, infinite where a graph has none (GraphArea.Ends) */
+    get ends() {
+        let [low, high] = this.upper.interval;
+        if (this.lower != null) {
+            const [lowerLow, lowerHigh] = this.lower.interval;
+            low = Math.max(low, lowerLow);
+            high = Math.min(high, lowerHigh);
+        }
+
+        return [this.from.isOpen ? low : this.from.value, this.to.isOpen ? high : this.to.value];
+    }
+
+    /** The parts as drawn, an infinite end at the edge of the window; the values of the whole area out to infinity */
     recalculate() {
         this.parts = [];
         this.areaValue = NaN;
@@ -127,17 +141,114 @@ class GraphArea extends ShapeBase {
             return;
         }
 
-        const start = this.from.value;
-        const end = this.to.value;
-        if (!isValidValue(start) || !isValidValue(end)) {
+        const [start, end] = this.ends;
+        if (Number.isNaN(start) || Number.isNaN(end)) {
             return;
         }
 
+        const low = Math.min(start, end);
+        const high = Math.max(start, end);
+        const coordinates = this.drawing.coordinateSystem;
         const sampler = new GraphAreaSampler(this.upper, this.lower);
-        sampler.trace(Math.min(start, end), Math.max(start, end));
+        sampler.trace(
+            low === -Infinity ? coordinates.minimalVisibleX : low,
+            high === Infinity ? coordinates.maximalVisibleX : high);
         this.parts = sampler.parts;
+        if (!Number.isFinite(low) || !Number.isFinite(high)) {
+            [this.areaValue, this.integralValue] = this.improperValues(low, high);
+            return;
+        }
+
         this.areaValue = sampler.area;
         this.integralValue = end >= start ? sampler.integral : -sampler.integral;
+    }
+
+    /** Port of GraphArea.ImproperValues: the tails out from the last finite end (from 0 when both are infinite) */
+    improperValues(low, high) {
+        const leftOpen = low === -Infinity;
+        const rightOpen = high === Infinity;
+        let area = 0;
+        let integral = 0;
+        if (leftOpen) {
+            const [tailArea, tailIntegral] = this.tail(rightOpen ? 0 : high, -1);
+            area += tailArea;
+            integral += tailIntegral;
+        }
+
+        if (rightOpen) {
+            const [tailArea, tailIntegral] = this.tail(leftOpen ? 0 : low, 1);
+            area += tailArea;
+            integral += tailIntegral;
+        }
+
+        return [area, integral];
+    }
+
+    /** Port of GraphArea.Tail: stretches 1 wide, then out to 10, 100... a million away */
+    tail(anchor, direction) {
+        const areas = [];
+        const integrals = [];
+        let integralFollowed = true;
+        let near = 0;
+        for (let decade = 0; decade <= GraphArea.TailDecades; decade++) {
+            const far = Math.pow(10, decade);
+            const a = anchor + direction * near;
+            const b = anchor + direction * far;
+            const sampler = new GraphAreaSampler(this.upper, this.lower);
+            sampler.trace(Math.min(a, b), Math.max(a, b), false);
+            areas.push(sampler.area);
+
+            // a stretch whose steps don't follow the function ends the integral's terms with no value
+            if (integralFollowed) {
+                integralFollowed = Math.abs(sampler.integral - sampler.integralCheck) <= 1e-3 * sampler.area + 1e-12;
+                integrals.push(integralFollowed ? sampler.integral : NaN);
+            }
+
+            if (Number.isNaN(sampler.area)) {
+                break;
+            }
+
+            near = far;
+        }
+
+        return [GraphArea.sumOfTail(areas), GraphArea.sumOfTail(integrals)];
+    }
+
+    /** Port of GraphArea.SumOfTail: converging when the last stretches shrink, else infinite with one sign, else no value */
+    static sumOfTail(terms) {
+        const count = terms.length;
+        if (count === 0) {
+            return NaN;
+        }
+
+        if (Number.isNaN(terms[count - 1])) {
+            if (count >= 3 && terms[count - 2] !== 0 && terms[count - 3] !== 0
+                && Math.sign(terms[count - 2]) === Math.sign(terms[count - 3])
+                && Math.abs(terms[count - 2]) > Math.abs(terms[count - 3])) {
+                return terms[count - 2] > 0 ? Infinity : -Infinity;
+            }
+
+            return NaN;
+        }
+
+        const sum = terms.reduce((total, term) => total + term, 0);
+        const last = terms[count - 1];
+        if (Math.abs(last) <= 1e-12 * Math.max(1, Math.abs(sum)) || count < 3) {
+            return sum;
+        }
+
+        const first = terms[count - 3];
+        const middle = terms[count - 2];
+        const ratio1 = Math.abs(middle / first);
+        const ratio2 = Math.abs(last / middle);
+        const oneSign = first !== 0 && middle !== 0
+            && Math.sign(first) === Math.sign(middle)
+            && Math.sign(middle) === Math.sign(last);
+        if (ratio1 < 0.9 && ratio2 < 0.9) {
+            return oneSign ? sum + last * ratio2 / (1 - ratio2) : sum;
+        }
+
+        return !oneSign ? NaN : last > 0 ? Infinity : -Infinity;
     }
 
     /** The area between the graph and the axis (or the second graph): never negative */
@@ -249,24 +360,27 @@ class GraphArea extends ShapeBase {
             return;
         }
 
+        // a gradient laid over the box of the whole area, above and below alike: over the box
+        // of the parts above (or below) alone, it moved on a part that stayed the same when
+        // another was added or removed (GraphArea.CreateGeometry)
+        const coordinates = this.drawing.coordinateSystem;
+        const box = CanvasRenderer.boxOf(this.parts.flatMap(part => part.outline.map(corner => coordinates.toPhysical(corner))));
         for (const below of [false, true]) {
             const commands = [];
-            const points = [];
             for (const part of this.parts.filter(part => part.isBelow === below)) {
                 part.outline.forEach((corner, i) => {
-                    const physical = this.drawing.coordinateSystem.toPhysical(corner);
+                    const physical = coordinates.toPhysical(corner);
                     commands.push({ op: i === 0 ? "move" : "line", x: physical.x, y: physical.y });
-                    points.push(physical);
                 });
                 commands.push({ op: "close" });
             }
 
-            if (points.length > 0) {
+            if (commands.length > 0) {
                 renderer.drawPath(
                     commands,
                     below ? this.belowStroke : this.stroke,
                     below ? this.belowFill : this.fill,
-                    CanvasRenderer.boxOf(points));
+                    box);
             }
         }
     }
@@ -293,6 +407,7 @@ class GraphAreaSampler {
         this.tolerance = 0;
         this.clamp = 0;
         this.diverges = false;
+        this.withOutlines = true;
     }
 
     upperAt(x) {
@@ -307,11 +422,14 @@ class GraphAreaSampler {
         return isValidValue(this.upperAt(x)) && isValidValue(this.lowerAt(x));
     }
 
-    trace(low, high) {
+    /** The parts, the area and the integral between low and high; without outlines, the values alone */
+    trace(low, high, withOutlines = true) {
         this.low = low;
         this.high = high;
+        this.withOutlines = withOutlines;
         this.area = 0;
         this.integral = 0;
+        this.integralCheck = 0;
         if (!(high > low)) {
             return;
         }
@@ -321,7 +439,7 @@ class GraphAreaSampler {
 
         // how far the outline may stray: of the size of the area, its width and its height
         let height = 0;
-        for (let i = 0; i <= GraphArea.GridSteps; i++) {
+        for (let i = 0; withOutlines && i <= GraphArea.GridSteps; i++) {
             const x = this.gridX(i);
             for (const y of [this.upperAt(x), this.lowerAt(x)]) {
                 if (isValidValue(y)) {
@@ -455,6 +573,19 @@ class GraphAreaSampler {
         }
     }
 
+    /** The integral of f - g from start to end by Simpson's rule over an even count of steps */
+    simpson(start, end, steps) {
+        const h = (end - start) / steps;
+        let sum = 0;
+        for (let i = 0; i <= steps; i++) {
+            const x = i === steps ? end : start + h * i;
+            const weight = i === 0 || i === steps ? 1 : i % 2 === 1 ? 4 : 2;
+            sum += weight * (this.upperAt(x) - this.lowerAt(x));
+        }
+
+        return sum * h / 3;
+    }
+
     /** 1 above, -1 under, 0 on it or where either has no value */
     signAt(x) {
         const difference = this.upperAt(x) - this.lowerAt(x);
@@ -481,20 +612,18 @@ class GraphAreaSampler {
 
         // the integral, by Simpson's rule over an even count of steps
         const steps = 2 * Math.max(4, Math.ceil(GraphArea.SimpsonSteps * (end - start) / (this.high - this.low) / 2));
-        const h = (end - start) / steps;
-        let sum = 0;
-        for (let i = 0; i <= steps; i++) {
-            const x = i === steps ? end : start + h * i;
-            const weight = i === 0 || i === steps ? 1 : i % 2 === 1 ? 4 : 2;
-            sum += weight * (this.upperAt(x) - this.lowerAt(x));
-        }
-
-        const piece = sum * h / 3;
+        const piece = this.simpson(start, end, steps);
         if (isValidValue(piece)) {
             this.integral += piece;
             this.area += Math.abs(piece);
         } else {
             this.diverges = true;
+        }
+
+        if (!this.withOutlines) {
+            // the values alone: the integral once more, with a quarter more steps
+            this.integralCheck += this.simpson(start, end, 2 * Math.ceil(steps * 5 / 8));
+            return;
         }
 
         // the outline: along the upper graph, then back along the lower one

@@ -10,8 +10,14 @@ namespace LiveGeometry;
 public class FunctionGraphCreator : Behavior
 {
     [PropertyGridName("Function graph")]
-    public class Dialog : ToolPanel, INotifyPropertyChanged
+    public class Dialog : ToolPanel, INotifyPropertyChanged, IIntervalBoundPlaceholders
     {
+        /// <summary>As on the graph's page: an empty From is no end on the left, an empty To none on the right</summary>
+        public string PlaceholderOf(string propertyName)
+        {
+            return propertyName == nameof(From) ? "−∞" : propertyName == nameof(To) ? "∞" : null;
+        }
+
         public event PropertyChangedEventHandler PropertyChanged;
 
         public Dialog(FunctionGraphCreator parent)
@@ -26,6 +32,20 @@ public class FunctionGraphCreator : Behavior
         [PropertyGridEvent("KeyDown", "Func_KeyDown")]
         [PropertyGridName("f(x) = ")]
         public string Func { get; set; }
+
+        /// <summary>Where the graph starts, as on its page (<see cref="FunctionGraph.From"/>); empty, it has no end on the left</summary>
+        [PropertyGridVisible]
+        [PropertyGridEvent("KeyDown", "Func_KeyDown")]
+        [PropertyGridName("From x = ")]
+        [PropertyGridPreferredEditor("IntervalBound")]
+        public string From { get; set; }
+
+        /// <summary>Where the graph ends (<see cref="FunctionGraph.To"/>); empty, it has no end on the right</summary>
+        [PropertyGridVisible]
+        [PropertyGridEvent("KeyDown", "Func_KeyDown")]
+        [PropertyGridName("To x = ")]
+        [PropertyGridPreferredEditor("IntervalBound")]
+        public string To { get; set; }
 
         internal void Func_KeyDown(object sender, KeyEventArgs e)
         {
@@ -45,16 +65,36 @@ public class FunctionGraphCreator : Behavior
         [PropertyGridIcon(PropertyGridIcon.Check)]
         public void Plot()
         {
-            // a function that doesn't compile stays in the box to be fixed, with what's
-            // wrong under it; a plotted one leaves room for the next
+            // a function or an end that doesn't compile stays in its box to be fixed, with
+            // what's wrong under it; a plotted graph leaves the boxes empty for the next
             var result = Compiler.Instance.CompileFunction(parent.Drawing, Func);
             ReportError(nameof(Func), result.GetErrorText(whenEmpty: EmptyFunctionError));
-            if (result.IsSuccess)
+            bool fromCompiles = CompileBound(nameof(From), From);
+            bool toCompiles = CompileBound(nameof(To), To);
+            if (result.IsSuccess && fromCompiles && toCompiles)
             {
-                parent.PlotFunction(Func);
+                parent.PlotFunction(Func, From, To);
                 Func = "";
+                From = "";
+                To = "";
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Func)));
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(From)));
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(To)));
             }
+        }
+
+        /// <summary>Whether an end compiles: empty does (no end on that side)</summary>
+        bool CompileBound(string propertyName, string text)
+        {
+            if (text.IsEmpty())
+            {
+                ReportError(propertyName, null);
+                return true;
+            }
+
+            var result = IntervalBound.Compile(parent.Drawing, text, isFigureAllowed: null);
+            ReportError(propertyName, result.GetErrorText());
+            return result.IsSuccess;
         }
 
         /// <summary>Escape, a click on the canvas; no button, the panel's cross does the same</summary>
@@ -80,12 +120,14 @@ public class FunctionGraphCreator : Behavior
 
     public const string EmptyFunctionError = "Type an expression in x, such as sin(x).";
 
-    /// <summary>Adds the graph of a function that compiles</summary>
-    protected void PlotFunction(string function)
+    /// <summary>Adds the graph of a function that compiles, between ends that compile or are empty</summary>
+    protected void PlotFunction(string function, string from, string to)
     {
         var graph = CreateFunctionGraph();
         graph.Drawing = Drawing;
         graph.FunctionText = function;
+        graph.From = from ?? "";
+        graph.To = to ?? "";
         Actions.Add(Drawing, graph);
     }
 

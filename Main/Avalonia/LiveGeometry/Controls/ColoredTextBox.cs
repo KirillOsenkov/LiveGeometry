@@ -26,7 +26,8 @@ namespace LiveGeometry;
 /// <see cref="Host"/>'s to say; without one it is a plain box. A TextBox draws its text in
 /// one brush; the template here is Fluent's (TextBox.xaml of Avalonia 12.1) with a presenter
 /// that draws it in several (<see cref="ColoredTextPresenter"/>) and the completion's popup,
-/// and without what no box of the app uses: the placeholder texts and the data validation
+/// a placeholder of its own (grayed, while the box is empty: an empty end of an interval
+/// stands for the graph's), and without what no box of the app uses: the data validation
 /// errors. Fluent's styles reach it as they reach a TextBox, by the names of the parts.
 /// </summary>
 public class ColoredTextBox : TextBox
@@ -68,6 +69,25 @@ public class ColoredTextBox : TextBox
     string classifiedText;
     IReadOnlyList<ClassifiedSpan> pieces = [];
     ColoredTextPresenter presenter;
+    TextBlock placeholder;
+
+    /// <summary>The placeholder shows while the box is empty</summary>
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        if (change.Property == TextProperty || change.Property == PlaceholderTextProperty)
+        {
+            UpdatePlaceholder();
+        }
+    }
+
+    void UpdatePlaceholder()
+    {
+        if (placeholder != null)
+        {
+            placeholder.IsVisible = string.IsNullOrEmpty(Text) && !string.IsNullOrEmpty(PlaceholderText);
+        }
+    }
 
     /// <summary>The pieces of the text, worked out once per text: the presenter asks at every layout</summary>
     public IReadOnlyList<ClassifiedSpan> PiecesOf(string text)
@@ -124,6 +144,8 @@ public class ColoredTextBox : TextBox
     {
         base.OnApplyTemplate(e);
         presenter = e.NameScope.Find<ColoredTextPresenter>("PART_TextPresenter");
+        placeholder = e.NameScope.Find<TextBlock>("PART_Placeholder");
+        UpdatePlaceholder();
         Completion.Attach(e.NameScope.Find<Popup>("PART_CompletionPopup"), presenter);
     }
 
@@ -150,6 +172,20 @@ public class ColoredTextBox : TextBox
             [!VerticalAlignmentProperty] = box[!VerticalContentAlignmentProperty]
         }.RegisterInNameScope(scope);
 
+        // under the text, grayed: shown while the box is empty (UpdatePlaceholder)
+        var placeholder = new TextBlock()
+        {
+            Name = "PART_Placeholder",
+            Opacity = 0.5,
+            IsHitTestVisible = false,
+            IsVisible = false,
+            [!TextBlock.TextProperty] = box[!PlaceholderTextProperty],
+            [!TextBlock.ForegroundProperty] = box[!ForegroundProperty],
+            [!TextBlock.TextAlignmentProperty] = box[!TextAlignmentProperty],
+            [!HorizontalAlignmentProperty] = box[!HorizontalContentAlignmentProperty],
+            [!VerticalAlignmentProperty] = box[!VerticalContentAlignmentProperty]
+        }.RegisterInNameScope(scope);
+
         var scrollViewer = new ScrollViewer()
         {
             Name = "PART_ScrollViewer",
@@ -160,7 +196,7 @@ public class ColoredTextBox : TextBox
             [!ScrollViewer.BringIntoViewOnFocusChangeProperty] = box[!ScrollViewer.BringIntoViewOnFocusChangeProperty],
             Content = new Panel()
             {
-                Children = { presenter.PlateLayer, presenter }
+                Children = { presenter.PlateLayer, placeholder, presenter }
             }
         }.RegisterInNameScope(scope);
         scrollViewer.Styles.Add(new AvaloniaStyle(x => x.OfType<ScrollContentPresenter>().Name("PART_ContentPresenter"))

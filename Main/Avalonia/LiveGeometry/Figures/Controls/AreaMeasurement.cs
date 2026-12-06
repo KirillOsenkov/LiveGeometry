@@ -50,11 +50,11 @@ public class AreaMeasurement : Measurement
         }
     }
 
-    /// <summary>Not while there is no area: a path opened and unfilled after it was measured (it said NaN)</summary>
+    /// <summary>Not while there is no area: a path opened and unfilled after it was measured (it said NaN); an infinite one says ∞</summary>
     public override void UpdateExistence()
     {
         base.UpdateExistence();
-        if (Exists && Dependencies.Count > 0 && !Measure.IsValidValue())
+        if (Exists && Dependencies.Count > 0 && double.IsNaN(Measure))
         {
             Exists = false;
         }

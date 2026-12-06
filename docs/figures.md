@@ -141,8 +141,36 @@ How figures are built and worked out: the dependency graph, crossings, regions, 
   child, so that the file keeps the style with the ones it uses, and a paste brings it):
   the area's own style until another is picked, and picking the area's own again makes it
   follow that one once more. Its second shape (`belowShape`) takes the visibility and the
-  opacity of the first by binding, and has a selection halo of its own. The tool: Area
-  under graph (Coordinates tab, see `docs/tools.md`). The GeoGebra reader takes
+  opacity of the first by binding, and has a selection halo of its own. A gradient is laid
+  over the box of the whole area, above and below alike (the player passes that box;
+  the app adds two empty figures at its corners to each geometry, since Avalonia's Skia
+  backend lays a brush over the bounds of the stroke path, which take in the start of an
+  empty figure, and an empty figure is neither filled nor stroked). Over the box of the
+  parts above (or below) alone, it moved on a part that stayed the same when an end crossed
+  a zero and a part was added or removed (sin x from -1 to 5, the left end moved past 0).
+  A gradient per part was not to be had: `Shape.Render` is sealed. The tool: Area
+  under graph (Coordinates tab, see `docs/tools.md`).
+  - **An empty end** (2026-12-05; left out of the file) is the graph's own on its side
+    (`Ends`: From the left end of where both graphs are drawn, To the right end), and its
+    box shows that end grayed (`IIntervalBoundPlaceholders`; `ColoredTextBox` has a
+    placeholder of its own for it, its template having none). Where the graph has no end
+    there, the area's end is at infinity: the area is drawn to the edge of the window (a pan
+    or a zoom recalculates the drawing), and Area and Integral are those out to infinity,
+    whatever is in the window (`ImproperValues`): stretches from the last finite end (from
+    0 when both are infinite), the first 1 wide, then out to 10, 100... a million away
+    (`TailDecades` 6), each worked out alone, without outlines, and added up by
+    `SumOfTail`. When the last three shrink (each under 0.9 of the one before) the sum
+    converges, and with one sign the rest is added as a geometric series (e^(-x) from 0 is
+    1, 1/x² from 1 is 1, 1/(1 + x²) over all x is π); when they don't, it is ±∞ (1/x, x²,
+    -x²), or no value when their sign changes. A stretch with no value (a pole, e^x past
+    what a number holds) ends the tail, ±∞ when the two before grew with one sign. A
+    stretch's integral is taken twice, the second time with a quarter more steps, and
+    when the two differ by more than 1e-3 of its area the steps don't follow the function
+    (sin x far out): the integral then has no value, while the area, which grows anyway,
+    is ∞. A tail that converges very slowly (1/x^1.05) comes out ∞. ∞ is written ∞ and −∞
+    by `LabelBase.NumberText` (the Area measurement) and on the page's rows; a label's
+    `[S.Area]` still says undefined, as for 1/0.
+  The GeoGebra reader takes
   `Integral[f, a, b]`, `IntegralBetween[f, g, a, b]` and `Function[f, a, b]`.
 - **Touching is decided with a relative tolerance** (`Math.TangencyTolerance`, 1e-9 of the size
   of the numbers): a line and a circle, or two circles, that touch by construction come out a

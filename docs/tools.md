@@ -153,14 +153,20 @@ defines go onto Misc. Non-tool commands are added in `MainView.InitializeCommand
   GeoGebra reader says `sideSegments: false`: a file has the image's sides as objects
   of their own, and the copies came out hidden.
 - **Coordinates**: Grid (G) (command; a split button, its arrow a menu of Axes and Grid
-  lines: `Command.DropDown`, `ButtonGrid.AddDropDown`); Function - an expression in x (its
-  ends, From and To, are rows of the graph's page: see "A graph's ends"); Area under graph
+  lines: `Command.DropDown`, `ButtonGrid.AddDropDown`); Function - an expression in x, and
+  under it the ends, From and To, which may stay empty (rows of the graph's page too: see
+  "A graph's ends"); the panel checks all three when Plot is pressed; Area under graph
   (2026-12-05, `GraphAreaCreator`) - a click on a graph, then where the area starts and
   where it ends: a point there is, a point on a figure, else a new point on the x-axis
   under the click (`PointPlacement.OnFigure` on the axis line, which comes into the list
   with it), only its X counting; a click on a second graph before the first end makes the
-  area between the two; from the first end on the area is previewed; the area's page shows
-  after it (see "Areas under graphs"); Line - by
+  area between the two; from the first end on the area is previewed; from the first graph
+  on, the panel (`GraphAreaPanel`, one per construction) has From and To, which show the
+  graph's ends grayed while empty and take the name of an end clicked, and Done (Enter,
+  a right click), which makes the area with what they hold, so an end may be typed or
+  left out (the graph's own: see "Areas under graphs"); an end that doesn't compile keeps
+  the construction going, with what is wrong under its box; the area's page shows after
+  it; Line - by
   slope and intercept expressions; Circle - by center and radius expressions; Point by
   coordinates (toggle: gives the point tools an X/Y panel).
 - **Measure**: Length (2026-10-15; replaced Distance and Perimeter) - two points, or a

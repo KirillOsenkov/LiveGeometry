@@ -5,7 +5,7 @@ using Avalonia;
 
 namespace LiveGeometry;
 
-public class FunctionGraph : Curve, ILinearFigure, IRenamableExpressions
+public class FunctionGraph : Curve, ILinearFigure, IRenamableExpressions, IIntervalBoundPlaceholders
 {
     public FunctionGraph()
     {
@@ -150,6 +150,21 @@ public class FunctionGraph : Curve, ILinearFigure, IRenamableExpressions
 
     /// <summary>Whether the graph has an end on either side</summary>
     public bool IsBounded => !from.IsOpen || !to.IsOpen;
+
+    /// <summary>The text of the end on the left (low) or on the right, From or To, whichever is there; null where the graph has none</summary>
+    public string EndText(bool low)
+    {
+        // an empty From is the left, an empty To the right; two ends, the smaller is the left
+        bool fromIsLow = from.IsOpen || to.IsOpen || from.Value <= to.Value;
+        var bound = fromIsLow == low ? from : to;
+        return bound.IsOpen ? null : bound.Text;
+    }
+
+    /// <summary>An empty From is no end on the left, an empty To none on the right</summary>
+    public string PlaceholderOf(string propertyName)
+    {
+        return propertyName == nameof(From) ? "−∞" : propertyName == nameof(To) ? "∞" : null;
+    }
 
     /// <summary>
     /// The x the graph is drawn over: between the two ends, the smaller first, an open
