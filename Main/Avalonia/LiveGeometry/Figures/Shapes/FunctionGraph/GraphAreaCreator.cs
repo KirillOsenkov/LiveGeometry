@@ -236,19 +236,25 @@ public class GraphAreaCreator : FigureCreator
             .ToList();
     }
 
-    public override void MouseDown(object sender, MouseButtonEventArgs e)
+    /// <summary>
+    /// Before the first end, a click on another graph takes it, for the area between the two.
+    /// Here, not in MouseDown: the base's MouseDown notes where the button went down first,
+    /// and without it MouseUp measured from the click before, took the click for a drag and
+    /// clicked again where the button came up, which made the first end on the second graph.
+    /// </summary>
+    protected override void Click(Point coordinates)
     {
         // where the cursor is, as the hover preview asks: not where Shift snaps it to
-        if (FindFigureInsteadOfPoint(Coordinates(e, false, false, false)) is FunctionGraph second)
+        if (FindFigureInsteadOfPoint(ClickedUnconstrainedCoordinates) is FunctionGraph second)
         {
             RemoveTempPointIfNecessary();
             FoundDependencies.Add(second);
-            CreateTempPoint(Coordinates(e));
+            CreateTempPoint(coordinates);
             AdvertiseNextDependency();
             return;
         }
 
-        base.MouseDown(sender, e);
+        base.Click(coordinates);
     }
 
     /// <summary>A click on empty paper puts the end on the x-axis below it: only its X counts, and there it can be dragged along</summary>

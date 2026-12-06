@@ -7079,6 +7079,19 @@ public class Program
         var typed = toolDrawing.Figures.OfType<GraphArea>().Last();
         Require(typed.From == "" && typed.To == "2", $"The ends typed are {typed.From} and {typed.To}.");
         NearTo(typed.Area, 1 - System.Math.Exp(-2), 1e-9, "the tool's area under e^(-x) from where it starts to 2");
+
+        // a second graph clicked before an end: the area between the two, as far as both go
+        var roof = new FunctionGraph { Drawing = toolDrawing, FunctionText = "3 - x", From = "-1", To = "2" };
+        Actions.Add(toolDrawing, roof);
+        Click(toolDrawing, toolSystem.ToPhysical(new Point(1, 2)));
+        Click(toolDrawing, toolSystem.ToPhysical(new Point(0.5, System.Math.Exp(-0.5))));
+        panel = (GraphAreaCreator.GraphAreaPanel)tool.PropertyBag;
+        Require(panel.PlaceholderOf("From") == "0" && panel.PlaceholderOf("To") == "2", $"Between the two, the empty boxes say {panel.PlaceholderOf("From")} and {panel.PlaceholderOf("To")}, not 0 and 2.");
+        panel.Done();
+        var between = toolDrawing.Figures.OfType<GraphArea>().Last();
+        Require(between.Upper == roof && between.Lower == toolGraph, "The tool did not make the area between the two graphs: " + between.Construction);
+        Require(between.From == "" && between.To == "", $"The click on the second graph made an end: From '{between.From}', To '{between.To}'.");
+        NearTo(between.Area, 4 + System.Math.Exp(-2) - 1, 1e-9, "between 3 - x and e^(-x) from 0 to 2");
     }
 
     /// <summary>
