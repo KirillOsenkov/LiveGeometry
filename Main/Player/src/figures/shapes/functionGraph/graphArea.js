@@ -59,7 +59,9 @@ class GraphArea extends ShapeBase {
         const below = Xml.element(element, "Below");
         const styleName = below?.getAttribute("Style");
         if (styleName != null && this.drawing?.styleManager != null) {
+            // the area's own style was applied above, while there was no style below yet
             this.belowStyle = this.drawing.styleManager.get(styleName) ?? null;
+            this.applyStyle();
         }
     }
 
