@@ -1,0 +1,7 @@
+/nologo
+/r
+/nr:false
+/m
+/bl
+/verbosity:minimal
+/clp:Summary;ForceNoAlign
