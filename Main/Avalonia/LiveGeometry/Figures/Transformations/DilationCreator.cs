@@ -55,7 +55,7 @@ public class DilationCreator : FigureCreator
     DilationDialog dialog;
 
     /// <summary>The typed factor, kept from one dilation to the next</summary>
-    DilationDialog Dialog
+    DilationDialog FactorDialog
     {
         get
         {
@@ -72,7 +72,7 @@ public class DilationCreator : FigureCreator
     /// while the source and the center were still to be clicked. "Construction complete" is
     /// raised before the found figures are cleared, but after the transaction is gone.
     /// </summary>
-    public override object PropertyBag => Transaction != null && FoundDependencies.Count == 2 ? Dialog : null;
+    public override object PropertyBag => Transaction != null && FoundDependencies.Count == 2 ? FactorDialog : null;
 
     protected override DependencyList InitExpectedDependencies()
     {
@@ -118,7 +118,7 @@ public class DilationCreator : FigureCreator
         var factor = FoundDependencies.Count >= 3 ? FoundDependencies[2] : null;
         if (factor == null)
         {
-            factor = Number.CreateAuxiliary(Drawing, Dialog.factor);
+            factor = Number.CreateAuxiliary(Drawing, FactorDialog.factor);
             yield return factor;
         }
 
@@ -142,7 +142,7 @@ public class DilationCreator : FigureCreator
     {
         if (created is DilatedPoint point && point.FactorSource is Number number)
         {
-            Dialog.factor = number.Value;
+            FactorDialog.factor = number.Value;
         }
     }
 

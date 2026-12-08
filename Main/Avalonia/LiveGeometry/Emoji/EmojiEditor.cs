@@ -40,7 +40,7 @@ public class EmojiEditor : StackPanel, IValueEditor
     {
         searchBox = new TextBox()
         {
-            Watermark = "Search, or paste a character",
+            PlaceholderText = "Search, or paste a character",
             MaxWidth = 340,
             HorizontalAlignment = HorizontalAlignment.Left,
             Width = 340

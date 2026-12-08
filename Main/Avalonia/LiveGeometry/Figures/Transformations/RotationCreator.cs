@@ -55,7 +55,7 @@ public class RotationCreator : FigureCreator
     protected RotationDialog dialog;
 
     /// <summary>The typed angle, kept from one rotation to the next</summary>
-    RotationDialog Dialog
+    RotationDialog AngleDialog
     {
         get
         {
@@ -72,7 +72,7 @@ public class RotationCreator : FigureCreator
     /// while the source and the center were still to be clicked. "Construction complete" is
     /// raised before the found figures are cleared, but after the transaction is gone.
     /// </summary>
-    public override object PropertyBag => Transaction != null && FoundDependencies.Count == 2 ? Dialog : null;
+    public override object PropertyBag => Transaction != null && FoundDependencies.Count == 2 ? AngleDialog : null;
 
     protected override DependencyList InitExpectedDependencies()
     {
@@ -130,7 +130,7 @@ public class RotationCreator : FigureCreator
         var angle = FoundDependencies.Count == 3 ? FoundDependencies[2] : null;
         if (angle == null)
         {
-            angle = Number.CreateAuxiliary(Drawing, Dialog.angle);
+            angle = Number.CreateAuxiliary(Drawing, AngleDialog.angle);
             yield return angle;
         }
 
@@ -153,7 +153,7 @@ public class RotationCreator : FigureCreator
     {
         if (created is RotatedPoint point && point.AngleSource is Number number)
         {
-            Dialog.angle = number.Value;
+            AngleDialog.angle = number.Value;
         }
     }
 

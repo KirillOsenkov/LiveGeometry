@@ -2753,7 +2753,7 @@ public class BezierPath : CompositeFigure, IFigureParts, ILinearFigure, IPerimet
         public Point Offset { get; set; }
 
         /// <summary>The point of the drawing the handle is, if it is one</summary>
-        public IPoint Point { get; set; }
+        public new IPoint Point { get; set; }
 
         /// <summary>
         /// Whether the path works the handle out from its anchors (<see cref="BezierPath.Smoothing"/>);
