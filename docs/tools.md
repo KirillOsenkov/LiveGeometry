@@ -160,7 +160,9 @@ defines go onto Misc. Non-tool commands are added in `MainView.InitializeCommand
   where it ends: a point there is, a point on a figure, else a new point on the x-axis
   under the click (`PointPlacement.OnFigure` on the axis line, which comes into the list
   with it), only its X counting; a click on a second graph before the first end makes the
-  area between the two; from the first end on the area is previewed; from the first graph
+  area between the two (over that graph the point that follows the cursor is hidden,
+  `FigureCreator.ShowTempPoint`: the click makes no point there); from the first end on
+  the area is previewed; from the first graph
   on, the panel (`GraphAreaPanel`, one per construction) has From and To, which show the
   graph's ends grayed while empty and take the name of an end clicked, and Done (Enter,
   a right click), which makes the area with what they hold, so an end may be typed or

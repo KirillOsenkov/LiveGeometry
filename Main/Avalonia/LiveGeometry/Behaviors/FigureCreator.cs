@@ -460,11 +460,29 @@ public abstract partial class FigureCreator : Behavior
     /// </summary>
     protected int ClickedDependencies => FoundDependencies.Count - (TempPoint != null ? 1 : 0);
 
+    const double TempPointOpacity = 0.5;
+
+    /// <summary>
+    /// The point following the cursor is hidden where a click takes a figure and makes no
+    /// point (<see cref="FindFigureInsteadOfPoint"/>: a second graph, for the Area under
+    /// graph tool), as the ghost point of the hover preview is
+    /// </summary>
+    void ShowTempPoint(bool show)
+    {
+        if (TempPoint is FreePoint point && point.Visible != show)
+        {
+            point.Visible = show;
+
+            // (Visible sets the shape's opacity to that of any other figure)
+            point.Shape.Opacity = TempPointOpacity;
+        }
+    }
+
     protected virtual void CreateTempPoint(Point coordinates)
     {
         TempPoint = Factory.CreateFreePoint(Drawing, coordinates);
         (TempPoint as FreePoint).IsHitTestVisible = false;
-        (TempPoint as FreePoint).Shape.Opacity = 0.5;
+        (TempPoint as FreePoint).Shape.Opacity = TempPointOpacity;
         TempPoint.Name = "TempPoint";
         Drawing.ActionManager.ExecuteImmediatelyWithoutRecording = true;
         Actions.Add(Drawing, TempPoint);
@@ -1236,6 +1254,7 @@ public abstract partial class FigureCreator : Behavior
 
             (TempPoint as IMovable).MoveTo(newPosition);
             Drawing.Recalculate();
+            ShowTempPoint(FindFigureInsteadOfPoint(unconstrainedCoordinates) == null);
 
             // an arc on an arc lies over it or apart as its end moves
             foreach (var figure in TempResults)
