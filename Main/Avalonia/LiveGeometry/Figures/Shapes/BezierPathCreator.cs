@@ -16,8 +16,8 @@ namespace LiveGeometry;
 /// reshapes the last pieces; None draws straight lines), a press and drag pulls the handles
 /// out by hand, the out one under the cursor and the in one the opposite way, until the
 /// release. A click on the first anchor closes the path (a drag from it sets its handles
-/// too), Enter, a right click or a double click leaves it open. Alt+click between two anchors
-/// takes the handles, in the order of a Bézier curve's points: the first the out handle of
+/// too), Enter, Done in the panel, a right click or a double click leaves it open. Alt+click
+/// between two anchors takes the handles, in the order of a Bézier curve's points: the first the out handle of
 /// the anchor before, the second the in handle of the anchor after - a point of the drawing
 /// where the Point tool would take or make one (an existing point, a point on a figure, a
 /// crossing), else an ordinary handle at the click. Right after, the path's tension can be
@@ -35,7 +35,7 @@ public class BezierPathCreator : FigureCreator
 
     PathPanel panel;
 
-    /// <summary>The side panel: how the next path is smoothed, and its tension</summary>
+    /// <summary>The side panel: how the next path is smoothed, its tension, and Done</summary>
     [PropertyGridNoUndo]
     public class PathPanel
     {
@@ -72,6 +72,17 @@ public class BezierPathCreator : FigureCreator
                 {
                     preview.Tension = value;
                 }
+            }
+        }
+
+        /// <summary>Makes the path of the points clicked so far, open, as Enter does</summary>
+        [PropertyGridVisible]
+        [PropertyGridIcon(PropertyGridIcon.Check)]
+        public void Done()
+        {
+            if (!parent.TryFinish(closed: false))
+            {
+                parent.Drawing?.RaiseStatusNotification("Click two points of the path first.");
             }
         }
 
@@ -459,7 +470,7 @@ public class BezierPathCreator : FigureCreator
         var handles = " " + KeyNames.Alt + "+click takes a handle (a point, or a spot).";
         if (AnchorsFound >= 2)
         {
-            return "Click the first point to close the path, press Enter to leave it open, or click or drag the next point." + handles;
+            return "Click the first point to close the path, press Done or Enter to leave it open, or click or drag the next point." + handles;
         }
 
         return "Click the next point (the curve bends smoothly through it), or press and drag to pull out its handles yourself." + handles;
@@ -467,7 +478,7 @@ public class BezierPathCreator : FigureCreator
 
     public override string Name => "Bezier path";
 
-    public override string HintText => "Click points of a path: the curve bends smoothly through them (Smoothing in the panel), or press and drag to pull out handles. Click the first point again to close the path, or press Enter.";
+    public override string HintText => "Click points of a path: the curve bends smoothly through them (Smoothing in the panel), or press and drag to pull out handles. Click the first point again to close the path, or press Done or Enter to leave it open.";
 
     public override FrameworkElement CreateIcon()
     {

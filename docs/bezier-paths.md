@@ -95,4 +95,6 @@
   until 2026-10-17), "Smooth all anchors" on the path. Convert to
   path anchor between two automatic handles gives an automatic anchor (the curve moves a
   little), else the de Casteljau split. The tool's panel has Smoothing and Tension for the
-  next path; the enum editor shows a value's `[PropertyGridName]` ("Catmull-Rom").
+  next path, and Done (2026-12-13), which makes the path of the points clicked so far, open,
+  as Enter, a right click and a double click do (none of those is shown on the screen).
+  With fewer than two points it makes nothing and the status bar says why. The enum editor shows a value's `[PropertyGridName]` ("Catmull-Rom").
