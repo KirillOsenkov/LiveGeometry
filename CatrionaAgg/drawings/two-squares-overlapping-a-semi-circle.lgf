@@ -6,15 +6,15 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Red" Color="#FFF00810" StrokeWidth="3.5" IsFilled="false">
+    <LineStyle Name="Red" Color="#FFF00810" StrokeWidth="3.5">
       <Dark Color="#FFFA9EA1" />
-    </ShapeStyle>
-    <ShapeStyle Name="Cyan" Color="#FF00B2C0" StrokeWidth="3.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Cyan" Color="#FF00B2C0" StrokeWidth="3.5">
       <Dark Color="#FF9EF3FA" />
-    </ShapeStyle>
-    <ShapeStyle Name="Navy" Color="#FF0408B4" StrokeWidth="3.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Navy" Color="#FF0408B4" StrokeWidth="3.5">
       <Dark Color="#FF9EA0FA" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="OrangeArrow" Color="#FFF09018" StrokeWidth="3">
       <Dark Color="#FFF9D19F" />
     </LineStyle>
@@ -65,23 +65,55 @@
       <Dependency Name="E" />
       <Dependency Name="Q" />
     </PointByCoordinates>
-    <CircleSegment Name="a7" Style="Red">
+    <CircleSegment Name="a7" Style="Red" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="E" />
       <Dependency Name="W" />
     </CircleSegment>
-    <Polygon Name="poly8" Style="Cyan">
+    <Polygon Name="poly8" Filled="false">
       <Dependency Name="W" />
       <Dependency Name="P" />
       <Dependency Name="M" />
       <Dependency Name="p5" />
     </Polygon>
-    <Polygon Name="poly9" Style="Navy">
+    <Segment Name="PW" Style="Cyan" Step="GroupWithPrevious">
+      <Dependency Name="W" />
+      <Dependency Name="P" />
+    </Segment>
+    <Segment Name="MP" Style="Cyan" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="M" />
+    </Segment>
+    <Segment Name="Mp5" Style="Cyan" Step="GroupWithPrevious">
+      <Dependency Name="M" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="Wp5" Style="Cyan" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="W" />
+    </Segment>
+    <Polygon Name="poly9" Filled="false">
       <Dependency Name="M" />
       <Dependency Name="Q" />
       <Dependency Name="E" />
       <Dependency Name="p6" />
     </Polygon>
+    <Segment Name="MQ" Style="Navy" Step="GroupWithPrevious">
+      <Dependency Name="M" />
+      <Dependency Name="Q" />
+    </Segment>
+    <Segment Name="EQ" Style="Navy" Step="GroupWithPrevious">
+      <Dependency Name="Q" />
+      <Dependency Name="E" />
+    </Segment>
+    <Segment Name="Ep6" Style="Navy" Step="GroupWithPrevious">
+      <Dependency Name="E" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="Mp6" Style="Navy" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="M" />
+    </Segment>
     <Number Name="n10" Formula="distance(P, Q)">
       <Dependency Name="P" />
       <Dependency Name="Q" />

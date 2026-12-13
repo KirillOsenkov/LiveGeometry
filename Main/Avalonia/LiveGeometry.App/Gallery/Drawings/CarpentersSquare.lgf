@@ -8,9 +8,7 @@
     <LineStyle Name="4" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
     </LineStyle>
-    <ShapeStyle Name="6" Fill="#FFFFFF00" Color="#FF000000">
-      <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
+    <FillStyle Name="6" Fill="#FFFFFF00" />
     <LineStyle Name="10" Color="#FF955D08" StrokeWidth="2">
       <Dark Color="#FFF7C06C" />
     </LineStyle>
@@ -126,7 +124,7 @@
       <Dependency Name="p" />
       <Dependency Name="m" />
     </IntersectionPoint>
-    <Polygon Name="DFKLJG" Style="6">
+    <Polygon Name="DFKLJG" Fill="6">
       <Dependency Name="F" />
       <Dependency Name="D" />
       <Dependency Name="G" />

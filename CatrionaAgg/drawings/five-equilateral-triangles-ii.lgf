@@ -6,8 +6,11 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Purple" Color="#FF1E1E1E" StrokeWidth="2.5" Fill="#FF764390" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    <LineStyle Name="Purple" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="PurpleFill2" Fill="#FF764390" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF9A4AC3" />
@@ -15,9 +18,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="DarkBlue" Color="#FF1E1E1E" StrokeWidth="2.5" Fill="#FF1A74A9" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    </FillStyle>
+    <LineStyle Name="DarkBlue" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="DarkBlueFill" Fill="#FF1A74A9" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF3599D3" />
@@ -25,9 +31,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="LightBlue" Color="#FF1E1E1E" StrokeWidth="2.5" Fill="#FF36B8DF" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    </FillStyle>
+    <LineStyle Name="LightBlue" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="LightBlueFill" Fill="#FF36B8DF" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF40BADE" />
@@ -35,9 +44,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Green" Color="#FF1E1E1E" StrokeWidth="2.5" Fill="#FF85D658" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    </FillStyle>
+    <LineStyle Name="Green" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="GreenFill2" Fill="#FF85D658" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF7CE143" />
@@ -45,9 +57,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="DarkGreen" Color="#FF1E1E1E" StrokeWidth="2.5" Fill="#FF56A092" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    </FillStyle>
+    <LineStyle Name="DarkGreen" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="DarkGreenFill" Fill="#FF56A092" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF51C5AF" />
@@ -55,7 +70,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -99,31 +114,79 @@
       <Dependency Name="M" />
       <Dependency Name="l" />
     </PointByCoordinates>
-    <Polygon Name="poly4" Style="Purple">
+    <Polygon Name="poly4" Fill="PurpleFill2">
       <Dependency Name="P" />
       <Dependency Name="A" />
       <Dependency Name="V" />
     </Polygon>
-    <Polygon Name="poly5" Style="DarkBlue">
+    <Segment Name="AP" Style="Purple" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="A" />
+    </Segment>
+    <Segment Name="AV" Style="DarkBlue" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="V" />
+    </Segment>
+    <Segment Name="PV" Style="Purple" Step="GroupWithPrevious">
+      <Dependency Name="V" />
+      <Dependency Name="P" />
+    </Segment>
+    <Polygon Name="poly5" Fill="DarkBlueFill">
       <Dependency Name="V" />
       <Dependency Name="M" />
       <Dependency Name="A" />
     </Polygon>
-    <Polygon Name="poly6" Style="LightBlue">
+    <Segment Name="MV" Style="DarkBlue" Step="GroupWithPrevious">
+      <Dependency Name="V" />
+      <Dependency Name="M" />
+    </Segment>
+    <Segment Name="AM" Style="LightBlue" Step="GroupWithPrevious">
+      <Dependency Name="M" />
+      <Dependency Name="A" />
+    </Segment>
+    <Polygon Name="poly6" Fill="LightBlueFill">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="M" />
     </Polygon>
-    <Polygon Name="poly7" Style="Green">
+    <Segment Name="AB" Style="LightBlue" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BM" Style="LightBlue" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="M" />
+    </Segment>
+    <Polygon Name="poly7" Fill="GreenFill2">
       <Dependency Name="M" />
       <Dependency Name="E" />
       <Dependency Name="G" />
     </Polygon>
-    <Polygon Name="poly8" Style="DarkGreen">
+    <Segment Name="EM" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="M" />
+      <Dependency Name="E" />
+    </Segment>
+    <Segment Name="EG" Style="DarkGreen" Step="GroupWithPrevious">
+      <Dependency Name="E" />
+      <Dependency Name="G" />
+    </Segment>
+    <Segment Name="GM" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="G" />
+      <Dependency Name="M" />
+    </Segment>
+    <Polygon Name="poly8" Fill="DarkGreenFill">
       <Dependency Name="G" />
       <Dependency Name="K" />
       <Dependency Name="E" />
     </Polygon>
+    <Segment Name="GK" Style="DarkGreen" Step="GroupWithPrevious">
+      <Dependency Name="G" />
+      <Dependency Name="K" />
+    </Segment>
+    <Segment Name="EK" Style="DarkGreen" Step="GroupWithPrevious">
+      <Dependency Name="K" />
+      <Dependency Name="E" />
+    </Segment>
     <Number Name="ex" Formula="K.X - P.X">
       <Dependency Name="K" />
       <Dependency Name="P" />

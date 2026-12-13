@@ -19,7 +19,9 @@ class GraphArea extends ShapeBase {
         this.to = new IntervalBound(this);
         this.lowerIsGraph = false;
         this.belowStyle = null;
+        this.belowFillStyle = null;
         this.resolvedBelowStyle = null;
+        this.resolvedBelowFillStyle = null;
         this.parts = [];
         this.areaValue = NaN;
         this.integralValue = NaN;
@@ -58,9 +60,13 @@ class GraphArea extends ShapeBase {
         this.lowerIsGraph = Xml.readBool(element, "Between", false);
         const below = Xml.element(element, "Below");
         const styleName = below?.getAttribute("Style");
-        if (styleName != null && this.drawing?.styleManager != null) {
-            // the area's own style was applied above, while there was no style below yet
-            this.belowStyle = this.drawing.styleManager.get(styleName) ?? null;
+        const fillName = below?.getAttribute("Fill");
+        if ((styleName != null || fillName != null) && this.drawing?.styleManager != null) {
+            // the area's own styles were applied above, while there were none below yet
+            const line = styleName != null ? this.drawing.styleManager.get(styleName) : null;
+            const fill = fillName != null ? this.drawing.styleManager.get(fillName) : null;
+            this.belowStyle = line instanceof LineStyle ? line : null;
+            this.belowFillStyle = fill instanceof FillStyle ? fill : null;
             this.applyStyle();
         }
     }
@@ -318,19 +324,22 @@ class GraphArea extends ShapeBase {
         return this.upper?.center ?? new Point(0, 0);
     }
 
-    /** The style below, as it looks under the theme on screen: the area's own unless the file gives another */
+    /** The line and the fill below, as they look under the theme on screen: the area's own unless the file gives others */
     applyStyle() {
+        const theme = AppTheme.of(this.drawing).name;
         if (this.style != null) {
             const below = this.belowStyle ?? this.style;
-            this.resolvedBelowStyle = below.resolve(AppTheme.of(this.drawing).name);
+            this.resolvedBelowStyle = below.resolve(theme);
         }
 
+        const belowFill = this.belowFillStyle ?? this.fillStyleValue;
+        this.resolvedBelowFillStyle = belowFill != null ? belowFill.resolve(theme) : null;
         super.applyStyle();
     }
 
     get belowStroke() {
         const style = this.resolvedBelowStyle;
-        if (style == null || style.color == null) {
+        if (style == null || style.color == null || !this.outlined) {
             return null;
         }
 
@@ -339,8 +348,8 @@ class GraphArea extends ShapeBase {
     }
 
     get belowFill() {
-        const style = this.resolvedBelowStyle;
-        return style != null && style.fillBrush !== undefined ? style.fillBrush : null;
+        const style = this.resolvedBelowFillStyle;
+        return this.filled && style != null && style.fillBrush !== undefined ? style.fillBrush : null;
     }
 
     /** Inside, or on the edge */

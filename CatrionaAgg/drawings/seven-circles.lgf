@@ -3,7 +3,7 @@
   <Viewport Left="-6.84" Top="6.84" Right="6.84" Bottom="-6.84" />
   <Scene Left="-6.84" Top="6.84" Right="6.84" Bottom="-6.84" />
   <Styles>
-    <ShapeStyle Name="Pink" Color="#00000000" StrokeWidth="2.5" Fill="#FFFCC8F8" Texture="Crayon">
+    <FillStyle Name="Pink" Fill="#FFFCC8F8" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,16 +12,16 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
-    <ShapeStyle Name="Blue" Color="#FF1A14A0" StrokeWidth="3" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Blue" Color="#FF1A14A0" StrokeWidth="3">
       <Dark Color="#FFA8A4F4" />
-    </ShapeStyle>
-    <ShapeStyle Name="Crimson" Color="#FFB8306A" StrokeWidth="3" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Crimson" Color="#FFB8306A" StrokeWidth="3">
       <Dark Color="#FFEAAEC8" />
-    </ShapeStyle>
+    </LineStyle>
     <PointStyle Name="Dot" Size="8" Fill="#FF1E1E1E" Color="#FF1E1E1E" StrokeWidth="1">
       <Dark Fill="#FFE6E6E6" Color="#FFE6E6E6" />
     </PointStyle>
@@ -45,7 +45,7 @@
       <Dependency Name="O" />
       <Dependency Name="p3" />
     </Circle>
-    <Region Name="r5" Style="Pink" Operation="Difference">
+    <Region Name="r5" Fill="Pink" Operation="Difference">
       <Dependency Name="c4" />
       <Dependency Name="c2" />
     </Region>

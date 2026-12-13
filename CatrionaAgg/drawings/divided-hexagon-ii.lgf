@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Blue" Color="#00000000" StrokeWidth="2.5" Fill="#FFC8F4FB" Texture="Crayon">
+    <FillStyle Name="Blue" Fill="#FFC8F4FB" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,16 +15,16 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Cyan" Color="#FF10D4F6" StrokeWidth="3">
       <Dark Color="#FF9EECFA" />
     </LineStyle>
     <LineStyle Name="BlueLine" Color="#FF0505C0" StrokeWidth="3.5">
       <Dark Color="#FF9E9EFA" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="p1" Visible="false" X="-4" Y="0" />
@@ -53,14 +53,14 @@
     </PointByCoordinates>
     <PointByCoordinates Name="p10" Visible="false" X="-1.3333333333" Y="0" />
     <PointByCoordinates Name="p11" Visible="false" X="1.3333333333" Y="0" />
-    <Polygon Name="poly12" Style="Blue">
+    <Polygon Name="poly12" Fill="Blue">
       <Dependency Name="p1" />
       <Dependency Name="p3" />
       <Dependency Name="Lt" />
       <Dependency Name="Lb" />
       <Dependency Name="p5" />
     </Polygon>
-    <Polygon Name="poly13" Style="Blue">
+    <Polygon Name="poly13" Fill="Blue">
       <Dependency Name="P" />
       <Dependency Name="p4" />
       <Dependency Name="p2" />
@@ -87,7 +87,7 @@
       <Dependency Name="P" />
       <Dependency Name="Q" />
     </Segment>
-    <Polygon Name="poly19" Style="Frame" Z="1">
+    <Polygon Name="poly19" Filled="false" Z="1">
       <Dependency Name="p1" />
       <Dependency Name="p3" />
       <Dependency Name="p4" />
@@ -95,5 +95,29 @@
       <Dependency Name="p6" />
       <Dependency Name="p5" />
     </Polygon>
+    <Segment Name="p1p3" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p3p4" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p2p4" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p2p6" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p5p6" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="p1p5" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p1" />
+    </Segment>
   </Figures>
 </Drawing>

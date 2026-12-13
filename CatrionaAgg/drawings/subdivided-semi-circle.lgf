@@ -3,15 +3,15 @@
   <Viewport Left="-4.674" Top="4.674" Right="4.674" Bottom="-0.674" />
   <Scene Left="-4.674" Top="4.674" Right="4.674" Bottom="-0.674" />
   <Styles>
-    <ShapeStyle Name="Clear" Color="#00000000" StrokeWidth="2.5">
+    <FillStyle Name="Clear">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#004C4C4C" />
           <GradientStop Color="#00000000" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="Pink" Color="#00000000" StrokeWidth="2.5" Fill="#FFF8AAE0" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="Pink" Fill="#FFF8AAE0" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -20,13 +20,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <PointStyle Name="Dot" Size="8" Fill="#FF1E1E1E" Color="#FF1E1E1E" StrokeWidth="1">
       <Dark Fill="#FFE6E6E6" Color="#FFE6E6E6" />
     </PointStyle>
@@ -40,7 +40,7 @@
     <PointByCoordinates Name="P4" Visible="false" X="-2" Y="3.4641016151" />
     <PointByCoordinates Name="P5" Visible="false" X="-3.4641016151" Y="2" />
     <PointByCoordinates Name="P6" Visible="false" X="-4" Y="0" />
-    <Polygon Name="poly1" Style="Clear">
+    <Polygon Name="poly1" Fill="Clear">
       <Dependency Name="P6" />
       <Dependency Name="P0" />
       <Dependency Name="P5" />
@@ -50,11 +50,11 @@
       <Dependency Name="P5" />
       <Dependency Name="P6" />
     </CircleSegment>
-    <Region Name="r3" Style="Pink" Operation="Union">
+    <Region Name="r3" Fill="Pink" Operation="Union">
       <Dependency Name="poly1" />
       <Dependency Name="a2" />
     </Region>
-    <Polygon Name="poly4" Style="Clear">
+    <Polygon Name="poly4" Fill="Clear">
       <Dependency Name="P4" />
       <Dependency Name="P0" />
       <Dependency Name="P2" />
@@ -64,16 +64,16 @@
       <Dependency Name="P0" />
       <Dependency Name="P2" />
     </CircleSegment>
-    <Region Name="r6" Style="Pink" Operation="Union">
+    <Region Name="r6" Fill="Pink" Operation="Union">
       <Dependency Name="poly4" />
       <Dependency Name="a5" />
     </Region>
-    <CircleSegment Name="a7" Style="Pink">
+    <CircleSegment Name="a7" Fill="Pink" Outlined="false">
       <Dependency Name="O" />
       <Dependency Name="P2" />
       <Dependency Name="P3" />
     </CircleSegment>
-    <CircleSegment Name="a8" Style="Frame">
+    <CircleSegment Name="a8" Style="Frame" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="P0" />
       <Dependency Name="P6" />

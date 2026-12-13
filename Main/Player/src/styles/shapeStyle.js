@@ -1,4 +1,7 @@
-// Port of Main/Avalonia/LiveGeometry/Styles/ShapeStyle.cs
+// Port of Main/Avalonia/LiveGeometry/Styles/ShapeStyle.cs: a stroke and a fill in one. A
+// point's style is one (PointStyle); no other figure has one, since the outline and the
+// inside of a shape have a style each (LineStyle, FillStyle). A file from before, which
+// says ShapeStyle, is brought up to date before it is read (LegacyShapeStyles).
 
 class ShapeStyle extends LineStyle {
     static typeName = "ShapeStyle";
@@ -14,9 +17,9 @@ class ShapeStyle extends LineStyle {
         return [["name", "string"], ["fill", "brush"], ["isFilled", "bool"], ["texture", "enum"], ["color", "color"], ["strokeWidth", "double"], ["dash", "enum"]];
     }
 
-    /** [StyleFor(IShapeWithInterior)], Bezier, BezierPathInterior, AngleArc (which fills the angle under its mark) */
+    /** No figure takes one (a point takes a PointStyle) */
     static supportsFigure(figure) {
-        return figure.isShapeWithInterior === true || figure.isBezier === true || figure.isBezierPathInterior === true || figure.isAngleArc === true;
+        return false;
     }
 
     /** The brush a shape is filled with right now: none while not filled, the fill's color laid down with the texture when the style has one */

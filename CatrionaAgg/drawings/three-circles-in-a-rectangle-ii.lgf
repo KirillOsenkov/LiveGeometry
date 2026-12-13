@@ -6,12 +6,12 @@
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
-    <ShapeStyle Name="Yellow" Color="#FFF0D000" StrokeWidth="2.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Yellow" Color="#FFF0D000" StrokeWidth="2.5">
       <Dark Color="#FFFAEE9E" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="YellowArrow" Color="#FFF0D000" StrokeWidth="3">
       <Dark Color="#FFFAEE9E" />
     </LineStyle>
@@ -19,18 +19,18 @@
       <Dark Color="#FFFAEE9E" />
     </TextStyle>
     <PointStyle Name="Anchor" Size="1" Fill="#00000000" Color="#00000000" StrokeWidth="0" />
-    <ShapeStyle Name="Blue" Color="#FF1E9BE6" StrokeWidth="2.5" IsFilled="false">
+    <LineStyle Name="Blue" Color="#FF1E9BE6" StrokeWidth="2.5">
       <Dark Color="#FFA3D6F5" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="BlueArrow" Color="#FF1E9BE6" StrokeWidth="3">
       <Dark Color="#FFA3D6F5" />
     </LineStyle>
     <TextStyle Name="BlueMark" FontSize="32" Color="#FF1E9BE6" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FFA3D6F5" />
     </TextStyle>
-    <ShapeStyle Name="Red" Color="#FFE01E1E" StrokeWidth="2.5" IsFilled="false">
+    <LineStyle Name="Red" Color="#FFE01E1E" StrokeWidth="2.5">
       <Dark Color="#FFF3A5A5" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="RedArrow" Color="#FFE01E1E" StrokeWidth="3">
       <Dark Color="#FFF3A5A5" />
     </LineStyle>
@@ -44,12 +44,28 @@
     <PointByCoordinates Name="TR" Visible="false" X="7.5" Y="10" />
     <PointByCoordinates Name="TL" Visible="false" X="0" Y="10" />
     <PointByCoordinates Name="F" Visible="false" X="2.7" Y="6.4" />
-    <Polygon Name="poly1" Style="Frame">
+    <Polygon Name="poly1" Filled="false">
       <Dependency Name="BL" />
       <Dependency Name="BR" />
       <Dependency Name="TR" />
       <Dependency Name="TL" />
     </Polygon>
+    <Segment Name="BLBR" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="BL" />
+      <Dependency Name="BR" />
+    </Segment>
+    <Segment Name="BRTR" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="BR" />
+      <Dependency Name="TR" />
+    </Segment>
+    <Segment Name="TLTR" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="TR" />
+      <Dependency Name="TL" />
+    </Segment>
+    <Segment Name="BLTL" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="TL" />
+      <Dependency Name="BL" />
+    </Segment>
     <Segment Name="s2" Style="Ink">
       <Dependency Name="TL" />
       <Dependency Name="BR" />

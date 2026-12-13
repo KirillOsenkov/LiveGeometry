@@ -3,7 +3,7 @@
   <Viewport Left="-0.8870922709" Top="5.6473710483" Right="4.2331574859" Bottom="-0.3694541807" />
   <Scene Left="-0.8870922709" Top="5.6473710483" Right="4.2331574859" Bottom="-0.3694541807" />
   <Styles>
-    <ShapeStyle Name="Blue" Color="#00000000" StrokeWidth="2.5" Fill="#FF03ACFD" Texture="FeltTip">
+    <FillStyle Name="Blue" Fill="#FF03ACFD" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,13 +12,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Pink" Color="#FFD0127F" StrokeWidth="3.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Pink" Color="#FFD0127F" StrokeWidth="3.5">
       <Dark Color="#FFF7A1D2" />
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF0410D8" StrokeWidth="4.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Frame" Color="#FF0410D8" StrokeWidth="4.5">
       <Dark Color="#FF9EA3FA" />
-    </ShapeStyle>
+    </LineStyle>
     <TextStyle Name="PinkMark" FontSize="34" Color="#FFD0127F" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FFF7A1D2" />
     </TextStyle>
@@ -37,29 +37,77 @@
     <PointByCoordinates Name="p7" Visible="false" X="1.4142135624" Y="2.4494897428" />
     <PointByCoordinates Name="p8" Visible="false" X="-0.5176380902" Y="1.9318516526" />
     <PointByCoordinates Name="p9" Visible="false" X="1.9318516526" Y="0.5176380902" />
-    <Polygon Name="poly10" Style="Blue">
+    <Polygon Name="poly10" Fill="Blue">
       <Dependency Name="p5" />
       <Dependency Name="p3" />
       <Dependency Name="p2" />
     </Polygon>
-    <Polygon Name="poly11" Style="Pink">
+    <Polygon Name="poly11" Filled="false">
       <Dependency Name="p4" />
       <Dependency Name="p6" />
       <Dependency Name="p5" />
       <Dependency Name="p7" />
     </Polygon>
-    <Polygon Name="poly12" Style="Pink">
+    <Segment Name="p4p6" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p5p6" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="p5p7" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="p4p7" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Polygon Name="poly12" Filled="false">
       <Dependency Name="p7" />
       <Dependency Name="p8" />
       <Dependency Name="p1" />
       <Dependency Name="p9" />
     </Polygon>
-    <Polygon Name="poly13" Style="Frame" Z="1">
+    <Segment Name="p7p8" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p8" />
+    </Segment>
+    <Segment Name="p1p8" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p8" />
+      <Dependency Name="p1" />
+    </Segment>
+    <Segment Name="p1p9" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p9" />
+    </Segment>
+    <Segment Name="p7p9" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p9" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Polygon Name="poly13" Filled="false" Z="1">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
       <Dependency Name="p4" />
     </Polygon>
+    <Segment Name="p1p2" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p2p3" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p3p4" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p1p4" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p1" />
+    </Segment>
     <PointByCoordinates Name="at14" Style="Anchor" X="1.4142135624" Y="4.4637033052" />
     <AttachedLabel Name="t15" Style="PinkMark" Z="1" OffsetX="-13.54" OffsetY="-24.95" Text="4">
       <Dependency Name="at14" />

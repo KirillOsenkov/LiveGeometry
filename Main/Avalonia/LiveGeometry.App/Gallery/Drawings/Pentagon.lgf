@@ -2,7 +2,7 @@
 <Drawing Version="1">
   <Viewport Left="-5.4375" Top="7.625" Right="4.5625" Bottom="-7.5416666667" />
   <Styles>
-    <ShapeStyle Name="10" Fill="#5B92FFED" Color="#00FFFFFF" />
+    <FillStyle Name="10" Fill="#5B92FFED" />
     <LineStyle Name="11" Color="#FF1C7A84" StrokeWidth="2">
       <Dark Color="#FF7EDAE4" />
     </LineStyle>
@@ -68,7 +68,7 @@
       <Dependency Name="f" />
       <Dependency Name="c" />
     </IntersectionPoint>
-    <Polygon Name="BFGHI" Style="10" Step="GroupWithNext" Description="The regular pentagon BFGHI.">
+    <Polygon Name="BFGHI" Fill="10" Step="GroupWithNext" Description="The regular pentagon BFGHI.">
       <Dependency Name="G" />
       <Dependency Name="H" />
       <Dependency Name="I" />

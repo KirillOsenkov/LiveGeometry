@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Yellow" Color="#00000000" StrokeWidth="2.5" Fill="#FFFBF28F" Texture="Crayon">
+    <FillStyle Name="Yellow" Fill="#FFFBF28F" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,8 +15,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Orange" Color="#00000000" StrokeWidth="2.5" Fill="#FFFAC49A" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Orange" Fill="#FFFAC49A" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -25,7 +25,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -61,47 +61,47 @@
     <PointByCoordinates Name="p11" Visible="false" X="0.8 * E.X" Y="0.8 * E.Y">
       <Dependency Name="E" />
     </PointByCoordinates>
-    <Polygon Name="poly12" Style="Yellow">
+    <Polygon Name="poly12" Fill="Yellow">
       <Dependency Name="O" />
       <Dependency Name="p1" />
       <Dependency Name="p8" />
     </Polygon>
-    <Polygon Name="poly13" Style="Yellow">
+    <Polygon Name="poly13" Fill="Yellow">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p9" />
     </Polygon>
-    <Polygon Name="poly14" Style="Yellow">
+    <Polygon Name="poly14" Fill="Yellow">
       <Dependency Name="p2" />
       <Dependency Name="p3" />
       <Dependency Name="p10" />
     </Polygon>
-    <Polygon Name="poly15" Style="Yellow">
+    <Polygon Name="poly15" Fill="Yellow">
       <Dependency Name="p3" />
       <Dependency Name="p4" />
       <Dependency Name="p11" />
     </Polygon>
-    <Polygon Name="poly16" Style="Yellow">
+    <Polygon Name="poly16" Fill="Yellow">
       <Dependency Name="p4" />
       <Dependency Name="T" />
       <Dependency Name="E" />
     </Polygon>
-    <Polygon Name="poly17" Style="Orange">
+    <Polygon Name="poly17" Fill="Orange">
       <Dependency Name="p1" />
       <Dependency Name="p8" />
       <Dependency Name="p9" />
     </Polygon>
-    <Polygon Name="poly18" Style="Orange">
+    <Polygon Name="poly18" Fill="Orange">
       <Dependency Name="p2" />
       <Dependency Name="p9" />
       <Dependency Name="p10" />
     </Polygon>
-    <Polygon Name="poly19" Style="Orange">
+    <Polygon Name="poly19" Fill="Orange">
       <Dependency Name="p3" />
       <Dependency Name="p10" />
       <Dependency Name="p11" />
     </Polygon>
-    <Polygon Name="poly20" Style="Orange">
+    <Polygon Name="poly20" Fill="Orange">
       <Dependency Name="p4" />
       <Dependency Name="p11" />
       <Dependency Name="E" />

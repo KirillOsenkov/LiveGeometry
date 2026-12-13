@@ -4,7 +4,8 @@
   <Styles>
     <LineStyle Name="Ground" Color="#FF8A94A6" StrokeWidth="1.5" />
     <LineStyle Name="Tick" Color="#FF8A94A6" StrokeWidth="1.5" />
-    <ShapeStyle Name="Wheel" Fill="#18808080" Color="#FF8A94A6" StrokeWidth="1.5" />
+    <LineStyle Name="Wheel" Color="#FF8A94A6" StrokeWidth="1.5" />
+    <FillStyle Name="WheelFill" Fill="#18808080" />
     <LineStyle Name="Spoke" Color="#FF8A94A6" StrokeWidth="1.5" />
     <LineStyle Name="Across" Color="#FF2B3038" StrokeWidth="2.5">
       <Dark Color="#FFE4E8F0" />
@@ -85,7 +86,7 @@
     <PointByCoordinates Name="Rim" Visible="false" X="x + 0.5" Y="0.5">
       <Dependency Name="x" />
     </PointByCoordinates>
-    <Circle Name="Wheel" Style="Wheel">
+    <Circle Name="Wheel" Style="Wheel" Fill="WheelFill" Filled="true">
       <Dependency Name="C" />
       <Dependency Name="Rim" />
     </Circle>

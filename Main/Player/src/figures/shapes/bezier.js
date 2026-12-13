@@ -69,8 +69,7 @@ class Bezier extends ShapeBase {
         }
 
         // the fill: the curve closed by a straight line
-        const style = this.resolvedStyle;
-        if (style != null && style.isFilled === true && GeometryMath.isPointInPolygon(curve.points, point)) {
+        if (this.filled && GeometryMath.isPointInPolygon(curve.points, point)) {
             return this;
         }
 

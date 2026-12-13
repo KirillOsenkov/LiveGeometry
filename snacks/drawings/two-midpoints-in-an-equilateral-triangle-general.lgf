@@ -18,12 +18,15 @@
     <PointStyle Name="Dot" Size="12" Fill="#FF000000" Color="#FF000000" StrokeWidth="0">
       <Dark Fill="#FFE8EBF0" Color="#FFE8EBF0" />
     </PointStyle>
-    <ShapeStyle Name="Blue" Color="#FF0000FF" StrokeWidth="3" Fill="#FFB9B9FF">
-      <Dark Color="#FF9DA3FF" Fill="#FF7F86D6" />
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF000000" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Blue" Color="#FF0000FF" StrokeWidth="3">
+      <Dark Color="#FF9DA3FF" />
+    </LineStyle>
+    <FillStyle Name="BlueFill2" Fill="#FFB9B9FF">
+      <Dark Fill="#FF7F86D6" />
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF000000" StrokeWidth="3">
       <Dark Color="#FFE8EBF0" />
-    </ShapeStyle>
+    </LineStyle>
     <TextStyle Name="Letter" FontSize="30" Color="#FF000000" FontFamily="Segoe UI" Italic="true">
       <Dark Color="#FFE8EBF0" />
     </TextStyle>
@@ -44,11 +47,23 @@
     <PointInRegion Name="T" Style="Handle" X="2" Y="3.4641016151">
       <Dependency Name="range" />
     </PointInRegion>
-    <Polygon Name="PBT" Style="Frame">
+    <Polygon Name="PBT" Filled="false">
       <Dependency Name="P" />
       <Dependency Name="B" />
       <Dependency Name="T" />
     </Polygon>
+    <Segment Name="BP" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BT" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="T" />
+    </Segment>
+    <Segment Name="PT" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="T" />
+      <Dependency Name="P" />
+    </Segment>
     <MidPoint Name="A" Style="Dot">
       <Dependency Name="P" />
       <Dependency Name="T" />
@@ -57,11 +72,19 @@
       <Dependency Name="A" />
       <Dependency Name="B" />
     </MidPoint>
-    <Polygon Name="PBN" Style="Blue">
+    <Polygon Name="PBN" Fill="BlueFill2">
       <Dependency Name="P" />
       <Dependency Name="B" />
       <Dependency Name="N" />
     </Polygon>
+    <Segment Name="BN" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="N" />
+    </Segment>
+    <Segment Name="NP" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="N" />
+      <Dependency Name="P" />
+    </Segment>
     <LineTwoPoints Name="linePB" Visible="false">
       <Dependency Name="P" />
       <Dependency Name="B" />

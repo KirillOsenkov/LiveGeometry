@@ -3,8 +3,11 @@
   <Viewport Left="-0.28" Top="4.28" Right="4.28" Bottom="-0.28" />
   <Scene Left="-0.28" Top="4.28" Right="4.28" Bottom="-0.28" />
   <Styles>
-    <ShapeStyle Name="Blue" Color="#FF22355E" StrokeWidth="2.5" Fill="#FF03A7EC" Texture="FeltTip">
-      <Dark Color="#FFB0C2E8" Texture="None">
+    <LineStyle Name="Blue" Color="#FF22355E" StrokeWidth="2.5">
+      <Dark Color="#FFB0C2E8" />
+    </LineStyle>
+    <FillStyle Name="BlueFill2" Fill="#FF03A7EC" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF3BAAD9" />
@@ -12,7 +15,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Navy" Color="#FF22355E" StrokeWidth="3">
       <Dark Color="#FFB0C2E8" />
     </LineStyle>
@@ -30,12 +33,28 @@
     <PointByCoordinates Name="p6" Visible="false" X="3" Y="3.7320508076" />
     <PointByCoordinates Name="p7" Visible="false" X="0.2679491924" Y="3" />
     <PointByCoordinates Name="p8" Visible="false" X="1" Y="0.2679491924" />
-    <Polygon Name="poly9" Style="Blue">
+    <Polygon Name="poly9" Fill="BlueFill2">
       <Dependency Name="p5" />
       <Dependency Name="p6" />
       <Dependency Name="p7" />
       <Dependency Name="p8" />
     </Polygon>
+    <Segment Name="p5p6" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p6p7" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="p7p8" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p8" />
+    </Segment>
+    <Segment Name="p5p8" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p8" />
+      <Dependency Name="p5" />
+    </Segment>
     <Segment Name="s10" Style="Navy">
       <Dependency Name="p1" />
       <Dependency Name="p2" />

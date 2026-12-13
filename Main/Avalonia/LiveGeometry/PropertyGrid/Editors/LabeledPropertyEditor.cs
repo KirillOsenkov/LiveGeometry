@@ -67,6 +67,47 @@ public abstract partial class LabeledValueEditor : Grid
     }
 
     /// <summary>
+    /// Another row's editor right after the caption, in the caption's column
+    /// (<see cref="PropertyGridBesideCaptionAttribute"/>): the Filled check box beside "Fill"
+    /// </summary>
+    public void AddBesideCaption(LabeledValueEditor guest)
+    {
+        guest.ShowWithoutCaption();
+
+        // one panel for the caption and all that go beside it (a path's Filled, and the
+        // Outlined it has from every figure and never shows)
+        if (captionPanel == null)
+        {
+            captionPanel = new StackPanel()
+            {
+                Orientation = Orientation.Horizontal,
+                VerticalAlignment = VerticalAlignment.Center
+            };
+            captionPanel.SetValue(Grid.ColumnProperty, 0);
+            Children.Remove(Label);
+            captionPanel.Children.Add(Label);
+            Children.Insert(0, captionPanel);
+        }
+
+        captionPanel.Children.Add(guest);
+    }
+
+    StackPanel captionPanel;
+
+    /// <summary>The editor by itself, as wide as it is: what goes beside another row's caption, which says its name in a tooltip</summary>
+    protected virtual void ShowWithoutCaption()
+    {
+        Label.IsVisible = false;
+        ColumnDefinitions[0].SharedSizeGroup = null;
+        ColumnDefinitions[0].MinWidth = 0;
+        ColumnDefinitions[1].Width = GridLength.Auto;
+        HorizontalAlignment = HorizontalAlignment.Left;
+        VerticalAlignment = VerticalAlignment.Center;
+        Margin = new Thickness(0, 0, 12, 0);
+        ToolTip.SetTip(this, Value?.DisplayName);
+    }
+
+    /// <summary>
     /// The label over the editor instead of beside it, the editor as wide as the row: a
     /// text box in a narrow place (the foot of the Figure List), where the label's column
     /// would leave it a few words a line

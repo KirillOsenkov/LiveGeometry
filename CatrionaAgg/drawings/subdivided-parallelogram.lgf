@@ -3,7 +3,7 @@
   <Viewport Left="-0.885" Top="0.935" Right="5.385" Bottom="-3.385" />
   <Scene Left="-0.885" Top="0.935" Right="5.385" Bottom="-3.385" />
   <Styles>
-    <ShapeStyle Name="Green" Color="#00000000" StrokeWidth="2.5" Fill="#FFBEE04A" Texture="FeltTip">
+    <FillStyle Name="Green" Fill="#FFBEE04A" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,13 +12,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Line" Color="#FF10A81C" StrokeWidth="3.5">
       <Dark Color="#FF34B848" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF10A81C" StrokeWidth="3.5" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF10A81C" StrokeWidth="3.5">
       <Dark Color="#FF34B848" />
-    </ShapeStyle>
+    </LineStyle>
     <TextStyle Name="Mark" FontSize="26" Color="#FF1E1E1E" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FFE6E6E6" />
     </TextStyle>
@@ -32,12 +32,12 @@
     <PointByCoordinates Name="BR" Visible="false" X="4.5" Y="-2.5" />
     <PointByCoordinates Name="X" Visible="false" X="1" Y="-1" />
     <PointByCoordinates Name="Y" Visible="false" X="3.5" Y="-1.5" />
-    <Polygon Name="poly1" Style="Green">
+    <Polygon Name="poly1" Fill="Green">
       <Dependency Name="TL" />
       <Dependency Name="X" />
       <Dependency Name="BL" />
     </Polygon>
-    <Polygon Name="poly2" Style="Green">
+    <Polygon Name="poly2" Fill="Green">
       <Dependency Name="TR" />
       <Dependency Name="BR" />
       <Dependency Name="Y" />
@@ -58,12 +58,28 @@
       <Dependency Name="TR" />
       <Dependency Name="Y" />
     </Segment>
-    <Polygon Name="poly7" Style="Frame" Z="1">
+    <Polygon Name="poly7" Filled="false" Z="1">
       <Dependency Name="TL" />
       <Dependency Name="TR" />
       <Dependency Name="BR" />
       <Dependency Name="BL" />
     </Polygon>
+    <Segment Name="TLTR" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="TL" />
+      <Dependency Name="TR" />
+    </Segment>
+    <Segment Name="BRTR" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="TR" />
+      <Dependency Name="BR" />
+    </Segment>
+    <Segment Name="BLBR" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="BR" />
+      <Dependency Name="BL" />
+    </Segment>
+    <Segment Name="BLTL" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="BL" />
+      <Dependency Name="TL" />
+    </Segment>
     <PointByCoordinates Name="at8" Style="Anchor" X="1" Y="0.32" />
     <AttachedLabel Name="t9" Style="Mark" Z="1" OffsetX="-11.06" OffsetY="-19.55" Text="2">
       <Dependency Name="at8" />

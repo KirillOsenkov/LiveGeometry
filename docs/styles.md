@@ -11,15 +11,17 @@ Default styles and the palette, point shapes and emoji, dashes, textured fills, 
 - **The default styles** (2026-10-03) are a palette of eight hues (`Styles/StyleHue.cs`:
   gray, red, orange, brown, green, cyan, blue, purple), a column each in every style picker,
   in full rows of eight: points (the kind defaults and red, blue, purple at 8; beads, 12 with
-  a highlight), lines (thin 1.5, thick 2.5, dashed, and a gray row - see below), shapes (outlined with a flat fill -
+  a highlight), lines (thin 1.5, thick 2.5, dashed, and a gray row - see below), fills (a
+  flat one per hue, `RedFill` -
   on the light paper the gradient's lighter end, on the dark one the dark stroke 11% of the
   way from the paper at the same alpha (`StyleHue.DarkSolidFill`, 2026-10-17: the lighter
-  end there was a slab, mid gray for `OutlinedShape`, which every sector and circular
+  end there was a slab, mid gray for the gray one, which every sector and circular
   segment takes), so that each sits about as near its paper (CIELAB ΔE 2-5 in Light, 6-12
-  in Dark) and mutes what is under it alike - outlined with the gradient, and gradients
-  without an outline, but for the brown and green columns of that row: the fill of a new
+  in Dark) and mutes what is under it alike - a gradient per hue, `RedGradient`, and
+  after the two rows the fill of a new
   polygon, `Shape`, flat yellow from the theme's `ShapeFill` as it always was, and the
-  classic flat green, `GreenShape`). Gray is the theme's where a default is (`Line`,
+  classic flat green, `GreenShape`; see "A line for the outline, a fill for the inside").
+  Gray is the theme's where a default is (`Line`,
   `ThickLine`, the point fills). A hue is a stroke per paper; fills are diagonal gradients
   worked out from it (`Tint`, light to deeper on the light paper, bright to deep on the dark
   one, translucent; light tints at most 0.75 saturated, or cyan and orange glared). The
@@ -27,17 +29,58 @@ Default styles and the palette, point shapes and emoji, dashes, textured fills, 
   picker is a grid of fixed
   cells, eight to a row (`StylePickerEditor.CellSize`); a style kept for one purpose
   (`SliderTrack`, `GalleryLocus`) is offered only to its figure (`StyleManager.IsOffered`),
-  or a row would be one short. A new kind of default wants a full row. "Create new style"
-  on a figure that can be filled but has a line style (a circle takes either) makes a shape
-  style, so that the fill is there to edit: the same stroke under every theme, a hint of
-  its color for a fill, Filled unticked (`ShapeStyle.WithStrokeOf`). A polygon takes
-  either too (2026-10-13; `[StyleFor(typeof(PolygonBase))]` on `LineStyle`): a line style
-  is the one-click way to no fill, its outline only, and its default is still the yellow
-  `Shape` (`GetDefaultStyle` prefers the line only for an `ILinearFigure`). An unfilled
-  polygon is hit as a circle is, on its outline where that draws something and inside only
-  where filled (`PolygonBase.HitTest` reads the shape as drawn; its shape has no fill of its
-  own, or a line style applied first left the factory's yellow). Under side segments, an
-  outline in a line style shows through them darkened: the segments are drawn over it.
+  or a row would be one short. A new kind of default wants a full row.
+- **A line for the outline, a fill for the inside** (2026-12-13). Until then a shape had
+  one style for both (`ShapeStyle`: stroke, fill, Filled), a circle or a polygon took
+  either a line style or a shape style, and a polygon drew a stroke of its own under the
+  segments along its sides - an outlined style picked for a square showed darkened under
+  its gray sides, and the sides stayed gray. Now there are two kinds of style and no
+  third: a `LineStyle` and a `FillStyle` (fill and texture, nothing of a stroke;
+  `ShapeStyle` is left as the base of `PointStyle`, a point being one thing, and as what
+  a reader of another format describes a look with, `StyleManager.AssignLook`). Every
+  figure with an inside (`FigureLooks.CanBeFilled`: polygon, circle, ellipse, sector,
+  circular segment, region, area under a graph, an angle's mark, a Bezier curve) has a
+  Fill, a fill style, and a Filled check box on the figure (`FigureBase.FillStyle`,
+  `Filled`; on by default for a polygon, a sector, a segment, a region and a graph's
+  area, `FigureLooks.FilledByDefault`). The check box is beside the word "Fill" in the
+  Fill row, not on a row of its own, as Outlined is beside "Outline"
+  (`PropertyGridBesideCaptionAttribute`). Its outline is a line style:
+  - a figure that draws its outline itself (all but the polygon and the path) has it as
+    its `Style`, captioned Outline on its page, with an Outlined check box beside
+    (`FigureBase.Outlined`: a disc is a circle that is filled and not outlined; a region
+    is not outlined by default). One Avalonia style is made of the two
+    (`StyleExtensions.Apply` with a fill: applying a second style to a shape takes back
+    what the first set, `WpfCompat.Style.ApplyTo`).
+  - a polygon has no outline of its own. Its outline is the segments along its sides,
+    figures of the drawing that every tool making a polygon adds (`PolygonSides`); the
+    polygon draws no stroke, and its own `Style` is its fill (`FigureBase.StyleIsFill`),
+    as a Bezier path's is, whose outline is its pieces. The Outline row of a polygon's
+    page is one picker for all its sides (`Polygon.SideStyles`, a `PartStylesValue` as
+    the path's row is: the style they share, nothing while they differ, undo gives each
+    its own back), so the style edited there is the very one the sides have. A deleted
+    side is gone, and a polygon without sides has no outline. Bring to front and Send to
+    back take the sides along (`ZOrders.MovableAmong`), or the fill was drawn over half
+    their width. A polygon is hit inside whether filled or not (`PolygonBase.HitTest`):
+    its inside is all there is of it, and a side is hit before it.
+  Lines are drawn over fills (the layers, see "Z order"), so an outline is never under
+  another shape's fill; a shape meant to lie over another's outline is brought to front.
+  **Pairs**: the first rows of such a page ("Line and fill", `StylePairEditor`) offer a
+  line with a fill of its hue in one click, flat fills in the first row and gradients in
+  the second (`StyleManager.GetPairs`, shown where the drawing has both styles). A pair
+  is no style: the click gives the outline the line (every side of a polygon) and the
+  inside the fill, ticks Filled and Outlined, one undo step (`StylePairValue`, which
+  restores all of it), and each is edited by itself afterwards. A fill picked in the Fill
+  row ticks Filled too (`FillStyleValue`). The defaults: `Line` and, for the fill,
+  `Shape` - but a sector's and a circular segment's is `GrayFill`, a region's
+  `BlueGradient` (in the polygon's yellow it was not to be told from the shapes it is
+  made of), and the area under a graph is `GreenLine` with `GreenGradient`
+  (`StyleManager.GetDefaultFillStyle`). A fill's sample in the picker is drawn with a
+  thin outline in the theme's line, or a flat fill could not be seen in its cell.
+  Converting an arc to a sector or back keeps the line, and between two kinds with an
+  inside the fill too (`StyleManager.ConvertStyle`). The corners of an outline made of
+  segments are flat ends, not joined as a polygon's stroke was: under a point that is not
+  seen, without one a notch of half the line's width shows at the corner (left so,
+  2026-12-13).
 - **The gray row of lines** (`StyleManager.GrayLines`, mirrored in the player's
   `styleManager.js`, 2026-11-01): the fourth row of the line picker, for stepping a helper
   construction back without hiding it. Its columns are not the hues (`HueOfDefault` knows
@@ -102,7 +145,7 @@ Default styles and the palette, point shapes and emoji, dashes, textured fills, 
   applies a style to a shape by hand (sample glyphs) must call `OnApplied` too. Any enum
   property of a style or figure round-trips by name through the generic `EnumSerializer`.
 - **Textured fills** (`Styles/FillTextures.cs`, 2026-10-25; the player's twin is
-  `styles/fillTextures.js`): a shape style's `Texture="Crayon"` lays its fill down as a
+  `styles/fillTextures.js`): a fill style's `Texture="Crayon"` lays its fill down as a
   colored pencil does, `Texture="FeltTip"` as a felt-tip pen does. Each tile is a scan:
   `CrayonTile`, `FeltTipTile` (`Styles/<Name>Tile.cs`, `styles/<name>Tile.js`, both written by
   `dotnet run tools/texturetile.cs -- <Name> <png> <x> <y>`; the tool's header has the

@@ -137,8 +137,7 @@ public class Arrow : Polygon
 
     /// <summary>
     /// One solid color for the shaft and the head, and no outline: the color of the line
-    /// style. A vector from an older drawing has a polygon style with a transparent
-    /// outline; that one keeps its fill.
+    /// style.
     /// </summary>
     public override void ApplyStyle()
     {
@@ -157,6 +156,6 @@ public class Arrow : Polygon
             return new Avalonia.Media.SolidColorBrush(lineStyle.Color);
         }
 
-        return (Avalonia.Media.IBrush)(resolved as ShapeStyle)?.Fill ?? Avalonia.Media.Brushes.Black;
+        return (Avalonia.Media.IBrush)(resolved as FillStyle)?.Fill ?? Avalonia.Media.Brushes.Black;
     }
 }

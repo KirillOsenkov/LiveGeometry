@@ -16,12 +16,15 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Blue" Color="#FF0000FF" StrokeWidth="3" Fill="#FFB9B9FF">
-      <Dark Color="#FF9DA3FF" Fill="#FF7F86D6" />
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF000000" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Blue" Color="#FF0000FF" StrokeWidth="3">
+      <Dark Color="#FF9DA3FF" />
+    </LineStyle>
+    <FillStyle Name="BlueFill2" Fill="#FFB9B9FF">
+      <Dark Fill="#FF7F86D6" />
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF000000" StrokeWidth="3">
       <Dark Color="#FFE8EBF0" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Ink" Color="#FF000000" StrokeWidth="3">
       <Dark Color="#FFE8EBF0" />
     </LineStyle>
@@ -97,12 +100,28 @@
       <Dependency Name="DB" />
       <Dependency Name="MA" />
     </IntersectionPoint>
-    <Polygon Name="ABCD" Style="Frame">
+    <Polygon Name="ABCD" Filled="false">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />
       <Dependency Name="D" />
     </Polygon>
+    <Segment Name="AB2" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BC" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="CD" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="D" />
+    </Segment>
+    <Segment Name="AD" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="D" />
+      <Dependency Name="A" />
+    </Segment>
     <Segment Name="DM" Style="Ink" Decoration="OneTick">
       <Dependency Name="D" />
       <Dependency Name="M" />
@@ -119,10 +138,18 @@
       <Dependency Name="M" />
       <Dependency Name="X" />
     </Segment>
-    <Polygon Name="ABX" Style="Blue">
+    <Polygon Name="ABX" Fill="BlueFill2">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="X" />
     </Polygon>
+    <Segment Name="BX" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="X" />
+    </Segment>
+    <Segment Name="AX" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="X" />
+      <Dependency Name="A" />
+    </Segment>
   </Figures>
 </Drawing>

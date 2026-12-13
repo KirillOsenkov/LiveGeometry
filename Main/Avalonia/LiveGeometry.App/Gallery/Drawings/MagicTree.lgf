@@ -17,7 +17,8 @@
     <TextStyle Name="Explanation" FontSize="16" Color="#FF2B3038" FontFamily="Segoe UI">
       <Dark Color="#FF2B3038" />
     </TextStyle>
-    <ShapeStyle Name="Grass" Fill="#FF7CC56A" Color="#FF4E9A3E" StrokeWidth="2" />
+    <LineStyle Name="Grass" Color="#FF4E9A3E" StrokeWidth="2" />
+    <FillStyle Name="GrassFill" Fill="#FF7CC56A" />
     <LineStyle Name="Bark1" Color="#FF6D4C41" StrokeWidth="22" />
     <LineStyle Name="Bark2" Color="#FF6D4C41" StrokeWidth="15" />
     <LineStyle Name="Bark3" Color="#FF725046" StrokeWidth="10" />
@@ -56,12 +57,28 @@
     <PointByCoordinates Name="GroundRight" Visible="false" X="1000" Y="-1.2" />
     <PointByCoordinates Name="GroundFarRight" Visible="false" X="1000" Y="-1000" />
     <PointByCoordinates Name="GroundFarLeft" Visible="false" X="-1000" Y="-1000" />
-    <Polygon Name="Ground" Style="Grass">
+    <Polygon Name="Ground" Fill="GrassFill">
       <Dependency Name="GroundLeft" />
       <Dependency Name="GroundRight" />
       <Dependency Name="GroundFarRight" />
       <Dependency Name="GroundFarLeft" />
     </Polygon>
+    <Segment Name="GroundLeftGroundRight" Style="Grass" Step="GroupWithPrevious">
+      <Dependency Name="GroundLeft" />
+      <Dependency Name="GroundRight" />
+    </Segment>
+    <Segment Name="GroundFarRightGroundRight" Style="Grass" Step="GroupWithPrevious">
+      <Dependency Name="GroundRight" />
+      <Dependency Name="GroundFarRight" />
+    </Segment>
+    <Segment Name="GroundFarLeftGroundFarRight" Style="Grass" Step="GroupWithPrevious">
+      <Dependency Name="GroundFarRight" />
+      <Dependency Name="GroundFarLeft" />
+    </Segment>
+    <Segment Name="GroundFarLeftGroundLeft" Style="Grass" Step="GroupWithPrevious">
+      <Dependency Name="GroundFarLeft" />
+      <Dependency Name="GroundLeft" />
+    </Segment>
     <PointByCoordinates Name="Root" Visible="false" X="0" Y="-1.2" />
     <FreePoint Name="Owl" Style="Owl" X="0" Y="-0.58" />
     <FreePoint Name="Bird" Style="Bird" X="-0.214859" Y="-0.119233" />

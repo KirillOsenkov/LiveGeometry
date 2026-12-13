@@ -8,9 +8,9 @@
     <LineStyle Name="4" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
     </LineStyle>
-    <ShapeStyle Name="5" Fill="#FFF5B8C8" Color="#00FFFFFF" />
-    <ShapeStyle Name="6" Fill="#80FFFF00" Color="#00000000" />
-    <ShapeStyle Name="10" Fill="#801AFF00" Color="#00FFFFFF" />
+    <FillStyle Name="5" Fill="#FFF5B8C8" />
+    <FillStyle Name="6" Fill="#80FFFF00" />
+    <FillStyle Name="10" Fill="#801AFF00" />
     <LineStyle Name="11" Color="#FF828282" />
   </Styles>
   <Figures>
@@ -52,7 +52,7 @@
       <Dependency Name="D" />
       <Dependency Name="A" />
     </Segment>
-    <Polygon Name="ADBE" Style="10">
+    <Polygon Name="ADBE" Fill="10">
       <Dependency Name="A" />
       <Dependency Name="E" />
       <Dependency Name="B" />
@@ -96,7 +96,7 @@
       <Dependency Name="I" />
       <Dependency Name="F" />
     </Segment>
-    <Polygon Name="FIGJ" Style="5">
+    <Polygon Name="FIGJ" Fill="5">
       <Dependency Name="F" />
       <Dependency Name="J" />
       <Dependency Name="G" />
@@ -142,7 +142,7 @@
       <Dependency Name="M" />
       <Dependency Name="F" />
     </PointByCoordinates>
-    <Polygon Name="KLMN" Style="6">
+    <Polygon Name="KLMN" Fill="6">
       <Dependency Name="N" />
       <Dependency Name="K" />
       <Dependency Name="L" />

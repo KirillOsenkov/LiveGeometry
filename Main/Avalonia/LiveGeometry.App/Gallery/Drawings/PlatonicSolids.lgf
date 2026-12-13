@@ -5,226 +5,275 @@
     <TextStyle Name="Name" FontSize="17" Color="#FF2B3038" FontFamily="Segoe UI">
       <Dark Color="#FFB5BBC6" />
     </TextStyle>
-    <ShapeStyle Name="TetrahedronFace0" Color="#FF7B4C41">
+    <LineStyle Name="TetrahedronFace0" Color="#FF7B4C41" />
+    <FillStyle Name="TetrahedronFace0Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFB26F5E" />
           <GradientStop Color="#FFA56657" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="TetrahedronFace1" Color="#FF7B4C41">
+    </FillStyle>
+    <LineStyle Name="TetrahedronFace1" Color="#FF7B4C41" />
+    <FillStyle Name="TetrahedronFace1Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFEEA28F" />
           <GradientStop Color="#FFD38472" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="CubeFace0" Color="#FF415A7A">
+    </FillStyle>
+    <LineStyle Name="CubeFace0" Color="#FF415A7A" />
+    <FillStyle Name="CubeFace0Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FF97BEF3" />
           <GradientStop Color="#FF81AAE0" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="CubeFace1" Color="#FF415A7A">
+    </FillStyle>
+    <LineStyle Name="CubeFace1" Color="#FF415A7A" />
+    <FillStyle Name="CubeFace1Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FF749DD4" />
           <GradientStop Color="#FF6388BA" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="CubeFace2" Color="#FF415A7A">
+    </FillStyle>
+    <LineStyle Name="CubeFace2" Color="#FF415A7A" />
+    <FillStyle Name="CubeFace2Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FF5E82B1" />
           <GradientStop Color="#FF5778A3" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="OctahedronFace0" Color="#FF41694C">
+    </FillStyle>
+    <LineStyle Name="OctahedronFace0" Color="#FF41694C">
+      <Dark Color="#FF9CC2A7" />
+    </LineStyle>
+    <FillStyle Name="OctahedronFace0Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FF5E986F" />
           <GradientStop Color="#FF578C66" Offset="1" />
         </LinearGradientBrush>
       </Fill>
+    </FillStyle>
+    <LineStyle Name="OctahedronFace1" Color="#FF41694C">
       <Dark Color="#FF9CC2A7" />
-    </ShapeStyle>
-    <ShapeStyle Name="OctahedronFace1" Color="#FF41694C">
+    </LineStyle>
+    <FillStyle Name="OctahedronFace1Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FF68A77A" />
           <GradientStop Color="#FF5B926A" Offset="1" />
         </LinearGradientBrush>
       </Fill>
+    </FillStyle>
+    <LineStyle Name="OctahedronFace2" Color="#FF41694C">
       <Dark Color="#FF9CC2A7" />
-    </ShapeStyle>
-    <ShapeStyle Name="OctahedronFace2" Color="#FF41694C">
+    </LineStyle>
+    <FillStyle Name="OctahedronFace2Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FF5E986F" />
           <GradientStop Color="#FF578C66" Offset="1" />
         </LinearGradientBrush>
       </Fill>
+    </FillStyle>
+    <LineStyle Name="OctahedronFace3" Color="#FF41694C">
       <Dark Color="#FF9CC2A7" />
-    </ShapeStyle>
-    <ShapeStyle Name="OctahedronFace3" Color="#FF41694C">
+    </LineStyle>
+    <FillStyle Name="OctahedronFace3Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FF92D3A4" />
           <GradientStop Color="#FF75B888" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#FF9CC2A7" />
-    </ShapeStyle>
-    <ShapeStyle Name="DodecahedronFace0" Color="#FF625076">
+    </FillStyle>
+    <LineStyle Name="DodecahedronFace0" Color="#FF625076" />
+    <FillStyle Name="DodecahedronFace0Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FF8E75AB" />
           <GradientStop Color="#FF836B9E" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="DodecahedronFace1" Color="#FF625076">
+    </FillStyle>
+    <LineStyle Name="DodecahedronFace1" Color="#FF625076" />
+    <FillStyle Name="DodecahedronFace1Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FF8E75AB" />
           <GradientStop Color="#FF836B9E" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="DodecahedronFace2" Color="#FF625076">
+    </FillStyle>
+    <LineStyle Name="DodecahedronFace2" Color="#FF625076" />
+    <FillStyle Name="DodecahedronFace2Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFCBAFEC" />
           <GradientStop Color="#FFB598D7" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="DodecahedronFace3" Color="#FF625076">
+    </FillStyle>
+    <LineStyle Name="DodecahedronFace3" Color="#FF625076" />
+    <FillStyle Name="DodecahedronFace3Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FF8E75AB" />
           <GradientStop Color="#FF836B9E" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="DodecahedronFace4" Color="#FF625076">
+    </FillStyle>
+    <LineStyle Name="DodecahedronFace4" Color="#FF625076" />
+    <FillStyle Name="DodecahedronFace4Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFC8ACE9" />
           <GradientStop Color="#FFAC8FCF" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="DodecahedronFace5" Color="#FF625076">
+    </FillStyle>
+    <LineStyle Name="DodecahedronFace5" Color="#FF625076" />
+    <FillStyle Name="DodecahedronFace5Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFA083C1" />
           <GradientStop Color="#FF8C73A9" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="IcosahedronFace0" Color="#FF7D6638">
+    </FillStyle>
+    <LineStyle Name="IcosahedronFace0" Color="#FF7D6638" />
+    <FillStyle Name="IcosahedronFace0Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFB59451" />
           <GradientStop Color="#FFA7884B" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="IcosahedronFace1" Color="#FF7D6638">
+    </FillStyle>
+    <LineStyle Name="IcosahedronFace1" Color="#FF7D6638" />
+    <FillStyle Name="IcosahedronFace1Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFB59451" />
           <GradientStop Color="#FFA7884B" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="IcosahedronFace2" Color="#FF7D6638">
+    </FillStyle>
+    <LineStyle Name="IcosahedronFace2" Color="#FF7D6638" />
+    <FillStyle Name="IcosahedronFace2Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFC19D56" />
           <GradientStop Color="#FFA8894B" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="IcosahedronFace3" Color="#FF7D6638">
+    </FillStyle>
+    <LineStyle Name="IcosahedronFace3" Color="#FF7D6638" />
+    <FillStyle Name="IcosahedronFace3Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFC9A35A" />
           <GradientStop Color="#FFB08F4F" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="IcosahedronFace4" Color="#FF7D6638">
+    </FillStyle>
+    <LineStyle Name="IcosahedronFace4" Color="#FF7D6638" />
+    <FillStyle Name="IcosahedronFace4Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFF4CE84" />
           <GradientStop Color="#FFDAB366" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="IcosahedronFace5" Color="#FF7D6638">
+    </FillStyle>
+    <LineStyle Name="IcosahedronFace5" Color="#FF7D6638" />
+    <FillStyle Name="IcosahedronFace5Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFB59451" />
           <GradientStop Color="#FFA7884B" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="IcosahedronFace6" Color="#FF7D6638">
+    </FillStyle>
+    <LineStyle Name="IcosahedronFace6" Color="#FF7D6638" />
+    <FillStyle Name="IcosahedronFace6Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFF8D288" />
           <GradientStop Color="#FFDFB86C" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="IcosahedronFace7" Color="#FF7D6638">
+    </FillStyle>
+    <LineStyle Name="IcosahedronFace7" Color="#FF7D6638" />
+    <FillStyle Name="IcosahedronFace7Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFB59451" />
           <GradientStop Color="#FFA7884B" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="IcosahedronFace8" Color="#FF7D6638">
+    </FillStyle>
+    <LineStyle Name="IcosahedronFace8" Color="#FF7D6638" />
+    <FillStyle Name="IcosahedronFace8Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFF7D187" />
           <GradientStop Color="#FFDEB76A" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="IcosahedronFace9" Color="#FF7D6638">
+    </FillStyle>
+    <LineStyle Name="IcosahedronFace9" Color="#FF7D6638" />
+    <FillStyle Name="IcosahedronFace9Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFC7A259" />
           <GradientStop Color="#FFAE8D4E" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
+    </FillStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="Tetrahedron0" Visible="false" X="-2.9" Y="2.65" />
     <PointByCoordinates Name="Tetrahedron1" Visible="false" X="-2.5779" Y="1.1099" />
     <PointByCoordinates Name="Tetrahedron2" Visible="false" X="-3.8275" Y="1.4339" />
     <PointByCoordinates Name="Tetrahedron3" Visible="false" X="-2.2946" Y="1.6063" />
-    <Polygon Name="TetrahedronFace0" Style="TetrahedronFace0">
+    <Polygon Name="TetrahedronFace0" Fill="TetrahedronFace0Fill">
       <Dependency Name="Tetrahedron3" />
       <Dependency Name="Tetrahedron0" />
       <Dependency Name="Tetrahedron1" />
     </Polygon>
-    <Polygon Name="TetrahedronFace1" Style="TetrahedronFace1">
+    <Segment Name="Tetrahedron0Tetrahedron3" Style="TetrahedronFace0" Step="GroupWithPrevious">
+      <Dependency Name="Tetrahedron3" />
+      <Dependency Name="Tetrahedron0" />
+    </Segment>
+    <Segment Name="Tetrahedron0Tetrahedron1" Style="TetrahedronFace1" Step="GroupWithPrevious">
+      <Dependency Name="Tetrahedron0" />
+      <Dependency Name="Tetrahedron1" />
+    </Segment>
+    <Segment Name="Tetrahedron1Tetrahedron3" Style="TetrahedronFace0" Step="GroupWithPrevious">
+      <Dependency Name="Tetrahedron1" />
+      <Dependency Name="Tetrahedron3" />
+    </Segment>
+    <Polygon Name="TetrahedronFace1" Fill="TetrahedronFace1Fill">
       <Dependency Name="Tetrahedron1" />
       <Dependency Name="Tetrahedron0" />
       <Dependency Name="Tetrahedron2" />
     </Polygon>
+    <Segment Name="Tetrahedron0Tetrahedron2" Style="TetrahedronFace1" Step="GroupWithPrevious">
+      <Dependency Name="Tetrahedron0" />
+      <Dependency Name="Tetrahedron2" />
+    </Segment>
+    <Segment Name="Tetrahedron1Tetrahedron2" Style="TetrahedronFace1" Step="GroupWithPrevious">
+      <Dependency Name="Tetrahedron2" />
+      <Dependency Name="Tetrahedron1" />
+    </Segment>
     <PointByCoordinates Name="Tetrahedron" Visible="false" X="-2.9" Y="0.45" />
     <PointLabel Name="TetrahedronName" Style="Name" OffsetX="-52.3" OffsetY="6">
       <Dependency Name="Tetrahedron" />
@@ -237,24 +286,60 @@
     <PointByCoordinates Name="Cube5" Visible="false" X="0.8956" Y="-0.6434" />
     <PointByCoordinates Name="Cube6" Visible="false" X="0.1418" Y="0.95" />
     <PointByCoordinates Name="Cube7" Visible="false" X="0.8956" Y="0.528" />
-    <Polygon Name="CubeFace0" Style="CubeFace0">
+    <Polygon Name="CubeFace0" Fill="CubeFace0Fill">
       <Dependency Name="Cube7" />
       <Dependency Name="Cube6" />
       <Dependency Name="Cube2" />
       <Dependency Name="Cube3" />
     </Polygon>
-    <Polygon Name="CubeFace1" Style="CubeFace1">
+    <Segment Name="Cube6Cube7" Style="CubeFace0" Step="GroupWithPrevious">
+      <Dependency Name="Cube7" />
+      <Dependency Name="Cube6" />
+    </Segment>
+    <Segment Name="Cube2Cube6" Style="CubeFace0" Step="GroupWithPrevious">
+      <Dependency Name="Cube6" />
+      <Dependency Name="Cube2" />
+    </Segment>
+    <Segment Name="Cube2Cube3" Style="CubeFace1" Step="GroupWithPrevious">
+      <Dependency Name="Cube2" />
+      <Dependency Name="Cube3" />
+    </Segment>
+    <Segment Name="Cube3Cube7" Style="CubeFace2" Step="GroupWithPrevious">
+      <Dependency Name="Cube3" />
+      <Dependency Name="Cube7" />
+    </Segment>
+    <Polygon Name="CubeFace1" Fill="CubeFace1Fill">
       <Dependency Name="Cube3" />
       <Dependency Name="Cube2" />
       <Dependency Name="Cube0" />
       <Dependency Name="Cube1" />
     </Polygon>
-    <Polygon Name="CubeFace2" Style="CubeFace2">
+    <Segment Name="Cube0Cube2" Style="CubeFace1" Step="GroupWithPrevious">
+      <Dependency Name="Cube2" />
+      <Dependency Name="Cube0" />
+    </Segment>
+    <Segment Name="Cube0Cube1" Style="CubeFace1" Step="GroupWithPrevious">
+      <Dependency Name="Cube0" />
+      <Dependency Name="Cube1" />
+    </Segment>
+    <Segment Name="Cube1Cube3" Style="CubeFace2" Step="GroupWithPrevious">
+      <Dependency Name="Cube1" />
+      <Dependency Name="Cube3" />
+    </Segment>
+    <Polygon Name="CubeFace2" Fill="CubeFace2Fill">
       <Dependency Name="Cube7" />
       <Dependency Name="Cube3" />
       <Dependency Name="Cube1" />
       <Dependency Name="Cube5" />
     </Polygon>
+    <Segment Name="Cube1Cube5" Style="CubeFace2" Step="GroupWithPrevious">
+      <Dependency Name="Cube1" />
+      <Dependency Name="Cube5" />
+    </Segment>
+    <Segment Name="Cube5Cube7" Style="CubeFace2" Step="GroupWithPrevious">
+      <Dependency Name="Cube5" />
+      <Dependency Name="Cube7" />
+    </Segment>
     <PointByCoordinates Name="Cube" Visible="false" X="0" Y="-1.25" />
     <PointLabel Name="CubeName" Style="Name" OffsetX="-19" OffsetY="6">
       <Dependency Name="Cube" />
@@ -265,26 +350,58 @@
     <PointByCoordinates Name="Octahedron3" Visible="false" X="2.9" Y="0.75" />
     <PointByCoordinates Name="Octahedron4" Visible="false" X="3.381" Y="1.3611" />
     <PointByCoordinates Name="Octahedron5" Visible="false" X="2.419" Y="2.0389" />
-    <Polygon Name="OctahedronFace0" Style="OctahedronFace0">
+    <Polygon Name="OctahedronFace0" Fill="OctahedronFace0Fill">
       <Dependency Name="Octahedron3" />
       <Dependency Name="Octahedron0" />
       <Dependency Name="Octahedron4" />
     </Polygon>
-    <Polygon Name="OctahedronFace1" Style="OctahedronFace1">
+    <Segment Name="Octahedron0Octahedron3" Style="OctahedronFace0" Step="GroupWithPrevious">
+      <Dependency Name="Octahedron3" />
+      <Dependency Name="Octahedron0" />
+    </Segment>
+    <Segment Name="Octahedron0Octahedron4" Style="OctahedronFace1" Step="GroupWithPrevious">
+      <Dependency Name="Octahedron0" />
+      <Dependency Name="Octahedron4" />
+    </Segment>
+    <Segment Name="Octahedron3Octahedron4" Style="OctahedronFace2" Step="GroupWithPrevious">
+      <Dependency Name="Octahedron4" />
+      <Dependency Name="Octahedron3" />
+    </Segment>
+    <Polygon Name="OctahedronFace1" Fill="OctahedronFace1Fill">
       <Dependency Name="Octahedron4" />
       <Dependency Name="Octahedron0" />
       <Dependency Name="Octahedron2" />
     </Polygon>
-    <Polygon Name="OctahedronFace2" Style="OctahedronFace2">
+    <Segment Name="Octahedron0Octahedron2" Style="OctahedronFace1" Step="GroupWithPrevious">
+      <Dependency Name="Octahedron0" />
+      <Dependency Name="Octahedron2" />
+    </Segment>
+    <Segment Name="Octahedron2Octahedron4" Style="OctahedronFace3" Step="GroupWithPrevious">
+      <Dependency Name="Octahedron2" />
+      <Dependency Name="Octahedron4" />
+    </Segment>
+    <Polygon Name="OctahedronFace2" Fill="OctahedronFace2Fill">
       <Dependency Name="Octahedron4" />
       <Dependency Name="Octahedron1" />
       <Dependency Name="Octahedron3" />
     </Polygon>
-    <Polygon Name="OctahedronFace3" Style="OctahedronFace3">
+    <Segment Name="Octahedron1Octahedron4" Style="OctahedronFace3" Step="GroupWithPrevious">
+      <Dependency Name="Octahedron4" />
+      <Dependency Name="Octahedron1" />
+    </Segment>
+    <Segment Name="Octahedron1Octahedron3" Style="OctahedronFace2" Step="GroupWithPrevious">
+      <Dependency Name="Octahedron1" />
+      <Dependency Name="Octahedron3" />
+    </Segment>
+    <Polygon Name="OctahedronFace3" Fill="OctahedronFace3Fill">
       <Dependency Name="Octahedron2" />
       <Dependency Name="Octahedron1" />
       <Dependency Name="Octahedron4" />
     </Polygon>
+    <Segment Name="Octahedron1Octahedron2" Style="OctahedronFace3" Step="GroupWithPrevious">
+      <Dependency Name="Octahedron2" />
+      <Dependency Name="Octahedron1" />
+    </Segment>
     <PointByCoordinates Name="Octahedron" Visible="false" X="2.9" Y="0.45" />
     <PointLabel Name="OctahedronName" Style="Name" OffsetX="-47.5" OffsetY="6">
       <Dependency Name="Octahedron" />
@@ -309,42 +426,122 @@
     <PointByCoordinates Name="Dodecahedron17" Visible="false" X="-2.5675" Y="-1.6629" />
     <PointByCoordinates Name="Dodecahedron18" Visible="false" X="-2.5856" Y="-0.8225" />
     <PointByCoordinates Name="Dodecahedron19" Visible="false" X="-1.95" Y="-1.6938" />
-    <Polygon Name="DodecahedronFace0" Style="DodecahedronFace0">
+    <Polygon Name="DodecahedronFace0" Fill="DodecahedronFace0Fill">
       <Dependency Name="Dodecahedron13" />
       <Dependency Name="Dodecahedron10" />
       <Dependency Name="Dodecahedron0" />
       <Dependency Name="Dodecahedron9" />
       <Dependency Name="Dodecahedron1" />
     </Polygon>
-    <Polygon Name="DodecahedronFace1" Style="DodecahedronFace1">
+    <Segment Name="Dodecahedron10Dodecahedron13" Style="DodecahedronFace2" Step="GroupWithPrevious">
+      <Dependency Name="Dodecahedron13" />
+      <Dependency Name="Dodecahedron10" />
+    </Segment>
+    <Segment Name="Dodecahedron0Dodecahedron10" Style="DodecahedronFace0" Step="GroupWithPrevious">
+      <Dependency Name="Dodecahedron10" />
+      <Dependency Name="Dodecahedron0" />
+    </Segment>
+    <Segment Name="Dodecahedron0Dodecahedron9" Style="DodecahedronFace0" Step="GroupWithPrevious">
+      <Dependency Name="Dodecahedron0" />
+      <Dependency Name="Dodecahedron9" />
+    </Segment>
+    <Segment Name="Dodecahedron1Dodecahedron9" Style="DodecahedronFace1" Step="GroupWithPrevious">
+      <Dependency Name="Dodecahedron9" />
+      <Dependency Name="Dodecahedron1" />
+    </Segment>
+    <Segment Name="Dodecahedron1Dodecahedron13" Style="DodecahedronFace5" Step="GroupWithPrevious">
+      <Dependency Name="Dodecahedron1" />
+      <Dependency Name="Dodecahedron13" />
+    </Segment>
+    <Polygon Name="DodecahedronFace1" Fill="DodecahedronFace1Fill">
       <Dependency Name="Dodecahedron5" />
       <Dependency Name="Dodecahedron11" />
       <Dependency Name="Dodecahedron1" />
       <Dependency Name="Dodecahedron9" />
       <Dependency Name="Dodecahedron15" />
     </Polygon>
-    <Polygon Name="DodecahedronFace2" Style="DodecahedronFace2">
+    <Segment Name="Dodecahedron5Dodecahedron11" Style="DodecahedronFace3" Step="GroupWithPrevious">
+      <Dependency Name="Dodecahedron5" />
+      <Dependency Name="Dodecahedron11" />
+    </Segment>
+    <Segment Name="Dodecahedron1Dodecahedron11" Style="DodecahedronFace5" Step="GroupWithPrevious">
+      <Dependency Name="Dodecahedron11" />
+      <Dependency Name="Dodecahedron1" />
+    </Segment>
+    <Segment Name="Dodecahedron9Dodecahedron15" Style="DodecahedronFace1" Step="GroupWithPrevious">
+      <Dependency Name="Dodecahedron9" />
+      <Dependency Name="Dodecahedron15" />
+    </Segment>
+    <Segment Name="Dodecahedron5Dodecahedron15" Style="DodecahedronFace1" Step="GroupWithPrevious">
+      <Dependency Name="Dodecahedron15" />
+      <Dependency Name="Dodecahedron5" />
+    </Segment>
+    <Polygon Name="DodecahedronFace2" Fill="DodecahedronFace2Fill">
       <Dependency Name="Dodecahedron3" />
       <Dependency Name="Dodecahedron12" />
       <Dependency Name="Dodecahedron2" />
       <Dependency Name="Dodecahedron10" />
       <Dependency Name="Dodecahedron13" />
     </Polygon>
-    <Polygon Name="DodecahedronFace3" Style="DodecahedronFace3">
+    <Segment Name="Dodecahedron3Dodecahedron12" Style="DodecahedronFace4" Step="GroupWithPrevious">
+      <Dependency Name="Dodecahedron3" />
+      <Dependency Name="Dodecahedron12" />
+    </Segment>
+    <Segment Name="Dodecahedron2Dodecahedron12" Style="DodecahedronFace2" Step="GroupWithPrevious">
+      <Dependency Name="Dodecahedron12" />
+      <Dependency Name="Dodecahedron2" />
+    </Segment>
+    <Segment Name="Dodecahedron2Dodecahedron10" Style="DodecahedronFace2" Step="GroupWithPrevious">
+      <Dependency Name="Dodecahedron2" />
+      <Dependency Name="Dodecahedron10" />
+    </Segment>
+    <Segment Name="Dodecahedron3Dodecahedron13" Style="DodecahedronFace5" Step="GroupWithPrevious">
+      <Dependency Name="Dodecahedron13" />
+      <Dependency Name="Dodecahedron3" />
+    </Segment>
+    <Polygon Name="DodecahedronFace3" Fill="DodecahedronFace3Fill">
       <Dependency Name="Dodecahedron17" />
       <Dependency Name="Dodecahedron11" />
       <Dependency Name="Dodecahedron5" />
       <Dependency Name="Dodecahedron19" />
       <Dependency Name="Dodecahedron7" />
     </Polygon>
-    <Polygon Name="DodecahedronFace4" Style="DodecahedronFace4">
+    <Segment Name="Dodecahedron11Dodecahedron17" Style="DodecahedronFace5" Step="GroupWithPrevious">
+      <Dependency Name="Dodecahedron17" />
+      <Dependency Name="Dodecahedron11" />
+    </Segment>
+    <Segment Name="Dodecahedron5Dodecahedron19" Style="DodecahedronFace3" Step="GroupWithPrevious">
+      <Dependency Name="Dodecahedron5" />
+      <Dependency Name="Dodecahedron19" />
+    </Segment>
+    <Segment Name="Dodecahedron7Dodecahedron19" Style="DodecahedronFace3" Step="GroupWithPrevious">
+      <Dependency Name="Dodecahedron19" />
+      <Dependency Name="Dodecahedron7" />
+    </Segment>
+    <Segment Name="Dodecahedron7Dodecahedron17" Style="DodecahedronFace4" Step="GroupWithPrevious">
+      <Dependency Name="Dodecahedron7" />
+      <Dependency Name="Dodecahedron17" />
+    </Segment>
+    <Polygon Name="DodecahedronFace4" Fill="DodecahedronFace4Fill">
       <Dependency Name="Dodecahedron18" />
       <Dependency Name="Dodecahedron12" />
       <Dependency Name="Dodecahedron3" />
       <Dependency Name="Dodecahedron17" />
       <Dependency Name="Dodecahedron7" />
     </Polygon>
-    <Polygon Name="DodecahedronFace5" Style="DodecahedronFace5">
+    <Segment Name="Dodecahedron12Dodecahedron18" Style="DodecahedronFace4" Step="GroupWithPrevious">
+      <Dependency Name="Dodecahedron18" />
+      <Dependency Name="Dodecahedron12" />
+    </Segment>
+    <Segment Name="Dodecahedron3Dodecahedron17" Style="DodecahedronFace5" Step="GroupWithPrevious">
+      <Dependency Name="Dodecahedron3" />
+      <Dependency Name="Dodecahedron17" />
+    </Segment>
+    <Segment Name="Dodecahedron7Dodecahedron18" Style="DodecahedronFace4" Step="GroupWithPrevious">
+      <Dependency Name="Dodecahedron7" />
+      <Dependency Name="Dodecahedron18" />
+    </Segment>
+    <Polygon Name="DodecahedronFace5" Fill="DodecahedronFace5Fill">
       <Dependency Name="Dodecahedron3" />
       <Dependency Name="Dodecahedron13" />
       <Dependency Name="Dodecahedron1" />
@@ -367,52 +564,124 @@
     <PointByCoordinates Name="Icosahedron9" Visible="false" X="3.256" Y="-1.4482" />
     <PointByCoordinates Name="Icosahedron10" Visible="false" X="3.3511" Y="-0.8596" />
     <PointByCoordinates Name="Icosahedron11" Visible="false" X="3.85" Y="-1.7294" />
-    <Polygon Name="IcosahedronFace0" Style="IcosahedronFace0">
+    <Polygon Name="IcosahedronFace0" Fill="IcosahedronFace0Fill">
       <Dependency Name="Icosahedron3" />
       <Dependency Name="Icosahedron1" />
       <Dependency Name="Icosahedron7" />
     </Polygon>
-    <Polygon Name="IcosahedronFace1" Style="IcosahedronFace1">
+    <Segment Name="Icosahedron1Icosahedron3" Style="IcosahedronFace5" Step="GroupWithPrevious">
+      <Dependency Name="Icosahedron3" />
+      <Dependency Name="Icosahedron1" />
+    </Segment>
+    <Segment Name="Icosahedron1Icosahedron7" Style="IcosahedronFace0" Step="GroupWithPrevious">
+      <Dependency Name="Icosahedron1" />
+      <Dependency Name="Icosahedron7" />
+    </Segment>
+    <Segment Name="Icosahedron3Icosahedron7" Style="IcosahedronFace1" Step="GroupWithPrevious">
+      <Dependency Name="Icosahedron7" />
+      <Dependency Name="Icosahedron3" />
+    </Segment>
+    <Polygon Name="IcosahedronFace1" Fill="IcosahedronFace1Fill">
       <Dependency Name="Icosahedron11" />
       <Dependency Name="Icosahedron3" />
       <Dependency Name="Icosahedron7" />
     </Polygon>
-    <Polygon Name="IcosahedronFace2" Style="IcosahedronFace2">
+    <Segment Name="Icosahedron3Icosahedron11" Style="IcosahedronFace7" Step="GroupWithPrevious">
+      <Dependency Name="Icosahedron11" />
+      <Dependency Name="Icosahedron3" />
+    </Segment>
+    <Segment Name="Icosahedron7Icosahedron11" Style="IcosahedronFace1" Step="GroupWithPrevious">
+      <Dependency Name="Icosahedron7" />
+      <Dependency Name="Icosahedron11" />
+    </Segment>
+    <Polygon Name="IcosahedronFace2" Fill="IcosahedronFace2Fill">
       <Dependency Name="Icosahedron2" />
       <Dependency Name="Icosahedron1" />
       <Dependency Name="Icosahedron5" />
     </Polygon>
-    <Polygon Name="IcosahedronFace3" Style="IcosahedronFace3">
+    <Segment Name="Icosahedron1Icosahedron2" Style="IcosahedronFace2" Step="GroupWithPrevious">
+      <Dependency Name="Icosahedron2" />
+      <Dependency Name="Icosahedron1" />
+    </Segment>
+    <Segment Name="Icosahedron1Icosahedron5" Style="IcosahedronFace5" Step="GroupWithPrevious">
+      <Dependency Name="Icosahedron1" />
+      <Dependency Name="Icosahedron5" />
+    </Segment>
+    <Segment Name="Icosahedron2Icosahedron5" Style="IcosahedronFace4" Step="GroupWithPrevious">
+      <Dependency Name="Icosahedron5" />
+      <Dependency Name="Icosahedron2" />
+    </Segment>
+    <Polygon Name="IcosahedronFace3" Fill="IcosahedronFace3Fill">
       <Dependency Name="Icosahedron10" />
       <Dependency Name="Icosahedron9" />
       <Dependency Name="Icosahedron11" />
     </Polygon>
-    <Polygon Name="IcosahedronFace4" Style="IcosahedronFace4">
+    <Segment Name="Icosahedron9Icosahedron10" Style="IcosahedronFace6" Step="GroupWithPrevious">
+      <Dependency Name="Icosahedron10" />
+      <Dependency Name="Icosahedron9" />
+    </Segment>
+    <Segment Name="Icosahedron9Icosahedron11" Style="IcosahedronFace7" Step="GroupWithPrevious">
+      <Dependency Name="Icosahedron9" />
+      <Dependency Name="Icosahedron11" />
+    </Segment>
+    <Segment Name="Icosahedron10Icosahedron11" Style="IcosahedronFace3" Step="GroupWithPrevious">
+      <Dependency Name="Icosahedron11" />
+      <Dependency Name="Icosahedron10" />
+    </Segment>
+    <Polygon Name="IcosahedronFace4" Fill="IcosahedronFace4Fill">
       <Dependency Name="Icosahedron4" />
       <Dependency Name="Icosahedron2" />
       <Dependency Name="Icosahedron5" />
     </Polygon>
-    <Polygon Name="IcosahedronFace5" Style="IcosahedronFace5">
+    <Segment Name="Icosahedron2Icosahedron4" Style="IcosahedronFace4" Step="GroupWithPrevious">
+      <Dependency Name="Icosahedron4" />
+      <Dependency Name="Icosahedron2" />
+    </Segment>
+    <Segment Name="Icosahedron4Icosahedron5" Style="IcosahedronFace8" Step="GroupWithPrevious">
+      <Dependency Name="Icosahedron5" />
+      <Dependency Name="Icosahedron4" />
+    </Segment>
+    <Polygon Name="IcosahedronFace5" Fill="IcosahedronFace5Fill">
       <Dependency Name="Icosahedron5" />
       <Dependency Name="Icosahedron1" />
       <Dependency Name="Icosahedron3" />
     </Polygon>
-    <Polygon Name="IcosahedronFace6" Style="IcosahedronFace6">
+    <Segment Name="Icosahedron3Icosahedron5" Style="IcosahedronFace9" Step="GroupWithPrevious">
+      <Dependency Name="Icosahedron3" />
+      <Dependency Name="Icosahedron5" />
+    </Segment>
+    <Polygon Name="IcosahedronFace6" Fill="IcosahedronFace6Fill">
       <Dependency Name="Icosahedron10" />
       <Dependency Name="Icosahedron4" />
       <Dependency Name="Icosahedron9" />
     </Polygon>
-    <Polygon Name="IcosahedronFace7" Style="IcosahedronFace7">
+    <Segment Name="Icosahedron4Icosahedron10" Style="IcosahedronFace6" Step="GroupWithPrevious">
+      <Dependency Name="Icosahedron10" />
+      <Dependency Name="Icosahedron4" />
+    </Segment>
+    <Segment Name="Icosahedron4Icosahedron9" Style="IcosahedronFace8" Step="GroupWithPrevious">
+      <Dependency Name="Icosahedron4" />
+      <Dependency Name="Icosahedron9" />
+    </Segment>
+    <Polygon Name="IcosahedronFace7" Fill="IcosahedronFace7Fill">
       <Dependency Name="Icosahedron9" />
       <Dependency Name="Icosahedron3" />
       <Dependency Name="Icosahedron11" />
     </Polygon>
-    <Polygon Name="IcosahedronFace8" Style="IcosahedronFace8">
+    <Segment Name="Icosahedron3Icosahedron9" Style="IcosahedronFace9" Step="GroupWithPrevious">
+      <Dependency Name="Icosahedron9" />
+      <Dependency Name="Icosahedron3" />
+    </Segment>
+    <Polygon Name="IcosahedronFace8" Fill="IcosahedronFace8Fill">
       <Dependency Name="Icosahedron9" />
       <Dependency Name="Icosahedron4" />
       <Dependency Name="Icosahedron5" />
     </Polygon>
-    <Polygon Name="IcosahedronFace9" Style="IcosahedronFace9">
+    <Segment Name="Icosahedron5Icosahedron9" Style="IcosahedronFace9" Step="GroupWithPrevious">
+      <Dependency Name="Icosahedron5" />
+      <Dependency Name="Icosahedron9" />
+    </Segment>
+    <Polygon Name="IcosahedronFace9" Fill="IcosahedronFace9Fill">
       <Dependency Name="Icosahedron5" />
       <Dependency Name="Icosahedron3" />
       <Dependency Name="Icosahedron9" />

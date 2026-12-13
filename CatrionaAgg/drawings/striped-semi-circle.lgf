@@ -3,7 +3,7 @@
   <Viewport Left="-1.9745379206" Top="1.9745379206" Right="1.9745379206" Bottom="-0.2424871131" />
   <Scene Left="-1.9745379206" Top="1.9745379206" Right="1.9745379206" Bottom="-0.2424871131" />
   <Styles>
-    <ShapeStyle Name="Blue" Color="#00000000" StrokeWidth="2.5" Fill="#FF019AFE" Texture="FeltTip">
+    <FillStyle Name="Blue" Fill="#FF019AFE" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,10 +12,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF3C4171" StrokeWidth="3" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF3C4171" StrokeWidth="3">
       <Dark Color="#FFB0B5E8" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Navy" Color="#FF3C4171" StrokeWidth="2.5">
       <Dark Color="#FFB0B5E8" />
     </LineStyle>
@@ -39,7 +39,7 @@
     <PointByCoordinates Name="P4" Visible="false" X="-0.8660254038" Y="1.5" />
     <PointByCoordinates Name="P5" Visible="false" X="-1.5" Y="0.8660254038" />
     <PointByCoordinates Name="P6" Visible="false" X="-1.7320508076" Y="0" />
-    <CircleSegment Name="a1" Style="Blue">
+    <CircleSegment Name="a1" Fill="Blue" Outlined="false">
       <Dependency Name="O" />
       <Dependency Name="P2" />
       <Dependency Name="P4" />
@@ -54,11 +54,11 @@
       <Dependency Name="P1" />
       <Dependency Name="P5" />
     </CircleSegment>
-    <Region Name="r4" Style="Blue" Operation="Difference">
+    <Region Name="r4" Fill="Blue" Operation="Difference">
       <Dependency Name="a2" />
       <Dependency Name="a3" />
     </Region>
-    <CircleSegment Name="a5" Style="Frame">
+    <CircleSegment Name="a5" Style="Frame" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="P0" />
       <Dependency Name="P6" />

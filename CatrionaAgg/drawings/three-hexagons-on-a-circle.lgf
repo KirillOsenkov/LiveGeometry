@@ -9,8 +9,11 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Yellow" Color="#FF1E1E1E" StrokeWidth="2.5" Fill="#FFFEE400" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    <LineStyle Name="Yellow" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="YellowFill" Fill="#FFFEE400" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFDBCB3D" />
@@ -18,9 +21,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Orange" Color="#FF1E1E1E" StrokeWidth="2.5" Fill="#FFF26313" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    </FillStyle>
+    <LineStyle Name="Orange" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="OrangeFill2" Fill="#FFF26313" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFDC773E" />
@@ -28,9 +34,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Pink" Color="#FF1E1E1E" StrokeWidth="2.5" Fill="#FFFD66A4" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    </FillStyle>
+    <LineStyle Name="Pink" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="PinkFill" Fill="#FFFD66A4" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFE84A8B" />
@@ -38,7 +47,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <TextStyle Name="ShapeMark" FontSize="26" Color="#FF1E1E1E" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FF1E1E1E" />
     </TextStyle>
@@ -147,7 +156,7 @@
       <Dependency Name="p10" />
       <Dependency Name="pk" />
     </PointByCoordinates>
-    <Polygon Name="poly24" Style="Yellow">
+    <Polygon Name="poly24" Fill="YellowFill">
       <Dependency Name="p6" />
       <Dependency Name="p7" />
       <Dependency Name="p8" />
@@ -155,7 +164,31 @@
       <Dependency Name="p10" />
       <Dependency Name="p11" />
     </Polygon>
-    <Polygon Name="poly25" Style="Orange">
+    <Segment Name="p6p7" Style="Yellow" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="p7p8" Style="Yellow" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p8" />
+    </Segment>
+    <Segment Name="p8p9" Style="Yellow" Step="GroupWithPrevious">
+      <Dependency Name="p8" />
+      <Dependency Name="p9" />
+    </Segment>
+    <Segment Name="p9p10" Style="Yellow" Step="GroupWithPrevious">
+      <Dependency Name="p9" />
+      <Dependency Name="p10" />
+    </Segment>
+    <Segment Name="p10p11" Style="Yellow" Step="GroupWithPrevious">
+      <Dependency Name="p10" />
+      <Dependency Name="p11" />
+    </Segment>
+    <Segment Name="p6p11" Style="Yellow" Step="GroupWithPrevious">
+      <Dependency Name="p11" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Polygon Name="poly25" Fill="OrangeFill2">
       <Dependency Name="p12" />
       <Dependency Name="p13" />
       <Dependency Name="p14" />
@@ -163,7 +196,31 @@
       <Dependency Name="p16" />
       <Dependency Name="p17" />
     </Polygon>
-    <Polygon Name="poly26" Style="Pink">
+    <Segment Name="p12p13" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p12" />
+      <Dependency Name="p13" />
+    </Segment>
+    <Segment Name="p13p14" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p13" />
+      <Dependency Name="p14" />
+    </Segment>
+    <Segment Name="p14p15" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p14" />
+      <Dependency Name="p15" />
+    </Segment>
+    <Segment Name="p15p16" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p15" />
+      <Dependency Name="p16" />
+    </Segment>
+    <Segment Name="p16p17" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p16" />
+      <Dependency Name="p17" />
+    </Segment>
+    <Segment Name="p12p17" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p17" />
+      <Dependency Name="p12" />
+    </Segment>
+    <Polygon Name="poly26" Fill="PinkFill">
       <Dependency Name="p18" />
       <Dependency Name="p19" />
       <Dependency Name="p20" />
@@ -171,6 +228,30 @@
       <Dependency Name="p22" />
       <Dependency Name="p23" />
     </Polygon>
+    <Segment Name="p18p19" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p18" />
+      <Dependency Name="p19" />
+    </Segment>
+    <Segment Name="p19p20" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p19" />
+      <Dependency Name="p20" />
+    </Segment>
+    <Segment Name="p20p21" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p20" />
+      <Dependency Name="p21" />
+    </Segment>
+    <Segment Name="p21p22" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p21" />
+      <Dependency Name="p22" />
+    </Segment>
+    <Segment Name="p22p23" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p22" />
+      <Dependency Name="p23" />
+    </Segment>
+    <Segment Name="p18p23" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p23" />
+      <Dependency Name="p18" />
+    </Segment>
     <PointByCoordinates Name="p27" Visible="false" X="(p12.X + p15.X) / 2" Y="(p12.Y + p15.Y) / 2">
       <Dependency Name="p12" />
       <Dependency Name="p15" />

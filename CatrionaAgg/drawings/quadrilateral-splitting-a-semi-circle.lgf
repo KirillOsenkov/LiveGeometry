@@ -12,9 +12,9 @@
     <LineStyle Name="Red" Color="#FFF90606" StrokeWidth="3">
       <Dark Color="#FFFA9E9E" />
     </LineStyle>
-    <ShapeStyle Name="Navy" Color="#FF2E3F9D" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Navy" Color="#FF2E3F9D" StrokeWidth="3">
       <Dark Color="#FFB0B9E8" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Orange" Color="#FFF2A12C" StrokeWidth="2.5">
       <Dark Color="#FFF9D49F" />
     </LineStyle>
@@ -89,12 +89,28 @@
       <Dependency Name="Y" />
       <Dependency Name="X" />
     </CircleArc>
-    <Polygon Name="poly12" Style="Navy" Z="1">
+    <Polygon Name="poly12" Filled="false" Z="1">
       <Dependency Name="W" />
       <Dependency Name="E" />
       <Dependency Name="Q" />
       <Dependency Name="P" />
     </Polygon>
+    <Segment Name="EW" Style="Navy" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="W" />
+      <Dependency Name="E" />
+    </Segment>
+    <Segment Name="EQ" Style="Navy" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="E" />
+      <Dependency Name="Q" />
+    </Segment>
+    <Segment Name="PQ" Style="Navy" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="Q" />
+      <Dependency Name="P" />
+    </Segment>
+    <Segment Name="PW" Style="Navy" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="W" />
+    </Segment>
     <Number Name="n13" Formula="distance(P, W)">
       <Dependency Name="P" />
       <Dependency Name="W" />

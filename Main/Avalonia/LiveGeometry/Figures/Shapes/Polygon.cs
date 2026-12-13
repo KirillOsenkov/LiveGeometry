@@ -34,6 +34,34 @@ public partial class Polygon : PolygonBase, IPolygon, ISupportRemoveDependency
         }
     }
 
+    #region Outline
+
+    /// <summary>
+    /// The polygon's outline: the segments along its sides, all at once (one of them by
+    /// itself is selected with a click on it). No row for a polygon without any.
+    /// </summary>
+    [PropertyGridVisible]
+    public PartStylesValue SideStyles
+    {
+        get
+        {
+            var sides = PolygonSides.Of(this);
+            return sides.Count > 0 ? new PartStylesValue(nameof(SideStyles), "Outline", sides) : null;
+        }
+    }
+
+    public override IFigureStyle OutlineStyle => PolygonSides.CommonStyle(this);
+
+    public override void SetOutlineStyle(IFigureStyle line)
+    {
+        foreach (var side in PolygonSides.Of(this))
+        {
+            Drawing.ActionManager.SetProperty(side, nameof(Style), line);
+        }
+    }
+
+    #endregion
+
     // not offered (no [PropertyGridVisible], which the grid looks for on a method, whatever
     // it says): no tool makes a polyline (the Polyline tool is [Ignore]d), so one would be
     // a figure the user can't make or recognize

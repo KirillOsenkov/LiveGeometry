@@ -26,19 +26,19 @@
       <Dependency Name="A" />
       <Dependency Name="B" />
     </PointByCoordinates>
-    <Segment Name="AD" Step="GroupWithNext">
+    <Segment Name="AD" Style="GreenLine" Step="GroupWithNext">
       <Dependency Name="A" />
       <Dependency Name="D" />
     </Segment>
-    <Segment Name="DE" Step="GroupWithNext">
+    <Segment Name="DE" Style="GreenLine" Step="GroupWithNext">
       <Dependency Name="D" />
       <Dependency Name="E" />
     </Segment>
-    <Segment Name="BE" Step="GroupWithNext">
+    <Segment Name="BE" Style="GreenLine" Step="GroupWithNext">
       <Dependency Name="E" />
       <Dependency Name="B" />
     </Segment>
-    <Polygon Name="ABED" Style="GreenOutline">
+    <Polygon Name="ABED" Fill="GreenFill">
       <Dependency Name="B" />
       <Dependency Name="A" />
       <Dependency Name="D" />
@@ -80,7 +80,7 @@
       <Dependency Name="H" />
       <Dependency Name="I" />
     </Segment>
-    <Polygon Name="FGIH" Style="BrownOutline" Step="GroupWithNext">
+    <Polygon Name="FGIH" Fill="BrownFill" Step="GroupWithNext">
       <Dependency Name="H" />
       <Dependency Name="I" />
       <Dependency Name="G" />

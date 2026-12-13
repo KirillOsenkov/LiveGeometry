@@ -5,43 +5,50 @@
     <TextStyle Name="Number" FontSize="15" Color="#FF2B3038" FontFamily="Segoe UI">
       <Dark Color="#FFB5BBC6" />
     </TextStyle>
-    <ShapeStyle Name="Square1" Fill="#FFC06DFF" Color="#FF000000">
+    <LineStyle Name="Square1" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
+    </LineStyle>
+    <FillStyle Name="Square1Fill" Fill="#FFC06DFF" />
     <LineStyle Name="Arc1" Color="#FF860095" StrokeWidth="5">
       <Dark Color="#FFF068FF" />
     </LineStyle>
-    <ShapeStyle Name="Square2" Fill="#FF0099FF" Color="#FF000000">
+    <LineStyle Name="Square2" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
+    </LineStyle>
+    <FillStyle Name="Square2Fill" Fill="#FF0099FF" />
     <LineStyle Name="Arc2" Color="#FF2A0EB8" StrokeWidth="5" />
-    <ShapeStyle Name="Square3" Fill="#FF00FFE5" Color="#FF000000">
+    <LineStyle Name="Square3" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
+    </LineStyle>
+    <FillStyle Name="Square3Fill" Fill="#FF00FFE5" />
     <LineStyle Name="Arc3" Color="#FF009196" StrokeWidth="5">
       <Dark Color="#FF67FAFF" />
     </LineStyle>
-    <ShapeStyle Name="Square4" Fill="#FF11FF00" Color="#FF000000">
+    <LineStyle Name="Square4" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
+    </LineStyle>
+    <FillStyle Name="Square4Fill" Fill="#FF11FF00" />
     <LineStyle Name="Arc4" Color="#FF047700" StrokeWidth="5">
       <Dark Color="#FF78FF74" />
     </LineStyle>
-    <ShapeStyle Name="Square5" Fill="#FFFFF700" Color="#FF000000">
+    <LineStyle Name="Square5" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
+    </LineStyle>
+    <FillStyle Name="Square5Fill" Fill="#FFFFF700" />
     <LineStyle Name="Arc5" Color="#FF777303" StrokeWidth="5">
       <Dark Color="#FFFCF776" />
     </LineStyle>
-    <ShapeStyle Name="Square6" Fill="#FFFF8800" Color="#FF000000">
+    <LineStyle Name="Square6" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
+    </LineStyle>
+    <FillStyle Name="Square6Fill" Fill="#FFFF8800" />
     <LineStyle Name="Arc6" Color="#FF885109" StrokeWidth="5">
       <Dark Color="#FFF6BD72" />
     </LineStyle>
-    <ShapeStyle Name="Square7" Fill="#FFFF6D6D" Color="#FF000000">
+    <LineStyle Name="Square7" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
+    </LineStyle>
+    <FillStyle Name="Square7Fill" Fill="#FFFF6D6D" />
     <LineStyle Name="Arc7" Color="#FF8E0606" StrokeWidth="5">
       <Dark Color="#FFF96E6E" />
     </LineStyle>
@@ -113,48 +120,156 @@
       <Dependency Name="A" />
       <Dependency Name="B" />
     </PointByCoordinates>
-    <Polygon Name="Square1" Style="Square1">
+    <Polygon Name="Square1" Fill="Square1Fill">
       <Dependency Name="P0_0" />
       <Dependency Name="P13_0" />
       <Dependency Name="P13_13" />
       <Dependency Name="P0_13" />
     </Polygon>
-    <Polygon Name="Square2" Style="Square2">
+    <Segment Name="P0_0P13_0" Style="Square1" Step="GroupWithPrevious">
+      <Dependency Name="P0_0" />
+      <Dependency Name="P13_0" />
+    </Segment>
+    <Segment Name="P13_0P13_13" Style="Square1" Step="GroupWithPrevious">
+      <Dependency Name="P13_0" />
+      <Dependency Name="P13_13" />
+    </Segment>
+    <Segment Name="P0_13P13_13" Style="Square1" Step="GroupWithPrevious">
+      <Dependency Name="P13_13" />
+      <Dependency Name="P0_13" />
+    </Segment>
+    <Segment Name="P0_0P0_13" Style="Square1" Step="GroupWithPrevious">
+      <Dependency Name="P0_13" />
+      <Dependency Name="P0_0" />
+    </Segment>
+    <Polygon Name="Square2" Fill="Square2Fill">
       <Dependency Name="P13_5" />
       <Dependency Name="P21_5" />
       <Dependency Name="P21_13" />
       <Dependency Name="P13_13" />
     </Polygon>
-    <Polygon Name="Square3" Style="Square3">
+    <Segment Name="P13_5P21_5" Style="Square2" Step="GroupWithPrevious">
+      <Dependency Name="P13_5" />
+      <Dependency Name="P21_5" />
+    </Segment>
+    <Segment Name="P21_5P21_13" Style="Square2" Step="GroupWithPrevious">
+      <Dependency Name="P21_5" />
+      <Dependency Name="P21_13" />
+    </Segment>
+    <Segment Name="P13_13P21_13" Style="Square2" Step="GroupWithPrevious">
+      <Dependency Name="P21_13" />
+      <Dependency Name="P13_13" />
+    </Segment>
+    <Segment Name="P13_5P13_13" Style="Square2" Step="GroupWithPrevious">
+      <Dependency Name="P13_13" />
+      <Dependency Name="P13_5" />
+    </Segment>
+    <Polygon Name="Square3" Fill="Square3Fill">
       <Dependency Name="P16_0" />
       <Dependency Name="P21_0" />
       <Dependency Name="P21_5" />
       <Dependency Name="P16_5" />
     </Polygon>
-    <Polygon Name="Square4" Style="Square4">
+    <Segment Name="P16_0P21_0" Style="Square3" Step="GroupWithPrevious">
+      <Dependency Name="P16_0" />
+      <Dependency Name="P21_0" />
+    </Segment>
+    <Segment Name="P21_0P21_5" Style="Square3" Step="GroupWithPrevious">
+      <Dependency Name="P21_0" />
+      <Dependency Name="P21_5" />
+    </Segment>
+    <Segment Name="P16_5P21_5" Style="Square3" Step="GroupWithPrevious">
+      <Dependency Name="P21_5" />
+      <Dependency Name="P16_5" />
+    </Segment>
+    <Segment Name="P16_0P16_5" Style="Square3" Step="GroupWithPrevious">
+      <Dependency Name="P16_5" />
+      <Dependency Name="P16_0" />
+    </Segment>
+    <Polygon Name="Square4" Fill="Square4Fill">
       <Dependency Name="P13_0" />
       <Dependency Name="P16_0" />
       <Dependency Name="P16_3" />
       <Dependency Name="P13_3" />
     </Polygon>
-    <Polygon Name="Square5" Style="Square5">
+    <Segment Name="P13_0P16_0" Style="Square4" Step="GroupWithPrevious">
+      <Dependency Name="P13_0" />
+      <Dependency Name="P16_0" />
+    </Segment>
+    <Segment Name="P16_0P16_3" Style="Square4" Step="GroupWithPrevious">
+      <Dependency Name="P16_0" />
+      <Dependency Name="P16_3" />
+    </Segment>
+    <Segment Name="P13_3P16_3" Style="Square4" Step="GroupWithPrevious">
+      <Dependency Name="P16_3" />
+      <Dependency Name="P13_3" />
+    </Segment>
+    <Segment Name="P13_0P13_3" Style="Square4" Step="GroupWithPrevious">
+      <Dependency Name="P13_3" />
+      <Dependency Name="P13_0" />
+    </Segment>
+    <Polygon Name="Square5" Fill="Square5Fill">
       <Dependency Name="P13_3" />
       <Dependency Name="P15_3" />
       <Dependency Name="P15_5" />
       <Dependency Name="P13_5" />
     </Polygon>
-    <Polygon Name="Square6" Style="Square6">
+    <Segment Name="P13_3P15_3" Style="Square5" Step="GroupWithPrevious">
+      <Dependency Name="P13_3" />
+      <Dependency Name="P15_3" />
+    </Segment>
+    <Segment Name="P15_3P15_5" Style="Square5" Step="GroupWithPrevious">
+      <Dependency Name="P15_3" />
+      <Dependency Name="P15_5" />
+    </Segment>
+    <Segment Name="P13_5P15_5" Style="Square5" Step="GroupWithPrevious">
+      <Dependency Name="P15_5" />
+      <Dependency Name="P13_5" />
+    </Segment>
+    <Segment Name="P13_3P13_5" Style="Square5" Step="GroupWithPrevious">
+      <Dependency Name="P13_5" />
+      <Dependency Name="P13_3" />
+    </Segment>
+    <Polygon Name="Square6" Fill="Square6Fill">
       <Dependency Name="P15_4" />
       <Dependency Name="P16_4" />
       <Dependency Name="P16_5" />
       <Dependency Name="P15_5" />
     </Polygon>
-    <Polygon Name="Square7" Style="Square7">
+    <Segment Name="P15_4P16_4" Style="Square7" Step="GroupWithPrevious">
+      <Dependency Name="P15_4" />
+      <Dependency Name="P16_4" />
+    </Segment>
+    <Segment Name="P16_4P16_5" Style="Square6" Step="GroupWithPrevious">
+      <Dependency Name="P16_4" />
+      <Dependency Name="P16_5" />
+    </Segment>
+    <Segment Name="P15_5P16_5" Style="Square6" Step="GroupWithPrevious">
+      <Dependency Name="P16_5" />
+      <Dependency Name="P15_5" />
+    </Segment>
+    <Segment Name="P15_4P15_5" Style="Square6" Step="GroupWithPrevious">
+      <Dependency Name="P15_5" />
+      <Dependency Name="P15_4" />
+    </Segment>
+    <Polygon Name="Square7" Fill="Square7Fill">
       <Dependency Name="P15_3" />
       <Dependency Name="P16_3" />
       <Dependency Name="P16_4" />
       <Dependency Name="P15_4" />
     </Polygon>
+    <Segment Name="P15_3P16_3" Style="Square7" Step="GroupWithPrevious">
+      <Dependency Name="P15_3" />
+      <Dependency Name="P16_3" />
+    </Segment>
+    <Segment Name="P16_3P16_4" Style="Square7" Step="GroupWithPrevious">
+      <Dependency Name="P16_3" />
+      <Dependency Name="P16_4" />
+    </Segment>
+    <Segment Name="P15_3P15_4" Style="Square7" Step="GroupWithPrevious">
+      <Dependency Name="P15_4" />
+      <Dependency Name="P15_3" />
+    </Segment>
     <CircleArc Name="Arc1" Style="Arc1">
       <Dependency Name="P13_0" />
       <Dependency Name="P13_13" />

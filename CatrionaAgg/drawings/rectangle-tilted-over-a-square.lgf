@@ -9,8 +9,11 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Orange" Color="#FFF8420A" StrokeWidth="3" Fill="#FFFDC666" Texture="Crayon">
-      <Dark Color="#FFFAB49E" Texture="None">
+    <LineStyle Name="Orange" Color="#FFF8420A" StrokeWidth="3">
+      <Dark Color="#FFFAB49E" />
+    </LineStyle>
+    <FillStyle Name="OrangeFill2" Fill="#FFFDC666" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFE8AF4A" />
@@ -18,10 +21,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Square" Color="#FF1E1E1E" StrokeWidth="3" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Square" Color="#FF1E1E1E" StrokeWidth="3">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="3">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -67,18 +70,50 @@
     <PointByCoordinates Name="p7" Visible="false" X="P.X" Y="-2 * P.X">
       <Dependency Name="P" />
     </PointByCoordinates>
-    <Polygon Name="poly8" Style="Orange">
+    <Polygon Name="poly8" Fill="OrangeFill2">
       <Dependency Name="M" />
       <Dependency Name="Q" />
       <Dependency Name="R" />
       <Dependency Name="P" />
     </Polygon>
-    <Polygon Name="poly9" Style="Square" Z="1">
+    <Segment Name="MQ" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="M" />
+      <Dependency Name="Q" />
+    </Segment>
+    <Segment Name="QR" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="Q" />
+      <Dependency Name="R" />
+    </Segment>
+    <Segment Name="PR" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="R" />
+      <Dependency Name="P" />
+    </Segment>
+    <Segment Name="MP" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="M" />
+    </Segment>
+    <Polygon Name="poly9" Filled="false" Z="1">
       <Dependency Name="p4" />
       <Dependency Name="p5" />
       <Dependency Name="p6" />
       <Dependency Name="p7" />
     </Polygon>
+    <Segment Name="p4p5" Style="Square" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="p5p6" Style="Square" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p6p7" Style="Square" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="p4p7" Style="Square" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p4" />
+    </Segment>
     <Segment Name="s10" Style="Ink" Decoration="TwoTicks">
       <Dependency Name="p4" />
       <Dependency Name="M" />

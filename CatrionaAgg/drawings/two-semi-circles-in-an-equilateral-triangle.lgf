@@ -6,8 +6,11 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Blue" Color="#FF2C98D4" StrokeWidth="2.5" Fill="#FF8ACAFE" Texture="FeltTip">
-      <Dark Color="#FFAAD6EE" Texture="None">
+    <LineStyle Name="Blue" Color="#FF2C98D4" StrokeWidth="2.5">
+      <Dark Color="#FFAAD6EE" />
+    </LineStyle>
+    <FillStyle Name="BlueFill2" Fill="#FF8ACAFE" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF4FA6ED" />
@@ -15,9 +18,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="LightBlue" Color="#FF2C98D4" StrokeWidth="2.5" Fill="#FFA4E0FE" Texture="FeltTip">
-      <Dark Color="#FFAAD6EE" Texture="None">
+    </FillStyle>
+    <LineStyle Name="LightBlue" Color="#FF2C98D4" StrokeWidth="2.5">
+      <Dark Color="#FFAAD6EE" />
+    </LineStyle>
+    <FillStyle Name="LightBlueFill" Fill="#FFA4E0FE" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF5DB8E6" />
@@ -25,10 +31,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF4A4FB5" StrokeWidth="3" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF4A4FB5" StrokeWidth="3">
       <Dark Color="#FFB0B3E8" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="3.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -84,21 +90,33 @@
       <Dependency Name="O2" />
       <Dependency Name="r2" />
     </PointByCoordinates>
-    <CircleSegment Name="a5" Style="Blue">
+    <CircleSegment Name="a5" Style="Blue" Fill="BlueFill2">
       <Dependency Name="O1" />
       <Dependency Name="Q1" />
       <Dependency Name="P1" />
     </CircleSegment>
-    <CircleSegment Name="a6" Style="LightBlue">
+    <CircleSegment Name="a6" Style="LightBlue" Fill="LightBlueFill">
       <Dependency Name="O2" />
       <Dependency Name="P2" />
       <Dependency Name="Q2" />
     </CircleSegment>
-    <Polygon Name="poly7" Style="Frame" Z="1">
+    <Polygon Name="poly7" Filled="false" Z="1">
       <Dependency Name="V0" />
       <Dependency Name="V1" />
       <Dependency Name="V2" />
     </Polygon>
+    <Segment Name="V0V1" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="V0" />
+      <Dependency Name="V1" />
+    </Segment>
+    <Segment Name="V1V2" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="V1" />
+      <Dependency Name="V2" />
+    </Segment>
+    <Segment Name="V0V2" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="V2" />
+      <Dependency Name="V0" />
+    </Segment>
     <Segment Name="s8" Style="Ink">
       <Dependency Name="P1" />
       <Dependency Name="T" />

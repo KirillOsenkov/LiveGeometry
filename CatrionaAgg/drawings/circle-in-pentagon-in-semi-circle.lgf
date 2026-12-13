@@ -3,11 +3,14 @@
   <Viewport Left="-3.5085592324" Top="3.5085592324" Right="3.5085592324" Bottom="-0.4308756952" />
   <Scene Left="-3.5085592324" Top="3.5085592324" Right="3.5085592324" Bottom="-0.4308756952" />
   <Styles>
-    <ShapeStyle Name="Frame" Color="#FFE8083A" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FFE8083A" StrokeWidth="3">
       <Dark Color="#FFFA9EB3" />
-    </ShapeStyle>
-    <ShapeStyle Name="Orange" Color="#FFF54515" StrokeWidth="3" Fill="#FFFCD29A" Texture="Crayon">
-      <Dark Color="#FFFAB29E" Texture="None">
+    </LineStyle>
+    <LineStyle Name="Orange" Color="#FFF54515" StrokeWidth="3">
+      <Dark Color="#FFFAB29E" />
+    </LineStyle>
+    <FillStyle Name="OrangeFill2" Fill="#FFFCD29A" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFEAAA56" />
@@ -15,10 +18,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Pentagon" Color="#FF1E1E1E" StrokeWidth="3.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Pentagon" Color="#FF1E1E1E" StrokeWidth="3.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="p1" Visible="false" X="0" Y="0" />
@@ -30,21 +33,41 @@
     <PointByCoordinates Name="p7" Visible="false" X="-1" Y="0" />
     <PointByCoordinates Name="p8" Visible="false" X="1" Y="0" />
     <PointByCoordinates Name="p9" Visible="false" X="1.6180339887" Y="1.9021130326" />
-    <CircleSegment Name="a10" Style="Frame">
+    <CircleSegment Name="a10" Style="Frame" Filled="false">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
     </CircleSegment>
-    <Circle Name="c11" Style="Orange">
+    <Circle Name="c11" Style="Orange" Fill="OrangeFill2" Filled="true">
       <Dependency Name="p4" />
       <Dependency Name="p1" />
     </Circle>
-    <Polygon Name="poly12" Style="Pentagon" Z="1">
+    <Polygon Name="poly12" Filled="false" Z="1">
       <Dependency Name="p5" />
       <Dependency Name="p6" />
       <Dependency Name="p7" />
       <Dependency Name="p8" />
       <Dependency Name="p9" />
     </Polygon>
+    <Segment Name="p5p6" Style="Pentagon" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p6p7" Style="Pentagon" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="p7p8" Style="Pentagon" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p8" />
+    </Segment>
+    <Segment Name="p8p9" Style="Pentagon" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p8" />
+      <Dependency Name="p9" />
+    </Segment>
+    <Segment Name="p5p9" Style="Pentagon" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p9" />
+      <Dependency Name="p5" />
+    </Segment>
   </Figures>
 </Drawing>

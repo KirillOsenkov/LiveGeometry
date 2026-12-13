@@ -26,6 +26,9 @@ class DrawingDeserializer {
         }
 
         drawing.version = Xml.readDouble(element, "Version");
+
+        // a file from before the outline and the inside of a shape had a style each
+        LegacyShapeStyles.upgrade(element);
         this.readStyles(drawing, element);
         const figuresNode = Xml.element(element, "Figures");
         if (figuresNode != null) {

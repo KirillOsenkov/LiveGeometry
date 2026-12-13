@@ -5,10 +5,10 @@
     <LineStyle Name="8" Color="#FF000000" StrokeWidth="3">
       <Dark Color="#FFD1D1D1" />
     </LineStyle>
-    <ShapeStyle Name="16" Fill="#80BEF187" Color="#FFC6FFC6" />
-    <ShapeStyle Name="17" Fill="#FF5CB889" Color="#FFC6FFC6" />
-    <ShapeStyle Name="18" Fill="#80FFFF97" Color="#FFC6FFC6" />
-    <ShapeStyle Name="19" Fill="#FFC7F1C7" Color="#FFC6FFC6" />
+    <FillStyle Name="16" Fill="#80BEF187" />
+    <FillStyle Name="17" Fill="#FF5CB889" />
+    <FillStyle Name="18" Fill="#80FFFF97" />
+    <FillStyle Name="19" Fill="#FFC7F1C7" />
     <PointStyle Name="Town" Character="🏨" Size="50" Fill="#FFC0C0C0" Color="#FF000080" StrokeWidth="0.7">
       <Dark Color="#FF7070FF" />
     </PointStyle>
@@ -56,22 +56,22 @@
       <Dependency Name="E" />
       <Dependency Name="A" />
     </Segment>
-    <Polygon Name="CDE" Style="16">
+    <Polygon Name="CDE" Fill="16">
       <Dependency Name="D" />
       <Dependency Name="C" />
       <Dependency Name="E" />
     </Polygon>
-    <Polygon Name="BCE" Style="17">
+    <Polygon Name="BCE" Fill="17">
       <Dependency Name="E" />
       <Dependency Name="C" />
       <Dependency Name="B" />
     </Polygon>
-    <Polygon Name="ABE" Style="18">
+    <Polygon Name="ABE" Fill="18">
       <Dependency Name="E" />
       <Dependency Name="B" />
       <Dependency Name="A" />
     </Polygon>
-    <Polygon Name="ADE" Style="19">
+    <Polygon Name="ADE" Fill="19">
       <Dependency Name="D" />
       <Dependency Name="E" />
       <Dependency Name="A" />

@@ -44,27 +44,21 @@ class PolygonBase extends ShapeBase {
             return;
         }
 
-        renderer.drawPolygon(points, this.stroke, this.fill, true);
+        // the inside alone: the outline is the segments along the sides
+        renderer.drawPolygon(points, null, this.fill, true);
     }
 
     defaultLayer() {
         return ZOrder.Polygons;
     }
 
-    /** The outline where it draws something, the inside where it is filled: on a line style, or a shape style not filled, a polygon is an outline */
+    /** Inside, filled or not: a polygon has no outline of its own to be hit on (its sides are segments, hit before it), so its inside is all there is of it */
     hitTest(point) {
         if (this.vertexCoordinates == null) {
             return null;
         }
 
-        const stroke = this.stroke;
-        if (stroke != null && stroke.width > 0 && stroke.color.a > 0
-            && GeometryMath.isPointOnPolygonalChain(this.vertexCoordinates, point, this.toLogicalLength(stroke.width / 2 + GeometryMath.cursorTolerance), true)) {
-            return this;
-        }
-
-        const isInside = this.fill != null && GeometryMath.isPointInPolygon(this.vertexCoordinates, point);
-        return isInside ? this : null;
+        return GeometryMath.isPointInPolygon(this.vertexCoordinates, point) ? this : null;
     }
 
     get area() {

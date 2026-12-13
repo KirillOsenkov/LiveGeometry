@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Orange" Color="#00000000" StrokeWidth="2.5" Fill="#FFFEDB02" Texture="Crayon">
+    <FillStyle Name="Orange" Fill="#FFFEDB02" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,8 +15,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Pink" Color="#00000000" StrokeWidth="2.5" Fill="#FFFDBFFE" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Pink" Fill="#FFFDBFFE" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -25,13 +25,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Red" Color="#FFEE0606" StrokeWidth="3.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Red" Color="#FFEE0606" StrokeWidth="3.5">
       <Dark Color="#FFFA9E9E" />
-    </ShapeStyle>
-    <ShapeStyle Name="Blue" Color="#FF1A10B0" StrokeWidth="3.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Blue" Color="#FF1A10B0" StrokeWidth="3.5">
       <Dark Color="#FFA7A2F6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Lime" Color="#FFB4F01E" StrokeWidth="3">
       <Dark Color="#FFDFF99F" />
     </LineStyle>
@@ -95,7 +95,7 @@
       <Dependency Name="H" />
       <Dependency Name="N" />
     </Polygon>
-    <Region Name="r11" Style="Orange" Operation="Difference">
+    <Region Name="r11" Fill="Orange" Operation="Difference">
       <Dependency Name="poly10" />
       <Dependency Name="a9" />
     </Region>
@@ -109,22 +109,54 @@
       <Dependency Name="C2" />
       <Dependency Name="F" />
     </Circle>
-    <Region Name="r14" Style="Pink" Operation="Difference">
+    <Region Name="r14" Fill="Pink" Operation="Difference">
       <Dependency Name="poly12" />
       <Dependency Name="c13" />
     </Region>
-    <Polygon Name="poly15" Style="Red">
+    <Polygon Name="poly15" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="F" />
       <Dependency Name="H" />
       <Dependency Name="N" />
     </Polygon>
-    <Polygon Name="poly16" Style="Blue">
+    <Segment Name="FO" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="F" />
+    </Segment>
+    <Segment Name="FH" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="F" />
+      <Dependency Name="H" />
+    </Segment>
+    <Segment Name="HN" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="H" />
+      <Dependency Name="N" />
+    </Segment>
+    <Segment Name="NO" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="N" />
+      <Dependency Name="O" />
+    </Segment>
+    <Polygon Name="poly16" Filled="false">
       <Dependency Name="p6" />
       <Dependency Name="p7" />
       <Dependency Name="O" />
       <Dependency Name="p8" />
     </Polygon>
+    <Segment Name="p6p7" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="Op7" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="O" />
+    </Segment>
+    <Segment Name="Op8" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="p8" />
+    </Segment>
+    <Segment Name="p6p8" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p8" />
+      <Dependency Name="p6" />
+    </Segment>
     <CircleArc Name="a17" Style="Lime">
       <Dependency Name="O" />
       <Dependency Name="E" />

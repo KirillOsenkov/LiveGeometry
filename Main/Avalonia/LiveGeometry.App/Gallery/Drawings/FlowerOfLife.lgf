@@ -2,20 +2,23 @@
 <Drawing Version="1">
   <Viewport Left="-4" Top="3.6" Right="4" Bottom="-3.6" />
   <Styles>
-    <ShapeStyle Name="Petal" Fill="#2A2F7BD6" Color="#FF2F7BD6" StrokeWidth="1.2">
-      <Dark Fill="#2A62AEFF" Color="#FF62AEFF" />
-    </ShapeStyle>
-    <ShapeStyle Name="Ring" IsFilled="false" Color="#FF2F7BD6" StrokeWidth="3">
+    <LineStyle Name="Petal" Color="#FF2F7BD6" StrokeWidth="1.2">
       <Dark Color="#FF62AEFF" />
-    </ShapeStyle>
-    <ShapeStyle Name="Ring2" IsFilled="false" Color="#FF2F7BD6" StrokeWidth="1.2">
+    </LineStyle>
+    <FillStyle Name="PetalFill" Fill="#2A2F7BD6">
+      <Dark Fill="#2A62AEFF" />
+    </FillStyle>
+    <LineStyle Name="Ring" Color="#FF2F7BD6" StrokeWidth="3">
       <Dark Color="#FF62AEFF" />
-    </ShapeStyle>
+    </LineStyle>
+    <LineStyle Name="Ring2" Color="#FF2F7BD6" StrokeWidth="1.2">
+      <Dark Color="#FF62AEFF" />
+    </LineStyle>
   </Styles>
   <Figures>
     <FreePoint Name="O" X="0" Y="0" />
     <FreePoint Name="R" X="1" Y="0" />
-    <Circle Name="Petal0" Style="Petal">
+    <Circle Name="Petal0" Style="Petal" Fill="PetalFill" Filled="true">
       <Dependency Name="O" />
       <Dependency Name="R" />
     </Circle>
@@ -27,7 +30,7 @@
       <Dependency Name="O" />
       <Dependency Name="R" />
     </PointByCoordinates>
-    <Circle Name="Petal1" Style="Petal">
+    <Circle Name="Petal1" Style="Petal" Fill="PetalFill" Filled="true">
       <Dependency Name="C1" />
       <Dependency Name="R1" />
     </Circle>
@@ -39,7 +42,7 @@
       <Dependency Name="O" />
       <Dependency Name="R" />
     </PointByCoordinates>
-    <Circle Name="Petal2" Style="Petal">
+    <Circle Name="Petal2" Style="Petal" Fill="PetalFill" Filled="true">
       <Dependency Name="C2" />
       <Dependency Name="R2" />
     </Circle>
@@ -51,7 +54,7 @@
       <Dependency Name="O" />
       <Dependency Name="R" />
     </PointByCoordinates>
-    <Circle Name="Petal3" Style="Petal">
+    <Circle Name="Petal3" Style="Petal" Fill="PetalFill" Filled="true">
       <Dependency Name="C3" />
       <Dependency Name="R3" />
     </Circle>
@@ -63,7 +66,7 @@
       <Dependency Name="O" />
       <Dependency Name="R" />
     </PointByCoordinates>
-    <Circle Name="Petal4" Style="Petal">
+    <Circle Name="Petal4" Style="Petal" Fill="PetalFill" Filled="true">
       <Dependency Name="C4" />
       <Dependency Name="R4" />
     </Circle>
@@ -75,7 +78,7 @@
       <Dependency Name="O" />
       <Dependency Name="R" />
     </PointByCoordinates>
-    <Circle Name="Petal5" Style="Petal">
+    <Circle Name="Petal5" Style="Petal" Fill="PetalFill" Filled="true">
       <Dependency Name="C5" />
       <Dependency Name="R5" />
     </Circle>
@@ -87,7 +90,7 @@
       <Dependency Name="O" />
       <Dependency Name="R" />
     </PointByCoordinates>
-    <Circle Name="Petal6" Style="Petal">
+    <Circle Name="Petal6" Style="Petal" Fill="PetalFill" Filled="true">
       <Dependency Name="C6" />
       <Dependency Name="R6" />
     </Circle>
@@ -99,7 +102,7 @@
       <Dependency Name="O" />
       <Dependency Name="R" />
     </PointByCoordinates>
-    <Circle Name="Petal7" Style="Petal">
+    <Circle Name="Petal7" Style="Petal" Fill="PetalFill" Filled="true">
       <Dependency Name="C7" />
       <Dependency Name="R7" />
     </Circle>
@@ -111,7 +114,7 @@
       <Dependency Name="O" />
       <Dependency Name="R" />
     </PointByCoordinates>
-    <Circle Name="Petal8" Style="Petal">
+    <Circle Name="Petal8" Style="Petal" Fill="PetalFill" Filled="true">
       <Dependency Name="C8" />
       <Dependency Name="R8" />
     </Circle>
@@ -123,7 +126,7 @@
       <Dependency Name="O" />
       <Dependency Name="R" />
     </PointByCoordinates>
-    <Circle Name="Petal9" Style="Petal">
+    <Circle Name="Petal9" Style="Petal" Fill="PetalFill" Filled="true">
       <Dependency Name="C9" />
       <Dependency Name="R9" />
     </Circle>
@@ -135,7 +138,7 @@
       <Dependency Name="O" />
       <Dependency Name="R" />
     </PointByCoordinates>
-    <Circle Name="Petal10" Style="Petal">
+    <Circle Name="Petal10" Style="Petal" Fill="PetalFill" Filled="true">
       <Dependency Name="C10" />
       <Dependency Name="R10" />
     </Circle>
@@ -147,7 +150,7 @@
       <Dependency Name="O" />
       <Dependency Name="R" />
     </PointByCoordinates>
-    <Circle Name="Petal11" Style="Petal">
+    <Circle Name="Petal11" Style="Petal" Fill="PetalFill" Filled="true">
       <Dependency Name="C11" />
       <Dependency Name="R11" />
     </Circle>
@@ -159,7 +162,7 @@
       <Dependency Name="O" />
       <Dependency Name="R" />
     </PointByCoordinates>
-    <Circle Name="Petal12" Style="Petal">
+    <Circle Name="Petal12" Style="Petal" Fill="PetalFill" Filled="true">
       <Dependency Name="C12" />
       <Dependency Name="R12" />
     </Circle>
@@ -171,7 +174,7 @@
       <Dependency Name="O" />
       <Dependency Name="R" />
     </PointByCoordinates>
-    <Circle Name="Petal13" Style="Petal">
+    <Circle Name="Petal13" Style="Petal" Fill="PetalFill" Filled="true">
       <Dependency Name="C13" />
       <Dependency Name="R13" />
     </Circle>
@@ -183,7 +186,7 @@
       <Dependency Name="O" />
       <Dependency Name="R" />
     </PointByCoordinates>
-    <Circle Name="Petal14" Style="Petal">
+    <Circle Name="Petal14" Style="Petal" Fill="PetalFill" Filled="true">
       <Dependency Name="C14" />
       <Dependency Name="R14" />
     </Circle>
@@ -195,7 +198,7 @@
       <Dependency Name="O" />
       <Dependency Name="R" />
     </PointByCoordinates>
-    <Circle Name="Petal15" Style="Petal">
+    <Circle Name="Petal15" Style="Petal" Fill="PetalFill" Filled="true">
       <Dependency Name="C15" />
       <Dependency Name="R15" />
     </Circle>
@@ -207,7 +210,7 @@
       <Dependency Name="O" />
       <Dependency Name="R" />
     </PointByCoordinates>
-    <Circle Name="Petal16" Style="Petal">
+    <Circle Name="Petal16" Style="Petal" Fill="PetalFill" Filled="true">
       <Dependency Name="C16" />
       <Dependency Name="R16" />
     </Circle>
@@ -219,7 +222,7 @@
       <Dependency Name="O" />
       <Dependency Name="R" />
     </PointByCoordinates>
-    <Circle Name="Petal17" Style="Petal">
+    <Circle Name="Petal17" Style="Petal" Fill="PetalFill" Filled="true">
       <Dependency Name="C17" />
       <Dependency Name="R17" />
     </Circle>
@@ -231,7 +234,7 @@
       <Dependency Name="O" />
       <Dependency Name="R" />
     </PointByCoordinates>
-    <Circle Name="Petal18" Style="Petal">
+    <Circle Name="Petal18" Style="Petal" Fill="PetalFill" Filled="true">
       <Dependency Name="C18" />
       <Dependency Name="R18" />
     </Circle>

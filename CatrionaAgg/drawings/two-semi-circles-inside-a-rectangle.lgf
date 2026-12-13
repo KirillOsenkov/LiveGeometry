@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Pink" Color="#00000000" StrokeWidth="2.5" Fill="#FFFCA6A8" Texture="Crayon">
+    <FillStyle Name="Pink" Fill="#FFFCA6A8" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,16 +15,16 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="4">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
     <LineStyle Name="Red" Color="#FFE30A22" StrokeWidth="3">
       <Dark Color="#FFFA9EA8" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4.5" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="p1" Visible="false" X="-5.85" Y="4" />
@@ -52,7 +52,7 @@
     <PointByCoordinates Name="BR" Visible="false" X="0" Y="0" />
     <PointByCoordinates Name="TR" Visible="false" X="0" Y="4" />
     <PointByCoordinates Name="MR" Visible="false" X="0" Y="2" />
-    <Polygon Name="poly4" Style="Pink">
+    <Polygon Name="poly4" Fill="Pink">
       <Dependency Name="BL" />
       <Dependency Name="BR" />
       <Dependency Name="MR" />
@@ -84,11 +84,27 @@
       <Dependency Name="L" />
       <Dependency Name="MR" />
     </Segment>
-    <Polygon Name="poly10" Style="Frame" Z="1">
+    <Polygon Name="poly10" Filled="false" Z="1">
       <Dependency Name="BL" />
       <Dependency Name="BR" />
       <Dependency Name="TR" />
       <Dependency Name="L" />
     </Polygon>
+    <Segment Name="BLBR" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="BL" />
+      <Dependency Name="BR" />
+    </Segment>
+    <Segment Name="BRTR" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="BR" />
+      <Dependency Name="TR" />
+    </Segment>
+    <Segment Name="LTR" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="TR" />
+      <Dependency Name="L" />
+    </Segment>
+    <Segment Name="BLL" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="L" />
+      <Dependency Name="BL" />
+    </Segment>
   </Figures>
 </Drawing>

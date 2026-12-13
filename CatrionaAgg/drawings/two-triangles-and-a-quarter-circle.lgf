@@ -6,8 +6,11 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Teal" Color="#FF1D5458" StrokeWidth="2.5" Fill="#FF549EA4" Texture="FeltTip">
-      <Dark Color="#FFB0E4E8" Texture="None">
+    <LineStyle Name="Teal" Color="#FF1D5458" StrokeWidth="2.5">
+      <Dark Color="#FFB0E4E8" />
+    </LineStyle>
+    <FillStyle Name="TealFill" Fill="#FF549EA4" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF4DC0CA" />
@@ -15,7 +18,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Green" Color="#FF79C96A" StrokeWidth="2.5">
       <Dark Color="#FFB9E8B0" />
     </LineStyle>
@@ -54,16 +57,40 @@
       <Dependency Name="k" />
       <Dependency Name="B" />
     </PointByCoordinates>
-    <Polygon Name="poly5" Style="Teal">
+    <Polygon Name="poly5" Fill="TealFill">
       <Dependency Name="F" />
       <Dependency Name="B" />
       <Dependency Name="G" />
     </Polygon>
-    <Polygon Name="poly6" Style="Teal">
+    <Segment Name="BF" Style="Teal" Step="GroupWithPrevious">
+      <Dependency Name="F" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BG" Style="Teal" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="G" />
+    </Segment>
+    <Segment Name="FG" Style="Teal" Step="GroupWithPrevious">
+      <Dependency Name="G" />
+      <Dependency Name="F" />
+    </Segment>
+    <Polygon Name="poly6" Fill="TealFill">
       <Dependency Name="B" />
       <Dependency Name="O" />
       <Dependency Name="T" />
     </Polygon>
+    <Segment Name="BO" Style="Teal" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="O" />
+    </Segment>
+    <Segment Name="OT" Style="Teal" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="T" />
+    </Segment>
+    <Segment Name="BT" Style="Teal" Step="GroupWithPrevious">
+      <Dependency Name="T" />
+      <Dependency Name="B" />
+    </Segment>
     <CircleArc Name="a7" Style="Green">
       <Dependency Name="O" />
       <Dependency Name="T" />

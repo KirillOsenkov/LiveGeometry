@@ -5,45 +5,57 @@
     <LineStyle Name="4" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
     </LineStyle>
-    <ShapeStyle Name="6" Fill="#FF90FF00" Color="#FF000000">
+    <LineStyle Name="6" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
+    </LineStyle>
+    <FillStyle Name="6Fill" Fill="#FF90FF00" />
     <TextStyle Name="8" FontSize="20" Color="#FF7B3D06" FontFamily="Segoe UI">
       <Dark Color="#FFF8B376" />
     </TextStyle>
-    <ShapeStyle Name="9" Fill="#FFF7FF00" Color="#FF000000">
+    <LineStyle Name="9" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
-    <ShapeStyle Name="10" Fill="#FF00FFDD" Color="#FF000000">
+    </LineStyle>
+    <FillStyle Name="9Fill" Fill="#FFF7FF00" />
+    <LineStyle Name="10" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
-    <ShapeStyle Name="11" Fill="#FF80D8FF" Color="#FF000000">
+    </LineStyle>
+    <FillStyle Name="10Fill" Fill="#FF00FFDD" />
+    <LineStyle Name="11" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
-    <ShapeStyle Name="12" Fill="#FFE789FF" Color="#FF000000">
+    </LineStyle>
+    <FillStyle Name="11Fill" Fill="#FF80D8FF" />
+    <LineStyle Name="12" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
-    <ShapeStyle Name="13" Fill="#FFFF7474" Color="#FF000000">
+    </LineStyle>
+    <FillStyle Name="12Fill" Fill="#FFE789FF" />
+    <LineStyle Name="13" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
-    <ShapeStyle Name="14" Fill="#FFA163FF" Color="#FF000000">
+    </LineStyle>
+    <FillStyle Name="13Fill" Fill="#FFFF7474" />
+    <LineStyle Name="14" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
-    <ShapeStyle Name="15" Fill="#FFFFAF5E" Color="#FF000000">
+    </LineStyle>
+    <FillStyle Name="14Fill" Fill="#FFA163FF" />
+    <LineStyle Name="15" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
-    <ShapeStyle Name="16" Fill="#FFB9FFB4" Color="#FF000000">
+    </LineStyle>
+    <FillStyle Name="15Fill" Fill="#FFFFAF5E" />
+    <LineStyle Name="16" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
-    <ShapeStyle Name="17" Fill="#FFCCCCCC" Color="#FF000000">
+    </LineStyle>
+    <FillStyle Name="16Fill" Fill="#FFB9FFB4" />
+    <LineStyle Name="17" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
-    <ShapeStyle Name="18" Fill="#FFFFE9A3" Color="#FF000000">
+    </LineStyle>
+    <FillStyle Name="17Fill" Fill="#FFCCCCCC" />
+    <LineStyle Name="18" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
-    <ShapeStyle Name="19" Fill="#FF6795FF" Color="#FF000000">
+    </LineStyle>
+    <FillStyle Name="18Fill" Fill="#FFFFE9A3" />
+    <LineStyle Name="19" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
+    </LineStyle>
+    <FillStyle Name="19Fill" Fill="#FF6795FF" />
     <LineStyle Name="21" Color="#FF939393" />
   </Styles>
   <Figures>
@@ -76,7 +88,7 @@
       <Dependency Name="k" />
       <Dependency Name="AB" />
     </IntersectionPoint>
-    <Circle Name="c" Style="9">
+    <Circle Name="c" Style="9" Fill="9Fill" Filled="true">
       <Dependency Name="D" />
       <Dependency Name="E" />
     </Circle>
@@ -107,7 +119,7 @@
       <Dependency Name="p" />
       <Dependency Name="BF" />
     </IntersectionPoint>
-    <Circle Name="d" Style="6">
+    <Circle Name="d" Style="6" Fill="6Fill" Filled="true">
       <Dependency Name="G" />
       <Dependency Name="H" />
     </Circle>
@@ -138,7 +150,7 @@
       <Dependency Name="s" />
       <Dependency Name="FI" />
     </IntersectionPoint>
-    <Circle Name="f" Style="10">
+    <Circle Name="f" Style="10" Fill="10Fill" Filled="true">
       <Dependency Name="J" />
       <Dependency Name="K" />
     </Circle>
@@ -169,7 +181,7 @@
       <Dependency Name="v" />
       <Dependency Name="IL" />
     </IntersectionPoint>
-    <Circle Name="w" Style="11">
+    <Circle Name="w" Style="11" Fill="11Fill" Filled="true">
       <Dependency Name="M" />
       <Dependency Name="N" />
     </Circle>
@@ -200,7 +212,7 @@
       <Dependency Name="h1" />
       <Dependency Name="LO" />
     </IntersectionPoint>
-    <Circle Name="c1" Style="12">
+    <Circle Name="c1" Style="12" Fill="12Fill" Filled="true">
       <Dependency Name="P" />
       <Dependency Name="Q" />
     </Circle>
@@ -230,7 +242,7 @@
       <Dependency Name="n1" />
       <Dependency Name="CO" />
     </IntersectionPoint>
-    <Circle Name="d1" Style="13">
+    <Circle Name="d1" Style="13" Fill="13Fill" Filled="true">
       <Dependency Name="R" />
       <Dependency Name="S" />
     </Circle>
@@ -261,7 +273,7 @@
       <Dependency Name="r1" />
       <Dependency Name="LT" />
     </IntersectionPoint>
-    <Circle Name="f1" Style="14">
+    <Circle Name="f1" Style="14" Fill="14Fill" Filled="true">
       <Dependency Name="U" />
       <Dependency Name="V" />
     </Circle>
@@ -292,7 +304,7 @@
       <Dependency Name="u1" />
       <Dependency Name="TW" />
     </IntersectionPoint>
-    <Circle Name="v1" Style="6">
+    <Circle Name="v1" Style="6" Fill="6Fill" Filled="true">
       <Dependency Name="X" />
       <Dependency Name="Y" />
     </Circle>
@@ -323,7 +335,7 @@
       <Dependency Name="g2" />
       <Dependency Name="WZ" />
     </IntersectionPoint>
-    <Circle Name="c2" Style="15">
+    <Circle Name="c2" Style="15" Fill="15Fill" Filled="true">
       <Dependency Name="A1" />
       <Dependency Name="B1" />
     </Circle>
@@ -353,7 +365,7 @@
       <Dependency Name="m2" />
       <Dependency Name="CZ" />
     </IntersectionPoint>
-    <Circle Name="d2" Style="16">
+    <Circle Name="d2" Style="16" Fill="16Fill" Filled="true">
       <Dependency Name="C1" />
       <Dependency Name="D1" />
     </Circle>
@@ -384,7 +396,7 @@
       <Dependency Name="q2" />
       <Dependency Name="LT2" />
     </IntersectionPoint>
-    <Circle Name="f2" Style="17">
+    <Circle Name="f2" Style="17" Fill="17Fill" Filled="true">
       <Dependency Name="E1" />
       <Dependency Name="F1" />
     </Circle>
@@ -414,7 +426,7 @@
       <Dependency Name="t2" />
       <Dependency Name="LG1" />
     </IntersectionPoint>
-    <Circle Name="u2" Style="18">
+    <Circle Name="u2" Style="18" Fill="18Fill" Filled="true">
       <Dependency Name="H1" />
       <Dependency Name="I1" />
     </Circle>
@@ -445,7 +457,7 @@
       <Dependency Name="z2" />
       <Dependency Name="FJ1" />
     </IntersectionPoint>
-    <Circle Name="c3" Style="19">
+    <Circle Name="c3" Style="19" Fill="19Fill" Filled="true">
       <Dependency Name="K1" />
       <Dependency Name="L1" />
     </Circle>

@@ -163,7 +163,7 @@ the browser head, `C:\temp\LiveGeometry\site\wwwroot`, as every dev server there
   with a `Segment` exists only on the segment, so a point that may pass an end is cut on a
   `LineTwoPoints`; line-and-circle algorithm 1 is behind along the line's direction and 2
   ahead, circle-and-circle 1 is to the right of the first center seen from the second;
-  an `AngleArc` in a filled `ShapeStyle` fills its sector (the books' marked angles) and draws
+  an `AngleArc` that is Filled fills its sector (the books' marked angles) and draws
   a square at 90°; a `PointInRegion` is clamped inside a circle as well as a polygon; a label
   on a hidden point is hung on a shown point in a style that draws nothing (`Anchor`); the
   player fills a self-crossing polygon even-odd, so a pentagram is drawn as its ten-cornered

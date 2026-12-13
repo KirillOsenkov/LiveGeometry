@@ -2,14 +2,17 @@
 <Drawing Version="1">
   <Viewport Left="-3.4" Top="6.4" Right="8" Bottom="-6.4" />
   <Styles>
-    <ShapeStyle Name="Mirror ball" Color="#FF8A94A6" StrokeWidth="3">
+    <LineStyle Name="Mirror ball" Color="#FF8A94A6" StrokeWidth="3">
+      <Dark Color="#FF9AA6B8" />
+    </LineStyle>
+    <FillStyle Name="Mirror ballFill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFF7F9FC" />
           <GradientStop Color="#FFD3DCE8" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#FF9AA6B8">
+      <Dark>
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF46536A" />
@@ -17,7 +20,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Mirror" Color="#FF8A94A6" StrokeWidth="3">
       <Dark Color="#FF9AA6B8" />
     </LineStyle>
@@ -36,7 +39,7 @@
   <Figures>
     <Slider Name="r" X="-1.5" Y="-2.5" Value="3" Maximum="6" />
     <FreePoint Name="O" X="0" Y="3" />
-    <CircleByRadius Name="Mirror circle" Style="Mirror ball">
+    <CircleByRadius Name="Mirror circle" Style="Mirror ball" Fill="Mirror ballFill" Filled="true">
       <Dependency Name="r" />
       <Dependency Name="O" />
     </CircleByRadius>

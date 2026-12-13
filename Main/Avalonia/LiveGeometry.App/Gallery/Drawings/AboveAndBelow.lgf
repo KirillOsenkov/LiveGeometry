@@ -8,7 +8,7 @@
     <LineStyle Name="FaintWave" Color="#593B3B58" StrokeWidth="2">
       <Dark Color="#66E6E6F0" />
     </LineStyle>
-    <ShapeStyle Name="Above" Color="#00000000">
+    <FillStyle Name="Above">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#D98FD3FF" />
@@ -23,8 +23,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Below" Color="#00000000">
+    </FillStyle>
+    <FillStyle Name="Below">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#D9FFD27A" />
@@ -39,7 +39,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Track" Color="#FFB8B8B8" StrokeWidth="5" />
     <PointStyle Name="Lift" Size="14" Fill="#FF7CE38B" Color="#FF2E7D32" StrokeWidth="2">
       <Dark Color="#FF8AD48E" />
@@ -66,8 +66,8 @@
     <PointOnFigure Name="B" X="5" Y="0" Parameter="5">
       <Dependency Name="x-axis" />
     </PointOnFigure>
-    <GraphArea Name="S" Style="Above" From="A" To="B">
-      <Below Style="Below" />
+    <GraphArea Name="S" Fill="Above" Outlined="false" From="A" To="B">
+      <Below Fill="Below" />
       <Dependency Name="f" />
       <Dependency Name="A" />
       <Dependency Name="B" />

@@ -3,11 +3,14 @@
   <Viewport Left="-0.42" Top="3.0180762114" Right="6.42" Bottom="-0.42" />
   <Scene Left="-0.42" Top="3.0180762114" Right="6.42" Bottom="-0.42" />
   <Styles>
-    <ShapeStyle Name="Orange" Color="#FFF3830B" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Orange" Color="#FFF3830B" StrokeWidth="3">
       <Dark Color="#FFFACE9E" />
-    </ShapeStyle>
-    <ShapeStyle Name="Pink" Color="#FFE8207A" StrokeWidth="3.5" Fill="#FFFDACD0" Texture="Crayon">
-      <Dark Color="#FFF5A3C8" Texture="None">
+    </LineStyle>
+    <LineStyle Name="Pink" Color="#FFE8207A" StrokeWidth="3.5">
+      <Dark Color="#FFF5A3C8" />
+    </LineStyle>
+    <FillStyle Name="PinkFill" Fill="#FFFDACD0" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFE1649B" />
@@ -15,7 +18,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <TextStyle Name="OrangeMark" FontSize="34" Color="#FFF3830B" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FFFACE9E" />
     </TextStyle>
@@ -32,26 +35,74 @@
     <PointByCoordinates Name="p5" Visible="false" X="1.5" Y="2.5980762114" />
     <PointByCoordinates Name="p6" Visible="false" X="3.5" Y="0.8660254038" />
     <PointByCoordinates Name="p7" Visible="false" X="5" Y="1.7320508076" />
-    <Polygon Name="poly8" Style="Orange">
+    <Polygon Name="poly8" Filled="false">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p5" />
     </Polygon>
-    <Polygon Name="poly9" Style="Orange">
+    <Segment Name="p1p2" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p2p5" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="p1p5" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p1" />
+    </Segment>
+    <Polygon Name="poly9" Filled="false">
       <Dependency Name="p2" />
       <Dependency Name="p3" />
       <Dependency Name="p6" />
     </Polygon>
-    <Polygon Name="poly10" Style="Orange">
+    <Segment Name="p2p3" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p3p6" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p2p6" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Polygon Name="poly10" Filled="false">
       <Dependency Name="p3" />
       <Dependency Name="p4" />
       <Dependency Name="p7" />
     </Polygon>
-    <Polygon Name="poly11" Style="Pink">
+    <Segment Name="p3p4" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p4p7" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="p3p7" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Polygon Name="poly11" Fill="PinkFill">
       <Dependency Name="p5" />
       <Dependency Name="p6" />
       <Dependency Name="p7" />
     </Polygon>
+    <Segment Name="p5p6" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p6p7" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="p5p7" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p5" />
+    </Segment>
     <PointByCoordinates Name="at12" Style="Anchor" X="1.5" Y="1.05" />
     <AttachedLabel Name="t13" Style="OrangeMark" Z="1" OffsetX="-13.54" OffsetY="-24.95" Text="9">
       <Dependency Name="at12" />

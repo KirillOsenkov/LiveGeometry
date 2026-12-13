@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Orange" Color="#00000000" StrokeWidth="2.5" Fill="#FFFBC995" Texture="Crayon">
+    <FillStyle Name="Orange" Fill="#FFFBC995" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,8 +15,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Blue" Color="#00000000" StrokeWidth="2.5" Fill="#FFB5DDEB" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Blue" Fill="#FFB5DDEB" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -25,8 +25,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Pink" Color="#00000000" StrokeWidth="2.5" Fill="#FFF7A8C8" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Pink" Fill="#FFF7A8C8" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -35,16 +35,16 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Pencil" Color="#FFA8A8A8" StrokeWidth="1.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Pencil" Color="#FFA8A8A8" StrokeWidth="1.5">
       <Dark Color="#FFCCCCCC" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Diameter" Color="#FFA0407A" StrokeWidth="4">
       <Dark Color="#FFE8B0D2" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <TextStyle Name="OrangeMark" FontSize="26" Color="#FFE0602A" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FF451D0C" />
     </TextStyle>
@@ -86,17 +86,17 @@
     <PointByCoordinates Name="Ap" Visible="false" X="-0.3938461538 * K.Y" Y="0.3938461538 * K.X">
       <Dependency Name="K" />
     </PointByCoordinates>
-    <Polygon Name="poly9" Style="Orange">
+    <Polygon Name="poly9" Fill="Orange">
       <Dependency Name="M" />
       <Dependency Name="p1" />
       <Dependency Name="D1" />
     </Polygon>
-    <Polygon Name="poly10" Style="Blue">
+    <Polygon Name="poly10" Fill="Blue">
       <Dependency Name="M" />
       <Dependency Name="p2" />
       <Dependency Name="D2" />
     </Polygon>
-    <Polygon Name="poly11" Style="Pink">
+    <Polygon Name="poly11" Fill="Pink">
       <Dependency Name="M" />
       <Dependency Name="K" />
       <Dependency Name="Ap" />
@@ -109,18 +109,50 @@
       <Dependency Name="D1" />
       <Dependency Name="D2" />
     </Segment>
-    <Polygon Name="poly14" Style="Frame" Z="1">
+    <Polygon Name="poly14" Filled="false" Z="1">
       <Dependency Name="p1" />
       <Dependency Name="M" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
     </Polygon>
-    <Polygon Name="poly15" Style="Frame" Z="1">
+    <Segment Name="Mp1" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="M" />
+    </Segment>
+    <Segment Name="Mp2" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="M" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p2p3" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p1p3" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p1" />
+    </Segment>
+    <Polygon Name="poly15" Filled="false" Z="1">
       <Dependency Name="M" />
       <Dependency Name="K" />
       <Dependency Name="p8" />
       <Dependency Name="p7" />
     </Polygon>
+    <Segment Name="KM" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="M" />
+      <Dependency Name="K" />
+    </Segment>
+    <Segment Name="Kp8" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="K" />
+      <Dependency Name="p8" />
+    </Segment>
+    <Segment Name="p7p8" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p8" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="Mp7" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="M" />
+    </Segment>
     <PointByCoordinates Name="at16" Style="Anchor" X="-3.6" Y="0.42" />
     <AttachedLabel Name="t17" Style="OrangeMark" Z="1" OffsetX="-11.06" OffsetY="-19.55" Text="5">
       <Dependency Name="at16" />

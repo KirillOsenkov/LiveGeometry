@@ -64,30 +64,13 @@ public abstract class PolygonBase : ShapeBase<Avalonia.Controls.Shapes.Polygon>,
     }
 
     /// <summary>
-    /// The outline where it draws something, the inside where it is filled: on a line
-    /// style, or a shape style not filled, a polygon is an outline, and a click inside it
-    /// goes through, as inside a circle
+    /// Inside, filled or not: a polygon has no outline of its own to be hit on (its sides
+    /// are segments, hit before it), so its inside is all there is of it. One that should
+    /// let a click through is hidden or deleted.
     /// </summary>
     public override IFigure HitTest(Point point)
     {
-        if (DrawsOutline
-            && Math.IsPointOnPolygonalChain(vertexCoordinates, point, ToLogical(Shape.StrokeThickness / 2 + Math.CursorTolerance), true))
-        {
-            return this;
-        }
-
-        bool isInside = Shape.Fill != null && vertexCoordinates.IsPointInPolygon(point);
-        return isInside ? this : null;
-    }
-
-    bool DrawsOutline
-    {
-        get
-        {
-            return Shape.StrokeThickness > 0
-                && Shape.Stroke != null
-                && !(Shape.Stroke is Avalonia.Media.ISolidColorBrush brush && brush.Color.A == 0);
-        }
+        return vertexCoordinates.IsPointInPolygon(point) ? this : null;
     }
 
     public double Area => VertexCoordinates.Area();

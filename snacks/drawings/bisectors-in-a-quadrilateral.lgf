@@ -14,18 +14,24 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Frame" Color="#FF000000" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF000000" StrokeWidth="3">
       <Dark Color="#FFE8EBF0" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Ink" Color="#FF000000" StrokeWidth="3">
       <Dark Color="#FFE8EBF0" />
     </LineStyle>
-    <ShapeStyle Name="Grey" Color="#FF000000" StrokeWidth="3" Fill="#FFC8C8C8">
-      <Dark Color="#FFE8EBF0" Fill="#FF6B7280" />
-    </ShapeStyle>
-    <ShapeStyle Name="RedMark" Color="#FFEF303F" StrokeWidth="3" Fill="#FFEF303F">
-      <Dark Color="#FFD9333F" Fill="#FFD9333F" />
-    </ShapeStyle>
+    <LineStyle Name="Grey" Color="#FF000000" StrokeWidth="3">
+      <Dark Color="#FFE8EBF0" />
+    </LineStyle>
+    <FillStyle Name="GreyFill" Fill="#FFC8C8C8">
+      <Dark Fill="#FF6B7280" />
+    </FillStyle>
+    <LineStyle Name="RedMark" Color="#FFEF303F" StrokeWidth="3">
+      <Dark Color="#FFD9333F" />
+    </LineStyle>
+    <FillStyle Name="RedMarkFill" Fill="#FFEF303F">
+      <Dark Fill="#FFD9333F" />
+    </FillStyle>
     <TextStyle Name="Mark" FontSize="28" Color="#FF000000" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FFE8EBF0" />
     </TextStyle>
@@ -58,28 +64,44 @@
       <Dependency Name="bisectorD" />
       <Dependency Name="bisectorC" />
     </IntersectionPoint>
-    <Polygon Name="ABCD" Style="Frame">
+    <Polygon Name="ABCD" Filled="false">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />
       <Dependency Name="D" />
     </Polygon>
-    <AngleArc Name="halfD1" Style="Grey" Radius="45">
+    <Segment Name="AB" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BC" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="CD" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="D" />
+    </Segment>
+    <Segment Name="AD" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="D" />
+      <Dependency Name="A" />
+    </Segment>
+    <AngleArc Name="halfD1" Style="Grey" Fill="GreyFill" Filled="true" Radius="45">
       <Dependency Name="D" />
       <Dependency Name="A" />
       <Dependency Name="P" />
     </AngleArc>
-    <AngleArc Name="halfD2" Style="Grey" Radius="45">
+    <AngleArc Name="halfD2" Style="Grey" Fill="GreyFill" Filled="true" Radius="45">
       <Dependency Name="D" />
       <Dependency Name="P" />
       <Dependency Name="C" />
     </AngleArc>
-    <AngleArc Name="halfC1" Style="Grey" Radius="45" Arcs="2">
+    <AngleArc Name="halfC1" Style="Grey" Fill="GreyFill" Filled="true" Radius="45" Arcs="2">
       <Dependency Name="C" />
       <Dependency Name="D" />
       <Dependency Name="P" />
     </AngleArc>
-    <AngleArc Name="halfC2" Style="Grey" Radius="45" Arcs="2">
+    <AngleArc Name="halfC2" Style="Grey" Fill="GreyFill" Filled="true" Radius="45" Arcs="2">
       <Dependency Name="C" />
       <Dependency Name="P" />
       <Dependency Name="B" />
@@ -92,7 +114,7 @@
       <Dependency Name="C" />
       <Dependency Name="P" />
     </Segment>
-    <AngleArc Name="asked" Style="RedMark" Radius="40">
+    <AngleArc Name="asked" Style="RedMark" Fill="RedMarkFill" Filled="true" Radius="40">
       <Dependency Name="P" />
       <Dependency Name="D" />
       <Dependency Name="C" />

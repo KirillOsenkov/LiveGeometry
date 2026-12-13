@@ -6,8 +6,11 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Blue" Color="#FF2E48CC" StrokeWidth="2.5" Fill="#FF64A9FD" Texture="FeltTip">
-      <Dark Color="#FFACB6EC" Texture="None">
+    <LineStyle Name="Blue" Color="#FF2E48CC" StrokeWidth="2.5">
+      <Dark Color="#FFACB6EC" />
+    </LineStyle>
+    <FillStyle Name="BlueFill2" Fill="#FF64A9FD" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF4A91E8" />
@@ -15,7 +18,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="3">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -48,18 +51,50 @@
     </PointByCoordinates>
     <PointByCoordinates Name="p4" Visible="false" X="0" Y="6" />
     <PointByCoordinates Name="p5" Visible="false" X="-3" Y="3" />
-    <Polygon Name="poly6" Style="Blue">
+    <Polygon Name="poly6" Fill="BlueFill2">
       <Dependency Name="O" />
       <Dependency Name="M" />
       <Dependency Name="p4" />
       <Dependency Name="p5" />
     </Polygon>
-    <Polygon Name="poly7" Style="Blue">
+    <Segment Name="MO" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="M" />
+    </Segment>
+    <Segment Name="Mp4" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="M" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p4p5" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="Op5" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="O" />
+    </Segment>
+    <Polygon Name="poly7" Fill="BlueFill2">
       <Dependency Name="M" />
       <Dependency Name="R" />
       <Dependency Name="U" />
       <Dependency Name="T" />
     </Polygon>
+    <Segment Name="MR" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="M" />
+      <Dependency Name="R" />
+    </Segment>
+    <Segment Name="RU" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="R" />
+      <Dependency Name="U" />
+    </Segment>
+    <Segment Name="TU" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="U" />
+      <Dependency Name="T" />
+    </Segment>
+    <Segment Name="MT" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="T" />
+      <Dependency Name="M" />
+    </Segment>
     <PointByCoordinates Name="TL" Visible="false" X="0" Y="T.Y">
       <Dependency Name="T" />
     </PointByCoordinates>

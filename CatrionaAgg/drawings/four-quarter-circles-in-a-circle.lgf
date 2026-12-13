@@ -6,8 +6,11 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Blue" Color="#FF1E1E1E" StrokeWidth="2" Fill="#FF0193FE" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    <LineStyle Name="Blue" Color="#FF1E1E1E" StrokeWidth="2">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="BlueFill2" Fill="#FF0193FE" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF3D98DB" />
@@ -15,9 +18,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Yellow" Color="#FF1E1E1E" StrokeWidth="2" Fill="#FFFCEA01" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    </FillStyle>
+    <LineStyle Name="Yellow" Color="#FF1E1E1E" StrokeWidth="2">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="YellowFill" Fill="#FFFCEA01" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFDBD03D" />
@@ -25,9 +31,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Red" Color="#FF1E1E1E" StrokeWidth="2" Fill="#FFEE6A81" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    </FillStyle>
+    <LineStyle Name="Red" Color="#FF1E1E1E" StrokeWidth="2">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="RedFill2" Fill="#FFEE6A81" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFE74964" />
@@ -35,9 +44,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Purple" Color="#FF1E1E1E" StrokeWidth="2" Fill="#FF9F81CE" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    </FillStyle>
+    <LineStyle Name="Purple" Color="#FF1E1E1E" StrokeWidth="2">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="PurpleFill2" Fill="#FF9F81CE" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF895AD3" />
@@ -45,10 +57,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Circle" Color="#FF1E1E1E" StrokeWidth="3.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Circle" Color="#FF1E1E1E" StrokeWidth="3.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="O" Visible="false" X="0" Y="0" />
@@ -76,7 +88,7 @@
       <Dependency Name="C" />
       <Dependency Name="rBlue" />
     </PointByCoordinates>
-    <CircleSector Name="a4" Style="Blue">
+    <CircleSector Name="a4" Style="Blue" Fill="BlueFill2">
       <Dependency Name="p3" />
       <Dependency Name="C" />
       <Dependency Name="p2" />
@@ -93,7 +105,7 @@
       <Dependency Name="C" />
       <Dependency Name="rYellow" />
     </PointByCoordinates>
-    <CircleSector Name="a7" Style="Yellow">
+    <CircleSector Name="a7" Style="Yellow" Fill="YellowFill">
       <Dependency Name="p6" />
       <Dependency Name="C" />
       <Dependency Name="p5" />
@@ -110,7 +122,7 @@
       <Dependency Name="C" />
       <Dependency Name="rRed" />
     </PointByCoordinates>
-    <CircleSector Name="a10" Style="Red">
+    <CircleSector Name="a10" Style="Red" Fill="RedFill2">
       <Dependency Name="p9" />
       <Dependency Name="C" />
       <Dependency Name="p8" />
@@ -127,7 +139,7 @@
       <Dependency Name="C" />
       <Dependency Name="rPurple" />
     </PointByCoordinates>
-    <CircleSector Name="a13" Style="Purple">
+    <CircleSector Name="a13" Style="Purple" Fill="PurpleFill2">
       <Dependency Name="p12" />
       <Dependency Name="C" />
       <Dependency Name="p11" />

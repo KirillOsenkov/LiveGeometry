@@ -3,7 +3,7 @@
   <Viewport Left="-3.42" Top="1.42" Right="3.42" Bottom="-3.42" />
   <Scene Left="-3.42" Top="1.42" Right="3.42" Bottom="-3.42" />
   <Styles>
-    <ShapeStyle Name="Yellow" Color="#00000000" StrokeWidth="2.5" Fill="#FFFFFF8E" Texture="FeltTip">
+    <FillStyle Name="Yellow" Fill="#FFFFFF8E" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,10 +12,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Hole" Color="#FF1E1E1E" StrokeWidth="2.5" Fill="#FFFFFFFF">
-      <Dark Color="#FFE6E6E6" Fill="#FF2B2B2B" />
-    </ShapeStyle>
+    </FillStyle>
+    <LineStyle Name="Hole" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="HoleFill" Fill="#FFFFFFFF">
+      <Dark Fill="#FF2B2B2B" />
+    </FillStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -49,12 +52,12 @@
       <Dependency Name="p4" />
       <Dependency Name="p3" />
     </CircleSegment>
-    <Region Name="r10" Style="Yellow" Operation="Union">
+    <Region Name="r10" Fill="Yellow" Operation="Union">
       <Dependency Name="a7" />
       <Dependency Name="a8" />
       <Dependency Name="a9" />
     </Region>
-    <CircleSegment Name="a11" Style="Hole">
+    <CircleSegment Name="a11" Style="Hole" Fill="HoleFill">
       <Dependency Name="O" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />

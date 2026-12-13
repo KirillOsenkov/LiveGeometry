@@ -6,15 +6,15 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Pink" Color="#FFEE1288" StrokeWidth="3.5" IsFilled="false">
+    <LineStyle Name="Pink" Color="#FFEE1288" StrokeWidth="3.5">
       <Dark Color="#FFF8A0CF" />
-    </ShapeStyle>
-    <ShapeStyle Name="Blue" Color="#FF1462E4" StrokeWidth="3.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Blue" Color="#FF1462E4" StrokeWidth="3.5">
       <Dark Color="#FFA1C1F7" />
-    </ShapeStyle>
-    <ShapeStyle Name="Cyan" Color="#FF14CCEC" StrokeWidth="3.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Cyan" Color="#FF14CCEC" StrokeWidth="3.5">
       <Dark Color="#FFA1EBF7" />
-    </ShapeStyle>
+    </LineStyle>
     <TextStyle Name="BlueMark" FontSize="30" Color="#FF1446C8" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FFA2B9F6" />
     </TextStyle>
@@ -51,21 +51,53 @@
     <PointByCoordinates Name="Q" Visible="false" X="2 * H.X + H.Y" Y="H.X">
       <Dependency Name="H" />
     </PointByCoordinates>
-    <Polygon Name="poly7" Style="Pink">
+    <Polygon Name="poly7" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="p4" />
       <Dependency Name="H" />
     </Polygon>
-    <Polygon Name="poly8" Style="Pink">
+    <Segment Name="Op4" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="Hp4" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="H" />
+    </Segment>
+    <Segment Name="HO" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="H" />
+      <Dependency Name="O" />
+    </Segment>
+    <Polygon Name="poly8" Filled="false">
       <Dependency Name="H" />
       <Dependency Name="p4" />
       <Dependency Name="p5" />
     </Polygon>
-    <Polygon Name="poly9" Style="Pink">
+    <Segment Name="p4p5" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="Hp5" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="H" />
+    </Segment>
+    <Polygon Name="poly9" Filled="false">
       <Dependency Name="p5" />
       <Dependency Name="p6" />
       <Dependency Name="Q" />
     </Polygon>
+    <Segment Name="p5p6" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="Qp6" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="Q" />
+    </Segment>
+    <Segment Name="Qp5" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="Q" />
+      <Dependency Name="p5" />
+    </Segment>
     <PointByCoordinates Name="p10" Visible="false" X="(O.X + H.X) / 2" Y="(O.Y + H.Y) / 2">
       <Dependency Name="O" />
       <Dependency Name="H" />
@@ -74,12 +106,12 @@
       <Dependency Name="H" />
       <Dependency Name="Q" />
     </PointByCoordinates>
-    <CircleSegment Name="a12" Style="Blue">
+    <CircleSegment Name="a12" Style="Blue" Filled="false">
       <Dependency Name="p10" />
       <Dependency Name="H" />
       <Dependency Name="O" />
     </CircleSegment>
-    <CircleSegment Name="a13" Style="Cyan">
+    <CircleSegment Name="a13" Style="Cyan" Filled="false">
       <Dependency Name="p11" />
       <Dependency Name="Q" />
       <Dependency Name="H" />

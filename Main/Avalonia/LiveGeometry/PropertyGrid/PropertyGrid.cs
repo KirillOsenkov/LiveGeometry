@@ -488,8 +488,31 @@ public partial class PropertyGrid : StackPanel
         var groups = new List<(string Name, StackPanel Editors, WrapPanel Buttons, int Entry)>();
         int index = 0;
 
-        foreach (var control in controls)
+        // a row that goes beside another row's caption (PropertyGridBesideCaption) is
+        // put there and takes no place of its own - beside a row the page shows: in one
+        // that its condition hides, the editor would be hidden with it
+        var rows = controls.ToList();
+        var guests = new HashSet<UIElement>();
+        foreach (var guest in rows.OfType<LabeledValueEditor>())
         {
+            string hostName = guest.Value?.GetAttribute<PropertyGridBesideCaptionAttribute>()?.RowName;
+            var host = hostName == null
+                ? null
+                : rows.OfType<LabeledValueEditor>().FirstOrDefault(row => row != guest && row.IsVisible && row.Value?.Name == hostName);
+            if (host != null)
+            {
+                host.AddBesideCaption(guest);
+                guests.Add(guest);
+            }
+        }
+
+        foreach (var control in rows)
+        {
+            if (guests.Contains(control))
+            {
+                continue;
+            }
+
             var button = control as MethodCallerButton;
             IMetadataDescription metadata = button != null
                 ? button.OperationDescription
@@ -546,6 +569,27 @@ public partial class PropertyGrid : StackPanel
             {
                 group.Editors.Children.Add(control);
             }
+        }
+
+        // a box is there while any of its members shows: all of them may be hidden by
+        // their conditions (a path's Fill group, once its Filled went beside a caption)
+        foreach (var group in groups)
+        {
+            var box = entries[group.Entry].Control;
+            var members = group.Editors.Children.Concat(group.Buttons.Children).ToList();
+            void UpdateBox() => box.IsVisible = members.Any(member => member.IsVisible);
+            foreach (var member in members)
+            {
+                member.PropertyChanged += (s, e) =>
+                {
+                    if (e.Property == Visual.IsVisibleProperty)
+                    {
+                        UpdateBox();
+                    }
+                };
+            }
+
+            UpdateBox();
         }
 
         var sorted = entries

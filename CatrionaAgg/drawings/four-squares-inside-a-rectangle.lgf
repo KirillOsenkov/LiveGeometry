@@ -14,8 +14,11 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Pink" Color="#FF4A2441" StrokeWidth="2.5" Fill="#FFFEC2CC" Texture="FeltTip">
-      <Dark Color="#FFE8B0DB" Texture="None">
+    <LineStyle Name="Pink" Color="#FF4A2441" StrokeWidth="2.5">
+      <Dark Color="#FFE8B0DB" />
+    </LineStyle>
+    <FillStyle Name="PinkFill" Fill="#FFFEC2CC" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFD77485" />
@@ -23,10 +26,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF4A2441" StrokeWidth="2.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF4A2441" StrokeWidth="2.5">
       <Dark Color="#FFE8B0DB" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="PinkLine" Color="#FFEA4182" StrokeWidth="2.5">
       <Dark Color="#FFF5A3C3" />
     </LineStyle>
@@ -54,12 +57,28 @@
       <Dependency Name="D" />
       <Dependency Name="A" />
     </Segment>
-    <Polygon Name="ABCD" Style="Pink">
+    <Polygon Name="ABCD" Fill="PinkFill">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />
       <Dependency Name="D" />
     </Polygon>
+    <Segment Name="AB2" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BC" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="CD" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="D" />
+    </Segment>
+    <Segment Name="AD2" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="D" />
+      <Dependency Name="A" />
+    </Segment>
     <PointByCoordinates Name="E" Visible="false" X="C.X - C.Y + D.Y" Y="C.X + C.Y - D.X">
       <Dependency Name="C" />
       <Dependency Name="D" />
@@ -68,12 +87,24 @@
       <Dependency Name="C" />
       <Dependency Name="D" />
     </PointByCoordinates>
-    <Polygon Name="CDFE" Style="Pink">
+    <Polygon Name="CDFE" Fill="PinkFill">
       <Dependency Name="D" />
       <Dependency Name="C" />
       <Dependency Name="E" />
       <Dependency Name="F" />
     </Polygon>
+    <Segment Name="CE" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="E" />
+    </Segment>
+    <Segment Name="EF" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="E" />
+      <Dependency Name="F" />
+    </Segment>
+    <Segment Name="DF" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="F" />
+      <Dependency Name="D" />
+    </Segment>
     <PointOnFigure Name="G" Style="Handle" X="4.0125434656" Y="-0.7653668647" Parameter="0.4142135624">
       <Dependency Name="AB" />
     </PointOnFigure>
@@ -98,12 +129,28 @@
       <Dependency Name="G" />
       <Dependency Name="H" />
     </PointByCoordinates>
-    <Polygon Name="GHIJ" Style="Pink">
+    <Polygon Name="GHIJ" Fill="PinkFill">
       <Dependency Name="G" />
       <Dependency Name="H" />
       <Dependency Name="I" />
       <Dependency Name="J" />
     </Polygon>
+    <Segment Name="GH" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="G" />
+      <Dependency Name="H" />
+    </Segment>
+    <Segment Name="HI" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="H" />
+      <Dependency Name="I" />
+    </Segment>
+    <Segment Name="IJ" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="I" />
+      <Dependency Name="J" />
+    </Segment>
+    <Segment Name="GJ" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="J" />
+      <Dependency Name="G" />
+    </Segment>
     <PointByCoordinates Name="K" Visible="false" X="I.X - I.Y + J.Y" Y="I.X + I.Y - J.X">
       <Dependency Name="I" />
       <Dependency Name="J" />
@@ -112,12 +159,24 @@
       <Dependency Name="I" />
       <Dependency Name="J" />
     </PointByCoordinates>
-    <Polygon Name="IJLK" Style="Pink">
+    <Polygon Name="IJLK" Fill="PinkFill">
       <Dependency Name="J" />
       <Dependency Name="I" />
       <Dependency Name="K" />
       <Dependency Name="L" />
     </Polygon>
+    <Segment Name="IK" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="I" />
+      <Dependency Name="K" />
+    </Segment>
+    <Segment Name="KL" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="K" />
+      <Dependency Name="L" />
+    </Segment>
+    <Segment Name="JL" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="L" />
+      <Dependency Name="J" />
+    </Segment>
     <LineTwoPoints Name="AH" Visible="false">
       <Dependency Name="A" />
       <Dependency Name="H" />
@@ -158,12 +217,28 @@
       <Dependency Name="AH" />
       <Dependency Name="h" />
     </IntersectionPoint>
-    <Polygon Name="MOPQ" Style="Frame">
+    <Polygon Name="MOPQ" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="P" />
       <Dependency Name="Q" />
       <Dependency Name="M" />
     </Polygon>
+    <Segment Name="OP" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="P" />
+    </Segment>
+    <Segment Name="PQ" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="Q" />
+    </Segment>
+    <Segment Name="MQ" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Q" />
+      <Dependency Name="M" />
+    </Segment>
+    <Segment Name="MO" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="M" />
+      <Dependency Name="O" />
+    </Segment>
     <Segment Name="MN" Style="PinkLine">
       <Dependency Name="N" />
       <Dependency Name="M" />

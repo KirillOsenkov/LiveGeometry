@@ -3,9 +3,9 @@
   <Viewport Left="-0.42" Top="6.42" Right="6.42" Bottom="-0.42" />
   <Scene Left="-0.42" Top="6.42" Right="6.42" Bottom="-0.42" />
   <Styles>
-    <ShapeStyle Name="Frame" Color="#FF333D4A" StrokeWidth="4" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF333D4A" StrokeWidth="4">
       <Dark Color="#FFB0C8E8" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Red" Color="#FFE0284A" StrokeWidth="4">
       <Dark Color="#FFF2A6B4" />
     </LineStyle>
@@ -44,12 +44,28 @@
     <PointByCoordinates Name="p2" Visible="false" X="6" Y="0" />
     <PointByCoordinates Name="p3" Visible="false" X="6" Y="6" />
     <PointByCoordinates Name="p4" Visible="false" X="0" Y="6" />
-    <Polygon Name="poly5" Style="Frame">
+    <Polygon Name="poly5" Filled="false">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
       <Dependency Name="p4" />
     </Polygon>
+    <Segment Name="p1p2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p2p3" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p3p4" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p1p4" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p1" />
+    </Segment>
     <Segment Name="s6" Style="Red">
       <Dependency Name="P" />
       <Dependency Name="TR" />

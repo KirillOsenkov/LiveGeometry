@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Lavender" Color="#00000000" StrokeWidth="2.5" Fill="#FFC7ADE1" Texture="FeltTip">
+    <FillStyle Name="Lavender" Fill="#FFC7ADE1" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,7 +15,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Purple" Color="#FF6A35C2" StrokeWidth="3">
       <Dark Color="#FFC5AFE9" />
     </LineStyle>
@@ -78,7 +78,7 @@
       <Dependency Name="B" />
       <Dependency Name="K2" />
     </CircleSector>
-    <Region Name="r6" Style="Lavender" Operation="Union">
+    <Region Name="r6" Fill="Lavender" Operation="Union">
       <Dependency Name="a4" />
       <Dependency Name="a5" />
     </Region>

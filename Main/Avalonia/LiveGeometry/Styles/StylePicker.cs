@@ -27,6 +27,174 @@ public class StylePropertyValueProvider : PropertyValue
         }
         return result;
     }
+
+    /// <summary>The style of a figure that has a fill besides is its outline</summary>
+    public override string DisplayName
+    {
+        get
+        {
+            return Name == nameof(FigureBase.StyleDisplay) && Parent is FigureBase { CanBeFilled: true, StyleIsFill: false }
+                ? "Outline"
+                : base.DisplayName;
+        }
+    }
+}
+
+/// <summary>
+/// The Fill row of a figure: a fill picked for a figure that shows none ticks Filled too
+/// (the setter does), and undo gives back both the fill and the tick.
+/// </summary>
+public class FillStyleValue : StylePropertyValueProvider, IRestorableValue
+{
+    public object CaptureState()
+    {
+        var figure = (FigureBase)Parent;
+        return (figure.FillStyle, figure.Filled);
+    }
+
+    public void RestoreState(object state)
+    {
+        var figure = (FigureBase)Parent;
+        var (fillStyle, filled) = ((IFigureStyle, bool))state;
+        figure.FillStyle = fillStyle;
+        figure.Filled = filled;
+    }
+}
+
+/// <summary>
+/// The row of pairs (<see cref="FigureBase.StylePairDisplay"/>): picking one gives the
+/// figure's outline the line (every side of a polygon) and its inside the fill, and shows
+/// both, in one undo step, which gives each back what it had.
+/// </summary>
+public class StylePairValue : PropertyValue, IRestorableValue
+{
+    public override bool CanSetValue => true;
+
+    public override void SetValue<T>(T value)
+    {
+        if (!(value is StylePair pair))
+        {
+            return;
+        }
+
+        var figure = (FigureBase)Parent;
+        foreach (var outlined in Outlines(figure))
+        {
+            outlined.Style = pair.Line;
+        }
+
+        if (!figure.StyleIsFill)
+        {
+            figure.Outlined = true;
+        }
+
+        figure.FillStyle = pair.Fill;
+        figure.Filled = true;
+        figure.RaiseLookChanged();
+    }
+
+    /// <summary>What carries the figure's outline: the figure itself, or the segments along a polygon's sides</summary>
+    static IEnumerable<IFigure> Outlines(FigureBase figure)
+    {
+        return figure.StyleIsFill ? PolygonSides.Of(figure) : new IFigure[] { figure };
+    }
+
+    public object CaptureState()
+    {
+        var figure = (FigureBase)Parent;
+        return (
+            Outlines(figure).Select(outlined => (outlined, outlined.Style)).ToList(),
+            figure.Outlined,
+            figure.FillStyle,
+            figure.Filled);
+    }
+
+    public void RestoreState(object state)
+    {
+        var figure = (FigureBase)Parent;
+        var (lines, outlined, fillStyle, filled) = ((List<(IFigure, IFigureStyle)>, bool, IFigureStyle, bool))state;
+        foreach (var (side, style) in lines)
+        {
+            side.Style = style;
+        }
+
+        if (!figure.StyleIsFill)
+        {
+            figure.Outlined = outlined;
+        }
+
+        figure.FillStyle = fillStyle;
+        figure.Filled = filled;
+        figure.RaiseLookChanged();
+    }
+}
+
+public class StylePairEditorFactory : BaseValueEditorFactory<StylePairEditor, StylePair>
+{
+}
+
+/// <summary>
+/// The pairs as a grid of samples, eight to a row like the styles (<see cref="StylePickerEditor.CellSize"/>):
+/// each a triangle outlined in the pair's line and filled with its fill
+/// </summary>
+public class StylePairEditor : SelectorValueEditor, IValueEditor
+{
+    public override void FillList()
+    {
+        var figure = Value.Parent as FigureBase
+            ?? (Value as CompositeValueProvider)?.InnerList[0].Parent as FigureBase;
+        var manager = figure?.Drawing?.StyleManager;
+        Items = manager == null ? new List<FrameworkElement>() : manager.GetPairs().Select(GetGlyph).ToList();
+        base.FillList();
+    }
+
+    protected override Selector CreateSelector()
+    {
+        return new ListBox()
+        {
+            MaxHeight = 300
+        };
+    }
+
+    static FrameworkElement GetGlyph(StylePair pair)
+    {
+        var polygon = Factory.CreatePolygonShape();
+        polygon.Points = new PointCollection()
+        {
+            new Point(0, 20),
+            new Point(10, 0),
+            new Point(20, 20)
+        };
+        StyleExtensions.Apply(figure: null, polygon, pair.Line, pair.Fill, outlined: true);
+        polygon.HorizontalAlignment = HorizontalAlignment.Center;
+        polygon.VerticalAlignment = VerticalAlignment.Center;
+        var result = new Grid()
+        {
+            Width = StylePickerEditor.CellSize,
+            Height = StylePickerEditor.CellSize
+        };
+        result.Children.Add(polygon);
+        result.Tag = pair;
+        return result;
+    }
+
+    protected override ValidationResult Validate(object value)
+    {
+        var result = new ValidationResult();
+        if ((value as FrameworkElement)?.Tag is StylePair pair)
+        {
+            result.IsValid = true;
+            result.Value = pair;
+        }
+
+        return result;
+    }
+
+    public override void UpdateEditor()
+    {
+        var value = GetValue();
+        ShowSelected(item => value != null && value.Equals((item as FrameworkElement).Tag));
+    }
 }
 
 public class StylePickerEditor : SelectorValueEditor, IValueEditor
@@ -52,8 +220,15 @@ public class StylePickerEditor : SelectorValueEditor, IValueEditor
 
         IEnumerable<IFigureStyle> allStyles = style.GetCompatibleStyles();
 
+        // the fills for a fill (a figure's Fill row beside its Outline), else the styles
+        // a figure of the kind takes
         IFigure figure = Value.Parent as IFigure;
-        if (figure != null && style != null)
+        if (figure != null && style is FillStyle)
+        {
+            allStyles = style.StyleManager.GetStyles<FillStyle>()
+                .Where(candidate => StyleManager.IsOffered(candidate, figure));
+        }
+        else if (figure != null && style != null)
         {
             allStyles = style.StyleManager.GetSupportedStyles(figure)
                 .Where(candidate => StyleManager.IsOffered(candidate, figure));

@@ -18,8 +18,11 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Orange" Color="#FFFD9608" StrokeWidth="2" Fill="#FFFAC272" Texture="Crayon">
-      <Dark Color="#FFFAD39E" Texture="None">
+    <LineStyle Name="Orange" Color="#FFFD9608" StrokeWidth="2">
+      <Dark Color="#FFFAD39E" />
+    </LineStyle>
+    <FillStyle Name="OrangeFill2" Fill="#FFFAC272" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFE9A84B" />
@@ -27,10 +30,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Arrow" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -99,12 +102,28 @@
       <Dependency Name="e" />
       <Dependency Name="l" />
     </IntersectionPoint>
-    <Polygon Name="EQRS" Style="Orange">
+    <Polygon Name="EQRS" Fill="OrangeFill2">
       <Dependency Name="E" />
       <Dependency Name="Q" />
       <Dependency Name="R" />
       <Dependency Name="S" />
     </Polygon>
+    <Segment Name="EQ2" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="E" />
+      <Dependency Name="Q" />
+    </Segment>
+    <Segment Name="QR" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="Q" />
+      <Dependency Name="R" />
+    </Segment>
+    <Segment Name="RS" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="R" />
+      <Dependency Name="S" />
+    </Segment>
+    <Segment Name="ES" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="S" />
+      <Dependency Name="E" />
+    </Segment>
     <!-- the right rectangle: the left one's image through the center -->
     <ReflectedPoint Name="Q1" Visible="false">
       <Dependency Name="Q" />
@@ -118,25 +137,69 @@
       <Dependency Name="S" />
       <Dependency Name="O" />
     </ReflectedPoint>
-    <Polygon Name="BQ1R1S1" Style="Orange">
+    <Polygon Name="BQ1R1S1" Fill="OrangeFill2">
       <Dependency Name="B" />
       <Dependency Name="Q1" />
       <Dependency Name="R1" />
       <Dependency Name="S1" />
     </Polygon>
+    <Segment Name="BQ1" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="Q1" />
+    </Segment>
+    <Segment Name="Q1R1" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="Q1" />
+      <Dependency Name="R1" />
+    </Segment>
+    <Segment Name="R1S1" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="R1" />
+      <Dependency Name="S1" />
+    </Segment>
+    <Segment Name="BS1" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="S1" />
+      <Dependency Name="B" />
+    </Segment>
     <!-- the squares are inked over the rectangles (Z 1), as she drew them -->
-    <Polygon Name="ABEF" Style="Frame" Z="1">
+    <Polygon Name="ABEF" Filled="false" Z="1">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="E" />
       <Dependency Name="F" />
     </Polygon>
-    <Polygon Name="BCDE" Style="Frame" Z="1">
+    <Segment Name="AB" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BE" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="E" />
+    </Segment>
+    <Segment Name="EF" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="E" />
+      <Dependency Name="F" />
+    </Segment>
+    <Segment Name="AF" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="F" />
+      <Dependency Name="A" />
+    </Segment>
+    <Polygon Name="BCDE" Filled="false" Z="1">
       <Dependency Name="B" />
       <Dependency Name="C" />
       <Dependency Name="D" />
       <Dependency Name="E" />
     </Polygon>
+    <Segment Name="BC" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="CD" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="D" />
+    </Segment>
+    <Segment Name="DE" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="D" />
+      <Dependency Name="E" />
+    </Segment>
     <!-- the width: two arrows out from the 10 to the ends of the pair -->
     <FreePoint Name="Left" Visible="false" X="0" Y="-0.6" />
     <FreePoint Name="Right" Visible="false" X="10" Y="-0.6" />

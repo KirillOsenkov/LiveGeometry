@@ -5,7 +5,7 @@
     <LineStyle Name="4" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
     </LineStyle>
-    <ShapeStyle Name="5" Fill="#8EC8F2FF" Color="#00FFFFFF" />
+    <FillStyle Name="5" Fill="#8EC8F2FF" />
     <LineStyle Name="10" Color="#FF0A9313" StrokeWidth="3">
       <Dark Color="#FF6EF577" />
     </LineStyle>
@@ -52,7 +52,7 @@
       <Dependency Name="B" />
       <Dependency Name="A" />
     </LineTwoPoints>
-    <Polygon Name="ABC" Style="5">
+    <Polygon Name="ABC" Fill="5">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />

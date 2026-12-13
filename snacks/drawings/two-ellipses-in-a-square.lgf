@@ -12,15 +12,18 @@
   <Viewport Left="-1.8" Top="5.8" Right="5.8" Bottom="-1.8" />
   <Scene Left="-1.8" Top="5.8" Right="5.8" Bottom="-1.8" />
   <Styles>
-    <ShapeStyle Name="Blue" Color="#FF0000FF" StrokeWidth="3" Fill="#FFB9B9FF">
-      <Dark Color="#FF9DA3FF" Fill="#FF7F86D6" />
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF000000" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Blue" Color="#FF0000FF" StrokeWidth="3">
+      <Dark Color="#FF9DA3FF" />
+    </LineStyle>
+    <FillStyle Name="BlueFill2" Fill="#FFB9B9FF">
+      <Dark Fill="#FF7F86D6" />
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF000000" StrokeWidth="3">
       <Dark Color="#FFE8EBF0" />
-    </ShapeStyle>
-    <ShapeStyle Name="DashedFrame" Color="#FF000000" StrokeWidth="3" Dash="Dash" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="DashedFrame" Color="#FF000000" StrokeWidth="3" Dash="Dash">
       <Dark Color="#FFE8EBF0" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <FreePoint Name="A" Visible="false" Locked="true" X="0" Y="0" />
@@ -118,17 +121,49 @@
       <Dependency Name="midlineBC" />
       <Dependency Name="E1" />
     </IntersectionPoint>
-    <Polygon Name="Inner" Style="Blue">
+    <Polygon Name="Inner" Fill="BlueFill2">
       <Dependency Name="V1" />
       <Dependency Name="V2" />
       <Dependency Name="V3" />
       <Dependency Name="V4" />
     </Polygon>
-    <Polygon Name="Dotted" Style="DashedFrame">
+    <Segment Name="V1V2" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="V1" />
+      <Dependency Name="V2" />
+    </Segment>
+    <Segment Name="V2V3" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="V2" />
+      <Dependency Name="V3" />
+    </Segment>
+    <Segment Name="V3V4" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="V3" />
+      <Dependency Name="V4" />
+    </Segment>
+    <Segment Name="V1V4" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="V4" />
+      <Dependency Name="V1" />
+    </Segment>
+    <Polygon Name="Dotted" Filled="false">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />
       <Dependency Name="D" />
     </Polygon>
+    <Segment Name="AB2" Style="DashedFrame" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BC2" Style="DashedFrame" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="CD" Style="DashedFrame" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="D" />
+    </Segment>
+    <Segment Name="AD" Style="DashedFrame" Step="GroupWithPrevious">
+      <Dependency Name="D" />
+      <Dependency Name="A" />
+    </Segment>
   </Figures>
 </Drawing>

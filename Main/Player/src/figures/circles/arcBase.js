@@ -147,8 +147,7 @@ class EllipseArcBase extends ShapeBase {
 
     hitTest(point) {
         // the fill (a pixel hit test in C#: here the region the arc encloses)
-        const style = this.resolvedStyle;
-        if (style != null && style.isFilled === true && this.isInsideFill(point)) {
+        if (this.canBeFilled && this.filled && this.isInsideFill(point)) {
             return this;
         }
 

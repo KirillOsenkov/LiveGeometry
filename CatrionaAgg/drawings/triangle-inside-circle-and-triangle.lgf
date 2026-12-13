@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Cyan" Color="#00000000" StrokeWidth="2.5" Fill="#FF80EEF5" Texture="Crayon">
+    <FillStyle Name="Cyan" Fill="#FF80EEF5" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,16 +15,16 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Blue" Color="#FF1008A5" StrokeWidth="3.5">
       <Dark Color="#FFA39EFA" />
     </LineStyle>
     <LineStyle Name="Red" Color="#FFD01818" StrokeWidth="3.5">
       <Dark Color="#FFF4A4A4" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4.5" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <PointStyle Name="Dot13" Size="13" Fill="#FF1E1E1E" Color="#FF1E1E1E" StrokeWidth="1">
       <Dark Fill="#FFE6E6E6" Color="#FFE6E6E6" />
     </PointStyle>
@@ -65,7 +65,7 @@
       <Dependency Name="n4" />
       <Dependency Name="P" />
     </PointByCoordinates>
-    <Polygon Name="poly5" Style="Cyan">
+    <Polygon Name="poly5" Fill="Cyan">
       <Dependency Name="T" />
       <Dependency Name="P" />
       <Dependency Name="Q" />
@@ -87,11 +87,23 @@
       <Dependency Name="P" />
       <Dependency Name="Q" />
     </Segment>
-    <Polygon Name="poly10" Style="Frame" Z="1">
+    <Polygon Name="poly10" Filled="false" Z="1">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="T" />
     </Polygon>
+    <Segment Name="AB" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BT" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="T" />
+    </Segment>
+    <Segment Name="AT" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="T" />
+      <Dependency Name="A" />
+    </Segment>
     <PointByCoordinates Name="Od" Style="Dot13" X="O.X" Y="O.Y">
       <Dependency Name="O" />
     </PointByCoordinates>

@@ -44,6 +44,18 @@
       "port": 5012
     },
     {
+      "name": "site",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", ".\\serve.cmd"],
+      "port": 5012
+    },
+    {
+      "name": "before-after",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "tools/serve.cs", "--", "C:/temp/LiveGeometry/fillsplit", "5016"],
+      "port": 5016
+    },
+    {
       "name": "snacks-review",
       "runtimeExecutable": "dotnet",
       "runtimeArgs": ["run", "tools/serve.cs", "--", "C:/temp/LiveGeometry/site/wwwroot", "5014", "--overlay", "snacks=snacks", "--overlay", "review=C:/temp/Snacks", "--reload"],

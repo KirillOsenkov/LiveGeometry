@@ -8,8 +8,8 @@
     <LineStyle Color="#FF000000" StrokeWidth="2" Name="Triangle" />
     <LineStyle Color="#FF2F7BD6" StrokeWidth="1.5" Name="AngleBisector" />
     <LineStyle Color="#FF2E9E4F" StrokeWidth="1.5" Name="SideBisector" />
-    <ShapeStyle Fill="#00FFFFFF" IsFilled="false" Color="#FF606060" StrokeWidth="1.5" Name="Circumcircle" />
-    <ShapeStyle Fill="#00FFFFFF" IsFilled="false" Color="#FFE08A00" StrokeWidth="1.5" Name="TrilliumCircle" />
+    <LineStyle Name="Circumcircle" Color="#FF606060" StrokeWidth="1.5" />
+    <LineStyle Name="TrilliumCircle" Color="#FFE08A00" StrokeWidth="1.5" />
     <TextStyle FontSize="20" Color="#FF000000" FontFamily="Segoe UI" Bold="false" Italic="false" Underline="false" Name="PointName" />
     <TextStyle FontSize="16" Color="#FF404040" FontFamily="Segoe UI" Bold="false" Italic="false" Underline="false" Name="Note" />
   </Styles>

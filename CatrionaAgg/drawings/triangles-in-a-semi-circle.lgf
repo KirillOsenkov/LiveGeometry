@@ -9,9 +9,9 @@
     <LineStyle Name="Cyan" Color="#FF31CCE3" StrokeWidth="3.5">
       <Dark Color="#FFA5E9F3" />
     </LineStyle>
-    <ShapeStyle Name="Red" Color="#FFF21A14" StrokeWidth="4" IsFilled="false">
+    <LineStyle Name="Red" Color="#FFF21A14" StrokeWidth="4">
       <Dark Color="#FFFAA19E" />
-    </ShapeStyle>
+    </LineStyle>
     <TextStyle Name="BlueMark" FontSize="34" Color="#FF0C40F0" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FF9EB3FA" />
     </TextStyle>
@@ -56,7 +56,7 @@
       <Dependency Name="p5" />
       <Dependency Name="p2" />
     </AngleArc>
-    <CircleSegment Name="a13" Style="Red">
+    <CircleSegment Name="a13" Style="Red" Filled="false">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />

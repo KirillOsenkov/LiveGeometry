@@ -3,8 +3,11 @@
   <Viewport Left="-2.770629243" Top="8.7627290313" Right="6.2653624352" Bottom="-0.5732626469" />
   <Scene Left="-2.770629243" Top="8.7627290313" Right="6.2653624352" Bottom="-0.5732626469" />
   <Styles>
-    <ShapeStyle Name="Yellow" Color="#FFE0C440" StrokeWidth="2.5" Fill="#FFFEFF5C" Texture="FeltTip">
-      <Dark Color="#FFF1E4A7" Texture="None">
+    <LineStyle Name="Yellow" Color="#FFE0C440" StrokeWidth="2.5">
+      <Dark Color="#FFF1E4A7" />
+    </LineStyle>
+    <FillStyle Name="YellowFill" Fill="#FFFEFF5C" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFE6E749" />
@@ -12,7 +15,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Blue" Color="#FF2996D5" StrokeWidth="3">
       <Dark Color="#FFA9D5EF" />
     </LineStyle>
@@ -34,11 +37,19 @@
     <PointByCoordinates Name="K" Visible="false" X="-1.8973665961" Y="5.6920997883" />
     <PointByCoordinates Name="X" Visible="false" X="0" Y="6.3245553203" />
     <PointByCoordinates Name="M" Visible="false" X="3.1622776602" Y="3.1622776602" />
-    <Polygon Name="poly1" Style="Yellow">
+    <Polygon Name="poly1" Fill="YellowFill">
       <Dependency Name="O" />
       <Dependency Name="M" />
       <Dependency Name="P" />
     </Polygon>
+    <Segment Name="MO" Style="Yellow" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="M" />
+    </Segment>
+    <Segment Name="MP" Style="Yellow" Step="GroupWithPrevious">
+      <Dependency Name="M" />
+      <Dependency Name="P" />
+    </Segment>
     <PointByCoordinates Name="p2" Visible="false" X="3.1622776602" Y="0" />
     <PointByCoordinates Name="p3" Visible="false" X="3.1622776602" Y="6.3245553203" />
     <Segment Name="s4" Style="Blue">

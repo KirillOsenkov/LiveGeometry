@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Yellow" Color="#00000000" StrokeWidth="2.5" Fill="#FFFFF808" Texture="Crayon">
+    <FillStyle Name="Yellow" Fill="#FFFFF808" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,13 +15,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="4.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4.5" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Red" Color="#FFE0060C" StrokeWidth="3.5">
       <Dark Color="#FFB0101A" />
     </LineStyle>
@@ -76,12 +76,12 @@
       <Dependency Name="B" />
       <Dependency Name="C" />
     </CircleSegment>
-    <Region Name="r9" Style="Yellow" Operation="Difference">
+    <Region Name="r9" Fill="Yellow" Operation="Difference">
       <Dependency Name="a6" />
       <Dependency Name="a7" />
       <Dependency Name="a8" />
     </Region>
-    <CircleSegment Name="a10" Style="Frame">
+    <CircleSegment Name="a10" Style="Frame" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="B" />
       <Dependency Name="A" />

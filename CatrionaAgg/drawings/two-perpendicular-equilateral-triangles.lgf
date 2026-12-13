@@ -3,15 +3,15 @@
   <Viewport Left="-3.8465887282" Top="0.3824871131" Right="2.3824871131" Bottom="-4.3824871131" />
   <Scene Left="-3.8465887282" Top="0.3824871131" Right="2.3824871131" Bottom="-4.3824871131" />
   <Styles>
-    <ShapeStyle Name="LightOrange" Color="#FFEFA055" StrokeWidth="3.5" IsFilled="false">
+    <LineStyle Name="LightOrange" Color="#FFEFA055" StrokeWidth="3.5">
       <Dark Color="#FFF6CBA2" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="DarkOrange" Color="#FFE0681E" StrokeWidth="3.5">
       <Dark Color="#FFF3C3A5" />
     </LineStyle>
-    <ShapeStyle Name="Magenta" Color="#FFCC4C80" StrokeWidth="3.5" IsFilled="false">
+    <LineStyle Name="Magenta" Color="#FFCC4C80" StrokeWidth="3.5">
       <Dark Color="#FFE8B0C7" />
-    </ShapeStyle>
+    </LineStyle>
     <TextStyle Name="MagentaText" FontSize="24" Color="#FFCC4C80" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FFE8B0C7" />
     </TextStyle>
@@ -27,11 +27,23 @@
     <PointByCoordinates Name="B" Visible="false" X="0" Y="-4" />
     <PointByCoordinates Name="L" Visible="false" X="-3.4641016151" Y="-2" />
     <PointByCoordinates Name="M" Visible="false" X="0" Y="-2" />
-    <Polygon Name="poly3" Style="LightOrange">
+    <Polygon Name="poly3" Filled="false">
       <Dependency Name="T" />
       <Dependency Name="p1" />
       <Dependency Name="p2" />
     </Polygon>
+    <Segment Name="Tp1" Style="LightOrange" Step="GroupWithPrevious">
+      <Dependency Name="T" />
+      <Dependency Name="p1" />
+    </Segment>
+    <Segment Name="p1p2" Style="LightOrange" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="Tp2" Style="LightOrange" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="T" />
+    </Segment>
     <Segment Name="s4" Style="DarkOrange">
       <Dependency Name="T" />
       <Dependency Name="L" />

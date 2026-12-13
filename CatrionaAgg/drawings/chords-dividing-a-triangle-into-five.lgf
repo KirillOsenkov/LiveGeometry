@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Blue" Color="#00000000" StrokeWidth="2.5" Fill="#FFA5F2FA" Texture="Crayon">
+    <FillStyle Name="Blue" Fill="#FFA5F2FA" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,8 +15,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Violet" Color="#00000000" StrokeWidth="2.5" Fill="#FFF8B8EA" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Violet" Fill="#FFF8B8EA" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -25,8 +25,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Pink" Color="#00000000" StrokeWidth="2.5" Fill="#FFFCAAD4" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Pink" Fill="#FFFCAAD4" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -35,8 +35,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Yellow" Color="#00000000" StrokeWidth="2.5" Fill="#FFFCFC65" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Yellow" Fill="#FFFCFC65" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -45,8 +45,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Green" Color="#00000000" StrokeWidth="2.5" Fill="#FFE4FE82" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Green" Fill="#FFE4FE82" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -55,16 +55,16 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Circle" Color="#FF04A004" StrokeWidth="3" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Circle" Color="#FF04A004" StrokeWidth="3">
       <Dark Color="#FF9EFA9E" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Chord" Color="#FF0890E4" StrokeWidth="3">
       <Dark Color="#FF9ED7FA" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3.5" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <TextStyle Name="ShapeMark" FontSize="28" Color="#FF1E1E1E" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FF1E1E1E" />
     </TextStyle>
@@ -136,27 +136,27 @@
       <Dependency Name="pp" />
       <Dependency Name="den" />
     </PointByCoordinates>
-    <Polygon Name="poly7" Style="Blue">
+    <Polygon Name="poly7" Fill="Blue">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="X" />
     </Polygon>
-    <Polygon Name="poly8" Style="Violet">
+    <Polygon Name="poly8" Fill="Violet">
       <Dependency Name="A" />
       <Dependency Name="X" />
       <Dependency Name="P" />
     </Polygon>
-    <Polygon Name="poly9" Style="Pink">
+    <Polygon Name="poly9" Fill="Pink">
       <Dependency Name="B" />
       <Dependency Name="X" />
       <Dependency Name="Q" />
     </Polygon>
-    <Polygon Name="poly10" Style="Yellow">
+    <Polygon Name="poly10" Fill="Yellow">
       <Dependency Name="X" />
       <Dependency Name="P" />
       <Dependency Name="Q" />
     </Polygon>
-    <Polygon Name="poly11" Style="Green">
+    <Polygon Name="poly11" Fill="Green">
       <Dependency Name="P" />
       <Dependency Name="Q" />
       <Dependency Name="Z" />
@@ -177,11 +177,23 @@
       <Dependency Name="P" />
       <Dependency Name="Q" />
     </Segment>
-    <Polygon Name="poly16" Style="Frame" Z="1">
+    <Polygon Name="poly16" Filled="false" Z="1">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="Z" />
     </Polygon>
+    <Segment Name="AB" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BZ" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="Z" />
+    </Segment>
+    <Segment Name="AZ" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="Z" />
+      <Dependency Name="A" />
+    </Segment>
     <PointByCoordinates Name="p17" Visible="false" X="(A.X + B.X + X.X) / 3" Y="(A.Y + B.Y + X.Y) / 3">
       <Dependency Name="A" />
       <Dependency Name="B" />

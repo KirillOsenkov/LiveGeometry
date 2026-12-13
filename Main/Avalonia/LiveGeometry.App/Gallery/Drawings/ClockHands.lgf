@@ -2,47 +2,52 @@
 <Drawing Version="1">
   <Viewport Left="-7" Top="4.5" Right="7" Bottom="-5.8" />
   <Styles>
-    <ShapeStyle Name="Frame" Color="#FF2E1A0C" StrokeWidth="1.5">
+    <LineStyle Name="Frame" Color="#FF2E1A0C" StrokeWidth="1.5" />
+    <FillStyle Name="FrameFill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FF9C6B3C" />
           <GradientStop Color="#FF4A2E16" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="Bezel" Color="#FF6B4F14">
+    </FillStyle>
+    <LineStyle Name="Bezel" Color="#FF6B4F14" />
+    <FillStyle Name="BezelFill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFF2D98A" />
           <GradientStop Color="#FF9C7A2A" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="Face" Color="#FF8A6A3A">
+    </FillStyle>
+    <LineStyle Name="Face" Color="#FF8A6A3A" />
+    <FillStyle Name="FaceFill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFFFFEF8" />
           <GradientStop Color="#FFEFE3C8" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="MinuteTick" Color="#FF6B5A3A" StrokeWidth="1.25" />
     <LineStyle Name="HourTick" Color="#FF3A2E1A" StrokeWidth="3" />
     <TextStyle Name="Numeral" FontSize="20" Color="#FF2E1A0C" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FF2E1A0C" />
     </TextStyle>
-    <ShapeStyle Name="Hand" Color="#FF101418">
+    <LineStyle Name="Hand" Color="#FF101418" />
+    <FillStyle Name="HandFill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FF5A6B85" />
           <GradientStop Color="#FF1A2130" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="SecondHand" Color="#FFD83B3B" StrokeWidth="2" />
     <PointStyle Name="Hub" Size="16" Fill="#FF3A4558" Color="#FF101418" StrokeWidth="1.5" />
     <PointStyle Name="HubCap" Size="7" Fill="#FFD83B3B" Color="#FF8E1F14" StrokeWidth="0.5" />
-    <ShapeStyle Name="Wedge" Fill="#60F28C28" Color="#FFD2691E" StrokeWidth="2" />
+    <LineStyle Name="Wedge" Color="#FFD2691E" StrokeWidth="2" />
+    <FillStyle Name="WedgeFill" Fill="#60F28C28" />
     <TextStyle Name="Degrees" FontSize="20" Color="#FFD2691E" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FFFFA552" />
     </TextStyle>
@@ -121,7 +126,7 @@
     <PointByCoordinates Name="Frame69" Visible="false" X="3.3807" Y="-0.9059" />
     <PointByCoordinates Name="Frame70" Visible="false" X="3.4468" Y="-0.6078" />
     <PointByCoordinates Name="Frame71" Visible="false" X="3.4867" Y="-0.305" />
-    <Polygon Name="Frame" Style="Frame">
+    <Polygon Name="Frame" Fill="FrameFill">
       <Dependency Name="Frame0" />
       <Dependency Name="Frame1" />
       <Dependency Name="Frame2" />
@@ -195,6 +200,294 @@
       <Dependency Name="Frame70" />
       <Dependency Name="Frame71" />
     </Polygon>
+    <Segment Name="Frame0Frame1" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame0" />
+      <Dependency Name="Frame1" />
+    </Segment>
+    <Segment Name="Frame1Frame2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame1" />
+      <Dependency Name="Frame2" />
+    </Segment>
+    <Segment Name="Frame2Frame3" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame2" />
+      <Dependency Name="Frame3" />
+    </Segment>
+    <Segment Name="Frame3Frame4" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame3" />
+      <Dependency Name="Frame4" />
+    </Segment>
+    <Segment Name="Frame4Frame5" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame4" />
+      <Dependency Name="Frame5" />
+    </Segment>
+    <Segment Name="Frame5Frame6" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame5" />
+      <Dependency Name="Frame6" />
+    </Segment>
+    <Segment Name="Frame6Frame7" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame6" />
+      <Dependency Name="Frame7" />
+    </Segment>
+    <Segment Name="Frame7Frame8" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame7" />
+      <Dependency Name="Frame8" />
+    </Segment>
+    <Segment Name="Frame8Frame9" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame8" />
+      <Dependency Name="Frame9" />
+    </Segment>
+    <Segment Name="Frame9Frame10" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame9" />
+      <Dependency Name="Frame10" />
+    </Segment>
+    <Segment Name="Frame10Frame11" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame10" />
+      <Dependency Name="Frame11" />
+    </Segment>
+    <Segment Name="Frame11Frame12" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame11" />
+      <Dependency Name="Frame12" />
+    </Segment>
+    <Segment Name="Frame12Frame13" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame12" />
+      <Dependency Name="Frame13" />
+    </Segment>
+    <Segment Name="Frame13Frame14" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame13" />
+      <Dependency Name="Frame14" />
+    </Segment>
+    <Segment Name="Frame14Frame15" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame14" />
+      <Dependency Name="Frame15" />
+    </Segment>
+    <Segment Name="Frame15Frame16" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame15" />
+      <Dependency Name="Frame16" />
+    </Segment>
+    <Segment Name="Frame16Frame17" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame16" />
+      <Dependency Name="Frame17" />
+    </Segment>
+    <Segment Name="Frame17Frame18" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame17" />
+      <Dependency Name="Frame18" />
+    </Segment>
+    <Segment Name="Frame18Frame19" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame18" />
+      <Dependency Name="Frame19" />
+    </Segment>
+    <Segment Name="Frame19Frame20" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame19" />
+      <Dependency Name="Frame20" />
+    </Segment>
+    <Segment Name="Frame20Frame21" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame20" />
+      <Dependency Name="Frame21" />
+    </Segment>
+    <Segment Name="Frame21Frame22" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame21" />
+      <Dependency Name="Frame22" />
+    </Segment>
+    <Segment Name="Frame22Frame23" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame22" />
+      <Dependency Name="Frame23" />
+    </Segment>
+    <Segment Name="Frame23Frame24" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame23" />
+      <Dependency Name="Frame24" />
+    </Segment>
+    <Segment Name="Frame24Frame25" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame24" />
+      <Dependency Name="Frame25" />
+    </Segment>
+    <Segment Name="Frame25Frame26" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame25" />
+      <Dependency Name="Frame26" />
+    </Segment>
+    <Segment Name="Frame26Frame27" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame26" />
+      <Dependency Name="Frame27" />
+    </Segment>
+    <Segment Name="Frame27Frame28" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame27" />
+      <Dependency Name="Frame28" />
+    </Segment>
+    <Segment Name="Frame28Frame29" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame28" />
+      <Dependency Name="Frame29" />
+    </Segment>
+    <Segment Name="Frame29Frame30" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame29" />
+      <Dependency Name="Frame30" />
+    </Segment>
+    <Segment Name="Frame30Frame31" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame30" />
+      <Dependency Name="Frame31" />
+    </Segment>
+    <Segment Name="Frame31Frame32" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame31" />
+      <Dependency Name="Frame32" />
+    </Segment>
+    <Segment Name="Frame32Frame33" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame32" />
+      <Dependency Name="Frame33" />
+    </Segment>
+    <Segment Name="Frame33Frame34" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame33" />
+      <Dependency Name="Frame34" />
+    </Segment>
+    <Segment Name="Frame34Frame35" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame34" />
+      <Dependency Name="Frame35" />
+    </Segment>
+    <Segment Name="Frame35Frame36" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame35" />
+      <Dependency Name="Frame36" />
+    </Segment>
+    <Segment Name="Frame36Frame37" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame36" />
+      <Dependency Name="Frame37" />
+    </Segment>
+    <Segment Name="Frame37Frame38" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame37" />
+      <Dependency Name="Frame38" />
+    </Segment>
+    <Segment Name="Frame38Frame39" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame38" />
+      <Dependency Name="Frame39" />
+    </Segment>
+    <Segment Name="Frame39Frame40" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame39" />
+      <Dependency Name="Frame40" />
+    </Segment>
+    <Segment Name="Frame40Frame41" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame40" />
+      <Dependency Name="Frame41" />
+    </Segment>
+    <Segment Name="Frame41Frame42" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame41" />
+      <Dependency Name="Frame42" />
+    </Segment>
+    <Segment Name="Frame42Frame43" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame42" />
+      <Dependency Name="Frame43" />
+    </Segment>
+    <Segment Name="Frame43Frame44" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame43" />
+      <Dependency Name="Frame44" />
+    </Segment>
+    <Segment Name="Frame44Frame45" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame44" />
+      <Dependency Name="Frame45" />
+    </Segment>
+    <Segment Name="Frame45Frame46" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame45" />
+      <Dependency Name="Frame46" />
+    </Segment>
+    <Segment Name="Frame46Frame47" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame46" />
+      <Dependency Name="Frame47" />
+    </Segment>
+    <Segment Name="Frame47Frame48" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame47" />
+      <Dependency Name="Frame48" />
+    </Segment>
+    <Segment Name="Frame48Frame49" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame48" />
+      <Dependency Name="Frame49" />
+    </Segment>
+    <Segment Name="Frame49Frame50" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame49" />
+      <Dependency Name="Frame50" />
+    </Segment>
+    <Segment Name="Frame50Frame51" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame50" />
+      <Dependency Name="Frame51" />
+    </Segment>
+    <Segment Name="Frame51Frame52" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame51" />
+      <Dependency Name="Frame52" />
+    </Segment>
+    <Segment Name="Frame52Frame53" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame52" />
+      <Dependency Name="Frame53" />
+    </Segment>
+    <Segment Name="Frame53Frame54" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame53" />
+      <Dependency Name="Frame54" />
+    </Segment>
+    <Segment Name="Frame54Frame55" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame54" />
+      <Dependency Name="Frame55" />
+    </Segment>
+    <Segment Name="Frame55Frame56" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame55" />
+      <Dependency Name="Frame56" />
+    </Segment>
+    <Segment Name="Frame56Frame57" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame56" />
+      <Dependency Name="Frame57" />
+    </Segment>
+    <Segment Name="Frame57Frame58" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame57" />
+      <Dependency Name="Frame58" />
+    </Segment>
+    <Segment Name="Frame58Frame59" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame58" />
+      <Dependency Name="Frame59" />
+    </Segment>
+    <Segment Name="Frame59Frame60" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame59" />
+      <Dependency Name="Frame60" />
+    </Segment>
+    <Segment Name="Frame60Frame61" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame60" />
+      <Dependency Name="Frame61" />
+    </Segment>
+    <Segment Name="Frame61Frame62" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame61" />
+      <Dependency Name="Frame62" />
+    </Segment>
+    <Segment Name="Frame62Frame63" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame62" />
+      <Dependency Name="Frame63" />
+    </Segment>
+    <Segment Name="Frame63Frame64" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame63" />
+      <Dependency Name="Frame64" />
+    </Segment>
+    <Segment Name="Frame64Frame65" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame64" />
+      <Dependency Name="Frame65" />
+    </Segment>
+    <Segment Name="Frame65Frame66" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame65" />
+      <Dependency Name="Frame66" />
+    </Segment>
+    <Segment Name="Frame66Frame67" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame66" />
+      <Dependency Name="Frame67" />
+    </Segment>
+    <Segment Name="Frame67Frame68" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame67" />
+      <Dependency Name="Frame68" />
+    </Segment>
+    <Segment Name="Frame68Frame69" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame68" />
+      <Dependency Name="Frame69" />
+    </Segment>
+    <Segment Name="Frame69Frame70" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame69" />
+      <Dependency Name="Frame70" />
+    </Segment>
+    <Segment Name="Frame70Frame71" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame70" />
+      <Dependency Name="Frame71" />
+    </Segment>
+    <Segment Name="Frame0Frame71" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Frame71" />
+      <Dependency Name="Frame0" />
+    </Segment>
     <PointByCoordinates Name="Bezel0" Visible="false" X="3.22" Y="0" />
     <PointByCoordinates Name="Bezel1" Visible="false" X="3.2077" Y="0.2806" />
     <PointByCoordinates Name="Bezel2" Visible="false" X="3.1711" Y="0.5591" />
@@ -267,7 +560,7 @@
     <PointByCoordinates Name="Bezel69" Visible="false" X="3.1103" Y="-0.8334" />
     <PointByCoordinates Name="Bezel70" Visible="false" X="3.1711" Y="-0.5591" />
     <PointByCoordinates Name="Bezel71" Visible="false" X="3.2077" Y="-0.2806" />
-    <Polygon Name="Bezel" Style="Bezel">
+    <Polygon Name="Bezel" Fill="BezelFill">
       <Dependency Name="Bezel0" />
       <Dependency Name="Bezel1" />
       <Dependency Name="Bezel2" />
@@ -341,6 +634,294 @@
       <Dependency Name="Bezel70" />
       <Dependency Name="Bezel71" />
     </Polygon>
+    <Segment Name="Bezel0Bezel1" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel0" />
+      <Dependency Name="Bezel1" />
+    </Segment>
+    <Segment Name="Bezel1Bezel2" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel1" />
+      <Dependency Name="Bezel2" />
+    </Segment>
+    <Segment Name="Bezel2Bezel3" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel2" />
+      <Dependency Name="Bezel3" />
+    </Segment>
+    <Segment Name="Bezel3Bezel4" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel3" />
+      <Dependency Name="Bezel4" />
+    </Segment>
+    <Segment Name="Bezel4Bezel5" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel4" />
+      <Dependency Name="Bezel5" />
+    </Segment>
+    <Segment Name="Bezel5Bezel6" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel5" />
+      <Dependency Name="Bezel6" />
+    </Segment>
+    <Segment Name="Bezel6Bezel7" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel6" />
+      <Dependency Name="Bezel7" />
+    </Segment>
+    <Segment Name="Bezel7Bezel8" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel7" />
+      <Dependency Name="Bezel8" />
+    </Segment>
+    <Segment Name="Bezel8Bezel9" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel8" />
+      <Dependency Name="Bezel9" />
+    </Segment>
+    <Segment Name="Bezel9Bezel10" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel9" />
+      <Dependency Name="Bezel10" />
+    </Segment>
+    <Segment Name="Bezel10Bezel11" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel10" />
+      <Dependency Name="Bezel11" />
+    </Segment>
+    <Segment Name="Bezel11Bezel12" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel11" />
+      <Dependency Name="Bezel12" />
+    </Segment>
+    <Segment Name="Bezel12Bezel13" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel12" />
+      <Dependency Name="Bezel13" />
+    </Segment>
+    <Segment Name="Bezel13Bezel14" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel13" />
+      <Dependency Name="Bezel14" />
+    </Segment>
+    <Segment Name="Bezel14Bezel15" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel14" />
+      <Dependency Name="Bezel15" />
+    </Segment>
+    <Segment Name="Bezel15Bezel16" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel15" />
+      <Dependency Name="Bezel16" />
+    </Segment>
+    <Segment Name="Bezel16Bezel17" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel16" />
+      <Dependency Name="Bezel17" />
+    </Segment>
+    <Segment Name="Bezel17Bezel18" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel17" />
+      <Dependency Name="Bezel18" />
+    </Segment>
+    <Segment Name="Bezel18Bezel19" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel18" />
+      <Dependency Name="Bezel19" />
+    </Segment>
+    <Segment Name="Bezel19Bezel20" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel19" />
+      <Dependency Name="Bezel20" />
+    </Segment>
+    <Segment Name="Bezel20Bezel21" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel20" />
+      <Dependency Name="Bezel21" />
+    </Segment>
+    <Segment Name="Bezel21Bezel22" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel21" />
+      <Dependency Name="Bezel22" />
+    </Segment>
+    <Segment Name="Bezel22Bezel23" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel22" />
+      <Dependency Name="Bezel23" />
+    </Segment>
+    <Segment Name="Bezel23Bezel24" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel23" />
+      <Dependency Name="Bezel24" />
+    </Segment>
+    <Segment Name="Bezel24Bezel25" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel24" />
+      <Dependency Name="Bezel25" />
+    </Segment>
+    <Segment Name="Bezel25Bezel26" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel25" />
+      <Dependency Name="Bezel26" />
+    </Segment>
+    <Segment Name="Bezel26Bezel27" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel26" />
+      <Dependency Name="Bezel27" />
+    </Segment>
+    <Segment Name="Bezel27Bezel28" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel27" />
+      <Dependency Name="Bezel28" />
+    </Segment>
+    <Segment Name="Bezel28Bezel29" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel28" />
+      <Dependency Name="Bezel29" />
+    </Segment>
+    <Segment Name="Bezel29Bezel30" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel29" />
+      <Dependency Name="Bezel30" />
+    </Segment>
+    <Segment Name="Bezel30Bezel31" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel30" />
+      <Dependency Name="Bezel31" />
+    </Segment>
+    <Segment Name="Bezel31Bezel32" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel31" />
+      <Dependency Name="Bezel32" />
+    </Segment>
+    <Segment Name="Bezel32Bezel33" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel32" />
+      <Dependency Name="Bezel33" />
+    </Segment>
+    <Segment Name="Bezel33Bezel34" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel33" />
+      <Dependency Name="Bezel34" />
+    </Segment>
+    <Segment Name="Bezel34Bezel35" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel34" />
+      <Dependency Name="Bezel35" />
+    </Segment>
+    <Segment Name="Bezel35Bezel36" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel35" />
+      <Dependency Name="Bezel36" />
+    </Segment>
+    <Segment Name="Bezel36Bezel37" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel36" />
+      <Dependency Name="Bezel37" />
+    </Segment>
+    <Segment Name="Bezel37Bezel38" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel37" />
+      <Dependency Name="Bezel38" />
+    </Segment>
+    <Segment Name="Bezel38Bezel39" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel38" />
+      <Dependency Name="Bezel39" />
+    </Segment>
+    <Segment Name="Bezel39Bezel40" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel39" />
+      <Dependency Name="Bezel40" />
+    </Segment>
+    <Segment Name="Bezel40Bezel41" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel40" />
+      <Dependency Name="Bezel41" />
+    </Segment>
+    <Segment Name="Bezel41Bezel42" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel41" />
+      <Dependency Name="Bezel42" />
+    </Segment>
+    <Segment Name="Bezel42Bezel43" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel42" />
+      <Dependency Name="Bezel43" />
+    </Segment>
+    <Segment Name="Bezel43Bezel44" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel43" />
+      <Dependency Name="Bezel44" />
+    </Segment>
+    <Segment Name="Bezel44Bezel45" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel44" />
+      <Dependency Name="Bezel45" />
+    </Segment>
+    <Segment Name="Bezel45Bezel46" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel45" />
+      <Dependency Name="Bezel46" />
+    </Segment>
+    <Segment Name="Bezel46Bezel47" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel46" />
+      <Dependency Name="Bezel47" />
+    </Segment>
+    <Segment Name="Bezel47Bezel48" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel47" />
+      <Dependency Name="Bezel48" />
+    </Segment>
+    <Segment Name="Bezel48Bezel49" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel48" />
+      <Dependency Name="Bezel49" />
+    </Segment>
+    <Segment Name="Bezel49Bezel50" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel49" />
+      <Dependency Name="Bezel50" />
+    </Segment>
+    <Segment Name="Bezel50Bezel51" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel50" />
+      <Dependency Name="Bezel51" />
+    </Segment>
+    <Segment Name="Bezel51Bezel52" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel51" />
+      <Dependency Name="Bezel52" />
+    </Segment>
+    <Segment Name="Bezel52Bezel53" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel52" />
+      <Dependency Name="Bezel53" />
+    </Segment>
+    <Segment Name="Bezel53Bezel54" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel53" />
+      <Dependency Name="Bezel54" />
+    </Segment>
+    <Segment Name="Bezel54Bezel55" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel54" />
+      <Dependency Name="Bezel55" />
+    </Segment>
+    <Segment Name="Bezel55Bezel56" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel55" />
+      <Dependency Name="Bezel56" />
+    </Segment>
+    <Segment Name="Bezel56Bezel57" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel56" />
+      <Dependency Name="Bezel57" />
+    </Segment>
+    <Segment Name="Bezel57Bezel58" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel57" />
+      <Dependency Name="Bezel58" />
+    </Segment>
+    <Segment Name="Bezel58Bezel59" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel58" />
+      <Dependency Name="Bezel59" />
+    </Segment>
+    <Segment Name="Bezel59Bezel60" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel59" />
+      <Dependency Name="Bezel60" />
+    </Segment>
+    <Segment Name="Bezel60Bezel61" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel60" />
+      <Dependency Name="Bezel61" />
+    </Segment>
+    <Segment Name="Bezel61Bezel62" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel61" />
+      <Dependency Name="Bezel62" />
+    </Segment>
+    <Segment Name="Bezel62Bezel63" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel62" />
+      <Dependency Name="Bezel63" />
+    </Segment>
+    <Segment Name="Bezel63Bezel64" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel63" />
+      <Dependency Name="Bezel64" />
+    </Segment>
+    <Segment Name="Bezel64Bezel65" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel64" />
+      <Dependency Name="Bezel65" />
+    </Segment>
+    <Segment Name="Bezel65Bezel66" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel65" />
+      <Dependency Name="Bezel66" />
+    </Segment>
+    <Segment Name="Bezel66Bezel67" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel66" />
+      <Dependency Name="Bezel67" />
+    </Segment>
+    <Segment Name="Bezel67Bezel68" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel67" />
+      <Dependency Name="Bezel68" />
+    </Segment>
+    <Segment Name="Bezel68Bezel69" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel68" />
+      <Dependency Name="Bezel69" />
+    </Segment>
+    <Segment Name="Bezel69Bezel70" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel69" />
+      <Dependency Name="Bezel70" />
+    </Segment>
+    <Segment Name="Bezel70Bezel71" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel70" />
+      <Dependency Name="Bezel71" />
+    </Segment>
+    <Segment Name="Bezel0Bezel71" Style="Bezel" Step="GroupWithPrevious">
+      <Dependency Name="Bezel71" />
+      <Dependency Name="Bezel0" />
+    </Segment>
     <PointByCoordinates Name="Face0" Visible="false" X="3" Y="0" />
     <PointByCoordinates Name="Face1" Visible="false" X="2.9886" Y="0.2615" />
     <PointByCoordinates Name="Face2" Visible="false" X="2.9544" Y="0.5209" />
@@ -413,7 +994,7 @@
     <PointByCoordinates Name="Face69" Visible="false" X="2.8978" Y="-0.7765" />
     <PointByCoordinates Name="Face70" Visible="false" X="2.9544" Y="-0.5209" />
     <PointByCoordinates Name="Face71" Visible="false" X="2.9886" Y="-0.2615" />
-    <Polygon Name="Face" Style="Face">
+    <Polygon Name="Face" Fill="FaceFill">
       <Dependency Name="Face0" />
       <Dependency Name="Face1" />
       <Dependency Name="Face2" />
@@ -487,6 +1068,294 @@
       <Dependency Name="Face70" />
       <Dependency Name="Face71" />
     </Polygon>
+    <Segment Name="Face0Face1" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face0" />
+      <Dependency Name="Face1" />
+    </Segment>
+    <Segment Name="Face1Face2" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face1" />
+      <Dependency Name="Face2" />
+    </Segment>
+    <Segment Name="Face2Face3" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face2" />
+      <Dependency Name="Face3" />
+    </Segment>
+    <Segment Name="Face3Face4" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face3" />
+      <Dependency Name="Face4" />
+    </Segment>
+    <Segment Name="Face4Face5" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face4" />
+      <Dependency Name="Face5" />
+    </Segment>
+    <Segment Name="Face5Face6" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face5" />
+      <Dependency Name="Face6" />
+    </Segment>
+    <Segment Name="Face6Face7" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face6" />
+      <Dependency Name="Face7" />
+    </Segment>
+    <Segment Name="Face7Face8" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face7" />
+      <Dependency Name="Face8" />
+    </Segment>
+    <Segment Name="Face8Face9" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face8" />
+      <Dependency Name="Face9" />
+    </Segment>
+    <Segment Name="Face9Face10" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face9" />
+      <Dependency Name="Face10" />
+    </Segment>
+    <Segment Name="Face10Face11" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face10" />
+      <Dependency Name="Face11" />
+    </Segment>
+    <Segment Name="Face11Face12" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face11" />
+      <Dependency Name="Face12" />
+    </Segment>
+    <Segment Name="Face12Face13" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face12" />
+      <Dependency Name="Face13" />
+    </Segment>
+    <Segment Name="Face13Face14" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face13" />
+      <Dependency Name="Face14" />
+    </Segment>
+    <Segment Name="Face14Face15" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face14" />
+      <Dependency Name="Face15" />
+    </Segment>
+    <Segment Name="Face15Face16" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face15" />
+      <Dependency Name="Face16" />
+    </Segment>
+    <Segment Name="Face16Face17" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face16" />
+      <Dependency Name="Face17" />
+    </Segment>
+    <Segment Name="Face17Face18" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face17" />
+      <Dependency Name="Face18" />
+    </Segment>
+    <Segment Name="Face18Face19" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face18" />
+      <Dependency Name="Face19" />
+    </Segment>
+    <Segment Name="Face19Face20" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face19" />
+      <Dependency Name="Face20" />
+    </Segment>
+    <Segment Name="Face20Face21" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face20" />
+      <Dependency Name="Face21" />
+    </Segment>
+    <Segment Name="Face21Face22" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face21" />
+      <Dependency Name="Face22" />
+    </Segment>
+    <Segment Name="Face22Face23" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face22" />
+      <Dependency Name="Face23" />
+    </Segment>
+    <Segment Name="Face23Face24" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face23" />
+      <Dependency Name="Face24" />
+    </Segment>
+    <Segment Name="Face24Face25" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face24" />
+      <Dependency Name="Face25" />
+    </Segment>
+    <Segment Name="Face25Face26" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face25" />
+      <Dependency Name="Face26" />
+    </Segment>
+    <Segment Name="Face26Face27" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face26" />
+      <Dependency Name="Face27" />
+    </Segment>
+    <Segment Name="Face27Face28" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face27" />
+      <Dependency Name="Face28" />
+    </Segment>
+    <Segment Name="Face28Face29" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face28" />
+      <Dependency Name="Face29" />
+    </Segment>
+    <Segment Name="Face29Face30" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face29" />
+      <Dependency Name="Face30" />
+    </Segment>
+    <Segment Name="Face30Face31" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face30" />
+      <Dependency Name="Face31" />
+    </Segment>
+    <Segment Name="Face31Face32" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face31" />
+      <Dependency Name="Face32" />
+    </Segment>
+    <Segment Name="Face32Face33" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face32" />
+      <Dependency Name="Face33" />
+    </Segment>
+    <Segment Name="Face33Face34" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face33" />
+      <Dependency Name="Face34" />
+    </Segment>
+    <Segment Name="Face34Face35" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face34" />
+      <Dependency Name="Face35" />
+    </Segment>
+    <Segment Name="Face35Face36" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face35" />
+      <Dependency Name="Face36" />
+    </Segment>
+    <Segment Name="Face36Face37" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face36" />
+      <Dependency Name="Face37" />
+    </Segment>
+    <Segment Name="Face37Face38" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face37" />
+      <Dependency Name="Face38" />
+    </Segment>
+    <Segment Name="Face38Face39" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face38" />
+      <Dependency Name="Face39" />
+    </Segment>
+    <Segment Name="Face39Face40" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face39" />
+      <Dependency Name="Face40" />
+    </Segment>
+    <Segment Name="Face40Face41" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face40" />
+      <Dependency Name="Face41" />
+    </Segment>
+    <Segment Name="Face41Face42" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face41" />
+      <Dependency Name="Face42" />
+    </Segment>
+    <Segment Name="Face42Face43" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face42" />
+      <Dependency Name="Face43" />
+    </Segment>
+    <Segment Name="Face43Face44" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face43" />
+      <Dependency Name="Face44" />
+    </Segment>
+    <Segment Name="Face44Face45" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face44" />
+      <Dependency Name="Face45" />
+    </Segment>
+    <Segment Name="Face45Face46" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face45" />
+      <Dependency Name="Face46" />
+    </Segment>
+    <Segment Name="Face46Face47" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face46" />
+      <Dependency Name="Face47" />
+    </Segment>
+    <Segment Name="Face47Face48" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face47" />
+      <Dependency Name="Face48" />
+    </Segment>
+    <Segment Name="Face48Face49" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face48" />
+      <Dependency Name="Face49" />
+    </Segment>
+    <Segment Name="Face49Face50" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face49" />
+      <Dependency Name="Face50" />
+    </Segment>
+    <Segment Name="Face50Face51" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face50" />
+      <Dependency Name="Face51" />
+    </Segment>
+    <Segment Name="Face51Face52" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face51" />
+      <Dependency Name="Face52" />
+    </Segment>
+    <Segment Name="Face52Face53" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face52" />
+      <Dependency Name="Face53" />
+    </Segment>
+    <Segment Name="Face53Face54" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face53" />
+      <Dependency Name="Face54" />
+    </Segment>
+    <Segment Name="Face54Face55" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face54" />
+      <Dependency Name="Face55" />
+    </Segment>
+    <Segment Name="Face55Face56" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face55" />
+      <Dependency Name="Face56" />
+    </Segment>
+    <Segment Name="Face56Face57" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face56" />
+      <Dependency Name="Face57" />
+    </Segment>
+    <Segment Name="Face57Face58" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face57" />
+      <Dependency Name="Face58" />
+    </Segment>
+    <Segment Name="Face58Face59" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face58" />
+      <Dependency Name="Face59" />
+    </Segment>
+    <Segment Name="Face59Face60" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face59" />
+      <Dependency Name="Face60" />
+    </Segment>
+    <Segment Name="Face60Face61" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face60" />
+      <Dependency Name="Face61" />
+    </Segment>
+    <Segment Name="Face61Face62" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face61" />
+      <Dependency Name="Face62" />
+    </Segment>
+    <Segment Name="Face62Face63" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face62" />
+      <Dependency Name="Face63" />
+    </Segment>
+    <Segment Name="Face63Face64" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face63" />
+      <Dependency Name="Face64" />
+    </Segment>
+    <Segment Name="Face64Face65" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face64" />
+      <Dependency Name="Face65" />
+    </Segment>
+    <Segment Name="Face65Face66" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face65" />
+      <Dependency Name="Face66" />
+    </Segment>
+    <Segment Name="Face66Face67" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face66" />
+      <Dependency Name="Face67" />
+    </Segment>
+    <Segment Name="Face67Face68" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face67" />
+      <Dependency Name="Face68" />
+    </Segment>
+    <Segment Name="Face68Face69" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face68" />
+      <Dependency Name="Face69" />
+    </Segment>
+    <Segment Name="Face69Face70" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face69" />
+      <Dependency Name="Face70" />
+    </Segment>
+    <Segment Name="Face70Face71" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face70" />
+      <Dependency Name="Face71" />
+    </Segment>
+    <Segment Name="Face0Face71" Style="Face" Step="GroupWithPrevious">
+      <Dependency Name="Face71" />
+      <Dependency Name="Face0" />
+    </Segment>
     <PointByCoordinates Name="Tick0In" Visible="false" X="0" Y="2.7" />
     <PointByCoordinates Name="Tick0Out" Visible="false" X="0" Y="2.94" />
     <Segment Name="Tick0" Style="HourTick">
@@ -935,13 +1804,33 @@
       <Dependency Name="O" />
       <Dependency Name="HourAngle" />
     </RotatedPoint>
-    <Polygon Name="HourHand" Style="Hand">
+    <Polygon Name="HourHand" Fill="HandFill">
       <Dependency Name="HourHand0" />
       <Dependency Name="HourHand1" />
       <Dependency Name="HourHand2" />
       <Dependency Name="HourHand3" />
       <Dependency Name="HourHand4" />
     </Polygon>
+    <Segment Name="HourHand0HourHand1" Style="Hand" Step="GroupWithPrevious">
+      <Dependency Name="HourHand0" />
+      <Dependency Name="HourHand1" />
+    </Segment>
+    <Segment Name="HourHand1HourHand2" Style="Hand" Step="GroupWithPrevious">
+      <Dependency Name="HourHand1" />
+      <Dependency Name="HourHand2" />
+    </Segment>
+    <Segment Name="HourHand2HourHand3" Style="Hand" Step="GroupWithPrevious">
+      <Dependency Name="HourHand2" />
+      <Dependency Name="HourHand3" />
+    </Segment>
+    <Segment Name="HourHand3HourHand4" Style="Hand" Step="GroupWithPrevious">
+      <Dependency Name="HourHand3" />
+      <Dependency Name="HourHand4" />
+    </Segment>
+    <Segment Name="HourHand0HourHand4" Style="Hand" Step="GroupWithPrevious">
+      <Dependency Name="HourHand4" />
+      <Dependency Name="HourHand0" />
+    </Segment>
     <PointByCoordinates Name="MinuteHandShape0" Visible="false" X="-0.1" Y="-0.5" />
     <RotatedPoint Name="MinuteHand0" Visible="false">
       <Dependency Name="MinuteHandShape0" />
@@ -972,13 +1861,33 @@
       <Dependency Name="O" />
       <Dependency Name="MinuteAngle" />
     </RotatedPoint>
-    <Polygon Name="MinuteHand" Style="Hand">
+    <Polygon Name="MinuteHand" Fill="HandFill">
       <Dependency Name="MinuteHand0" />
       <Dependency Name="MinuteHand1" />
       <Dependency Name="MinuteHand2" />
       <Dependency Name="MinuteHand3" />
       <Dependency Name="MinuteHand4" />
     </Polygon>
+    <Segment Name="MinuteHand0MinuteHand1" Style="Hand" Step="GroupWithPrevious">
+      <Dependency Name="MinuteHand0" />
+      <Dependency Name="MinuteHand1" />
+    </Segment>
+    <Segment Name="MinuteHand1MinuteHand2" Style="Hand" Step="GroupWithPrevious">
+      <Dependency Name="MinuteHand1" />
+      <Dependency Name="MinuteHand2" />
+    </Segment>
+    <Segment Name="MinuteHand2MinuteHand3" Style="Hand" Step="GroupWithPrevious">
+      <Dependency Name="MinuteHand2" />
+      <Dependency Name="MinuteHand3" />
+    </Segment>
+    <Segment Name="MinuteHand3MinuteHand4" Style="Hand" Step="GroupWithPrevious">
+      <Dependency Name="MinuteHand3" />
+      <Dependency Name="MinuteHand4" />
+    </Segment>
+    <Segment Name="MinuteHand0MinuteHand4" Style="Hand" Step="GroupWithPrevious">
+      <Dependency Name="MinuteHand4" />
+      <Dependency Name="MinuteHand0" />
+    </Segment>
     <PointByCoordinates Name="SecondTail" Visible="false" X="0" Y="-0.7" />
     <PointByCoordinates Name="SecondTipUp" Visible="false" X="0" Y="2.75" />
     <RotatedPoint Name="SecondBack" Visible="false">
@@ -997,7 +1906,7 @@
     </Segment>
     <PointByCoordinates Name="Hub" Style="Hub" X="0" Y="0" />
     <PointByCoordinates Name="HubCap" Style="HubCap" X="0" Y="0" />
-    <AngleArc Name="Wedge" Style="Wedge" Radius="40">
+    <AngleArc Name="Wedge" Style="Wedge" Fill="WedgeFill" Filled="true" Radius="40">
       <Dependency Name="O" />
       <Dependency Name="HourHand3" />
       <Dependency Name="MinuteHand3" />

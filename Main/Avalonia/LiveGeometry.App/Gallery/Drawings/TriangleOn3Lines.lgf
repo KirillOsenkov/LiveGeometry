@@ -8,9 +8,9 @@
     <LineStyle Name="4" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
     </LineStyle>
-    <ShapeStyle Name="5" Fill="#FFFFFF00" Color="#00FFFFFF">
+    <FillStyle Name="5" Fill="#FFFFFF00">
       <Dark Fill="#FF9E9318" />
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="9" Color="#FF949494" />
     <LineStyle Name="10" Color="#FF003CFF" />
     <LineStyle Name="11" Color="#FF00B11F">
@@ -88,7 +88,7 @@
       <Dependency Name="f" />
       <Dependency Name="h" />
     </IntersectionPoint>
-    <Polygon Name="FIJ" Style="5">
+    <Polygon Name="FIJ" Fill="5">
       <Dependency Name="F" />
       <Dependency Name="I" />
       <Dependency Name="J" />

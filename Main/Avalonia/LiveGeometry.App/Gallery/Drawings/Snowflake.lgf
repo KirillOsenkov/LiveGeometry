@@ -16,18 +16,18 @@
     <TextStyle Name="Explanation" FontSize="16" Color="#FFD6E6FA" FontFamily="Segoe UI">
       <Dark Color="#FFD6E6FA" />
     </TextStyle>
-    <ShapeStyle Name="Ice" Color="#00000000" StrokeWidth="0.5">
+    <FillStyle Name="Ice">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFFFFFFF" />
           <GradientStop Color="#FFD2E6FF" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="IceEdge" Color="#FF4FA3FF" StrokeWidth="1.5" />
     <LineStyle Name="Guide" Color="#C04FA3FF" StrokeWidth="1.25" Dash="Dash" />
     <PointStyle Name="Node" Size="11" Fill="#FF4FA3FF" Color="#FFFFFFFF" StrokeWidth="2" />
-    <ShapeStyle Name="Snow" Color="#00000000" StrokeWidth="0.5">
+    <FillStyle Name="Snow">
       <Fill>
         <LinearGradientBrush EndPoint="0,1">
           <GradientStop Color="#FFFFFFFF" />
@@ -35,7 +35,7 @@
           <GradientStop Color="#FF1A4A8C" Offset="0.77" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="NoLine" Color="#00FFFFFF" StrokeWidth="0.5" />
     <PointStyle Name="Flake" Character="❄️" Size="26" Fill="#FFFFFFFF" />
     <PointStyle Name="BigFlake" Character="❄️" Size="38" Fill="#FFFFFFFF" />
@@ -56,7 +56,7 @@
     <PointByCoordinates Name="Bank6" Visible="false" X="40" Y="-3.4" />
     <PointByCoordinates Name="Bank7" Visible="false" X="40" Y="-6" />
     <PointByCoordinates Name="Bank8" Visible="false" X="-40" Y="-6" />
-    <BezierPath Name="SnowBank" Style="Snow" Closed="true" Filled="true" Path="L C a a C a a C a a C a a L L L L">
+    <BezierPath Name="SnowBank" Fill="Snow" Closed="true" Filled="true" Path="L C a a C a a C a a C a a L L L L">
       <Sides Style="NoLine" />
       <Dependency Name="Bank0" />
       <Dependency Name="Bank1" />
@@ -133,7 +133,7 @@
       <Dependency Name="J" />
       <Dependency Name="Mirror" />
     </ReflectedPoint>
-    <BezierPath Name="Half" Style="Ice" Closed="true" Filled="true" Path="L C a a C a a C a a C a a C a a L">
+    <BezierPath Name="Half" Fill="Ice" Closed="true" Filled="true" Path="L C a a C a a C a a C a a C a a L">
       <Sides Style="IceEdge" />
       <Dependency Name="O" />
       <Dependency Name="T" />
@@ -143,7 +143,7 @@
       <Dependency Name="A4" />
       <Dependency Name="J" />
     </BezierPath>
-    <BezierPath Name="HalfM" Style="Ice" Closed="true" Filled="true" Path="L C a a C a a C a a C a a C a a L">
+    <BezierPath Name="HalfM" Fill="Ice" Closed="true" Filled="true" Path="L C a a C a a C a a C a a C a a L">
       <Sides Style="IceEdge" />
       <Dependency Name="O" />
       <Dependency Name="T" />
@@ -183,7 +183,7 @@
       <Dependency Name="O" />
       <Dependency Name="Turn60" />
     </RotatedPoint>
-    <BezierPath Name="Arm60" Style="Ice" Closed="true" Filled="true" Path="L C a a C a a C a a C a a C a a L">
+    <BezierPath Name="Arm60" Fill="Ice" Closed="true" Filled="true" Path="L C a a C a a C a a C a a C a a L">
       <Sides Style="IceEdge" />
       <Dependency Name="O" />
       <Dependency Name="Tr60" />
@@ -218,7 +218,7 @@
       <Dependency Name="O" />
       <Dependency Name="Turn60" />
     </RotatedPoint>
-    <BezierPath Name="Arm60M" Style="Ice" Closed="true" Filled="true" Path="L C a a C a a C a a C a a C a a L">
+    <BezierPath Name="Arm60M" Fill="Ice" Closed="true" Filled="true" Path="L C a a C a a C a a C a a C a a L">
       <Sides Style="IceEdge" />
       <Dependency Name="O" />
       <Dependency Name="Tr60" />
@@ -258,7 +258,7 @@
       <Dependency Name="O" />
       <Dependency Name="Turn120" />
     </RotatedPoint>
-    <BezierPath Name="Arm120" Style="Ice" Closed="true" Filled="true" Path="L C a a C a a C a a C a a C a a L">
+    <BezierPath Name="Arm120" Fill="Ice" Closed="true" Filled="true" Path="L C a a C a a C a a C a a C a a L">
       <Sides Style="IceEdge" />
       <Dependency Name="O" />
       <Dependency Name="Tr120" />
@@ -293,7 +293,7 @@
       <Dependency Name="O" />
       <Dependency Name="Turn120" />
     </RotatedPoint>
-    <BezierPath Name="Arm120M" Style="Ice" Closed="true" Filled="true" Path="L C a a C a a C a a C a a C a a L">
+    <BezierPath Name="Arm120M" Fill="Ice" Closed="true" Filled="true" Path="L C a a C a a C a a C a a C a a L">
       <Sides Style="IceEdge" />
       <Dependency Name="O" />
       <Dependency Name="Tr120" />
@@ -333,7 +333,7 @@
       <Dependency Name="O" />
       <Dependency Name="Turn180" />
     </RotatedPoint>
-    <BezierPath Name="Arm180" Style="Ice" Closed="true" Filled="true" Path="L C a a C a a C a a C a a C a a L">
+    <BezierPath Name="Arm180" Fill="Ice" Closed="true" Filled="true" Path="L C a a C a a C a a C a a C a a L">
       <Sides Style="IceEdge" />
       <Dependency Name="O" />
       <Dependency Name="Tr180" />
@@ -368,7 +368,7 @@
       <Dependency Name="O" />
       <Dependency Name="Turn180" />
     </RotatedPoint>
-    <BezierPath Name="Arm180M" Style="Ice" Closed="true" Filled="true" Path="L C a a C a a C a a C a a C a a L">
+    <BezierPath Name="Arm180M" Fill="Ice" Closed="true" Filled="true" Path="L C a a C a a C a a C a a C a a L">
       <Sides Style="IceEdge" />
       <Dependency Name="O" />
       <Dependency Name="Tr180" />
@@ -408,7 +408,7 @@
       <Dependency Name="O" />
       <Dependency Name="Turn240" />
     </RotatedPoint>
-    <BezierPath Name="Arm240" Style="Ice" Closed="true" Filled="true" Path="L C a a C a a C a a C a a C a a L">
+    <BezierPath Name="Arm240" Fill="Ice" Closed="true" Filled="true" Path="L C a a C a a C a a C a a C a a L">
       <Sides Style="IceEdge" />
       <Dependency Name="O" />
       <Dependency Name="Tr240" />
@@ -443,7 +443,7 @@
       <Dependency Name="O" />
       <Dependency Name="Turn240" />
     </RotatedPoint>
-    <BezierPath Name="Arm240M" Style="Ice" Closed="true" Filled="true" Path="L C a a C a a C a a C a a C a a L">
+    <BezierPath Name="Arm240M" Fill="Ice" Closed="true" Filled="true" Path="L C a a C a a C a a C a a C a a L">
       <Sides Style="IceEdge" />
       <Dependency Name="O" />
       <Dependency Name="Tr240" />
@@ -483,7 +483,7 @@
       <Dependency Name="O" />
       <Dependency Name="Turn300" />
     </RotatedPoint>
-    <BezierPath Name="Arm300" Style="Ice" Closed="true" Filled="true" Path="L C a a C a a C a a C a a C a a L">
+    <BezierPath Name="Arm300" Fill="Ice" Closed="true" Filled="true" Path="L C a a C a a C a a C a a C a a L">
       <Sides Style="IceEdge" />
       <Dependency Name="O" />
       <Dependency Name="Tr300" />
@@ -518,7 +518,7 @@
       <Dependency Name="O" />
       <Dependency Name="Turn300" />
     </RotatedPoint>
-    <BezierPath Name="Arm300M" Style="Ice" Closed="true" Filled="true" Path="L C a a C a a C a a C a a C a a L">
+    <BezierPath Name="Arm300M" Fill="Ice" Closed="true" Filled="true" Path="L C a a C a a C a a C a a C a a L">
       <Sides Style="IceEdge" />
       <Dependency Name="O" />
       <Dependency Name="Tr300" />

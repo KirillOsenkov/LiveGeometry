@@ -2,24 +2,39 @@
 <Drawing Version="1">
   <Viewport Left="-6" Top="5" Right="6" Bottom="-5" />
   <Styles>
-    <ShapeStyle Name="Base" Fill="#C0D9A066" Color="#FF6B4423" StrokeWidth="2">
-      <Dark Fill="#C0A07040" Color="#FFE0C0A0" />
-    </ShapeStyle>
-    <ShapeStyle Name="East" Fill="#C0F2B48C" Color="#FF6B4423" StrokeWidth="2">
-      <Dark Fill="#C0C07848" Color="#FFE0C0A0" />
-    </ShapeStyle>
-    <ShapeStyle Name="West" Fill="#C0F2B48C" Color="#FF6B4423" StrokeWidth="2">
-      <Dark Fill="#C0C07848" Color="#FFE0C0A0" />
-    </ShapeStyle>
-    <ShapeStyle Name="South" Fill="#C0E8C89A" Color="#FF6B4423" StrokeWidth="2">
-      <Dark Fill="#C0B08C58" Color="#FFE0C0A0" />
-    </ShapeStyle>
-    <ShapeStyle Name="North" Fill="#C0E8C89A" Color="#FF6B4423" StrokeWidth="2">
-      <Dark Fill="#C0B08C58" Color="#FFE0C0A0" />
-    </ShapeStyle>
-    <ShapeStyle Name="Lid" Fill="#C0C8A070" Color="#FF6B4423" StrokeWidth="2">
-      <Dark Fill="#C0906040" Color="#FFE0C0A0" />
-    </ShapeStyle>
+    <FillStyle Name="Base" Fill="#C0D9A066">
+      <Dark Fill="#C0A07040" />
+    </FillStyle>
+    <LineStyle Name="East" Color="#FF6B4423" StrokeWidth="2">
+      <Dark Color="#FFE0C0A0" />
+    </LineStyle>
+    <FillStyle Name="EastFill" Fill="#C0F2B48C">
+      <Dark Fill="#C0C07848" />
+    </FillStyle>
+    <LineStyle Name="West" Color="#FF6B4423" StrokeWidth="2">
+      <Dark Color="#FFE0C0A0" />
+    </LineStyle>
+    <FillStyle Name="WestFill" Fill="#C0F2B48C">
+      <Dark Fill="#C0C07848" />
+    </FillStyle>
+    <LineStyle Name="South" Color="#FF6B4423" StrokeWidth="2">
+      <Dark Color="#FFE0C0A0" />
+    </LineStyle>
+    <FillStyle Name="SouthFill" Fill="#C0E8C89A">
+      <Dark Fill="#C0B08C58" />
+    </FillStyle>
+    <LineStyle Name="North" Color="#FF6B4423" StrokeWidth="2">
+      <Dark Color="#FFE0C0A0" />
+    </LineStyle>
+    <FillStyle Name="NorthFill" Fill="#C0E8C89A">
+      <Dark Fill="#C0B08C58" />
+    </FillStyle>
+    <LineStyle Name="Lid" Color="#FF6B4423" StrokeWidth="2">
+      <Dark Color="#FFE0C0A0" />
+    </LineStyle>
+    <FillStyle Name="LidFill" Fill="#C0C8A070">
+      <Dark Fill="#C0906040" />
+    </FillStyle>
   </Styles>
   <Figures>
     <Slider Name="fold" X="-5.5" Y="-4.2" Value="1" Maximum="3" />
@@ -57,42 +72,118 @@
     <PointByCoordinates Name="LidE" Visible="false" X="(1) * 0.8192 - (1 + 2 * cos(rad(30 * fold)) + 2 * cos(2 * rad(30 * fold))) * 0.5736" Y="((1) * 0.5736 + (1 + 2 * cos(rad(30 * fold)) + 2 * cos(2 * rad(30 * fold))) * 0.8192) * 0.766 + (2 * sin(rad(30 * fold)) + 2 * sin(2 * rad(30 * fold))) * 0.6428">
       <Dependency Name="fold" />
     </PointByCoordinates>
-    <Polygon Name="BaseFace" Style="Base">
+    <Polygon Name="BaseFace" Fill="Base">
       <Dependency Name="BaseSW" />
       <Dependency Name="BaseSE" />
       <Dependency Name="BaseNE" />
       <Dependency Name="BaseNW" />
     </Polygon>
-    <Polygon Name="WestFace" Style="West">
+    <Segment Name="BaseSEBaseSW" Style="South" Step="GroupWithPrevious">
+      <Dependency Name="BaseSW" />
+      <Dependency Name="BaseSE" />
+    </Segment>
+    <Segment Name="BaseNEBaseSE" Style="East" Step="GroupWithPrevious">
+      <Dependency Name="BaseSE" />
+      <Dependency Name="BaseNE" />
+    </Segment>
+    <Segment Name="BaseNEBaseNW" Style="North" Step="GroupWithPrevious">
+      <Dependency Name="BaseNE" />
+      <Dependency Name="BaseNW" />
+    </Segment>
+    <Segment Name="BaseNWBaseSW" Style="West" Step="GroupWithPrevious">
+      <Dependency Name="BaseNW" />
+      <Dependency Name="BaseSW" />
+    </Segment>
+    <Polygon Name="WestFace" Fill="WestFill">
       <Dependency Name="BaseSW" />
       <Dependency Name="BaseNW" />
       <Dependency Name="WestN" />
       <Dependency Name="WestS" />
     </Polygon>
-    <Polygon Name="SouthFace" Style="South">
+    <Segment Name="BaseNWWestN" Style="West" Step="GroupWithPrevious">
+      <Dependency Name="BaseNW" />
+      <Dependency Name="WestN" />
+    </Segment>
+    <Segment Name="WestNWestS" Style="West" Step="GroupWithPrevious">
+      <Dependency Name="WestN" />
+      <Dependency Name="WestS" />
+    </Segment>
+    <Segment Name="BaseSWWestS" Style="West" Step="GroupWithPrevious">
+      <Dependency Name="WestS" />
+      <Dependency Name="BaseSW" />
+    </Segment>
+    <Polygon Name="SouthFace" Fill="SouthFill">
       <Dependency Name="BaseSW" />
       <Dependency Name="BaseSE" />
       <Dependency Name="SouthE" />
       <Dependency Name="SouthW" />
     </Polygon>
-    <Polygon Name="NorthFace" Style="North">
+    <Segment Name="BaseSESouthE" Style="South" Step="GroupWithPrevious">
+      <Dependency Name="BaseSE" />
+      <Dependency Name="SouthE" />
+    </Segment>
+    <Segment Name="SouthESouthW" Style="South" Step="GroupWithPrevious">
+      <Dependency Name="SouthE" />
+      <Dependency Name="SouthW" />
+    </Segment>
+    <Segment Name="BaseSWSouthW" Style="South" Step="GroupWithPrevious">
+      <Dependency Name="SouthW" />
+      <Dependency Name="BaseSW" />
+    </Segment>
+    <Polygon Name="NorthFace" Fill="NorthFill">
       <Dependency Name="BaseNW" />
       <Dependency Name="BaseNE" />
       <Dependency Name="NorthE" />
       <Dependency Name="NorthW" />
     </Polygon>
-    <Polygon Name="LidFace" Style="Lid">
+    <Segment Name="BaseNENorthE" Style="North" Step="GroupWithPrevious">
+      <Dependency Name="BaseNE" />
+      <Dependency Name="NorthE" />
+    </Segment>
+    <Segment Name="NorthENorthW" Style="Lid" Step="GroupWithPrevious">
+      <Dependency Name="NorthE" />
+      <Dependency Name="NorthW" />
+    </Segment>
+    <Segment Name="BaseNWNorthW" Style="North" Step="GroupWithPrevious">
+      <Dependency Name="NorthW" />
+      <Dependency Name="BaseNW" />
+    </Segment>
+    <Polygon Name="LidFace" Fill="LidFill">
       <Dependency Name="NorthW" />
       <Dependency Name="NorthE" />
       <Dependency Name="LidE" />
       <Dependency Name="LidW" />
     </Polygon>
-    <Polygon Name="EastFace" Style="East">
+    <Segment Name="LidENorthE" Style="Lid" Step="GroupWithPrevious">
+      <Dependency Name="NorthE" />
+      <Dependency Name="LidE" />
+    </Segment>
+    <Segment Name="LidELidW" Style="Lid" Step="GroupWithPrevious">
+      <Dependency Name="LidE" />
+      <Dependency Name="LidW" />
+    </Segment>
+    <Segment Name="LidWNorthW" Style="Lid" Step="GroupWithPrevious">
+      <Dependency Name="LidW" />
+      <Dependency Name="NorthW" />
+    </Segment>
+    <Polygon Name="EastFace" Fill="EastFill">
       <Dependency Name="BaseSE" />
       <Dependency Name="BaseNE" />
       <Dependency Name="EastN" />
       <Dependency Name="EastS" />
     </Polygon>
+    <Segment Name="BaseNEEastN" Style="East" Step="GroupWithPrevious">
+      <Dependency Name="BaseNE" />
+      <Dependency Name="EastN" />
+    </Segment>
+    <Segment Name="EastNEastS" Style="East" Step="GroupWithPrevious">
+      <Dependency Name="EastN" />
+      <Dependency Name="EastS" />
+    </Segment>
+    <Segment Name="BaseSEEastS" Style="East" Step="GroupWithPrevious">
+      <Dependency Name="EastS" />
+      <Dependency Name="BaseSE" />
+    </Segment>
     <Label Name="Title" Style="Heading" Text="Fold the Cube" Pin="TopRight" OffsetX="16" OffsetY="16" WrapWidth="400" Backdrop="true" />
     <Label Name="Description" Style="Explanation" Text="Six squares in a cross, lying flat. Drag the slider and the four sides fold up, the lid folds over, and the cross becomes a box.\n\nA flat shape that folds into a solid is called a net. The cross is the famous net of the cube, but it isn't the only one: there are exactly eleven different ways to lay six squares out so that they fold into a cube. Could you draw another?\n\nThe paper is see-through so you can watch the far sides. Fold it all the way to see the cube closed, then back down to flat." Pin="TopRight" OffsetX="16" OffsetY="64" WrapWidth="400" Backdrop="true" />
   </Figures>

@@ -57,7 +57,7 @@
       <Dependency Name="Top" />
       <Dependency Name="LeftBump" />
     </Region>
-    <Region Name="Upper" Style="GradientPurpleOutline" Operation="Union">
+    <Region Name="Upper" Style="PurpleLine" Fill="PurpleGradient" Outlined="true" Operation="Union">
       <Dependency Name="TopWithoutBump" />
       <Dependency Name="RightBump" />
     </Region>
@@ -65,7 +65,7 @@
       <Dependency Name="Bottom" />
       <Dependency Name="RightBump" />
     </Region>
-    <Region Name="Lower" Style="GradientCyanOutline" Operation="Union">
+    <Region Name="Lower" Style="CyanLine" Fill="CyanGradient" Outlined="true" Operation="Union">
       <Dependency Name="LeftBump" />
       <Dependency Name="BottomWithoutBump" />
     </Region>

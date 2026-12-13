@@ -3,7 +3,7 @@
   <Viewport Left="-3.42" Top="3.42" Right="3.42" Bottom="-3.42" />
   <Scene Left="-3.42" Top="3.42" Right="3.42" Bottom="-3.42" />
   <Styles>
-    <ShapeStyle Name="Pink" Color="#00000000" StrokeWidth="2.5" Fill="#FFF8D8DF" Texture="Crayon">
+    <FillStyle Name="Pink" Fill="#FFF8D8DF" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,10 +12,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Circle" Color="#FF5A6670" StrokeWidth="3" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Circle" Color="#FF5A6670" StrokeWidth="3">
       <Dark Color="#FFC6CDD2" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Petal" Color="#FFC9C3B3" StrokeWidth="3">
       <Dark Color="#FFE8D9B0" />
     </LineStyle>
@@ -28,15 +28,24 @@
     <LineStyle Name="Navy" Color="#FF1E40B0" StrokeWidth="4">
       <Dark Color="#FFA8B9F0" />
     </LineStyle>
-    <ShapeStyle Name="TealDot" Color="#FF3E8FAD" StrokeWidth="1" Fill="#FF3E8FAD">
-      <Dark Color="#FFB0D9E8" Fill="#FFB0D9E8" />
-    </ShapeStyle>
-    <ShapeStyle Name="PinkDot" Color="#FFD6327B" StrokeWidth="1" Fill="#FFD6327B">
-      <Dark Color="#FFEEAAC8" Fill="#FFEEAAC8" />
-    </ShapeStyle>
-    <ShapeStyle Name="NavyDot" Color="#FF0C3AAA" StrokeWidth="1" Fill="#FF0C3AAA">
-      <Dark Color="#FFA0BAF8" Fill="#FFA0BAF8" />
-    </ShapeStyle>
+    <LineStyle Name="TealDot" Color="#FF3E8FAD" StrokeWidth="1">
+      <Dark Color="#FFB0D9E8" />
+    </LineStyle>
+    <FillStyle Name="TealDotFill" Fill="#FF3E8FAD">
+      <Dark Fill="#FFB0D9E8" />
+    </FillStyle>
+    <LineStyle Name="PinkDot" Color="#FFD6327B" StrokeWidth="1">
+      <Dark Color="#FFEEAAC8" />
+    </LineStyle>
+    <FillStyle Name="PinkDotFill" Fill="#FFD6327B">
+      <Dark Fill="#FFEEAAC8" />
+    </FillStyle>
+    <LineStyle Name="NavyDot" Color="#FF0C3AAA" StrokeWidth="1">
+      <Dark Color="#FFA0BAF8" />
+    </LineStyle>
+    <FillStyle Name="NavyDotFill" Fill="#FF0C3AAA">
+      <Dark Fill="#FFA0BAF8" />
+    </FillStyle>
     <PointStyle Name="Dot7" Size="7" Fill="#FF1E1E1E" Color="#FF1E1E1E" StrokeWidth="1">
       <Dark Fill="#FFE6E6E6" Color="#FFE6E6E6" />
     </PointStyle>
@@ -77,7 +86,7 @@
       <Dependency Name="c4" />
       <Dependency Name="c1" />
     </Region>
-    <Region Name="r8" Style="Pink" Operation="Difference">
+    <Region Name="r8" Fill="Pink" Operation="Difference">
       <Dependency Name="r7" />
       <Dependency Name="c2" />
       <Dependency Name="c3" />
@@ -86,7 +95,7 @@
       <Dependency Name="c5" />
       <Dependency Name="c2" />
     </Region>
-    <Region Name="r10" Style="Pink" Operation="Difference">
+    <Region Name="r10" Fill="Pink" Operation="Difference">
       <Dependency Name="r9" />
       <Dependency Name="c1" />
       <Dependency Name="c3" />
@@ -95,7 +104,7 @@
       <Dependency Name="c6" />
       <Dependency Name="c3" />
     </Region>
-    <Region Name="r12" Style="Pink" Operation="Difference">
+    <Region Name="r12" Fill="Pink" Operation="Difference">
       <Dependency Name="r11" />
       <Dependency Name="c1" />
       <Dependency Name="c2" />
@@ -136,17 +145,17 @@
       <Dependency Name="T" />
     </CircleArc>
     <PointByCoordinates Name="p21" Visible="false" X="0.13" Y="3" />
-    <Circle Name="c22" Style="TealDot">
+    <Circle Name="c22" Style="TealDot" Fill="TealDotFill" Filled="true">
       <Dependency Name="T" />
       <Dependency Name="p21" />
     </Circle>
     <PointByCoordinates Name="p23" Visible="false" X="2.7280762114" Y="-1.5" />
-    <Circle Name="c24" Style="PinkDot">
+    <Circle Name="c24" Style="PinkDot" Fill="PinkDotFill" Filled="true">
       <Dependency Name="Br" />
       <Dependency Name="p23" />
     </Circle>
     <PointByCoordinates Name="p25" Visible="false" X="-2.4680762114" Y="-1.5" />
-    <Circle Name="c26" Style="NavyDot">
+    <Circle Name="c26" Style="NavyDot" Fill="NavyDotFill" Filled="true">
       <Dependency Name="Bl" />
       <Dependency Name="p25" />
     </Circle>

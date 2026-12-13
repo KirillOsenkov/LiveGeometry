@@ -3,7 +3,7 @@
   <Viewport Left="-4.56" Top="4.56" Right="4.56" Bottom="-1.7147005384" />
   <Scene Left="-4.56" Top="4.56" Right="4.56" Bottom="-1.7147005384" />
   <Styles>
-    <ShapeStyle Name="Green" Color="#00000000" StrokeWidth="2.5" Fill="#FF3CC97A" Texture="Crayon">
+    <FillStyle Name="Green" Fill="#FF3CC97A" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,13 +12,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="GreenLine" Color="#FF0A8F5E" StrokeWidth="2.5">
       <Dark Color="#FFA0F8D8" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="CyanLine" Color="#FF22C8E8" StrokeWidth="3">
       <Dark Color="#FFA3E8F5" />
     </LineStyle>
@@ -35,13 +35,13 @@
     <PointByCoordinates Name="P" Visible="false" X="0" Y="2.3094010768" />
     <PointByCoordinates Name="Q" Visible="false" X="4" Y="2.3094010768" />
     <PointByCoordinates Name="F" Visible="false" X="-2" Y="-1.1547005384" />
-    <Polygon Name="poly1" Style="Green">
+    <Polygon Name="poly1" Fill="Green">
       <Dependency Name="W" />
       <Dependency Name="F" />
       <Dependency Name="P" />
       <Dependency Name="T" />
     </Polygon>
-    <Polygon Name="poly2" Style="Green">
+    <Polygon Name="poly2" Fill="Green">
       <Dependency Name="O" />
       <Dependency Name="E" />
       <Dependency Name="Q" />
@@ -56,18 +56,50 @@
       <Dependency Name="W" />
       <Dependency Name="O" />
     </Segment>
-    <Polygon Name="poly5" Style="Frame" Z="1">
+    <Polygon Name="poly5" Filled="false" Z="1">
       <Dependency Name="W" />
       <Dependency Name="F" />
       <Dependency Name="P" />
       <Dependency Name="T" />
     </Polygon>
-    <Polygon Name="poly6" Style="Frame" Z="1">
+    <Segment Name="FW" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="W" />
+      <Dependency Name="F" />
+    </Segment>
+    <Segment Name="FP" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="F" />
+      <Dependency Name="P" />
+    </Segment>
+    <Segment Name="PT" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="T" />
+    </Segment>
+    <Segment Name="TW" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="T" />
+      <Dependency Name="W" />
+    </Segment>
+    <Polygon Name="poly6" Filled="false" Z="1">
       <Dependency Name="O" />
       <Dependency Name="E" />
       <Dependency Name="Q" />
       <Dependency Name="P" />
     </Polygon>
+    <Segment Name="EO" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="E" />
+    </Segment>
+    <Segment Name="EQ" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="E" />
+      <Dependency Name="Q" />
+    </Segment>
+    <Segment Name="PQ" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="Q" />
+      <Dependency Name="P" />
+    </Segment>
+    <Segment Name="OP" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="O" />
+    </Segment>
     <Number Name="n7" Formula="distance(P, Q)">
       <Dependency Name="P" />
       <Dependency Name="Q" />

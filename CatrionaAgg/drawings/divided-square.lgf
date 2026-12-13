@@ -3,7 +3,7 @@
   <Viewport Left="-0.6289696962" Top="9.1142510704" Right="9.1142510704" Bottom="-1.1289696962" />
   <Scene Left="-0.6289696962" Top="9.1142510704" Right="9.1142510704" Bottom="-1.1289696962" />
   <Styles>
-    <ShapeStyle Name="Yellow" Color="#00000000" StrokeWidth="2.5" Fill="#FFFFF602" Texture="FeltTip">
+    <FillStyle Name="Yellow" Fill="#FFFFF602" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,16 +12,16 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Diagonal" Color="#FFF06A05" StrokeWidth="3.5">
       <Dark Color="#FFB04A00" />
     </LineStyle>
     <LineStyle Name="Red" Color="#FFD02020" StrokeWidth="3.5">
       <Dark Color="#FFE8483A" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="5" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <TextStyle Name="OrangeMark" FontSize="32" Color="#FFF06A05" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FFFAC69E" />
     </TextStyle>
@@ -35,17 +35,17 @@
     <PointByCoordinates Name="p5" Visible="false" X="5.6568542495" Y="2.8284271247" />
     <PointByCoordinates Name="p6" Visible="false" X="8.4852813742" Y="4.2426406871" />
     <PointByCoordinates Name="p7" Visible="false" X="0" Y="6.3639610307" />
-    <Polygon Name="poly8" Style="Yellow">
+    <Polygon Name="poly8" Fill="Yellow">
       <Dependency Name="p3" />
       <Dependency Name="p7" />
       <Dependency Name="p4" />
     </Polygon>
-    <Polygon Name="poly9" Style="Yellow">
+    <Polygon Name="poly9" Fill="Yellow">
       <Dependency Name="p4" />
       <Dependency Name="p6" />
       <Dependency Name="p5" />
     </Polygon>
-    <Polygon Name="poly10" Style="Yellow">
+    <Polygon Name="poly10" Fill="Yellow">
       <Dependency Name="p1" />
       <Dependency Name="p5" />
       <Dependency Name="p2" />
@@ -66,12 +66,28 @@
     <PointByCoordinates Name="p15" Visible="false" X="8.4852813742" Y="0" />
     <PointByCoordinates Name="p16" Visible="false" X="8.4852813742" Y="8.4852813742" />
     <PointByCoordinates Name="p17" Visible="false" X="0" Y="8.4852813742" />
-    <Polygon Name="poly18" Style="Frame">
+    <Polygon Name="poly18" Filled="false">
       <Dependency Name="p14" />
       <Dependency Name="p15" />
       <Dependency Name="p16" />
       <Dependency Name="p17" />
     </Polygon>
+    <Segment Name="p14p15" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p14" />
+      <Dependency Name="p15" />
+    </Segment>
+    <Segment Name="p15p16" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p15" />
+      <Dependency Name="p16" />
+    </Segment>
+    <Segment Name="p16p17" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p16" />
+      <Dependency Name="p17" />
+    </Segment>
+    <Segment Name="p14p17" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p17" />
+      <Dependency Name="p14" />
+    </Segment>
     <PointByCoordinates Name="at19" Style="Anchor" X="1.8384776311" Y="7.4953318806" />
     <AttachedLabel Name="t20" Style="OrangeMark" Z="1" OffsetX="-11.06" OffsetY="-19.55" Text="4">
       <Dependency Name="at19" />

@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Yellow" Color="#00000000" StrokeWidth="2.5" Fill="#FFFDFD80" Texture="Crayon">
+    <FillStyle Name="Yellow" Fill="#FFFDFD80" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,8 +15,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Red" Color="#00000000" StrokeWidth="2.5" Fill="#FFE97FA8" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Red" Fill="#FFE97FA8" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -25,8 +25,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Blue" Color="#00000000" StrokeWidth="2.5" Fill="#FF77D5FB" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Blue" Fill="#FF77D5FB" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -35,8 +35,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Green" Color="#00000000" StrokeWidth="2.5" Fill="#FFC2E58A" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Green" Fill="#FFC2E58A" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -45,8 +45,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Purple" Color="#00000000" StrokeWidth="2.5" Fill="#FF977BE7" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Purple" Fill="#FF977BE7" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -55,8 +55,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Orange" Color="#00000000" StrokeWidth="2.5" Fill="#FFFABE85" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Orange" Fill="#FFFABE85" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -65,13 +65,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Hole" Color="#00000000" StrokeWidth="2.5" Fill="#FFFFFFFF">
+    </FillStyle>
+    <FillStyle Name="Hole" Fill="#FFFFFFFF">
       <Dark Fill="#FF2B2B2B" />
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Arrow" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -169,7 +169,7 @@
       <Dependency Name="p16" />
       <Dependency Name="Y" />
     </PointByCoordinates>
-    <Polygon Name="poly21" Style="Yellow">
+    <Polygon Name="poly21" Fill="Yellow">
       <Dependency Name="p6" />
       <Dependency Name="p7" />
       <Dependency Name="p8" />
@@ -177,7 +177,7 @@
       <Dependency Name="p10" />
       <Dependency Name="p11" />
     </Polygon>
-    <Polygon Name="poly22" Style="Red">
+    <Polygon Name="poly22" Fill="Red">
       <Dependency Name="P" />
       <Dependency Name="p12" />
       <Dependency Name="p13" />
@@ -185,7 +185,7 @@
       <Dependency Name="p14" />
       <Dependency Name="p15" />
     </Polygon>
-    <Polygon Name="poly23" Style="Blue">
+    <Polygon Name="poly23" Fill="Blue">
       <Dependency Name="Y" />
       <Dependency Name="p17" />
       <Dependency Name="p18" />
@@ -193,24 +193,24 @@
       <Dependency Name="p19" />
       <Dependency Name="p20" />
     </Polygon>
-    <Region Name="r24" Style="Green" Operation="Intersection">
+    <Region Name="r24" Fill="Green" Operation="Intersection">
       <Dependency Name="poly23" />
       <Dependency Name="poly21" />
     </Region>
-    <Region Name="r25" Style="Purple" Operation="Intersection">
+    <Region Name="r25" Fill="Purple" Operation="Intersection">
       <Dependency Name="poly23" />
       <Dependency Name="poly22" />
     </Region>
-    <Region Name="r26" Style="Orange" Operation="Intersection">
+    <Region Name="r26" Fill="Orange" Operation="Intersection">
       <Dependency Name="poly22" />
       <Dependency Name="poly21" />
     </Region>
-    <Region Name="r27" Style="Hole" Operation="Intersection">
+    <Region Name="r27" Fill="Hole" Operation="Intersection">
       <Dependency Name="poly23" />
       <Dependency Name="poly22" />
       <Dependency Name="poly21" />
     </Region>
-    <Polygon Name="poly28" Style="Frame">
+    <Polygon Name="poly28" Filled="false">
       <Dependency Name="p6" />
       <Dependency Name="p7" />
       <Dependency Name="p8" />
@@ -218,7 +218,31 @@
       <Dependency Name="p10" />
       <Dependency Name="p11" />
     </Polygon>
-    <Polygon Name="poly29" Style="Frame">
+    <Segment Name="p6p7" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="p7p8" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p8" />
+    </Segment>
+    <Segment Name="p8p9" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p8" />
+      <Dependency Name="p9" />
+    </Segment>
+    <Segment Name="p9p10" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p9" />
+      <Dependency Name="p10" />
+    </Segment>
+    <Segment Name="p10p11" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p10" />
+      <Dependency Name="p11" />
+    </Segment>
+    <Segment Name="p6p11" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p11" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Polygon Name="poly29" Filled="false">
       <Dependency Name="P" />
       <Dependency Name="p12" />
       <Dependency Name="p13" />
@@ -226,7 +250,31 @@
       <Dependency Name="p14" />
       <Dependency Name="p15" />
     </Polygon>
-    <Polygon Name="poly30" Style="Frame">
+    <Segment Name="Pp12" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="p12" />
+    </Segment>
+    <Segment Name="p12p13" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p12" />
+      <Dependency Name="p13" />
+    </Segment>
+    <Segment Name="Rrp13" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p13" />
+      <Dependency Name="Rr" />
+    </Segment>
+    <Segment Name="Rrp14" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Rr" />
+      <Dependency Name="p14" />
+    </Segment>
+    <Segment Name="p14p15" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p14" />
+      <Dependency Name="p15" />
+    </Segment>
+    <Segment Name="Pp15" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p15" />
+      <Dependency Name="P" />
+    </Segment>
+    <Polygon Name="poly30" Filled="false">
       <Dependency Name="Y" />
       <Dependency Name="p17" />
       <Dependency Name="p18" />
@@ -234,7 +282,31 @@
       <Dependency Name="p19" />
       <Dependency Name="p20" />
     </Polygon>
-    <CircleSegment Name="a31" Style="Frame">
+    <Segment Name="Yp17" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Y" />
+      <Dependency Name="p17" />
+    </Segment>
+    <Segment Name="p17p18" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p17" />
+      <Dependency Name="p18" />
+    </Segment>
+    <Segment Name="Rrp18" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p18" />
+      <Dependency Name="Rr" />
+    </Segment>
+    <Segment Name="Rrp19" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Rr" />
+      <Dependency Name="p19" />
+    </Segment>
+    <Segment Name="p19p20" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p19" />
+      <Dependency Name="p20" />
+    </Segment>
+    <Segment Name="Yp20" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p20" />
+      <Dependency Name="Y" />
+    </Segment>
+    <CircleSegment Name="a31" Style="Frame" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="p1" />
       <Dependency Name="p2" />

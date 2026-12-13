@@ -2,12 +2,12 @@
 <Drawing Version="1">
   <Viewport Left="-14.0761107789" Top="8.7494199134" Right="28.1852382368" Bottom="-9.5528257671" />
   <Styles>
-    <ShapeStyle Name="GivenCircle" Fill="#208854D0" IsFilled="false" Color="#FF8854D0" StrokeWidth="3">
-      <Dark Fill="#25B48CFF" Color="#FFB48CFF" />
-    </ShapeStyle>
-    <ShapeStyle Name="AnswerCircle" Fill="#1C2E9E4F" IsFilled="false" Color="#FF2E9E4F" StrokeWidth="3">
-      <Dark Fill="#1C4CD27A" Color="#FF4CD27A" />
-    </ShapeStyle>
+    <LineStyle Name="GivenCircle" Color="#FF8854D0" StrokeWidth="3">
+      <Dark Color="#FFB48CFF" />
+    </LineStyle>
+    <LineStyle Name="AnswerCircle" Color="#FF2E9E4F" StrokeWidth="3">
+      <Dark Color="#FF4CD27A" />
+    </LineStyle>
     <LineStyle Name="ShrunkCircle" Color="#FF8854D0" StrokeWidth="2.5" Dash="Dash">
       <Dark Color="#FFB48CFF" />
     </LineStyle>

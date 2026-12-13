@@ -270,7 +270,23 @@ public abstract partial class ShapeBase<TShape> : FigureBase, IHasShape
         {
             return;
         }
-        this.Apply(Shape, Style);
+
+        if (CanBeFilled && !StyleIsFill)
+        {
+            // the outline in the line style, the inside in the fill style
+            this.Apply(Shape, Style, Filled ? FillStyle : null, Outlined);
+        }
+        else
+        {
+            this.Apply(Shape, Style);
+
+            // a polygon's own style is its fill
+            if (StyleIsFill && !Filled && Shape is Avalonia.Controls.Shapes.Shape unfilled)
+            {
+                unfilled.Fill = null;
+            }
+        }
+
         if (Drawing != null)
         {
             UpdateVisual();

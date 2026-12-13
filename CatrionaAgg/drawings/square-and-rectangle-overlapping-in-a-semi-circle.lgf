@@ -3,7 +3,7 @@
   <Viewport Left="-5.7" Top="5.7" Right="5.7" Bottom="-2.7" />
   <Scene Left="-5.7" Top="5.7" Right="5.7" Bottom="-2.7" />
   <Styles>
-    <ShapeStyle Name="Yellow" Color="#00000000" StrokeWidth="2.5" Fill="#FFF5E804" Texture="FeltTip">
+    <FillStyle Name="Yellow" Fill="#FFF5E804" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,8 +12,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Magenta" Color="#00000000" StrokeWidth="2.5" Fill="#FFEE02AA" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="Magenta" Fill="#FFEE02AA" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -22,10 +22,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <PointStyle Name="Dot13" Size="13" Fill="#FF1E1E1E" Color="#FF1E1E1E" StrokeWidth="1">
       <Dark Fill="#FFE6E6E6" Color="#FFE6E6E6" />
     </PointStyle>
@@ -56,27 +56,59 @@
       <Dependency Name="p5" />
       <Dependency Name="K" />
     </Polygon>
-    <Region Name="r8" Style="Yellow" Operation="Union">
+    <Region Name="r8" Fill="Yellow" Operation="Union">
       <Dependency Name="poly6" />
       <Dependency Name="poly7" />
     </Region>
-    <Region Name="r9" Style="Magenta" Operation="Intersection">
+    <Region Name="r9" Fill="Magenta" Operation="Intersection">
       <Dependency Name="poly6" />
       <Dependency Name="poly7" />
     </Region>
-    <Polygon Name="poly10" Style="Frame">
+    <Polygon Name="poly10" Filled="false">
       <Dependency Name="p3" />
       <Dependency Name="p4" />
       <Dependency Name="p5" />
       <Dependency Name="K" />
     </Polygon>
-    <Polygon Name="poly11" Style="Frame">
+    <Segment Name="p3p4" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p4p5" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="Kp5" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="K" />
+    </Segment>
+    <Segment Name="Kp3" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="K" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Polygon Name="poly11" Filled="false">
       <Dependency Name="W" />
       <Dependency Name="K" />
       <Dependency Name="p1" />
       <Dependency Name="p2" />
     </Polygon>
-    <CircleSegment Name="a12" Style="Frame">
+    <Segment Name="KW" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="W" />
+      <Dependency Name="K" />
+    </Segment>
+    <Segment Name="Kp1" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="K" />
+      <Dependency Name="p1" />
+    </Segment>
+    <Segment Name="p1p2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="Wp2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="W" />
+    </Segment>
+    <CircleSegment Name="a12" Style="Frame" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="E" />
       <Dependency Name="W" />

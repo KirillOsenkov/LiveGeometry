@@ -35,6 +35,13 @@ public class DGFReader
             {
                 ProcessSection(section);
             }
+
+            // a polygon's outline is the segments along its sides: one in the polygon's
+            // line along each side that the file left without a visible one
+            foreach (var (polygon, line) in polygonOutlines)
+            {
+                PolygonSides.AddMissing(drawing, polygon, line);
+            }
         }
         DrawingUpdater updater;
         updater = new DrawingUpdater();
@@ -417,11 +424,10 @@ public class DGFReader
         }
 
         arc.Visible = angle.Visible;
-        arc.Style = drawing.StyleManager.FindExistingOrAddNew(new ShapeStyle()
+        arc.Style = drawing.StyleManager.FindExistingOrAddNew(new LineStyle()
         {
             Color = section.ReadColor("ForeColor"),
-            StrokeWidth = System.Math.Max(section.TryReadDouble("DrawWidth") ?? 1.0, 0.1),
-            IsFilled = false
+            StrokeWidth = System.Math.Max(section.TryReadDouble("DrawWidth") ?? 1.0, 0.1)
         });
         Actions.Add(drawing, arc);
     }
@@ -733,8 +739,23 @@ public class DGFReader
             };
         }
 
+        // a stroke and a fill in one: a line style and a fill style of the figure
+        if (style is ShapeStyle shape)
+        {
+            var outline = drawing.StyleManager.AssignLook(figure, shape);
+            if (outline != null && figure is Polygon polygon)
+            {
+                polygonOutlines.Add((polygon, outline));
+            }
+
+            return;
+        }
+
         figure.Style = drawing.StyleManager.FindExistingOrAddNew(style);
     }
+
+    // the polygons the file draws with a stroke, and the line style of it
+    readonly List<(Polygon, IFigureStyle)> polygonOutlines = new List<(Polygon, IFigureStyle)>();
 
     void SetPointStyle(IniFile.Section section, IFigure figure)
     {

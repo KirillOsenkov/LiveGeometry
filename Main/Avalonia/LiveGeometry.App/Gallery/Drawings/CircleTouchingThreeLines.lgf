@@ -3,7 +3,8 @@
   <Viewport Left="-20.9374999999" Top="5.2812500002" Right="19.0625000001" Bottom="-10.6979166664" />
   <Styles>
     <LineStyle Name="GreenLine" Color="#FF2E9E4F" />
-    <ShapeStyle Name="PurpleOutline" Fill="#1C8854D0" Color="#FF8854D0" StrokeWidth="3" />
+    <LineStyle Name="PurpleOutline" Color="#FF8854D0" StrokeWidth="3" />
+    <FillStyle Name="PurpleOutlineFill" Fill="#1C8854D0" />
   </Styles>
   <Figures>
     <FreePoint Name="A" Step="GroupWithNext" Description="The segment AC and two rays from its ends. Find the circle that touches all three." X="-11.499999999899998" Y="-6.166666666499999" />
@@ -52,7 +53,7 @@
       <Dependency Name="AB" />
       <Dependency Name="k" />
     </IntersectionPoint>
-    <Circle Name="c" Style="PurpleOutline">
+    <Circle Name="c" Style="PurpleOutline" Fill="PurpleOutlineFill" Filled="true">
       <Dependency Name="E" />
       <Dependency Name="F" />
     </Circle>

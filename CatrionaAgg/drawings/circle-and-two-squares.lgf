@@ -6,15 +6,15 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Orange" Color="#FFE06A1E" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Orange" Color="#FFE06A1E" StrokeWidth="3">
       <Dark Color="#FFF3C4A5" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Circle" Color="#FF1E1E1E" StrokeWidth="3.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
-    <ShapeStyle Name="Magenta" Color="#FFE0208C" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Magenta" Color="#FFE0208C" StrokeWidth="3">
       <Dark Color="#FFF3A5D1" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Arrow" Color="#FF3A22E0" StrokeWidth="3.5">
       <Dark Color="#FFAFA6F2" />
     </LineStyle>
@@ -53,22 +53,54 @@
     <PointByCoordinates Name="p6" Visible="false" X="2" Y="-2" />
     <PointByCoordinates Name="p7" Visible="false" X="2" Y="0.92" />
     <PointByCoordinates Name="p8" Visible="false" X="-0.92" Y="0.92" />
-    <Polygon Name="poly9" Style="Orange">
+    <Polygon Name="poly9" Filled="false">
       <Dependency Name="p5" />
       <Dependency Name="p6" />
       <Dependency Name="p7" />
       <Dependency Name="p8" />
     </Polygon>
+    <Segment Name="p5p6" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p6p7" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="p7p8" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p8" />
+    </Segment>
+    <Segment Name="p5p8" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p8" />
+      <Dependency Name="p5" />
+    </Segment>
     <Circle Name="c10" Style="Circle">
       <Dependency Name="O" />
       <Dependency Name="Bt" />
     </Circle>
-    <Polygon Name="poly11" Style="Magenta" Z="1">
+    <Polygon Name="poly11" Filled="false" Z="1">
       <Dependency Name="Bt" />
       <Dependency Name="M" />
       <Dependency Name="p4" />
       <Dependency Name="F" />
     </Polygon>
+    <Segment Name="BtM" Style="Magenta" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="Bt" />
+      <Dependency Name="M" />
+    </Segment>
+    <Segment Name="Mp4" Style="Magenta" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="M" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="Fp4" Style="Magenta" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="F" />
+    </Segment>
+    <Segment Name="BtF" Style="Magenta" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="F" />
+      <Dependency Name="Bt" />
+    </Segment>
     <PointByCoordinates Name="p12" Visible="false" X="(K.X + F.X) / 2" Y="(K.Y + F.Y) / 2">
       <Dependency Name="K" />
       <Dependency Name="F" />

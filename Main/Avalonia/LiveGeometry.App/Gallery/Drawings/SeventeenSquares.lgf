@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Drawing Version="1">
   <Viewport Left="-2.9" Top="2.9" Right="2.9" Bottom="-2.9" />
-  <Styles>
-    <ShapeStyle Name="Box" Fill="#00FFFFFF" Color="#00FFFFFF" />
-  </Styles>
+  <Styles />
   <Figures>
     <FreePoint Name="A" X="-2.3377650468022755" Y="-2.3377650468022755" />
     <FreePoint Name="B" X="2.3377650468022755" Y="-2.3377650468022755" />
@@ -303,114 +301,386 @@
       <Dependency Name="A" />
       <Dependency Name="U" />
     </PointByCoordinates>
-    <Polygon Name="ABCD" Style="Box">
+    <Polygon Name="ABCD" Filled="false">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />
       <Dependency Name="D" />
     </Polygon>
-    <Polygon Name="Square1" Style="GradientBlueOutline">
+    <Polygon Name="Square1" Fill="BlueGradient">
       <Dependency Name="S1_1" />
       <Dependency Name="S1_2" />
       <Dependency Name="S1_3" />
       <Dependency Name="S1_4" />
     </Polygon>
-    <Polygon Name="Square2" Style="GradientBlueOutline">
+    <Segment Name="S1_1S1_2" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S1_1" />
+      <Dependency Name="S1_2" />
+    </Segment>
+    <Segment Name="S1_2S1_3" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S1_2" />
+      <Dependency Name="S1_3" />
+    </Segment>
+    <Segment Name="S1_3S1_4" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S1_3" />
+      <Dependency Name="S1_4" />
+    </Segment>
+    <Segment Name="S1_1S1_4" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S1_4" />
+      <Dependency Name="S1_1" />
+    </Segment>
+    <Polygon Name="Square2" Fill="BlueGradient">
       <Dependency Name="S2_1" />
       <Dependency Name="S2_2" />
       <Dependency Name="S2_3" />
       <Dependency Name="S2_4" />
     </Polygon>
-    <Polygon Name="Square3" Style="GradientBlueOutline">
+    <Segment Name="S2_1S2_2" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S2_1" />
+      <Dependency Name="S2_2" />
+    </Segment>
+    <Segment Name="S2_2S2_3" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S2_2" />
+      <Dependency Name="S2_3" />
+    </Segment>
+    <Segment Name="S2_3S2_4" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S2_3" />
+      <Dependency Name="S2_4" />
+    </Segment>
+    <Segment Name="S2_1S2_4" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S2_4" />
+      <Dependency Name="S2_1" />
+    </Segment>
+    <Polygon Name="Square3" Fill="BlueGradient">
       <Dependency Name="S3_1" />
       <Dependency Name="S3_2" />
       <Dependency Name="S3_3" />
       <Dependency Name="S3_4" />
     </Polygon>
-    <Polygon Name="Square4" Style="GradientBlueOutline">
+    <Segment Name="S3_1S3_2" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S3_1" />
+      <Dependency Name="S3_2" />
+    </Segment>
+    <Segment Name="S3_2S3_3" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S3_2" />
+      <Dependency Name="S3_3" />
+    </Segment>
+    <Segment Name="S3_3S3_4" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S3_3" />
+      <Dependency Name="S3_4" />
+    </Segment>
+    <Segment Name="S3_1S3_4" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S3_4" />
+      <Dependency Name="S3_1" />
+    </Segment>
+    <Polygon Name="Square4" Fill="BlueGradient">
       <Dependency Name="S4_1" />
       <Dependency Name="S4_2" />
       <Dependency Name="S4_3" />
       <Dependency Name="S4_4" />
     </Polygon>
-    <Polygon Name="Square5" Style="GradientBlueOutline">
+    <Segment Name="S4_1S4_2" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S4_1" />
+      <Dependency Name="S4_2" />
+    </Segment>
+    <Segment Name="S4_2S4_3" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S4_2" />
+      <Dependency Name="S4_3" />
+    </Segment>
+    <Segment Name="S4_3S4_4" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S4_3" />
+      <Dependency Name="S4_4" />
+    </Segment>
+    <Segment Name="S4_1S4_4" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S4_4" />
+      <Dependency Name="S4_1" />
+    </Segment>
+    <Polygon Name="Square5" Fill="BlueGradient">
       <Dependency Name="S5_1" />
       <Dependency Name="S5_2" />
       <Dependency Name="S5_3" />
       <Dependency Name="S5_4" />
     </Polygon>
-    <Polygon Name="Square6" Style="GradientBlueOutline">
+    <Segment Name="S5_1S5_2" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S5_1" />
+      <Dependency Name="S5_2" />
+    </Segment>
+    <Segment Name="S5_2S5_3" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S5_2" />
+      <Dependency Name="S5_3" />
+    </Segment>
+    <Segment Name="S5_3S5_4" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S5_3" />
+      <Dependency Name="S5_4" />
+    </Segment>
+    <Segment Name="S5_1S5_4" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S5_4" />
+      <Dependency Name="S5_1" />
+    </Segment>
+    <Polygon Name="Square6" Fill="BlueGradient">
       <Dependency Name="S6_1" />
       <Dependency Name="S6_2" />
       <Dependency Name="S6_3" />
       <Dependency Name="S6_4" />
     </Polygon>
-    <Polygon Name="Square7" Style="GradientBlueOutline">
+    <Segment Name="S6_1S6_2" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S6_1" />
+      <Dependency Name="S6_2" />
+    </Segment>
+    <Segment Name="S6_2S6_3" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S6_2" />
+      <Dependency Name="S6_3" />
+    </Segment>
+    <Segment Name="S6_3S6_4" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S6_3" />
+      <Dependency Name="S6_4" />
+    </Segment>
+    <Segment Name="S6_1S6_4" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S6_4" />
+      <Dependency Name="S6_1" />
+    </Segment>
+    <Polygon Name="Square7" Fill="BlueGradient">
       <Dependency Name="S7_1" />
       <Dependency Name="S7_2" />
       <Dependency Name="S7_3" />
       <Dependency Name="S7_4" />
     </Polygon>
-    <Polygon Name="Square8" Style="GradientBlueOutline">
+    <Segment Name="S7_1S7_2" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S7_1" />
+      <Dependency Name="S7_2" />
+    </Segment>
+    <Segment Name="S7_2S7_3" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S7_2" />
+      <Dependency Name="S7_3" />
+    </Segment>
+    <Segment Name="S7_3S7_4" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S7_3" />
+      <Dependency Name="S7_4" />
+    </Segment>
+    <Segment Name="S7_1S7_4" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S7_4" />
+      <Dependency Name="S7_1" />
+    </Segment>
+    <Polygon Name="Square8" Fill="BlueGradient">
       <Dependency Name="S8_1" />
       <Dependency Name="S8_2" />
       <Dependency Name="S8_3" />
       <Dependency Name="S8_4" />
     </Polygon>
-    <Polygon Name="Square9" Style="GradientBlueOutline">
+    <Segment Name="S8_1S8_2" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S8_1" />
+      <Dependency Name="S8_2" />
+    </Segment>
+    <Segment Name="S8_2S8_3" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S8_2" />
+      <Dependency Name="S8_3" />
+    </Segment>
+    <Segment Name="S8_3S8_4" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S8_3" />
+      <Dependency Name="S8_4" />
+    </Segment>
+    <Segment Name="S8_1S8_4" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S8_4" />
+      <Dependency Name="S8_1" />
+    </Segment>
+    <Polygon Name="Square9" Fill="BlueGradient">
       <Dependency Name="S9_1" />
       <Dependency Name="S9_2" />
       <Dependency Name="S9_3" />
       <Dependency Name="S9_4" />
     </Polygon>
-    <Polygon Name="Square10" Style="GradientBlueOutline">
+    <Segment Name="S9_1S9_2" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S9_1" />
+      <Dependency Name="S9_2" />
+    </Segment>
+    <Segment Name="S9_2S9_3" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S9_2" />
+      <Dependency Name="S9_3" />
+    </Segment>
+    <Segment Name="S9_3S9_4" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S9_3" />
+      <Dependency Name="S9_4" />
+    </Segment>
+    <Segment Name="S9_1S9_4" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S9_4" />
+      <Dependency Name="S9_1" />
+    </Segment>
+    <Polygon Name="Square10" Fill="BlueGradient">
       <Dependency Name="S10_1" />
       <Dependency Name="S10_2" />
       <Dependency Name="S10_3" />
       <Dependency Name="S10_4" />
     </Polygon>
-    <Polygon Name="Square11" Style="GradientOrangeOutline">
+    <Segment Name="S10_1S10_2" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S10_1" />
+      <Dependency Name="S10_2" />
+    </Segment>
+    <Segment Name="S10_2S10_3" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S10_2" />
+      <Dependency Name="S10_3" />
+    </Segment>
+    <Segment Name="S10_3S10_4" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S10_3" />
+      <Dependency Name="S10_4" />
+    </Segment>
+    <Segment Name="S10_1S10_4" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="S10_4" />
+      <Dependency Name="S10_1" />
+    </Segment>
+    <Polygon Name="Square11" Fill="OrangeGradient">
       <Dependency Name="S11_1" />
       <Dependency Name="S11_2" />
       <Dependency Name="S11_3" />
       <Dependency Name="S11_4" />
     </Polygon>
-    <Polygon Name="Square12" Style="GradientOrangeOutline">
+    <Segment Name="S11_1S11_2" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="S11_1" />
+      <Dependency Name="S11_2" />
+    </Segment>
+    <Segment Name="S11_2S11_3" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="S11_2" />
+      <Dependency Name="S11_3" />
+    </Segment>
+    <Segment Name="S11_3S11_4" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="S11_3" />
+      <Dependency Name="S11_4" />
+    </Segment>
+    <Segment Name="S11_1S11_4" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="S11_4" />
+      <Dependency Name="S11_1" />
+    </Segment>
+    <Polygon Name="Square12" Fill="OrangeGradient">
       <Dependency Name="S12_1" />
       <Dependency Name="S12_2" />
       <Dependency Name="S12_3" />
       <Dependency Name="S12_4" />
     </Polygon>
-    <Polygon Name="Square13" Style="GradientOrangeOutline">
+    <Segment Name="S12_1S12_2" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="S12_1" />
+      <Dependency Name="S12_2" />
+    </Segment>
+    <Segment Name="S12_2S12_3" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="S12_2" />
+      <Dependency Name="S12_3" />
+    </Segment>
+    <Segment Name="S12_3S12_4" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="S12_3" />
+      <Dependency Name="S12_4" />
+    </Segment>
+    <Segment Name="S12_1S12_4" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="S12_4" />
+      <Dependency Name="S12_1" />
+    </Segment>
+    <Polygon Name="Square13" Fill="OrangeGradient">
       <Dependency Name="S13_1" />
       <Dependency Name="S13_2" />
       <Dependency Name="S13_3" />
       <Dependency Name="S13_4" />
     </Polygon>
-    <Polygon Name="Square14" Style="GradientOrangeOutline">
+    <Segment Name="S13_1S13_2" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="S13_1" />
+      <Dependency Name="S13_2" />
+    </Segment>
+    <Segment Name="S13_2S13_3" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="S13_2" />
+      <Dependency Name="S13_3" />
+    </Segment>
+    <Segment Name="S13_3S13_4" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="S13_3" />
+      <Dependency Name="S13_4" />
+    </Segment>
+    <Segment Name="S13_1S13_4" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="S13_4" />
+      <Dependency Name="S13_1" />
+    </Segment>
+    <Polygon Name="Square14" Fill="OrangeGradient">
       <Dependency Name="S14_1" />
       <Dependency Name="S14_2" />
       <Dependency Name="S14_3" />
       <Dependency Name="S14_4" />
     </Polygon>
-    <Polygon Name="Square15" Style="GradientOrangeOutline">
+    <Segment Name="S14_1S14_2" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="S14_1" />
+      <Dependency Name="S14_2" />
+    </Segment>
+    <Segment Name="S14_2S14_3" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="S14_2" />
+      <Dependency Name="S14_3" />
+    </Segment>
+    <Segment Name="S14_3S14_4" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="S14_3" />
+      <Dependency Name="S14_4" />
+    </Segment>
+    <Segment Name="S14_1S14_4" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="S14_4" />
+      <Dependency Name="S14_1" />
+    </Segment>
+    <Polygon Name="Square15" Fill="OrangeGradient">
       <Dependency Name="S15_1" />
       <Dependency Name="S15_2" />
       <Dependency Name="S15_3" />
       <Dependency Name="S15_4" />
     </Polygon>
-    <Polygon Name="Square16" Style="GradientOrangeOutline">
+    <Segment Name="S15_1S15_2" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="S15_1" />
+      <Dependency Name="S15_2" />
+    </Segment>
+    <Segment Name="S15_2S15_3" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="S15_2" />
+      <Dependency Name="S15_3" />
+    </Segment>
+    <Segment Name="S15_3S15_4" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="S15_3" />
+      <Dependency Name="S15_4" />
+    </Segment>
+    <Segment Name="S15_1S15_4" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="S15_4" />
+      <Dependency Name="S15_1" />
+    </Segment>
+    <Polygon Name="Square16" Fill="OrangeGradient">
       <Dependency Name="S16_1" />
       <Dependency Name="S16_2" />
       <Dependency Name="S16_3" />
       <Dependency Name="S16_4" />
     </Polygon>
-    <Polygon Name="Square17" Style="GradientRedOutline">
+    <Segment Name="S16_1S16_2" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="S16_1" />
+      <Dependency Name="S16_2" />
+    </Segment>
+    <Segment Name="S16_2S16_3" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="S16_2" />
+      <Dependency Name="S16_3" />
+    </Segment>
+    <Segment Name="S16_3S16_4" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="S16_3" />
+      <Dependency Name="S16_4" />
+    </Segment>
+    <Segment Name="S16_1S16_4" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="S16_4" />
+      <Dependency Name="S16_1" />
+    </Segment>
+    <Polygon Name="Square17" Fill="RedGradient">
       <Dependency Name="S17_1" />
       <Dependency Name="S17_2" />
       <Dependency Name="S17_3" />
       <Dependency Name="S17_4" />
     </Polygon>
+    <Segment Name="S17_1S17_2" Style="RedLine" Step="GroupWithPrevious">
+      <Dependency Name="S17_1" />
+      <Dependency Name="S17_2" />
+    </Segment>
+    <Segment Name="S17_2S17_3" Style="RedLine" Step="GroupWithPrevious">
+      <Dependency Name="S17_2" />
+      <Dependency Name="S17_3" />
+    </Segment>
+    <Segment Name="S17_3S17_4" Style="RedLine" Step="GroupWithPrevious">
+      <Dependency Name="S17_3" />
+      <Dependency Name="S17_4" />
+    </Segment>
+    <Segment Name="S17_1S17_4" Style="RedLine" Step="GroupWithPrevious">
+      <Dependency Name="S17_4" />
+      <Dependency Name="S17_1" />
+    </Segment>
     <Segment Name="AB" Style="ThickLine">
       <Dependency Name="A" />
       <Dependency Name="B" />

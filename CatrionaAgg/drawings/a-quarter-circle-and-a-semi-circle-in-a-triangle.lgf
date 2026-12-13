@@ -3,8 +3,11 @@
   <Viewport Left="-0.556928564" Top="4.1210301791" Right="5.2559080496" Bottom="-0.356928564" />
   <Scene Left="-0.556928564" Top="4.1210301791" Right="5.2559080496" Bottom="-0.356928564" />
   <Styles>
-    <ShapeStyle Name="Red" Color="#FF1E1E1E" StrokeWidth="2.5" Fill="#FFDF0202" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    <LineStyle Name="Red" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="RedFill2" Fill="#FFDF0202" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFD73939" />
@@ -12,13 +15,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <PointStyle Name="Dot" Size="8" Fill="#FF1E1E1E" Color="#FF1E1E1E" StrokeWidth="1">
       <Dark Fill="#FFE6E6E6" Color="#FFE6E6E6" />
     </PointStyle>
@@ -39,7 +42,7 @@
     <PointByCoordinates Name="M" Visible="false" X="2.4494897428" Y="0" />
     <PointByCoordinates Name="p3" Visible="false" X="3.8637033052" Y="0" />
     <PointByCoordinates Name="p4" Visible="false" X="1.0352761804" Y="0" />
-    <CircleSector Name="a5" Style="Red">
+    <CircleSector Name="a5" Style="Red" Fill="RedFill2">
       <Dependency Name="C" />
       <Dependency Name="p1" />
       <Dependency Name="p2" />
@@ -49,11 +52,23 @@
       <Dependency Name="p3" />
       <Dependency Name="p4" />
     </CircleArc>
-    <Polygon Name="poly7" Style="Frame" Z="1">
+    <Polygon Name="poly7" Filled="false" Z="1">
       <Dependency Name="A" />
       <Dependency Name="C" />
       <Dependency Name="B" />
     </Polygon>
+    <Segment Name="AC" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="BC" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="AB" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="A" />
+    </Segment>
     <PointByCoordinates Name="T1" Style="Dot" X="1.6329931619" Y="1.1547005384" />
     <PointByCoordinates Name="T2" Style="Dot" X="3.2659863237" Y="2.3094010768" />
     <Number Name="n8" Formula="distance(A, T1)">

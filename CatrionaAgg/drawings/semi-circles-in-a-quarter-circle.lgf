@@ -3,7 +3,7 @@
   <Viewport Left="-0.462" Top="6.462" Right="6.462" Bottom="-1.062" />
   <Scene Left="-0.462" Top="6.462" Right="6.462" Bottom="-1.062" />
   <Styles>
-    <ShapeStyle Name="Blue" Color="#00000000" StrokeWidth="2.5" Fill="#FF96DAF8" Texture="Crayon">
+    <FillStyle Name="Blue" Fill="#FF96DAF8" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,13 +12,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Magenta" Color="#FFC84CAD" StrokeWidth="3">
       <Dark Color="#FFE8B0DC" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF2A1E9B" StrokeWidth="3.5" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF2A1E9B" StrokeWidth="3.5">
       <Dark Color="#FFB0AAEE" />
-    </ShapeStyle>
+    </LineStyle>
     <TextStyle Name="MagentaMark" FontSize="44" Color="#FFC84CAD" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FFE8B0DC" />
     </TextStyle>
@@ -45,7 +45,7 @@
       <Dependency Name="p2" />
       <Dependency Name="p1" />
     </CircleSegment>
-    <Region Name="r9" Style="Blue" Operation="Difference">
+    <Region Name="r9" Fill="Blue" Operation="Difference">
       <Dependency Name="a6" />
       <Dependency Name="a7" />
       <Dependency Name="a8" />
@@ -60,7 +60,7 @@
       <Dependency Name="p2" />
       <Dependency Name="p1" />
     </CircleArc>
-    <CircleSector Name="a12" Style="Frame">
+    <CircleSector Name="a12" Style="Frame" Filled="false">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />

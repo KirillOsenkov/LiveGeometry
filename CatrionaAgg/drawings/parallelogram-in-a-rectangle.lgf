@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Orange" Color="#00000000" StrokeWidth="2.5" Fill="#FFF55A02" Texture="FeltTip">
+    <FillStyle Name="Orange" Fill="#FFF55A02" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,7 +15,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="3.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -75,7 +75,7 @@
       <Dependency Name="n7" />
       <Dependency Name="L" />
     </PointByCoordinates>
-    <Polygon Name="poly8" Style="Orange">
+    <Polygon Name="poly8" Fill="Orange">
       <Dependency Name="L" />
       <Dependency Name="X1" />
       <Dependency Name="R" />

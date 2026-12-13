@@ -2,9 +2,12 @@
 <Drawing Version="1">
   <Viewport Left="-6" Top="4" Right="6" Bottom="-4.5" />
   <Styles>
-    <ShapeStyle Name="Slice" Fill="#FFF6C34A" Color="#FFC8782A" StrokeWidth="2.5">
-      <Dark Fill="#FFD9A832" Color="#FFA85E1E" />
-    </ShapeStyle>
+    <LineStyle Name="Slice" Color="#FFC8782A" StrokeWidth="2.5">
+      <Dark Color="#FFA85E1E" />
+    </LineStyle>
+    <FillStyle Name="SliceFill" Fill="#FFF6C34A">
+      <Dark Fill="#FFD9A832" />
+    </FillStyle>
     <PointStyle Name="Pepperoni" Size="15" Fill="#FFC0392B" Color="#FF8E1F14" />
     <PointStyle Name="Mushroom" Character="🍄" Size="28" Fill="#FFFFFFFF" />
     <PointStyle Name="Olive" Character="🫒" Fill="#FFFFFFFF" />
@@ -26,7 +29,7 @@
       <Dependency Name="Center0" />
       <Dependency Name="unroll" />
     </PointByCoordinates>
-    <CircleSector Name="Slice0" Style="Slice">
+    <CircleSector Name="Slice0" Style="Slice" Fill="SliceFill">
       <Dependency Name="Center0" />
       <Dependency Name="Start0" />
       <Dependency Name="End0" />
@@ -50,7 +53,7 @@
       <Dependency Name="Center1" />
       <Dependency Name="unroll" />
     </PointByCoordinates>
-    <CircleSector Name="Slice1" Style="Slice">
+    <CircleSector Name="Slice1" Style="Slice" Fill="SliceFill">
       <Dependency Name="Center1" />
       <Dependency Name="Start1" />
       <Dependency Name="End1" />
@@ -74,7 +77,7 @@
       <Dependency Name="Center2" />
       <Dependency Name="unroll" />
     </PointByCoordinates>
-    <CircleSector Name="Slice2" Style="Slice">
+    <CircleSector Name="Slice2" Style="Slice" Fill="SliceFill">
       <Dependency Name="Center2" />
       <Dependency Name="Start2" />
       <Dependency Name="End2" />
@@ -98,7 +101,7 @@
       <Dependency Name="Center3" />
       <Dependency Name="unroll" />
     </PointByCoordinates>
-    <CircleSector Name="Slice3" Style="Slice">
+    <CircleSector Name="Slice3" Style="Slice" Fill="SliceFill">
       <Dependency Name="Center3" />
       <Dependency Name="Start3" />
       <Dependency Name="End3" />
@@ -122,7 +125,7 @@
       <Dependency Name="Center4" />
       <Dependency Name="unroll" />
     </PointByCoordinates>
-    <CircleSector Name="Slice4" Style="Slice">
+    <CircleSector Name="Slice4" Style="Slice" Fill="SliceFill">
       <Dependency Name="Center4" />
       <Dependency Name="Start4" />
       <Dependency Name="End4" />
@@ -146,7 +149,7 @@
       <Dependency Name="Center5" />
       <Dependency Name="unroll" />
     </PointByCoordinates>
-    <CircleSector Name="Slice5" Style="Slice">
+    <CircleSector Name="Slice5" Style="Slice" Fill="SliceFill">
       <Dependency Name="Center5" />
       <Dependency Name="Start5" />
       <Dependency Name="End5" />
@@ -170,7 +173,7 @@
       <Dependency Name="Center6" />
       <Dependency Name="unroll" />
     </PointByCoordinates>
-    <CircleSector Name="Slice6" Style="Slice">
+    <CircleSector Name="Slice6" Style="Slice" Fill="SliceFill">
       <Dependency Name="Center6" />
       <Dependency Name="Start6" />
       <Dependency Name="End6" />
@@ -194,7 +197,7 @@
       <Dependency Name="Center7" />
       <Dependency Name="unroll" />
     </PointByCoordinates>
-    <CircleSector Name="Slice7" Style="Slice">
+    <CircleSector Name="Slice7" Style="Slice" Fill="SliceFill">
       <Dependency Name="Center7" />
       <Dependency Name="Start7" />
       <Dependency Name="End7" />
@@ -218,7 +221,7 @@
       <Dependency Name="Center8" />
       <Dependency Name="unroll" />
     </PointByCoordinates>
-    <CircleSector Name="Slice8" Style="Slice">
+    <CircleSector Name="Slice8" Style="Slice" Fill="SliceFill">
       <Dependency Name="Center8" />
       <Dependency Name="Start8" />
       <Dependency Name="End8" />
@@ -242,7 +245,7 @@
       <Dependency Name="Center9" />
       <Dependency Name="unroll" />
     </PointByCoordinates>
-    <CircleSector Name="Slice9" Style="Slice">
+    <CircleSector Name="Slice9" Style="Slice" Fill="SliceFill">
       <Dependency Name="Center9" />
       <Dependency Name="Start9" />
       <Dependency Name="End9" />
@@ -266,7 +269,7 @@
       <Dependency Name="Center10" />
       <Dependency Name="unroll" />
     </PointByCoordinates>
-    <CircleSector Name="Slice10" Style="Slice">
+    <CircleSector Name="Slice10" Style="Slice" Fill="SliceFill">
       <Dependency Name="Center10" />
       <Dependency Name="Start10" />
       <Dependency Name="End10" />
@@ -290,7 +293,7 @@
       <Dependency Name="Center11" />
       <Dependency Name="unroll" />
     </PointByCoordinates>
-    <CircleSector Name="Slice11" Style="Slice">
+    <CircleSector Name="Slice11" Style="Slice" Fill="SliceFill">
       <Dependency Name="Center11" />
       <Dependency Name="Start11" />
       <Dependency Name="End11" />

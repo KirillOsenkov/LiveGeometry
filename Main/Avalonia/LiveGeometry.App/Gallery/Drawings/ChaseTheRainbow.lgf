@@ -22,7 +22,7 @@
     <TextStyle Name="Explanation" FontSize="16" Color="#FFF4F6FF" FontFamily="Segoe UI">
       <Dark Color="#FFF4F6FF" />
     </TextStyle>
-    <ShapeStyle Name="Ground" Color="#00000000">
+    <FillStyle Name="Ground">
       <Fill>
         <LinearGradientBrush EndPoint="0,1">
           <GradientStop Color="#FF7CC45A" />
@@ -30,18 +30,18 @@
           <GradientStop Color="#FF2E6A2A" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="FarHills" Color="#00000000">
+    </FillStyle>
+    <FillStyle Name="FarHills">
       <Fill>
         <LinearGradientBrush EndPoint="0,1">
           <GradientStop Color="#FF6A9A8A" />
           <GradientStop Color="#FF5A8A6A" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="Glow" Fill="#30FFFFFF" Color="#00000000" />
-    <ShapeStyle Name="DarkBand" Fill="#28101828" Color="#00000000" />
-    <ShapeStyle Name="Shadow" Fill="#50102010" Color="#00000000" />
+    </FillStyle>
+    <FillStyle Name="Glow" Fill="#30FFFFFF" />
+    <FillStyle Name="DarkBand" Fill="#28101828" />
+    <FillStyle Name="Shadow" Fill="#50102010" />
     <LineStyle Name="ShadowBody" Color="#50102010" StrokeWidth="12" />
     <PointStyle Name="You" Character="🧍" Size="64" Fill="#FFFFFFFF" />
     <PointStyle Name="Gold" Character="💰" Size="40" Fill="#FFFFFFFF" />
@@ -56,20 +56,20 @@
     <LineStyle Name="DialGround" Color="#FF4E9A3C" StrokeWidth="3" />
     <TextStyle Name="DialText" FontSize="15" Color="#FFFFFFFF" FontFamily="Segoe UI" Bold="true" />
     <LineStyle Name="AngleMark" Color="#FFFFFFFF" StrokeWidth="1.5" />
-    <ShapeStyle Name="RedBand" Fill="#C8FF3B3B" Color="#00000000" />
-    <ShapeStyle Name="RedFaint" Fill="#48FF3B3B" Color="#00000000" />
-    <ShapeStyle Name="OrangeBand" Fill="#C8FF9A1F" Color="#00000000" />
-    <ShapeStyle Name="OrangeFaint" Fill="#48FF9A1F" Color="#00000000" />
-    <ShapeStyle Name="YellowBand" Fill="#C8FFE83A" Color="#00000000" />
-    <ShapeStyle Name="YellowFaint" Fill="#48FFE83A" Color="#00000000" />
-    <ShapeStyle Name="GreenBand" Fill="#C83BE06A" Color="#00000000" />
-    <ShapeStyle Name="GreenFaint" Fill="#483BE06A" Color="#00000000" />
-    <ShapeStyle Name="BlueBand" Fill="#C82FA8FF" Color="#00000000" />
-    <ShapeStyle Name="BlueFaint" Fill="#482FA8FF" Color="#00000000" />
-    <ShapeStyle Name="IndigoBand" Fill="#C86A6CFF" Color="#00000000" />
-    <ShapeStyle Name="IndigoFaint" Fill="#486A6CFF" Color="#00000000" />
-    <ShapeStyle Name="VioletBand" Fill="#C8C05CFF" Color="#00000000" />
-    <ShapeStyle Name="VioletFaint" Fill="#48C05CFF" Color="#00000000" />
+    <FillStyle Name="RedBand" Fill="#C8FF3B3B" />
+    <FillStyle Name="RedFaint" Fill="#48FF3B3B" />
+    <FillStyle Name="OrangeBand" Fill="#C8FF9A1F" />
+    <FillStyle Name="OrangeFaint" Fill="#48FF9A1F" />
+    <FillStyle Name="YellowBand" Fill="#C8FFE83A" />
+    <FillStyle Name="YellowFaint" Fill="#48FFE83A" />
+    <FillStyle Name="GreenBand" Fill="#C83BE06A" />
+    <FillStyle Name="GreenFaint" Fill="#483BE06A" />
+    <FillStyle Name="BlueBand" Fill="#C82FA8FF" />
+    <FillStyle Name="BlueFaint" Fill="#482FA8FF" />
+    <FillStyle Name="IndigoBand" Fill="#C86A6CFF" />
+    <FillStyle Name="IndigoFaint" Fill="#486A6CFF" />
+    <FillStyle Name="VioletBand" Fill="#C8C05CFF" />
+    <FillStyle Name="VioletFaint" Fill="#48C05CFF" />
   </Styles>
   <Figures>
     <PointByCoordinates Name="Dial" Visible="false" X="-4.6" Y="4.8" />
@@ -160,7 +160,7 @@
       <Dependency Name="Center" />
       <Dependency Name="Ring1Edge" />
     </Circle>
-    <Region Name="Brighter" Style="Glow" Operation="Difference">
+    <Region Name="Brighter" Fill="Glow" Operation="Difference">
       <Dependency Name="Ring1" />
       <Dependency Name="BelowHorizon" />
     </Region>
@@ -178,7 +178,7 @@
       <Dependency Name="Center" />
       <Dependency Name="Ring3Edge" />
     </Circle>
-    <Region Name="Alexander" Style="DarkBand" Operation="Difference">
+    <Region Name="Alexander" Fill="DarkBand" Operation="Difference">
       <Dependency Name="Ring2" />
       <Dependency Name="Ring3" />
       <Dependency Name="BelowHorizon" />
@@ -190,7 +190,7 @@
       <Dependency Name="Center" />
       <Dependency Name="Ring4Edge" />
     </Circle>
-    <Region Name="RedBow" Style="RedBand" Operation="Difference">
+    <Region Name="RedBow" Fill="RedBand" Operation="Difference">
       <Dependency Name="Ring3" />
       <Dependency Name="Ring4" />
       <Dependency Name="BelowHorizon" />
@@ -202,7 +202,7 @@
       <Dependency Name="Center" />
       <Dependency Name="Ring5Edge" />
     </Circle>
-    <Region Name="RedBow2" Style="RedFaint" Operation="Difference">
+    <Region Name="RedBow2" Fill="RedFaint" Operation="Difference">
       <Dependency Name="Ring5" />
       <Dependency Name="Ring2" />
       <Dependency Name="BelowHorizon" />
@@ -214,7 +214,7 @@
       <Dependency Name="Center" />
       <Dependency Name="Ring6Edge" />
     </Circle>
-    <Region Name="OrangeBow" Style="OrangeBand" Operation="Difference">
+    <Region Name="OrangeBow" Fill="OrangeBand" Operation="Difference">
       <Dependency Name="Ring4" />
       <Dependency Name="Ring6" />
       <Dependency Name="BelowHorizon" />
@@ -226,7 +226,7 @@
       <Dependency Name="Center" />
       <Dependency Name="Ring7Edge" />
     </Circle>
-    <Region Name="OrangeBow2" Style="OrangeFaint" Operation="Difference">
+    <Region Name="OrangeBow2" Fill="OrangeFaint" Operation="Difference">
       <Dependency Name="Ring7" />
       <Dependency Name="Ring5" />
       <Dependency Name="BelowHorizon" />
@@ -238,7 +238,7 @@
       <Dependency Name="Center" />
       <Dependency Name="Ring8Edge" />
     </Circle>
-    <Region Name="YellowBow" Style="YellowBand" Operation="Difference">
+    <Region Name="YellowBow" Fill="YellowBand" Operation="Difference">
       <Dependency Name="Ring6" />
       <Dependency Name="Ring8" />
       <Dependency Name="BelowHorizon" />
@@ -250,7 +250,7 @@
       <Dependency Name="Center" />
       <Dependency Name="Ring9Edge" />
     </Circle>
-    <Region Name="YellowBow2" Style="YellowFaint" Operation="Difference">
+    <Region Name="YellowBow2" Fill="YellowFaint" Operation="Difference">
       <Dependency Name="Ring9" />
       <Dependency Name="Ring7" />
       <Dependency Name="BelowHorizon" />
@@ -262,7 +262,7 @@
       <Dependency Name="Center" />
       <Dependency Name="Ring10Edge" />
     </Circle>
-    <Region Name="GreenBow" Style="GreenBand" Operation="Difference">
+    <Region Name="GreenBow" Fill="GreenBand" Operation="Difference">
       <Dependency Name="Ring8" />
       <Dependency Name="Ring10" />
       <Dependency Name="BelowHorizon" />
@@ -274,7 +274,7 @@
       <Dependency Name="Center" />
       <Dependency Name="Ring11Edge" />
     </Circle>
-    <Region Name="GreenBow2" Style="GreenFaint" Operation="Difference">
+    <Region Name="GreenBow2" Fill="GreenFaint" Operation="Difference">
       <Dependency Name="Ring11" />
       <Dependency Name="Ring9" />
       <Dependency Name="BelowHorizon" />
@@ -286,7 +286,7 @@
       <Dependency Name="Center" />
       <Dependency Name="Ring12Edge" />
     </Circle>
-    <Region Name="BlueBow" Style="BlueBand" Operation="Difference">
+    <Region Name="BlueBow" Fill="BlueBand" Operation="Difference">
       <Dependency Name="Ring10" />
       <Dependency Name="Ring12" />
       <Dependency Name="BelowHorizon" />
@@ -298,7 +298,7 @@
       <Dependency Name="Center" />
       <Dependency Name="Ring13Edge" />
     </Circle>
-    <Region Name="BlueBow2" Style="BlueFaint" Operation="Difference">
+    <Region Name="BlueBow2" Fill="BlueFaint" Operation="Difference">
       <Dependency Name="Ring13" />
       <Dependency Name="Ring11" />
       <Dependency Name="BelowHorizon" />
@@ -310,7 +310,7 @@
       <Dependency Name="Center" />
       <Dependency Name="Ring14Edge" />
     </Circle>
-    <Region Name="IndigoBow" Style="IndigoBand" Operation="Difference">
+    <Region Name="IndigoBow" Fill="IndigoBand" Operation="Difference">
       <Dependency Name="Ring12" />
       <Dependency Name="Ring14" />
       <Dependency Name="BelowHorizon" />
@@ -322,12 +322,12 @@
       <Dependency Name="Center" />
       <Dependency Name="Ring15Edge" />
     </Circle>
-    <Region Name="IndigoBow2" Style="IndigoFaint" Operation="Difference">
+    <Region Name="IndigoBow2" Fill="IndigoFaint" Operation="Difference">
       <Dependency Name="Ring15" />
       <Dependency Name="Ring13" />
       <Dependency Name="BelowHorizon" />
     </Region>
-    <Region Name="VioletBow" Style="VioletBand" Operation="Difference">
+    <Region Name="VioletBow" Fill="VioletBand" Operation="Difference">
       <Dependency Name="Ring14" />
       <Dependency Name="Ring1" />
       <Dependency Name="BelowHorizon" />
@@ -339,7 +339,7 @@
       <Dependency Name="Center" />
       <Dependency Name="Ring16Edge" />
     </Circle>
-    <Region Name="VioletBow2" Style="VioletFaint" Operation="Difference">
+    <Region Name="VioletBow2" Fill="VioletFaint" Operation="Difference">
       <Dependency Name="Ring16" />
       <Dependency Name="Ring15" />
       <Dependency Name="BelowHorizon" />
@@ -360,7 +360,7 @@
     <PointByCoordinates Name="Hill14" Visible="false" X="40" Y="-0.1" />
     <PointByCoordinates Name="Hill15" Visible="false" X="40" Y="-40" />
     <PointByCoordinates Name="Hill16" Visible="false" X="-40" Y="-40" />
-    <Polygon Name="FarHills" Style="FarHills">
+    <Polygon Name="FarHills" Fill="FarHills">
       <Dependency Name="Hill1" />
       <Dependency Name="Hill2" />
       <Dependency Name="Hill3" />
@@ -386,7 +386,7 @@
     <PointByCoordinates Name="Meadow6" Visible="false" X="40" Y="-0.6" />
     <PointByCoordinates Name="Meadow7" Visible="false" X="40" Y="-40" />
     <PointByCoordinates Name="Meadow8" Visible="false" X="-40" Y="-40" />
-    <Polygon Name="Meadow" Style="Ground">
+    <Polygon Name="Meadow" Fill="Ground">
       <Dependency Name="Meadow1" />
       <Dependency Name="Meadow2" />
       <Dependency Name="Meadow3" />
@@ -412,7 +412,7 @@
     <PointByCoordinates Name="HeadTop" Visible="false" X="Head.X" Y="Head.Y + 0.14">
       <Dependency Name="Head" />
     </PointByCoordinates>
-    <Ellipse Name="HeadShadow" Style="Shadow">
+    <Ellipse Name="HeadShadow" Fill="Shadow" Outlined="false" Filled="true">
       <Dependency Name="Head" />
       <Dependency Name="HeadSide" />
       <Dependency Name="HeadTop" />

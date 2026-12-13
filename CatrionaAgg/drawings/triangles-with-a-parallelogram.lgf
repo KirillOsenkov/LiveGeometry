@@ -6,9 +6,9 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Pencil" Color="#FF7E8696" StrokeWidth="2.5" IsFilled="false">
+    <LineStyle Name="Pencil" Color="#FF7E8696" StrokeWidth="2.5">
       <Dark Color="#FFC7CAD1" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Navy" Color="#FF16167E" StrokeWidth="3">
       <Dark Color="#FFA8A8F0" />
     </LineStyle>
@@ -50,11 +50,23 @@
     </PointByCoordinates>
     <PointByCoordinates Name="X" Visible="false" X="1" Y="0" />
     <PointByCoordinates Name="Y" Visible="false" X="4" Y="0" />
-    <Polygon Name="poly4" Style="Pencil">
+    <Polygon Name="poly4" Filled="false">
       <Dependency Name="L" />
       <Dependency Name="R" />
       <Dependency Name="T" />
     </Polygon>
+    <Segment Name="LR" Style="Pencil" Step="GroupWithPrevious">
+      <Dependency Name="L" />
+      <Dependency Name="R" />
+    </Segment>
+    <Segment Name="RT" Style="Pencil" Step="GroupWithPrevious">
+      <Dependency Name="R" />
+      <Dependency Name="T" />
+    </Segment>
+    <Segment Name="LT" Style="Pencil" Step="GroupWithPrevious">
+      <Dependency Name="T" />
+      <Dependency Name="L" />
+    </Segment>
     <Segment Name="s5" Style="Navy">
       <Dependency Name="P" />
       <Dependency Name="Q" />

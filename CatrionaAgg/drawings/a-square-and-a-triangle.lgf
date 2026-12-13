@@ -3,8 +3,11 @@
   <Viewport Left="-2.7" Top="10.7" Right="6.7" Bottom="-0.7" />
   <Scene Left="-2.7" Top="10.7" Right="6.7" Bottom="-0.7" />
   <Styles>
-    <ShapeStyle Name="Teal" Color="#FF1E1E1E" StrokeWidth="2.5" Fill="#FF02927F" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    <LineStyle Name="Teal" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="TealFill" Fill="#FF02927F" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF2FCDB9" />
@@ -12,10 +15,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -26,21 +29,49 @@
     <PointByCoordinates Name="BR" Visible="false" X="6" Y="0" />
     <PointByCoordinates Name="TR" Visible="false" X="6" Y="6" />
     <PointByCoordinates Name="T" Visible="false" X="-2" Y="10" />
-    <Polygon Name="poly1" Style="Teal">
+    <Polygon Name="poly1" Fill="TealFill">
       <Dependency Name="T" />
       <Dependency Name="M" />
       <Dependency Name="TR" />
     </Polygon>
+    <Segment Name="MT" Style="Teal" Step="GroupWithPrevious">
+      <Dependency Name="T" />
+      <Dependency Name="M" />
+    </Segment>
+    <Segment Name="MTR" Style="Teal" Step="GroupWithPrevious">
+      <Dependency Name="M" />
+      <Dependency Name="TR" />
+    </Segment>
+    <Segment Name="TTR" Style="Teal" Step="GroupWithPrevious">
+      <Dependency Name="TR" />
+      <Dependency Name="T" />
+    </Segment>
     <PointByCoordinates Name="p2" Visible="false" X="0" Y="0" />
     <PointByCoordinates Name="p3" Visible="false" X="6" Y="0" />
     <PointByCoordinates Name="p4" Visible="false" X="6" Y="6" />
     <PointByCoordinates Name="p5" Visible="false" X="0" Y="6" />
-    <Polygon Name="poly6" Style="Frame">
+    <Polygon Name="poly6" Filled="false">
       <Dependency Name="p2" />
       <Dependency Name="p3" />
       <Dependency Name="p4" />
       <Dependency Name="p5" />
     </Polygon>
+    <Segment Name="p2p3" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p3p4" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p4p5" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="p2p5" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p2" />
+    </Segment>
     <Segment Name="s7" Style="Ink" Decoration="TwoTicks">
       <Dependency Name="O" />
       <Dependency Name="M" />

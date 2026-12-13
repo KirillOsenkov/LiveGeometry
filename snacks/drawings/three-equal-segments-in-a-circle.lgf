@@ -13,15 +13,18 @@
   <Viewport Left="-4.9" Top="4.9" Right="4.9" Bottom="-4.9" />
   <Scene Left="-4.9" Top="4.9" Right="4.9" Bottom="-4.9" />
   <Styles>
-    <ShapeStyle Name="Frame" Color="#FF000000" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF000000" StrokeWidth="3">
       <Dark Color="#FFE8EBF0" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Ink" Color="#FF000000" StrokeWidth="3">
       <Dark Color="#FFE8EBF0" />
     </LineStyle>
-    <ShapeStyle Name="RedWedge" Color="#FFEF303F" StrokeWidth="1" Fill="#FFEF303F">
-      <Dark Color="#FFD9333F" Fill="#FFD9333F" />
-    </ShapeStyle>
+    <LineStyle Name="RedWedge" Color="#FFEF303F" StrokeWidth="1">
+      <Dark Color="#FFD9333F" />
+    </LineStyle>
+    <FillStyle Name="RedWedgeFill" Fill="#FFEF303F">
+      <Dark Fill="#FFD9333F" />
+    </FillStyle>
     <PointStyle Name="Dot" Size="8" Fill="#FF000000" Color="#FF000000" StrokeWidth="1">
       <Dark Fill="#FFE8EBF0" Color="#FFE8EBF0" />
     </PointStyle>
@@ -87,7 +90,7 @@
       <Dependency Name="R" />
       <Dependency Name="P" />
     </AngleArc>
-    <AngleArc Name="asked" Style="RedWedge" Radius="50">
+    <AngleArc Name="asked" Style="RedWedge" Fill="RedWedgeFill" Filled="true" Radius="50">
       <Dependency Name="P" />
       <Dependency Name="Q" />
       <Dependency Name="S" />

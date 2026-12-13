@@ -3,8 +3,11 @@
   <Viewport Left="-0.28" Top="3.28" Right="4.28" Bottom="-0.28" />
   <Scene Left="-0.28" Top="3.28" Right="4.28" Bottom="-0.28" />
   <Styles>
-    <ShapeStyle Name="Orange" Color="#FFF04A45" StrokeWidth="4" Fill="#FFFE853A" Texture="FeltTip">
-      <Dark Color="#FFF7A3A1" Texture="None">
+    <LineStyle Name="Orange" Color="#FFF04A45" StrokeWidth="4">
+      <Dark Color="#FFF7A3A1" />
+    </LineStyle>
+    <FillStyle Name="OrangeFill2" Fill="#FFFE853A" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFE38145" />
@@ -12,7 +15,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="4">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -29,32 +32,80 @@
     <PointByCoordinates Name="p2" Visible="false" X="2" Y="0" />
     <PointByCoordinates Name="p3" Visible="false" X="2" Y="1" />
     <PointByCoordinates Name="p4" Visible="false" X="0" Y="1" />
-    <Polygon Name="poly5" Style="Orange">
+    <Polygon Name="poly5" Fill="OrangeFill2">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
       <Dependency Name="p4" />
     </Polygon>
+    <Segment Name="p1p2" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p2p3" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p3p4" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p1p4" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p1" />
+    </Segment>
     <PointByCoordinates Name="p6" Visible="false" X="2" Y="0" />
     <PointByCoordinates Name="p7" Visible="false" X="3" Y="0" />
     <PointByCoordinates Name="p8" Visible="false" X="3" Y="2" />
     <PointByCoordinates Name="p9" Visible="false" X="2" Y="2" />
-    <Polygon Name="poly10" Style="Orange">
+    <Polygon Name="poly10" Fill="OrangeFill2">
       <Dependency Name="p6" />
       <Dependency Name="p7" />
       <Dependency Name="p8" />
       <Dependency Name="p9" />
     </Polygon>
+    <Segment Name="p6p7" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="p7p8" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p8" />
+    </Segment>
+    <Segment Name="p8p9" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p8" />
+      <Dependency Name="p9" />
+    </Segment>
+    <Segment Name="p6p9" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p9" />
+      <Dependency Name="p6" />
+    </Segment>
     <PointByCoordinates Name="p11" Visible="false" X="2" Y="2" />
     <PointByCoordinates Name="p12" Visible="false" X="4" Y="2" />
     <PointByCoordinates Name="p13" Visible="false" X="4" Y="3" />
     <PointByCoordinates Name="p14" Visible="false" X="2" Y="3" />
-    <Polygon Name="poly15" Style="Orange">
+    <Polygon Name="poly15" Fill="OrangeFill2">
       <Dependency Name="p11" />
       <Dependency Name="p12" />
       <Dependency Name="p13" />
       <Dependency Name="p14" />
     </Polygon>
+    <Segment Name="p11p12" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p11" />
+      <Dependency Name="p12" />
+    </Segment>
+    <Segment Name="p12p13" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p12" />
+      <Dependency Name="p13" />
+    </Segment>
+    <Segment Name="p13p14" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p13" />
+      <Dependency Name="p14" />
+    </Segment>
+    <Segment Name="p11p14" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p14" />
+      <Dependency Name="p11" />
+    </Segment>
     <PointByCoordinates Name="K" Visible="false" X="4" Y="3" />
     <PointByCoordinates Name="A" Visible="false" X="0" Y="1" />
     <PointByCoordinates Name="F" Visible="false" X="3" Y="0" />

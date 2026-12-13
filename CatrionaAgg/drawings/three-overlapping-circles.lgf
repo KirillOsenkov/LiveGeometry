@@ -3,7 +3,7 @@
   <Viewport Left="-6.84" Top="4.84" Right="6.84" Bottom="-8.3041016151" />
   <Scene Left="-6.84" Top="4.84" Right="6.84" Bottom="-8.3041016151" />
   <Styles>
-    <ShapeStyle Name="Blue" Color="#00000000" StrokeWidth="2.5" Fill="#FFBAE2FC" Texture="Crayon">
+    <FillStyle Name="Blue" Fill="#FFBAE2FC" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,10 +12,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Circle" Color="#FF0A0AAA" StrokeWidth="4.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Circle" Color="#FF0A0AAA" StrokeWidth="4.5">
       <Dark Color="#FF9F9FF9" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Arrow" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -52,15 +52,15 @@
       <Dependency Name="c1" />
       <Dependency Name="c3" />
     </Region>
-    <Region Name="r7" Style="Blue" Operation="Difference">
+    <Region Name="r7" Fill="Blue" Operation="Difference">
       <Dependency Name="r4" />
       <Dependency Name="c3" />
     </Region>
-    <Region Name="r8" Style="Blue" Operation="Difference">
+    <Region Name="r8" Fill="Blue" Operation="Difference">
       <Dependency Name="r5" />
       <Dependency Name="c1" />
     </Region>
-    <Region Name="r9" Style="Blue" Operation="Difference">
+    <Region Name="r9" Fill="Blue" Operation="Difference">
       <Dependency Name="r6" />
       <Dependency Name="c2" />
     </Region>

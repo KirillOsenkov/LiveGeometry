@@ -16,20 +16,20 @@
     <TextStyle Name="Explanation" FontSize="16" Color="#FF22324D" FontFamily="Segoe UI">
       <Dark Color="#FF22324D" />
     </TextStyle>
-    <ShapeStyle Name="SunGlow" Fill="#33FFFFFF" Color="#00000000">
-      <Dark Fill="#33FFFFFF" Color="#00000000" />
-    </ShapeStyle>
-    <ShapeStyle Name="SunHalo" Fill="#59FFFFFF" Color="#00000000">
-      <Dark Fill="#59FFFFFF" Color="#00000000" />
-    </ShapeStyle>
-    <ShapeStyle Name="Sun" Color="#00000000">
+    <FillStyle Name="SunGlow" Fill="#33FFFFFF">
+      <Dark Fill="#33FFFFFF" />
+    </FillStyle>
+    <FillStyle Name="SunHalo" Fill="#59FFFFFF">
+      <Dark Fill="#59FFFFFF" />
+    </FillStyle>
+    <FillStyle Name="Sun">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFFFF59D" />
           <GradientStop Color="#FFFFC107" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#00000000">
+      <Dark>
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFFFF59D" />
@@ -37,18 +37,18 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="NoEdge" Color="#00FFFFFF">
       <Dark Color="#00FFFFFF" />
     </LineStyle>
-    <ShapeStyle Name="Cloud" Color="#00000000">
+    <FillStyle Name="Cloud">
       <Fill>
         <LinearGradientBrush EndPoint="0,1">
           <GradientStop Color="#FFFFFFFF" />
           <GradientStop Color="#FFEAF6FF" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#00000000">
+      <Dark>
         <Fill>
           <LinearGradientBrush EndPoint="0,1">
             <GradientStop Color="#FFFFFFFF" />
@@ -56,8 +56,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Grass" Color="#00000000">
+    </FillStyle>
+    <FillStyle Name="Grass">
       <Fill>
         <LinearGradientBrush EndPoint="0,1">
           <GradientStop Color="#FFA5DC78" />
@@ -67,7 +67,7 @@
           <GradientStop Color="#FFE8F5DC" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#00000000">
+      <Dark>
         <Fill>
           <LinearGradientBrush EndPoint="0,1">
             <GradientStop Color="#FFA5DC78" />
@@ -78,8 +78,11 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="PumpMetal" Color="#FF37474F" StrokeWidth="1.5">
+    </FillStyle>
+    <LineStyle Name="PumpMetal" Color="#FF37474F" StrokeWidth="1.5">
+      <Dark Color="#FF37474F" />
+    </LineStyle>
+    <FillStyle Name="PumpMetalFill">
       <Fill>
         <LinearGradientBrush EndPoint="1,0">
           <GradientStop Color="#FF546E7A" />
@@ -87,7 +90,7 @@
           <GradientStop Color="#FF546E7A" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#FF37474F">
+      <Dark>
         <Fill>
           <LinearGradientBrush EndPoint="1,0">
             <GradientStop Color="#FF546E7A" />
@@ -96,10 +99,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="PumpDark" Fill="#FF455A64" Color="#FF37474F">
-      <Dark Fill="#FF455A64" Color="#FF37474F" />
-    </ShapeStyle>
+    </FillStyle>
+    <LineStyle Name="PumpDark" Color="#FF37474F">
+      <Dark Color="#FF37474F" />
+    </LineStyle>
+    <FillStyle Name="PumpDarkFill" Fill="#FF455A64">
+      <Dark Fill="#FF455A64" />
+    </FillStyle>
     <LineStyle Name="Rod" Color="#FFB0BEC5" StrokeWidth="5">
       <Dark Color="#FFB0BEC5" />
     </LineStyle>
@@ -115,14 +121,17 @@
     <LineStyle Name="HoseLine" Color="#FF5C6BC0" StrokeWidth="8">
       <Dark Color="#FF5C6BC0" />
     </LineStyle>
-    <ShapeStyle Name="GaugeFace" Color="#FF263238" StrokeWidth="2.5">
+    <LineStyle Name="GaugeFace" Color="#FF263238" StrokeWidth="2.5">
+      <Dark Color="#FF263238" />
+    </LineStyle>
+    <FillStyle Name="GaugeFaceFill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFFFFFFF" />
           <GradientStop Color="#FFDDE6EA" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#FF263238">
+      <Dark>
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFFFFFFF" />
@@ -130,7 +139,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="GaugeRed" Color="#FFE53935" StrokeWidth="4">
       <Dark Color="#FFE53935" />
     </LineStyle>
@@ -140,7 +149,7 @@
     <PointStyle Name="Hub" Size="6" Fill="#FF263238" Color="#FF263238">
       <Dark Fill="#FF263238" Color="#FF263238" />
     </PointStyle>
-    <ShapeStyle Name="BalloonFill" Color="#00000000">
+    <FillStyle Name="BalloonFill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFFF7C9C" />
@@ -148,7 +157,7 @@
           <GradientStop Color="#FFC0001E" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#00000000">
+      <Dark>
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFFF7C9C" />
@@ -157,7 +166,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="BalloonRim" Color="#FFB71C1C" StrokeWidth="2">
       <Dark Color="#FFB71C1C" />
     </LineStyle>
@@ -170,14 +179,14 @@
     <PointStyle Name="Dot" Size="8" Fill="#FFFFFFFF" Color="#FF8E0000" StrokeWidth="1.5">
       <Dark Fill="#FFFFFFFF" Color="#FF8E0000" />
     </PointStyle>
-    <ShapeStyle Name="BurstFill" Color="#00000000">
+    <FillStyle Name="BurstFill">
       <Fill>
         <LinearGradientBrush EndPoint="0,1">
           <GradientStop Color="#FFFFF59D" />
           <GradientStop Color="#FFFF9100" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#00000000">
+      <Dark>
         <Fill>
           <LinearGradientBrush EndPoint="0,1">
             <GradientStop Color="#FFFFF59D" />
@@ -185,7 +194,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="BurstRim" Color="#FFFF3D00" StrokeWidth="3">
       <Dark Color="#FFFF3D00" />
     </LineStyle>
@@ -200,7 +209,7 @@
     <PointByCoordinates Name="SunGlow1" Visible="false" X="2.4" Y="2.7" />
     <PointByCoordinates Name="SunGlow2" Visible="false" X="1.966987" Y="1.95" />
     <PointByCoordinates Name="SunGlow3" Visible="false" X="2.833013" Y="1.95" />
-    <BezierPath Name="SunGlow" Style="SunGlow" Closed="true" Filled="true" Path="C -0.3849,0 -0.19245,0.333333 C 0.19245,-0.333333 -0.19245,-0.333333 C 0.19245,0.333333 0.3849,0">
+    <BezierPath Name="SunGlow" Fill="SunGlow" Closed="true" Filled="true" Path="C -0.3849,0 -0.19245,0.333333 C 0.19245,-0.333333 -0.19245,-0.333333 C 0.19245,0.333333 0.3849,0">
       <Sides Style="NoEdge" />
       <Dependency Name="SunGlow1" />
       <Dependency Name="SunGlow2" />
@@ -209,7 +218,7 @@
     <PointByCoordinates Name="SunHalo1" Visible="false" X="2.4" Y="2.58" />
     <PointByCoordinates Name="SunHalo2" Visible="false" X="2.07091" Y="2.01" />
     <PointByCoordinates Name="SunHalo3" Visible="false" X="2.72909" Y="2.01" />
-    <BezierPath Name="SunHalo" Style="SunHalo" Closed="true" Filled="true" Path="C -0.292524,0 -0.146262,0.253333 C 0.146262,-0.253333 -0.146262,-0.253333 C 0.146262,0.253333 0.292524,0">
+    <BezierPath Name="SunHalo" Fill="SunHalo" Closed="true" Filled="true" Path="C -0.292524,0 -0.146262,0.253333 C 0.146262,-0.253333 -0.146262,-0.253333 C 0.146262,0.253333 0.292524,0">
       <Sides Style="NoEdge" />
       <Dependency Name="SunHalo1" />
       <Dependency Name="SunHalo2" />
@@ -218,7 +227,7 @@
     <PointByCoordinates Name="Sun1" Visible="false" X="2.4" Y="2.47" />
     <PointByCoordinates Name="Sun2" Visible="false" X="2.166173" Y="2.065" />
     <PointByCoordinates Name="Sun3" Visible="false" X="2.633827" Y="2.065" />
-    <BezierPath Name="Sun" Style="Sun" Closed="true" Filled="true" Path="C -0.207846,0 -0.103923,0.18 C 0.103923,-0.18 -0.103923,-0.18 C 0.103923,0.18 0.207846,0">
+    <BezierPath Name="Sun" Fill="Sun" Closed="true" Filled="true" Path="C -0.207846,0 -0.103923,0.18 C 0.103923,-0.18 -0.103923,-0.18 C 0.103923,0.18 0.207846,0">
       <Sides Style="NoEdge" />
       <Dependency Name="Sun1" />
       <Dependency Name="Sun2" />
@@ -228,7 +237,7 @@
     <PointByCoordinates Name="CloudAPuff2" Visible="false" X="-1.225" Y="2.46" />
     <PointByCoordinates Name="CloudAPuff3" Visible="false" X="-1.7" Y="2.41" />
     <PointByCoordinates Name="CloudAPuff4" Visible="false" X="-2.075" Y="2.15" />
-    <BezierPath Name="CloudA" Style="Cloud" Closed="true" Filled="true" Path="C 0.1522,0.279 0.2322,0.217 C -0.0805,0.3085 0.0145,0.3185 C -0.1935,0.199 -0.1185,0.251 C 0.125,-0.1 -0.125,-0.1">
+    <BezierPath Name="CloudA" Fill="Cloud" Closed="true" Filled="true" Path="C 0.1522,0.279 0.2322,0.217 C -0.0805,0.3085 0.0145,0.3185 C -0.1935,0.199 -0.1185,0.251 C 0.125,-0.1 -0.125,-0.1">
       <Sides Style="NoEdge" />
       <Dependency Name="CloudAPuff1" />
       <Dependency Name="CloudAPuff2" />
@@ -239,7 +248,7 @@
     <PointByCoordinates Name="CloudBPuff2" Visible="false" X="1.921" Y="1.2716" />
     <PointByCoordinates Name="CloudBPuff3" Visible="false" X="1.56" Y="1.2336" />
     <PointByCoordinates Name="CloudBPuff4" Visible="false" X="1.275" Y="1.036" />
-    <BezierPath Name="CloudB" Style="Cloud" Closed="true" Filled="true" Path="C 0.115672,0.21204 0.176472,0.16492 C -0.06118,0.23446 0.01102,0.24206 C -0.14706,0.15124 -0.09006,0.19076 C 0.095,-0.076 -0.095,-0.076">
+    <BezierPath Name="CloudB" Fill="Cloud" Closed="true" Filled="true" Path="C 0.115672,0.21204 0.176472,0.16492 C -0.06118,0.23446 0.01102,0.24206 C -0.14706,0.15124 -0.09006,0.19076 C 0.095,-0.076 -0.095,-0.076">
       <Sides Style="NoEdge" />
       <Dependency Name="CloudBPuff1" />
       <Dependency Name="CloudBPuff2" />
@@ -253,7 +262,7 @@
     <PointByCoordinates Name="Hill5" Visible="false" X="40" Y="-1.76" />
     <PointByCoordinates Name="HillRight" Visible="false" X="40" Y="-10" />
     <PointByCoordinates Name="HillLeft" Visible="false" X="-40" Y="-10" />
-    <BezierPath Name="Grass" Style="Grass" Closed="true" Filled="true" Path="C a a C a a C a a C a a L L L">
+    <BezierPath Name="Grass" Fill="Grass" Closed="true" Filled="true" Path="C a a C a a C a a C a a L L L">
       <Sides Style="NoEdge" />
       <Dependency Name="Hill1" />
       <Dependency Name="Hill2" />
@@ -267,62 +276,158 @@
     <PointByCoordinates Name="FootLeftTopRight" Visible="false" X="-2.88" Y="-1.67" />
     <PointByCoordinates Name="FootLeftBottomRight" Visible="false" X="-2.88" Y="-1.76" />
     <PointByCoordinates Name="FootLeftBottomLeft" Visible="false" X="-3.2" Y="-1.76" />
-    <Polygon Name="FootLeft" Style="PumpDark">
+    <Polygon Name="FootLeft" Fill="PumpDarkFill">
       <Dependency Name="FootLeftTopLeft" />
       <Dependency Name="FootLeftTopRight" />
       <Dependency Name="FootLeftBottomRight" />
       <Dependency Name="FootLeftBottomLeft" />
     </Polygon>
+    <Segment Name="FootLeftTopLeftFootLeftTopRight" Style="PumpDark" Step="GroupWithPrevious">
+      <Dependency Name="FootLeftTopLeft" />
+      <Dependency Name="FootLeftTopRight" />
+    </Segment>
+    <Segment Name="FootLeftBottomRightFootLeftTopRight" Style="PumpDark" Step="GroupWithPrevious">
+      <Dependency Name="FootLeftTopRight" />
+      <Dependency Name="FootLeftBottomRight" />
+    </Segment>
+    <Segment Name="FootLeftBottomLeftFootLeftBottomRight" Style="PumpDark" Step="GroupWithPrevious">
+      <Dependency Name="FootLeftBottomRight" />
+      <Dependency Name="FootLeftBottomLeft" />
+    </Segment>
+    <Segment Name="FootLeftBottomLeftFootLeftTopLeft" Style="PumpDark" Step="GroupWithPrevious">
+      <Dependency Name="FootLeftBottomLeft" />
+      <Dependency Name="FootLeftTopLeft" />
+    </Segment>
     <PointByCoordinates Name="FootRightTopLeft" Visible="false" X="-2.32" Y="-1.67" />
     <PointByCoordinates Name="FootRightTopRight" Visible="false" X="-2" Y="-1.67" />
     <PointByCoordinates Name="FootRightBottomRight" Visible="false" X="-2" Y="-1.76" />
     <PointByCoordinates Name="FootRightBottomLeft" Visible="false" X="-2.32" Y="-1.76" />
-    <Polygon Name="FootRight" Style="PumpDark">
+    <Polygon Name="FootRight" Fill="PumpDarkFill">
       <Dependency Name="FootRightTopLeft" />
       <Dependency Name="FootRightTopRight" />
       <Dependency Name="FootRightBottomRight" />
       <Dependency Name="FootRightBottomLeft" />
     </Polygon>
+    <Segment Name="FootRightTopLeftFootRightTopRight" Style="PumpDark" Step="GroupWithPrevious">
+      <Dependency Name="FootRightTopLeft" />
+      <Dependency Name="FootRightTopRight" />
+    </Segment>
+    <Segment Name="FootRightBottomRightFootRightTopRight" Style="PumpDark" Step="GroupWithPrevious">
+      <Dependency Name="FootRightTopRight" />
+      <Dependency Name="FootRightBottomRight" />
+    </Segment>
+    <Segment Name="FootRightBottomLeftFootRightBottomRight" Style="PumpDark" Step="GroupWithPrevious">
+      <Dependency Name="FootRightBottomRight" />
+      <Dependency Name="FootRightBottomLeft" />
+    </Segment>
+    <Segment Name="FootRightBottomLeftFootRightTopLeft" Style="PumpDark" Step="GroupWithPrevious">
+      <Dependency Name="FootRightBottomLeft" />
+      <Dependency Name="FootRightTopLeft" />
+    </Segment>
     <PointByCoordinates Name="PumpBaseTopLeft" Visible="false" X="-2.9" Y="-1.54" />
     <PointByCoordinates Name="PumpBaseTopRight" Visible="false" X="-2.3" Y="-1.54" />
     <PointByCoordinates Name="PumpBaseBottomRight" Visible="false" X="-2.3" Y="-1.76" />
     <PointByCoordinates Name="PumpBaseBottomLeft" Visible="false" X="-2.9" Y="-1.76" />
-    <Polygon Name="PumpBase" Style="PumpDark">
+    <Polygon Name="PumpBase" Fill="PumpDarkFill">
       <Dependency Name="PumpBaseTopLeft" />
       <Dependency Name="PumpBaseTopRight" />
       <Dependency Name="PumpBaseBottomRight" />
       <Dependency Name="PumpBaseBottomLeft" />
     </Polygon>
+    <Segment Name="PumpBaseTopLeftPumpBaseTopRight" Style="PumpDark" Step="GroupWithPrevious">
+      <Dependency Name="PumpBaseTopLeft" />
+      <Dependency Name="PumpBaseTopRight" />
+    </Segment>
+    <Segment Name="PumpBaseBottomRightPumpBaseTopRight" Style="PumpDark" Step="GroupWithPrevious">
+      <Dependency Name="PumpBaseTopRight" />
+      <Dependency Name="PumpBaseBottomRight" />
+    </Segment>
+    <Segment Name="PumpBaseBottomLeftPumpBaseBottomRight" Style="PumpDark" Step="GroupWithPrevious">
+      <Dependency Name="PumpBaseBottomRight" />
+      <Dependency Name="PumpBaseBottomLeft" />
+    </Segment>
+    <Segment Name="PumpBaseBottomLeftPumpBaseTopLeft" Style="PumpDark" Step="GroupWithPrevious">
+      <Dependency Name="PumpBaseBottomLeft" />
+      <Dependency Name="PumpBaseTopLeft" />
+    </Segment>
     <PointByCoordinates Name="BarrelTopLeft" Visible="false" X="-2.73" Y="-0.62" />
     <PointByCoordinates Name="BarrelTopRight" Visible="false" X="-2.47" Y="-0.62" />
     <PointByCoordinates Name="BarrelBottomRight" Visible="false" X="-2.47" Y="-1.58" />
     <PointByCoordinates Name="BarrelBottomLeft" Visible="false" X="-2.73" Y="-1.58" />
-    <Polygon Name="Barrel" Style="PumpMetal">
+    <Polygon Name="Barrel" Fill="PumpMetalFill">
       <Dependency Name="BarrelTopLeft" />
       <Dependency Name="BarrelTopRight" />
       <Dependency Name="BarrelBottomRight" />
       <Dependency Name="BarrelBottomLeft" />
     </Polygon>
+    <Segment Name="BarrelTopLeftBarrelTopRight" Style="PumpMetal" Step="GroupWithPrevious">
+      <Dependency Name="BarrelTopLeft" />
+      <Dependency Name="BarrelTopRight" />
+    </Segment>
+    <Segment Name="BarrelBottomRightBarrelTopRight" Style="PumpMetal" Step="GroupWithPrevious">
+      <Dependency Name="BarrelTopRight" />
+      <Dependency Name="BarrelBottomRight" />
+    </Segment>
+    <Segment Name="BarrelBottomLeftBarrelBottomRight" Style="PumpMetal" Step="GroupWithPrevious">
+      <Dependency Name="BarrelBottomRight" />
+      <Dependency Name="BarrelBottomLeft" />
+    </Segment>
+    <Segment Name="BarrelBottomLeftBarrelTopLeft" Style="PumpMetal" Step="GroupWithPrevious">
+      <Dependency Name="BarrelBottomLeft" />
+      <Dependency Name="BarrelTopLeft" />
+    </Segment>
     <PointByCoordinates Name="CollarTopLeft" Visible="false" X="-2.77" Y="-0.56" />
     <PointByCoordinates Name="CollarTopRight" Visible="false" X="-2.43" Y="-0.56" />
     <PointByCoordinates Name="CollarBottomRight" Visible="false" X="-2.43" Y="-0.67" />
     <PointByCoordinates Name="CollarBottomLeft" Visible="false" X="-2.77" Y="-0.67" />
-    <Polygon Name="Collar" Style="PumpDark">
+    <Polygon Name="Collar" Fill="PumpDarkFill">
       <Dependency Name="CollarTopLeft" />
       <Dependency Name="CollarTopRight" />
       <Dependency Name="CollarBottomRight" />
       <Dependency Name="CollarBottomLeft" />
     </Polygon>
+    <Segment Name="CollarTopLeftCollarTopRight" Style="PumpDark" Step="GroupWithPrevious">
+      <Dependency Name="CollarTopLeft" />
+      <Dependency Name="CollarTopRight" />
+    </Segment>
+    <Segment Name="CollarBottomRightCollarTopRight" Style="PumpDark" Step="GroupWithPrevious">
+      <Dependency Name="CollarTopRight" />
+      <Dependency Name="CollarBottomRight" />
+    </Segment>
+    <Segment Name="CollarBottomLeftCollarBottomRight" Style="PumpDark" Step="GroupWithPrevious">
+      <Dependency Name="CollarBottomRight" />
+      <Dependency Name="CollarBottomLeft" />
+    </Segment>
+    <Segment Name="CollarBottomLeftCollarTopLeft" Style="PumpDark" Step="GroupWithPrevious">
+      <Dependency Name="CollarBottomLeft" />
+      <Dependency Name="CollarTopLeft" />
+    </Segment>
     <PointByCoordinates Name="NozzleTopLeft" Visible="false" X="-2.33" Y="-1.58" />
     <PointByCoordinates Name="NozzleTopRight" Visible="false" X="-2.2" Y="-1.58" />
     <PointByCoordinates Name="NozzleBottomRight" Visible="false" X="-2.2" Y="-1.68" />
     <PointByCoordinates Name="NozzleBottomLeft" Visible="false" X="-2.33" Y="-1.68" />
-    <Polygon Name="Nozzle" Style="PumpDark">
+    <Polygon Name="Nozzle" Fill="PumpDarkFill">
       <Dependency Name="NozzleTopLeft" />
       <Dependency Name="NozzleTopRight" />
       <Dependency Name="NozzleBottomRight" />
       <Dependency Name="NozzleBottomLeft" />
     </Polygon>
+    <Segment Name="NozzleTopLeftNozzleTopRight" Style="PumpDark" Step="GroupWithPrevious">
+      <Dependency Name="NozzleTopLeft" />
+      <Dependency Name="NozzleTopRight" />
+    </Segment>
+    <Segment Name="NozzleBottomRightNozzleTopRight" Style="PumpDark" Step="GroupWithPrevious">
+      <Dependency Name="NozzleTopRight" />
+      <Dependency Name="NozzleBottomRight" />
+    </Segment>
+    <Segment Name="NozzleBottomLeftNozzleBottomRight" Style="PumpDark" Step="GroupWithPrevious">
+      <Dependency Name="NozzleBottomRight" />
+      <Dependency Name="NozzleBottomLeft" />
+    </Segment>
+    <Segment Name="NozzleBottomLeftNozzleTopLeft" Style="PumpDark" Step="GroupWithPrevious">
+      <Dependency Name="NozzleBottomLeft" />
+      <Dependency Name="NozzleTopLeft" />
+    </Segment>
     <PointByCoordinates Name="TrackTop" Visible="false" X="-2.6" Y="0.75" />
     <PointByCoordinates Name="TrackBottom" Visible="false" X="-2.6" Y="-0.55" />
     <Segment Name="Track" Visible="false">
@@ -351,7 +456,7 @@
     <PointByCoordinates Name="Outlet" Visible="false" X="-2.2" Y="-1.63" />
     <PointByCoordinates Name="GaugeCenter" Style="Hub" X="-2.6" Y="-1.12" />
     <PointByCoordinates Name="GaugeEdge" Visible="false" X="-2.4" Y="-1.12" />
-    <Circle Name="Gauge" Style="GaugeFace">
+    <Circle Name="Gauge" Style="GaugeFace" Fill="GaugeFaceFill" Filled="true">
       <Dependency Name="GaugeCenter" />
       <Dependency Name="GaugeEdge" />
     </Circle>
@@ -627,7 +732,7 @@
       <Dependency Name="Limp" />
       <Dependency Name="Firm" />
     </Label>
-    <BezierPath Name="Balloon" Style="BalloonFill" Closed="true" Filled="true" Tension="#17" Path="C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a L">
+    <BezierPath Name="Balloon" Fill="BalloonFill" Closed="true" Filled="true" Tension="#17" Path="C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a L">
       <Sides Style="BalloonRim" />
       <Handles Style="BalloonHandle" />
       <Dependency Name="NeckBottomRight" />
@@ -719,7 +824,7 @@
       <Dependency Name="Air" />
       <Dependency Name="PopAfter" />
     </PointByCoordinates>
-    <BezierPath Name="Burst" Style="BurstFill" Closed="true" Filled="true" Path="C a 0,0 C 0,0 a C a 0,0 C 0,0 a C a 0,0 C 0,0 a C a 0,0 C 0,0 a C a 0,0 C 0,0 a C a 0,0 C 0,0 a C a 0,0 C 0,0 a">
+    <BezierPath Name="Burst" Fill="BurstFill" Closed="true" Filled="true" Path="C a 0,0 C 0,0 a C a 0,0 C 0,0 a C a 0,0 C 0,0 a C a 0,0 C 0,0 a C a 0,0 C 0,0 a C a 0,0 C 0,0 a C a 0,0 C 0,0 a">
       <Sides Style="BurstRim" />
       <Dependency Name="BurstValley1" />
       <Dependency Name="BurstTip1" />
@@ -758,7 +863,7 @@
       <Dependency Name="Air" />
       <Dependency Name="PopAfter" />
     </PointByCoordinates>
-    <BezierPath Name="Shred1" Style="BalloonFill" Closed="true" Filled="true" Path="C -0.002159,0.079027 -0.070477,-0.025652 C 0.070477,0.025652 -0.043271,0.064064 C -0.072096,0.033619 0.033619,0.072096">
+    <BezierPath Name="Shred1" Fill="BalloonFill" Closed="true" Filled="true" Path="C -0.002159,0.079027 -0.070477,-0.025652 C 0.070477,0.025652 -0.043271,0.064064 C -0.072096,0.033619 0.033619,0.072096">
       <Sides Style="ShredRim" />
       <Dependency Name="Shred1Corner1" />
       <Dependency Name="Shred1Corner2" />
@@ -779,7 +884,7 @@
       <Dependency Name="Air" />
       <Dependency Name="PopAfter" />
     </PointByCoordinates>
-    <BezierPath Name="Shred2" Style="BalloonFill" Closed="true" Filled="true" Path="C 0.053338,0.039561 -0.051607,0.036135 C 0.051607,-0.036135 0.023234,0.06064 C -0.011603,0.065806 0.065806,0.011603">
+    <BezierPath Name="Shred2" Fill="BalloonFill" Closed="true" Filled="true" Path="C 0.053338,0.039561 -0.051607,0.036135 C 0.051607,-0.036135 0.023234,0.06064 C -0.011603,0.065806 0.065806,0.011603">
       <Sides Style="ShredRim" />
       <Dependency Name="Shred2Corner1" />
       <Dependency Name="Shred2Corner2" />
@@ -800,7 +905,7 @@
       <Dependency Name="Air" />
       <Dependency Name="PopAfter" />
     </PointByCoordinates>
-    <BezierPath Name="Shred3" Style="BalloonFill" Closed="true" Filled="true" Path="C -0.048256,0.054419 -0.0345,-0.059756 C 0.0345,0.059756 -0.068381,0.019561 C -0.070692,-0.018942 -0.018942,0.070692">
+    <BezierPath Name="Shred3" Fill="BalloonFill" Closed="true" Filled="true" Path="C -0.048256,0.054419 -0.0345,-0.059756 C 0.0345,0.059756 -0.068381,0.019561 C -0.070692,-0.018942 -0.018942,0.070692">
       <Sides Style="ShredRim" />
       <Dependency Name="Shred3Corner1" />
       <Dependency Name="Shred3Corner2" />
@@ -821,7 +926,7 @@
       <Dependency Name="Air" />
       <Dependency Name="PopAfter" />
     </PointByCoordinates>
-    <BezierPath Name="Shred4" Style="BalloonFill" Closed="true" Filled="true" Path="C 0.034848,0.052779 -0.057956,0.015529 C 0.057956,-0.015529 0.00104,0.061838 C -0.03182,0.055114 0.055114,0.03182">
+    <BezierPath Name="Shred4" Fill="BalloonFill" Closed="true" Filled="true" Path="C 0.034848,0.052779 -0.057956,0.015529 C 0.057956,-0.015529 0.00104,0.061838 C -0.03182,0.055114 0.055114,0.03182">
       <Sides Style="ShredRim" />
       <Dependency Name="Shred4Corner1" />
       <Dependency Name="Shred4Corner2" />
@@ -843,7 +948,7 @@
       <Dependency Name="Knot" />
       <Dependency Name="PopAfter" />
     </PointByCoordinates>
-    <BezierPath Name="Tatters" Style="BalloonFill" Closed="true" Filled="true" Path="C 0,0.08 -0.05,0.05 C -0.07,-0.09 0.05,-0.08 C 0.05,0.05 0,0.08 L">
+    <BezierPath Name="Tatters" Fill="BalloonFill" Closed="true" Filled="true" Path="C 0,0.08 -0.05,0.05 C -0.07,-0.09 0.05,-0.08 C 0.05,0.05 0,0.08 L">
       <Sides Style="ShredRim" />
       <Dependency Name="Tatter1" />
       <Dependency Name="Tatter2" />

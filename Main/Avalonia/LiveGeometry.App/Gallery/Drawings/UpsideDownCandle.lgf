@@ -14,7 +14,8 @@
     </TextStyle>
     <PointStyle Name="Knob" Size="13" Fill="#FFFFD966" Color="#FFFFFFFF" StrokeWidth="2" />
     <PointStyle Name="LensKnob" Shape="Diamond" Size="14" Fill="#FF7FE8FF" Color="#FFFFFFFF" StrokeWidth="2" />
-    <ShapeStyle Name="Glass" Color="#D0BDF2FF" StrokeWidth="2">
+    <LineStyle Name="Glass" Color="#D0BDF2FF" StrokeWidth="2" />
+    <FillStyle Name="GlassFill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#70D8F6FF" />
@@ -22,10 +23,10 @@
           <GradientStop Color="#5090E0FF" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Axis" Color="#50B8C8FF" Dash="Dash" />
     <PointStyle Name="Focus" Size="9" Fill="#FFFF8FD8" Color="#FFFFFFFF" StrokeWidth="1.5" />
-    <ShapeStyle Name="Wax" Color="#00000000">
+    <FillStyle Name="Wax">
       <Fill>
         <LinearGradientBrush EndPoint="1,0">
           <GradientStop Color="#FFF7E7C4" />
@@ -33,8 +34,8 @@
           <GradientStop Color="#FFD8BE8E" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="Flame" Color="#00000000">
+    </FillStyle>
+    <FillStyle Name="Flame">
       <Fill>
         <LinearGradientBrush EndPoint="0,1">
           <GradientStop Color="#FFFF5A1F" />
@@ -42,10 +43,10 @@
           <GradientStop Color="#FFFFE27A" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="FlameCore" Fill="#FFFFFBE0" Color="#00000000" />
+    </FillStyle>
+    <FillStyle Name="FlameCore" Fill="#FFFFFBE0" />
     <LineStyle Name="Wick" Color="#FF3A2A1A" StrokeWidth="2.5" />
-    <ShapeStyle Name="WaxPicture" Color="#00000000">
+    <FillStyle Name="WaxPicture">
       <Fill>
         <LinearGradientBrush EndPoint="1,0">
           <GradientStop Color="#D0F7E7C4" />
@@ -53,8 +54,8 @@
           <GradientStop Color="#D0D8BE8E" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="FlamePicture" Color="#00000000">
+    </FillStyle>
+    <FillStyle Name="FlamePicture">
       <Fill>
         <LinearGradientBrush EndPoint="0,1">
           <GradientStop Color="#E0FFE27A" />
@@ -62,11 +63,14 @@
           <GradientStop Color="#E0FF5A1F" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="WaxGhost" Fill="#50F7E7C4" Color="#C0FFF0D0" StrokeWidth="1.5" Dash="Dash" />
-    <ShapeStyle Name="FlameGhost" Fill="#70FF9A3B" Color="#C0FFC070" StrokeWidth="1.5" Dash="Dash" />
-    <ShapeStyle Name="Screen" Fill="#22FFFFFF" Color="#55FFFFFF" />
-    <ShapeStyle Name="Light" Fill="#26FFB040" Color="#00000000" />
+    </FillStyle>
+    <LineStyle Name="WaxGhost" Color="#C0FFF0D0" StrokeWidth="1.5" Dash="Dash" />
+    <FillStyle Name="WaxGhostFill" Fill="#50F7E7C4" />
+    <LineStyle Name="FlameGhost" Color="#C0FFC070" StrokeWidth="1.5" Dash="Dash" />
+    <FillStyle Name="FlameGhostFill" Fill="#70FF9A3B" />
+    <LineStyle Name="Screen" Color="#55FFFFFF" />
+    <FillStyle Name="ScreenFill" Fill="#22FFFFFF" />
+    <FillStyle Name="Light" Fill="#26FFB040" />
     <PointStyle Name="Eye" Character="👁️" Size="34" Fill="#FFFFFFFF" />
     <LineStyle Name="RedGlow" Color="#60FF6B6B" StrokeWidth="11" />
     <LineStyle Name="Red" Color="#FFFF6B6B" StrokeWidth="2.4" />
@@ -179,17 +183,17 @@
     <PointByCoordinates Name="LensBottom" Visible="false" X="L.X" Y="L.Y - 2.6">
       <Dependency Name="L" />
     </PointByCoordinates>
-    <Polygon Name="LightIn" Style="Light">
+    <Polygon Name="LightIn" Fill="Light">
       <Dependency Name="Tip" />
       <Dependency Name="LensTop" />
       <Dependency Name="LensBottom" />
     </Polygon>
-    <Polygon Name="LightOut" Style="Light">
+    <Polygon Name="LightOut" Fill="Light">
       <Dependency Name="LensTop" />
       <Dependency Name="TipMeet" />
       <Dependency Name="LensBottom" />
     </Polygon>
-    <Region Name="Lens" Style="Glass" Operation="Intersection">
+    <Region Name="Lens" Style="Glass" Fill="GlassFill" Outlined="true" Operation="Intersection">
       <Dependency Name="LeftSide" />
       <Dependency Name="RightSide" />
     </Region>
@@ -217,12 +221,28 @@
       <Dependency Name="u" />
       <Dependency Name="f" />
     </PointByCoordinates>
-    <Polygon Name="Screen" Style="Screen">
+    <Polygon Name="Screen" Fill="ScreenFill">
       <Dependency Name="ScreenA" />
       <Dependency Name="ScreenB" />
       <Dependency Name="ScreenC" />
       <Dependency Name="ScreenD" />
     </Polygon>
+    <Segment Name="ScreenAScreenB" Style="Screen" Step="GroupWithPrevious">
+      <Dependency Name="ScreenA" />
+      <Dependency Name="ScreenB" />
+    </Segment>
+    <Segment Name="ScreenBScreenC" Style="Screen" Step="GroupWithPrevious">
+      <Dependency Name="ScreenB" />
+      <Dependency Name="ScreenC" />
+    </Segment>
+    <Segment Name="ScreenCScreenD" Style="Screen" Step="GroupWithPrevious">
+      <Dependency Name="ScreenC" />
+      <Dependency Name="ScreenD" />
+    </Segment>
+    <Segment Name="ScreenAScreenD" Style="Screen" Step="GroupWithPrevious">
+      <Dependency Name="ScreenD" />
+      <Dependency Name="ScreenA" />
+    </Segment>
     <PointByCoordinates Name="Wax1" Visible="false" X="Candle.X + -0.3" Y="Candle.Y + 0">
       <Dependency Name="Candle" />
     </PointByCoordinates>
@@ -238,7 +258,7 @@
     <PointByCoordinates Name="Wax5" Visible="false" X="Candle.X + -0.3" Y="Candle.Y + 1.25">
       <Dependency Name="Candle" />
     </PointByCoordinates>
-    <Polygon Name="Wax" Style="Wax">
+    <Polygon Name="Wax" Fill="Wax">
       <Dependency Name="Wax1" />
       <Dependency Name="Wax2" />
       <Dependency Name="Wax3" />
@@ -287,7 +307,7 @@
     <PointByCoordinates Name="Flame14" Visible="false" X="Candle.X + -0.07" Y="Candle.Y + 2.05">
       <Dependency Name="Candle" />
     </PointByCoordinates>
-    <Polygon Name="Flame" Style="Flame">
+    <Polygon Name="Flame" Fill="Flame">
       <Dependency Name="Flame1" />
       <Dependency Name="Flame2" />
       <Dependency Name="Flame3" />
@@ -345,7 +365,7 @@
     <PointByCoordinates Name="Core14" Visible="false" X="Candle.X + -0.035" Y="Candle.Y + 1.785">
       <Dependency Name="Candle" />
     </PointByCoordinates>
-    <Polygon Name="FlameCore" Style="FlameCore">
+    <Polygon Name="FlameCore" Fill="FlameCore">
       <Dependency Name="Core1" />
       <Dependency Name="Core2" />
       <Dependency Name="Core3" />
@@ -411,7 +431,7 @@
       <Dependency Name="f" />
       <Dependency Name="Candle" />
     </PointByCoordinates>
-    <Polygon Name="WaxPicture" Style="WaxPicture">
+    <Polygon Name="WaxPicture" Fill="WaxPicture">
       <Dependency Name="WaxPicture1" />
       <Dependency Name="WaxPicture2" />
       <Dependency Name="WaxPicture3" />
@@ -530,7 +550,7 @@
       <Dependency Name="f" />
       <Dependency Name="Candle" />
     </PointByCoordinates>
-    <Polygon Name="FlamePicture" Style="FlamePicture">
+    <Polygon Name="FlamePicture" Fill="FlamePicture">
       <Dependency Name="FlamePicture1" />
       <Dependency Name="FlamePicture2" />
       <Dependency Name="FlamePicture3" />
@@ -658,7 +678,7 @@
       <Dependency Name="f" />
       <Dependency Name="Candle" />
     </PointByCoordinates>
-    <Polygon Name="CorePicture" Style="FlameCore">
+    <Polygon Name="CorePicture" Fill="FlameCore">
       <Dependency Name="CorePicture1" />
       <Dependency Name="CorePicture2" />
       <Dependency Name="CorePicture3" />
@@ -714,13 +734,33 @@
       <Dependency Name="u" />
       <Dependency Name="Candle" />
     </PointByCoordinates>
-    <Polygon Name="WaxBehind" Style="WaxGhost">
+    <Polygon Name="WaxBehind" Fill="WaxGhostFill">
       <Dependency Name="WaxBehind1" />
       <Dependency Name="WaxBehind2" />
       <Dependency Name="WaxBehind3" />
       <Dependency Name="WaxBehind4" />
       <Dependency Name="WaxBehind5" />
     </Polygon>
+    <Segment Name="WaxBehind1WaxBehind2" Style="WaxGhost" Step="GroupWithPrevious">
+      <Dependency Name="WaxBehind1" />
+      <Dependency Name="WaxBehind2" />
+    </Segment>
+    <Segment Name="WaxBehind2WaxBehind3" Style="WaxGhost" Step="GroupWithPrevious">
+      <Dependency Name="WaxBehind2" />
+      <Dependency Name="WaxBehind3" />
+    </Segment>
+    <Segment Name="WaxBehind3WaxBehind4" Style="WaxGhost" Step="GroupWithPrevious">
+      <Dependency Name="WaxBehind3" />
+      <Dependency Name="WaxBehind4" />
+    </Segment>
+    <Segment Name="WaxBehind4WaxBehind5" Style="WaxGhost" Step="GroupWithPrevious">
+      <Dependency Name="WaxBehind4" />
+      <Dependency Name="WaxBehind5" />
+    </Segment>
+    <Segment Name="WaxBehind1WaxBehind5" Style="WaxGhost" Step="GroupWithPrevious">
+      <Dependency Name="WaxBehind5" />
+      <Dependency Name="WaxBehind1" />
+    </Segment>
     <PointByCoordinates Name="FlameBehind1" Visible="false" X="L.X + v + 0 * abs(m) + 0 * sqrt(f - u) + 0 * sqrt(u - 0.3)" Y="L.Y + (Candle.Y + 2.2 - L.Y) * m + 0 * sqrt(f - u) + 0 * sqrt(u - 0.3)">
       <Dependency Name="L" />
       <Dependency Name="v" />
@@ -833,7 +873,7 @@
       <Dependency Name="u" />
       <Dependency Name="Candle" />
     </PointByCoordinates>
-    <Polygon Name="FlameBehind" Style="FlameGhost">
+    <Polygon Name="FlameBehind" Fill="FlameGhostFill">
       <Dependency Name="FlameBehind1" />
       <Dependency Name="FlameBehind2" />
       <Dependency Name="FlameBehind3" />
@@ -849,6 +889,62 @@
       <Dependency Name="FlameBehind13" />
       <Dependency Name="FlameBehind14" />
     </Polygon>
+    <Segment Name="FlameBehind1FlameBehind2" Style="FlameGhost" Step="GroupWithPrevious">
+      <Dependency Name="FlameBehind1" />
+      <Dependency Name="FlameBehind2" />
+    </Segment>
+    <Segment Name="FlameBehind2FlameBehind3" Style="FlameGhost" Step="GroupWithPrevious">
+      <Dependency Name="FlameBehind2" />
+      <Dependency Name="FlameBehind3" />
+    </Segment>
+    <Segment Name="FlameBehind3FlameBehind4" Style="FlameGhost" Step="GroupWithPrevious">
+      <Dependency Name="FlameBehind3" />
+      <Dependency Name="FlameBehind4" />
+    </Segment>
+    <Segment Name="FlameBehind4FlameBehind5" Style="FlameGhost" Step="GroupWithPrevious">
+      <Dependency Name="FlameBehind4" />
+      <Dependency Name="FlameBehind5" />
+    </Segment>
+    <Segment Name="FlameBehind5FlameBehind6" Style="FlameGhost" Step="GroupWithPrevious">
+      <Dependency Name="FlameBehind5" />
+      <Dependency Name="FlameBehind6" />
+    </Segment>
+    <Segment Name="FlameBehind6FlameBehind7" Style="FlameGhost" Step="GroupWithPrevious">
+      <Dependency Name="FlameBehind6" />
+      <Dependency Name="FlameBehind7" />
+    </Segment>
+    <Segment Name="FlameBehind7FlameBehind8" Style="FlameGhost" Step="GroupWithPrevious">
+      <Dependency Name="FlameBehind7" />
+      <Dependency Name="FlameBehind8" />
+    </Segment>
+    <Segment Name="FlameBehind8FlameBehind9" Style="FlameGhost" Step="GroupWithPrevious">
+      <Dependency Name="FlameBehind8" />
+      <Dependency Name="FlameBehind9" />
+    </Segment>
+    <Segment Name="FlameBehind9FlameBehind10" Style="FlameGhost" Step="GroupWithPrevious">
+      <Dependency Name="FlameBehind9" />
+      <Dependency Name="FlameBehind10" />
+    </Segment>
+    <Segment Name="FlameBehind10FlameBehind11" Style="FlameGhost" Step="GroupWithPrevious">
+      <Dependency Name="FlameBehind10" />
+      <Dependency Name="FlameBehind11" />
+    </Segment>
+    <Segment Name="FlameBehind11FlameBehind12" Style="FlameGhost" Step="GroupWithPrevious">
+      <Dependency Name="FlameBehind11" />
+      <Dependency Name="FlameBehind12" />
+    </Segment>
+    <Segment Name="FlameBehind12FlameBehind13" Style="FlameGhost" Step="GroupWithPrevious">
+      <Dependency Name="FlameBehind12" />
+      <Dependency Name="FlameBehind13" />
+    </Segment>
+    <Segment Name="FlameBehind13FlameBehind14" Style="FlameGhost" Step="GroupWithPrevious">
+      <Dependency Name="FlameBehind13" />
+      <Dependency Name="FlameBehind14" />
+    </Segment>
+    <Segment Name="FlameBehind1FlameBehind14" Style="FlameGhost" Step="GroupWithPrevious">
+      <Dependency Name="FlameBehind14" />
+      <Dependency Name="FlameBehind1" />
+    </Segment>
     <PointByCoordinates Name="Level" Visible="false" X="L.X" Y="Tip.Y">
       <Dependency Name="L" />
       <Dependency Name="Tip" />

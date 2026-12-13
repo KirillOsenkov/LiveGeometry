@@ -6,8 +6,11 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Pink" Color="#FFD0108A" StrokeWidth="3" Fill="#FFFCE8F7" Texture="Crayon">
-      <Dark Color="#FFF8A0D8" Texture="None">
+    <LineStyle Name="Pink" Color="#FFD0108A" StrokeWidth="3">
+      <Dark Color="#FFF8A0D8" />
+    </LineStyle>
+    <FillStyle Name="PinkFill" Fill="#FFFCE8F7" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFC193B6" />
@@ -15,10 +18,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <PointStyle Name="Dot13" Size="13" Fill="#FF1E1E1E" Color="#FF1E1E1E" StrokeWidth="1">
       <Dark Fill="#FFE6E6E6" Color="#FFE6E6E6" />
     </PointStyle>
@@ -82,18 +85,34 @@
       <Dependency Name="C" />
       <Dependency Name="P" />
     </PointByCoordinates>
-    <Polygon Name="poly4" Style="Pink">
+    <Polygon Name="poly4" Fill="PinkFill">
       <Dependency Name="P" />
       <Dependency Name="Q" />
       <Dependency Name="Br" />
       <Dependency Name="Bl" />
     </Polygon>
-    <CircleSegment Name="a5" Style="Frame">
+    <Segment Name="PQ" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="Q" />
+    </Segment>
+    <Segment Name="BrQ" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="Q" />
+      <Dependency Name="Br" />
+    </Segment>
+    <Segment Name="BlBr" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="Br" />
+      <Dependency Name="Bl" />
+    </Segment>
+    <Segment Name="BlP" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="Bl" />
+      <Dependency Name="P" />
+    </Segment>
+    <CircleSegment Name="a5" Style="Frame" Filled="false">
       <Dependency Name="C" />
       <Dependency Name="P" />
       <Dependency Name="D" />
     </CircleSegment>
-    <CircleSegment Name="a6" Style="Frame">
+    <CircleSegment Name="a6" Style="Frame" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="E" />
       <Dependency Name="W" />

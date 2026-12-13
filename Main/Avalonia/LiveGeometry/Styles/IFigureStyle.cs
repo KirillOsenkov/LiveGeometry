@@ -84,4 +84,37 @@ public static class StyleExtensions
         element.Apply(wpfStyle);
         resolved.OnApplied(figure, element);
     }
+
+    /// <summary>
+    /// The look of a figure that draws its outline around an inside: the line style, without
+    /// its stroke where the figure is not outlined, and the fill style over it - no fill
+    /// without one. One style of setters for the element, since applying a second takes
+    /// back what the first one set.
+    /// </summary>
+    public static void Apply(
+        this IFigure figure,
+        FrameworkElement element,
+        IFigureStyle lineStyle,
+        IFigureStyle fillStyle,
+        bool outlined)
+    {
+        var resolved = lineStyle.Resolve();
+        var wpfStyle = resolved.GetWpfStyle(figure);
+        if (!outlined)
+        {
+            wpfStyle.Setters.Add(new Setter(Avalonia.Controls.Shapes.Shape.StrokeProperty, null));
+        }
+
+        if (fillStyle is FigureStyle fill)
+        {
+            fill.AddTo(wpfStyle, figure);
+        }
+        else
+        {
+            wpfStyle.Setters.Add(new Setter(Avalonia.Controls.Shapes.Shape.FillProperty, null));
+        }
+
+        element.Apply(wpfStyle);
+        resolved.OnApplied(figure, element);
+    }
 }

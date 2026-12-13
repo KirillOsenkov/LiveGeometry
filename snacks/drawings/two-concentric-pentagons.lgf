@@ -17,21 +17,24 @@
     <PointStyle Name="Dot" Size="8" Fill="#FF404040" Color="#FF404040" StrokeWidth="1">
       <Dark Fill="#FFE8EBF0" Color="#FFE8EBF0" />
     </PointStyle>
-    <ShapeStyle Name="Blue" Color="#FF0000FF" StrokeWidth="3" Fill="#FFB9B9FF">
-      <Dark Color="#FF9DA3FF" Fill="#FF7F86D6" />
-    </ShapeStyle>
+    <LineStyle Name="Blue" Color="#FF0000FF" StrokeWidth="3">
+      <Dark Color="#FF9DA3FF" />
+    </LineStyle>
+    <FillStyle Name="BlueFill2" Fill="#FFB9B9FF">
+      <Dark Fill="#FF7F86D6" />
+    </FillStyle>
     <LineStyle Name="BlueLine" Color="#FF0000FF" StrokeWidth="3">
       <Dark Color="#FF9DA3FF" />
     </LineStyle>
     <LineStyle Name="Dashed" Color="#FF000000" StrokeWidth="2.5" Dash="Dash">
       <Dark Color="#FFE8EBF0" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF000000" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF000000" StrokeWidth="3">
       <Dark Color="#FFE8EBF0" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
-    <FreePoint Name="O" Style="Dot" Locked="true" X="0" Y="0" />
+    <FreePoint Name="O" Locked="true" Style="Dot" X="0" Y="0" />
     <FreePoint Name="Tp" Visible="false" Locked="true" X="0" Y="4" />
     <Circle Name="circumcircle" Visible="false">
       <Dependency Name="O" />
@@ -91,13 +94,33 @@
       <Dependency Name="BR" />
       <Dependency Name="axis" />
     </ReflectedPoint>
-    <Polygon Name="big" Style="Frame">
+    <Polygon Name="big" Filled="false">
       <Dependency Name="Tp" />
       <Dependency Name="R" />
       <Dependency Name="BR" />
       <Dependency Name="BL" />
       <Dependency Name="L" />
     </Polygon>
+    <Segment Name="RTp" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Tp" />
+      <Dependency Name="R" />
+    </Segment>
+    <Segment Name="BRR" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="R" />
+      <Dependency Name="BR" />
+    </Segment>
+    <Segment Name="BLBR" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="BR" />
+      <Dependency Name="BL" />
+    </Segment>
+    <Segment Name="BLL" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="BL" />
+      <Dependency Name="L" />
+    </Segment>
+    <Segment Name="LTp2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="L" />
+      <Dependency Name="Tp" />
+    </Segment>
     <Segment Name="diagonal" Style="Dashed">
       <Dependency Name="BL" />
       <Dependency Name="Tp" />
@@ -146,13 +169,33 @@
       <Dependency Name="BL2" />
       <Dependency Name="axis" />
     </ReflectedPoint>
-    <Polygon Name="small" Style="Frame">
+    <Polygon Name="small" Filled="false">
       <Dependency Name="T2" />
       <Dependency Name="R2" />
       <Dependency Name="BR2" />
       <Dependency Name="BL2" />
       <Dependency Name="UL" />
     </Polygon>
+    <Segment Name="R2T2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="T2" />
+      <Dependency Name="R2" />
+    </Segment>
+    <Segment Name="BR2R2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="R2" />
+      <Dependency Name="BR2" />
+    </Segment>
+    <Segment Name="BL2BR2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="BR2" />
+      <Dependency Name="BL2" />
+    </Segment>
+    <Segment Name="ULBL2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="BL2" />
+      <Dependency Name="UL" />
+    </Segment>
+    <Segment Name="ULT2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="UL" />
+      <Dependency Name="T2" />
+    </Segment>
     <Segment Name="toCorner" Style="BlueLine">
       <Dependency Name="BL" />
       <Dependency Name="BR2" />
@@ -161,7 +204,7 @@
       <Dependency Name="BR2" />
       <Dependency Name="T2" />
     </Segment>
-    <AngleArc Name="asked" Style="Blue" Radius="40">
+    <AngleArc Name="asked" Style="Blue" Fill="BlueFill2" Filled="true" Radius="40">
       <Dependency Name="BR2" />
       <Dependency Name="BL" />
       <Dependency Name="T2" />

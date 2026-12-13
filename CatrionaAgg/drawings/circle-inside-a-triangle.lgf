@@ -3,8 +3,11 @@
   <Viewport Left="-1.05" Top="12.25" Right="16.05" Bottom="-2.95" />
   <Scene Left="-1.05" Top="12.25" Right="16.05" Bottom="-2.95" />
   <Styles>
-    <ShapeStyle Name="Teal" Color="#FF05A598" StrokeWidth="2.5" Fill="#FF07F2C1" Texture="FeltTip">
-      <Dark Color="#FF9EFAF2" Texture="None">
+    <LineStyle Name="Teal" Color="#FF05A598" StrokeWidth="2.5">
+      <Dark Color="#FF9EFAF2" />
+    </LineStyle>
+    <FillStyle Name="TealFill" Fill="#FF07F2C1" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF3CDBBA" />
@@ -12,10 +15,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <TextStyle Name="Mark" FontSize="30" Color="#FF1E1E1E" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FFE6E6E6" />
     </TextStyle>
@@ -27,15 +30,27 @@
     <PointByCoordinates Name="A" Visible="false" X="6.6" Y="11.2" />
     <PointByCoordinates Name="I" Visible="false" X="7" Y="4" />
     <PointByCoordinates Name="p1" Visible="false" X="7" Y="0" />
-    <Circle Name="c2" Style="Teal">
+    <Circle Name="c2" Style="Teal" Fill="TealFill" Filled="true">
       <Dependency Name="I" />
       <Dependency Name="p1" />
     </Circle>
-    <Polygon Name="poly3" Style="Frame" Z="1">
+    <Polygon Name="poly3" Filled="false" Z="1">
       <Dependency Name="B" />
       <Dependency Name="C" />
       <Dependency Name="A" />
     </Polygon>
+    <Segment Name="BC" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="AC" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="A" />
+    </Segment>
+    <Segment Name="AB" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
     <PointByCoordinates Name="at4" Style="Anchor" X="1.9" Y="6.3" />
     <AttachedLabel Name="t5" Style="Mark" Z="1" OffsetX="-19.12" OffsetY="-19.55" Text="13">
       <Dependency Name="at4" />

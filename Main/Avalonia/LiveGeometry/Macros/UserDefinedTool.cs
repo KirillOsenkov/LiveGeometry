@@ -226,6 +226,9 @@ public class UserDefinedTool : FigureCreator
 
     protected override IEnumerable<IFigure> CreateFigures()
     {
+        // a tool defined before the outline and the inside of a shape had a style each
+        LegacyShapeStyles.Upgrade(RootElement);
+
         // a copy: the styles brought along may be renamed in it, and the macro keeps the names
         var figuresElement = new XElement(RootElement.Element("Figures"));
         var inputs = new Dictionary<string, IFigure>();

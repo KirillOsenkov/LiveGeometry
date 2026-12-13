@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Green" Color="#00000000" StrokeWidth="2.5" Fill="#FFB8E178" Texture="FeltTip">
+    <FillStyle Name="Green" Fill="#FFB8E178" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,8 +15,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="LightGreen" Color="#00000000" StrokeWidth="2.5" Fill="#FFF0FFB0" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="LightGreen" Fill="#FFF0FFB0" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -25,10 +25,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Square" Color="#FF3A3020" StrokeWidth="2.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Square" Color="#FF3A3020" StrokeWidth="2.5">
       <Dark Color="#FFE8D2B0" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Line" Color="#FF3A3020" StrokeWidth="2.5">
       <Dark Color="#FFE8D2B0" />
     </LineStyle>
@@ -73,24 +73,40 @@
     <PointByCoordinates Name="p9" Visible="false" X="-E.Y" Y="E.X + E.Y">
       <Dependency Name="E" />
     </PointByCoordinates>
-    <Polygon Name="poly10" Style="Green">
+    <Polygon Name="poly10" Fill="Green">
       <Dependency Name="F" />
       <Dependency Name="E" />
       <Dependency Name="p8" />
       <Dependency Name="p9" />
     </Polygon>
-    <Polygon Name="poly11" Style="LightGreen">
+    <Polygon Name="poly11" Fill="LightGreen">
       <Dependency Name="p6" />
       <Dependency Name="p7" />
       <Dependency Name="E" />
       <Dependency Name="F" />
     </Polygon>
-    <Polygon Name="poly12" Style="Square">
+    <Polygon Name="poly12" Filled="false">
       <Dependency Name="p6" />
       <Dependency Name="p7" />
       <Dependency Name="p8" />
       <Dependency Name="p9" />
     </Polygon>
+    <Segment Name="p6p7" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="p7p8" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p8" />
+    </Segment>
+    <Segment Name="p8p9" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="p8" />
+      <Dependency Name="p9" />
+    </Segment>
+    <Segment Name="p6p9" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="p9" />
+      <Dependency Name="p6" />
+    </Segment>
     <CircleArc Name="a13" Style="Line">
       <Dependency Name="O" />
       <Dependency Name="p1" />

@@ -19,7 +19,7 @@
     <TextStyle Name="WireText" FontSize="15" Color="#FF5A6380" FontFamily="Segoe UI">
       <Dark Color="#FF5A6380" />
     </TextStyle>
-    <ShapeStyle Name="Hugger" Color="#00000000">
+    <FillStyle Name="Hugger">
       <Fill>
         <LinearGradientBrush StartPoint="0,0.3" EndPoint="1,0.7">
           <GradientStop Color="#98FF4FC8" />
@@ -28,8 +28,8 @@
           <GradientStop Color="#00FF4FC8" Offset="0.78" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="Bouncer" Color="#00000000">
+    </FillStyle>
+    <FillStyle Name="Bouncer">
       <Fill>
         <LinearGradientBrush StartPoint="0.5,1" EndPoint="0.5,0">
           <GradientStop Color="#90FFD84D" />
@@ -38,8 +38,8 @@
           <GradientStop Color="#00FFD84D" Offset="0.7" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="Roundy" Color="#00000000">
+    </FillStyle>
+    <FillStyle Name="Roundy">
       <Fill>
         <LinearGradientBrush StartPoint="1,0.5" EndPoint="0,0.5">
           <GradientStop Color="#8000BFFF" />
@@ -49,14 +49,14 @@
           <GradientStop Color="#6800BFFF" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="HuggerRim" Color="#FFE8338F" StrokeWidth="2" />
     <PointStyle Name="HuggerHandle" Size="8" Fill="#FFFF5FD2" Color="#FFFFFFFF" StrokeWidth="1.5" />
     <LineStyle Name="BouncerRim" Color="#FFF29100" StrokeWidth="2" />
     <PointStyle Name="BouncerHandle" Size="8" Fill="#FFFFB300" Color="#FFFFFFFF" StrokeWidth="1.5" />
     <LineStyle Name="RoundyRim" Color="#FF0A9BE0" StrokeWidth="2" />
     <PointStyle Name="RoundyHandle" Size="8" Fill="#FF35D6FF" Color="#FFFFFFFF" StrokeWidth="1.5" />
-    <ShapeStyle Name="Band" IsFilled="false" Color="#80303A5A" StrokeWidth="1.5" Dash="Dash" />
+    <LineStyle Name="Band" Color="#80303A5A" StrokeWidth="1.5" Dash="Dash" />
     <PointStyle Name="Dot" Size="14" Fill="#FF26215C" Color="#FFFFFFFF" StrokeWidth="2" />
     <PointStyle Name="HoleDot" Shape="Diamond" Size="13" Fill="#FF26215C" Color="#FFFFFFFF" StrokeWidth="2" />
     <LineStyle Name="Wire" Color="#FF9AA0B8" StrokeWidth="3" />
@@ -106,7 +106,7 @@
     </Label>
     <Label Name="Puffy" Style="WireText" Text="puffy" X="-2.17" Y="-2.2" />
     <Label Name="Tight" Style="WireText" Text="tight" X="2.4" Y="-2.2" />
-    <Polygon Name="Band" Style="Band">
+    <Polygon Name="Band" Filled="false">
       <Dependency Name="Dot1" />
       <Dependency Name="Dot2" />
       <Dependency Name="Dot3" />
@@ -115,6 +115,34 @@
       <Dependency Name="Dot6" />
       <Dependency Name="Dot7" />
     </Polygon>
+    <Segment Name="Dot1Dot2" Style="Band" Step="GroupWithPrevious">
+      <Dependency Name="Dot1" />
+      <Dependency Name="Dot2" />
+    </Segment>
+    <Segment Name="Dot2Dot3" Style="Band" Step="GroupWithPrevious">
+      <Dependency Name="Dot2" />
+      <Dependency Name="Dot3" />
+    </Segment>
+    <Segment Name="Dot3Dot4" Style="Band" Step="GroupWithPrevious">
+      <Dependency Name="Dot3" />
+      <Dependency Name="Dot4" />
+    </Segment>
+    <Segment Name="Dot4Dot5" Style="Band" Step="GroupWithPrevious">
+      <Dependency Name="Dot4" />
+      <Dependency Name="Dot5" />
+    </Segment>
+    <Segment Name="Dot5Dot6" Style="Band" Step="GroupWithPrevious">
+      <Dependency Name="Dot5" />
+      <Dependency Name="Dot6" />
+    </Segment>
+    <Segment Name="Dot6Dot7" Style="Band" Step="GroupWithPrevious">
+      <Dependency Name="Dot6" />
+      <Dependency Name="Dot7" />
+    </Segment>
+    <Segment Name="Dot1Dot7" Style="Band" Step="GroupWithPrevious">
+      <Dependency Name="Dot7" />
+      <Dependency Name="Dot1" />
+    </Segment>
     <BezierPath Name="HoleBouncer" Closed="true" Smoothing="NaturalSpline" Tension="#4" Path="C a a C a a C a a C a a">
       <Sides Style="BouncerRim" />
       <Handles Style="BouncerHandle" />
@@ -142,7 +170,7 @@
       <Dependency Name="Pip4" />
       <Dependency Name="Squeeze" />
     </BezierPath>
-    <BezierPath Name="Bouncer" Style="Bouncer" Closed="true" Filled="true" Smoothing="NaturalSpline" Tension="#8" Path="C a a C a a C a a C a a C a a C a a C a a">
+    <BezierPath Name="Bouncer" Fill="Bouncer" Closed="true" Filled="true" Smoothing="NaturalSpline" Tension="#8" Path="C a a C a a C a a C a a C a a C a a C a a">
       <Sides Style="BouncerRim" />
       <Handles Style="BouncerHandle" />
       <Dependency Name="Dot1" />
@@ -155,7 +183,7 @@
       <Dependency Name="HoleBouncer" />
       <Dependency Name="Squeeze" />
     </BezierPath>
-    <BezierPath Name="Roundy" Style="Roundy" Closed="true" Filled="true" Tension="#8" Path="C a a C a a C a a C a a C a a C a a C a a">
+    <BezierPath Name="Roundy" Fill="Roundy" Closed="true" Filled="true" Tension="#8" Path="C a a C a a C a a C a a C a a C a a C a a">
       <Sides Style="RoundyRim" />
       <Handles Style="RoundyHandle" />
       <Dependency Name="Dot1" />
@@ -168,7 +196,7 @@
       <Dependency Name="HoleRoundy" />
       <Dependency Name="Squeeze" />
     </BezierPath>
-    <BezierPath Name="Hugger" Style="Hugger" Closed="true" Filled="true" Smoothing="CatmullRom" Tension="#8" Path="C a a C a a C a a C a a C a a C a a C a a">
+    <BezierPath Name="Hugger" Fill="Hugger" Closed="true" Filled="true" Smoothing="CatmullRom" Tension="#8" Path="C a a C a a C a a C a a C a a C a a C a a">
       <Sides Style="HuggerRim" />
       <Handles Style="HuggerHandle" />
       <Dependency Name="Dot1" />

@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Orange" Color="#00000000" StrokeWidth="2.5" Fill="#FFFBA762" Texture="Crayon">
+    <FillStyle Name="Orange" Fill="#FFFBA762" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,8 +15,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="LightOrange" Color="#00000000" StrokeWidth="2.5" Fill="#FFFBCEAB" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="LightOrange" Fill="#FFFBCEAB" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -25,13 +25,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Semicircle" Color="#FFF29A3A" StrokeWidth="2.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Semicircle" Color="#FFF29A3A" StrokeWidth="2.5">
       <Dark Color="#FFF9CE9F" />
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="OrangeLine" Color="#FFF29A3A" StrokeWidth="3">
       <Dark Color="#FFF9CE9F" />
     </LineStyle>
@@ -99,39 +99,71 @@
       <Dependency Name="E" />
       <Dependency Name="p6" />
     </Polygon>
-    <Region Name="r10" Style="Orange" Operation="Intersection">
+    <Region Name="r10" Fill="Orange" Operation="Intersection">
       <Dependency Name="poly8" />
       <Dependency Name="a7" />
     </Region>
-    <Region Name="r11" Style="Orange" Operation="Intersection">
+    <Region Name="r11" Fill="Orange" Operation="Intersection">
       <Dependency Name="poly9" />
       <Dependency Name="a7" />
     </Region>
-    <Region Name="r12" Style="LightOrange" Operation="Difference">
+    <Region Name="r12" Fill="LightOrange" Operation="Difference">
       <Dependency Name="poly8" />
       <Dependency Name="a7" />
     </Region>
-    <Region Name="r13" Style="LightOrange" Operation="Difference">
+    <Region Name="r13" Fill="LightOrange" Operation="Difference">
       <Dependency Name="poly9" />
       <Dependency Name="a7" />
     </Region>
-    <CircleSegment Name="a14" Style="Semicircle">
+    <CircleSegment Name="a14" Style="Semicircle" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="E" />
       <Dependency Name="W" />
     </CircleSegment>
-    <Polygon Name="poly15" Style="Frame" Z="1">
+    <Polygon Name="poly15" Filled="false" Z="1">
       <Dependency Name="W" />
       <Dependency Name="A" />
       <Dependency Name="Vs" />
       <Dependency Name="p5" />
     </Polygon>
-    <Polygon Name="poly16" Style="Frame" Z="1">
+    <Segment Name="AW" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="W" />
+      <Dependency Name="A" />
+    </Segment>
+    <Segment Name="AVs" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="Vs" />
+    </Segment>
+    <Segment Name="Vsp5" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="Vs" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="Wp5" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="W" />
+    </Segment>
+    <Polygon Name="poly16" Filled="false" Z="1">
       <Dependency Name="Vs" />
       <Dependency Name="B" />
       <Dependency Name="E" />
       <Dependency Name="p6" />
     </Polygon>
+    <Segment Name="BVs" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="Vs" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BE" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="E" />
+    </Segment>
+    <Segment Name="Ep6" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="E" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="Vsp6" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="Vs" />
+    </Segment>
     <AngleArc Name="angle17" Style="OrangeLine" Radius="24">
       <Dependency Name="Vs" />
       <Dependency Name="A" />

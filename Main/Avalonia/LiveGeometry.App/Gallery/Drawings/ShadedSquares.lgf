@@ -5,15 +5,24 @@
     <LineStyle Name="Frame" Color="#FF4A4F58" StrokeWidth="1.5">
       <Dark Color="#FFC8CCD4" />
     </LineStyle>
-    <ShapeStyle Name="Leaf" Fill="#B0B4E8C2" Color="#FF2E9E4F" StrokeWidth="1.5">
-      <Dark Fill="#B02E7A45" Color="#FF4CD27A" />
-    </ShapeStyle>
-    <ShapeStyle Name="Flower" Fill="#B0E4CCF6" Color="#FF9B59D0" StrokeWidth="1.5">
-      <Dark Fill="#B06A3F9A" Color="#FFC79BF0" />
-    </ShapeStyle>
-    <ShapeStyle Name="Star" Fill="#B0FFD88C" Color="#FFE08A00" StrokeWidth="1.5">
-      <Dark Fill="#B0A6610E" Color="#FFFFB84D" />
-    </ShapeStyle>
+    <LineStyle Name="Leaf" Color="#FF2E9E4F" StrokeWidth="1.5">
+      <Dark Color="#FF4CD27A" />
+    </LineStyle>
+    <FillStyle Name="LeafFill" Fill="#B0B4E8C2">
+      <Dark Fill="#B02E7A45" />
+    </FillStyle>
+    <LineStyle Name="Flower" Color="#FF9B59D0" StrokeWidth="1.5">
+      <Dark Color="#FFC79BF0" />
+    </LineStyle>
+    <FillStyle Name="FlowerFill" Fill="#B0E4CCF6">
+      <Dark Fill="#B06A3F9A" />
+    </FillStyle>
+    <LineStyle Name="Star" Color="#FFE08A00" StrokeWidth="1.5">
+      <Dark Color="#FFFFB84D" />
+    </LineStyle>
+    <FillStyle Name="StarFill" Fill="#B0FFD88C">
+      <Dark Fill="#B0A6610E" />
+    </FillStyle>
   </Styles>
   <Figures>
     <Slider Name="s" X="0" Y="-1" Value="2" Minimum="1" Maximum="3" />
@@ -27,12 +36,28 @@
     <PointByCoordinates Name="D" Visible="false" X="0" Y="s">
       <Dependency Name="s" />
     </PointByCoordinates>
-    <Polygon Name="ABCD" Style="Frame">
+    <Polygon Name="ABCD" Filled="false">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />
       <Dependency Name="D" />
     </Polygon>
+    <Segment Name="AB" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BC" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="CD" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="D" />
+    </Segment>
+    <Segment Name="AD" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="D" />
+      <Dependency Name="A" />
+    </Segment>
     <CircleSector Name="QuarterA" Visible="false">
       <Dependency Name="A" />
       <Dependency Name="B" />
@@ -43,7 +68,7 @@
       <Dependency Name="D" />
       <Dependency Name="B" />
     </CircleSector>
-    <Region Name="Leaf" Style="Leaf" Operation="Intersection">
+    <Region Name="Leaf" Style="Leaf" Fill="LeafFill" Outlined="true" Operation="Intersection">
       <Dependency Name="QuarterA" />
       <Dependency Name="QuarterC" />
     </Region>
@@ -59,12 +84,28 @@
     <PointByCoordinates Name="H" Visible="false" X="s + 1" Y="s">
       <Dependency Name="s" />
     </PointByCoordinates>
-    <Polygon Name="EFGH" Style="Frame">
+    <Polygon Name="EFGH" Filled="false">
       <Dependency Name="E" />
       <Dependency Name="F" />
       <Dependency Name="G" />
       <Dependency Name="H" />
     </Polygon>
+    <Segment Name="EF" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="E" />
+      <Dependency Name="F" />
+    </Segment>
+    <Segment Name="FG" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="F" />
+      <Dependency Name="G" />
+    </Segment>
+    <Segment Name="GH" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="G" />
+      <Dependency Name="H" />
+    </Segment>
+    <Segment Name="EH" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="H" />
+      <Dependency Name="E" />
+    </Segment>
     <PointByCoordinates Name="BottomMid" Visible="false" X="1.5 * s + 1" Y="0">
       <Dependency Name="s" />
     </PointByCoordinates>
@@ -113,7 +154,7 @@
       <Dependency Name="HalfLeft" />
       <Dependency Name="HalfBottom" />
     </Region>
-    <Region Name="Flower" Style="Flower" Operation="Union">
+    <Region Name="Flower" Style="Flower" Fill="FlowerFill" Outlined="true" Operation="Union">
       <Dependency Name="Petal1" />
       <Dependency Name="Petal2" />
       <Dependency Name="Petal3" />
@@ -131,12 +172,28 @@
     <PointByCoordinates Name="L" Visible="false" X="2 * s + 2" Y="s">
       <Dependency Name="s" />
     </PointByCoordinates>
-    <Polygon Name="IJKL" Style="Frame">
+    <Polygon Name="IJKL" Filled="false">
       <Dependency Name="I" />
       <Dependency Name="J" />
       <Dependency Name="K" />
       <Dependency Name="L" />
     </Polygon>
+    <Segment Name="IJ2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="I" />
+      <Dependency Name="J" />
+    </Segment>
+    <Segment Name="JK2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="J" />
+      <Dependency Name="K" />
+    </Segment>
+    <Segment Name="KL2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="K" />
+      <Dependency Name="L" />
+    </Segment>
+    <Segment Name="IL" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="L" />
+      <Dependency Name="I" />
+    </Segment>
     <PointByCoordinates Name="IJ" Visible="false" X="2.5 * s + 2" Y="0">
       <Dependency Name="s" />
     </PointByCoordinates>
@@ -169,7 +226,7 @@
       <Dependency Name="LI" />
       <Dependency Name="KL" />
     </CircleSector>
-    <Region Name="Star" Style="Star" Operation="Difference">
+    <Region Name="Star" Style="Star" Fill="StarFill" Outlined="true" Operation="Difference">
       <Dependency Name="IJKL" />
       <Dependency Name="CornerI" />
       <Dependency Name="CornerJ" />

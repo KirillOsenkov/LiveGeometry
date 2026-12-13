@@ -2,8 +2,8 @@
 <Drawing Version="1">
   <Viewport Left="-9" Top="7" Right="9" Bottom="-7" />
   <Styles>
-    <ShapeStyle Name="Target" IsFilled="false" Color="#FF8A94A6" StrokeWidth="1.5" Dash="Dash" />
-    <ShapeStyle Name="Solution" Fill="#30808080" Color="#A0808080" Dash="Dash" />
+    <LineStyle Name="Target" Color="#FF8A94A6" StrokeWidth="1.5" Dash="Dash" />
+    <FillStyle Name="Solution" Fill="#30808080" />
     <PointStyle Name="Pivot" Size="9" Fill="#FFFFFFFF" Color="#80000000" StrokeWidth="1.5" />
     <PointStyle Name="Knob" Size="9" Fill="#FFFFE066" Color="#FF806000" StrokeWidth="1.5" />
   </Styles>
@@ -13,16 +13,32 @@
     <PointByCoordinates Name="TargetB" Visible="false" X="2" Y="-2" />
     <PointByCoordinates Name="TargetC" Visible="false" X="2" Y="2" />
     <PointByCoordinates Name="TargetD" Visible="false" X="-2" Y="2" />
-    <Polygon Name="Target" Style="Target">
+    <Polygon Name="Target" Filled="false">
       <Dependency Name="TargetA" />
       <Dependency Name="TargetB" />
       <Dependency Name="TargetC" />
       <Dependency Name="TargetD" />
     </Polygon>
+    <Segment Name="TargetATargetB" Style="Target" Step="GroupWithPrevious">
+      <Dependency Name="TargetA" />
+      <Dependency Name="TargetB" />
+    </Segment>
+    <Segment Name="TargetBTargetC" Style="Target" Step="GroupWithPrevious">
+      <Dependency Name="TargetB" />
+      <Dependency Name="TargetC" />
+    </Segment>
+    <Segment Name="TargetCTargetD" Style="Target" Step="GroupWithPrevious">
+      <Dependency Name="TargetC" />
+      <Dependency Name="TargetD" />
+    </Segment>
+    <Segment Name="TargetATargetD" Style="Target" Step="GroupWithPrevious">
+      <Dependency Name="TargetD" />
+      <Dependency Name="TargetA" />
+    </Segment>
     <PointByCoordinates Name="SolvedBig10" Visible="false" X="-2" Y="-2" />
     <PointByCoordinates Name="SolvedBig11" Visible="false" X="2" Y="-2" />
     <PointByCoordinates Name="SolvedBig12" Visible="false" X="0" Y="0" />
-    <Polygon Name="SolvedBig1" Visible="false" Style="Solution">
+    <Polygon Name="SolvedBig1" Visible="false" Fill="Solution">
       <Dependency Name="SolvedBig10" />
       <Dependency Name="SolvedBig11" />
       <Dependency Name="SolvedBig12" />
@@ -30,7 +46,7 @@
     <PointByCoordinates Name="SolvedBig20" Visible="false" X="-2" Y="-2" />
     <PointByCoordinates Name="SolvedBig21" Visible="false" X="0" Y="0" />
     <PointByCoordinates Name="SolvedBig22" Visible="false" X="-2" Y="2" />
-    <Polygon Name="SolvedBig2" Visible="false" Style="Solution">
+    <Polygon Name="SolvedBig2" Visible="false" Fill="Solution">
       <Dependency Name="SolvedBig20" />
       <Dependency Name="SolvedBig21" />
       <Dependency Name="SolvedBig22" />
@@ -38,7 +54,7 @@
     <PointByCoordinates Name="SolvedMedium0" Visible="false" X="0" Y="2" />
     <PointByCoordinates Name="SolvedMedium1" Visible="false" X="2" Y="2" />
     <PointByCoordinates Name="SolvedMedium2" Visible="false" X="2" Y="0" />
-    <Polygon Name="SolvedMedium" Visible="false" Style="Solution">
+    <Polygon Name="SolvedMedium" Visible="false" Fill="Solution">
       <Dependency Name="SolvedMedium0" />
       <Dependency Name="SolvedMedium1" />
       <Dependency Name="SolvedMedium2" />
@@ -47,7 +63,7 @@
     <PointByCoordinates Name="SolvedSquare1" Visible="false" X="0" Y="0" />
     <PointByCoordinates Name="SolvedSquare2" Visible="false" X="1" Y="1" />
     <PointByCoordinates Name="SolvedSquare3" Visible="false" X="0" Y="2" />
-    <Polygon Name="SolvedSquare" Visible="false" Style="Solution">
+    <Polygon Name="SolvedSquare" Visible="false" Fill="Solution">
       <Dependency Name="SolvedSquare0" />
       <Dependency Name="SolvedSquare1" />
       <Dependency Name="SolvedSquare2" />
@@ -56,7 +72,7 @@
     <PointByCoordinates Name="SolvedSmall10" Visible="false" X="-2" Y="2" />
     <PointByCoordinates Name="SolvedSmall11" Visible="false" X="-1" Y="1" />
     <PointByCoordinates Name="SolvedSmall12" Visible="false" X="0" Y="2" />
-    <Polygon Name="SolvedSmall1" Visible="false" Style="Solution">
+    <Polygon Name="SolvedSmall1" Visible="false" Fill="Solution">
       <Dependency Name="SolvedSmall10" />
       <Dependency Name="SolvedSmall11" />
       <Dependency Name="SolvedSmall12" />
@@ -64,7 +80,7 @@
     <PointByCoordinates Name="SolvedSmall20" Visible="false" X="0" Y="0" />
     <PointByCoordinates Name="SolvedSmall21" Visible="false" X="1" Y="-1" />
     <PointByCoordinates Name="SolvedSmall22" Visible="false" X="1" Y="1" />
-    <Polygon Name="SolvedSmall2" Visible="false" Style="Solution">
+    <Polygon Name="SolvedSmall2" Visible="false" Fill="Solution">
       <Dependency Name="SolvedSmall20" />
       <Dependency Name="SolvedSmall21" />
       <Dependency Name="SolvedSmall22" />
@@ -73,7 +89,7 @@
     <PointByCoordinates Name="SolvedParallelogram1" Visible="false" X="2" Y="-2" />
     <PointByCoordinates Name="SolvedParallelogram2" Visible="false" X="2" Y="0" />
     <PointByCoordinates Name="SolvedParallelogram3" Visible="false" X="1" Y="1" />
-    <Polygon Name="SolvedParallelogram" Visible="false" Style="Solution">
+    <Polygon Name="SolvedParallelogram" Visible="false" Fill="Solution">
       <Dependency Name="SolvedParallelogram0" />
       <Dependency Name="SolvedParallelogram1" />
       <Dependency Name="SolvedParallelogram2" />
@@ -99,11 +115,23 @@
       <Dependency Name="Big1P" />
       <Dependency Name="Big1A" />
     </PointByCoordinates>
-    <Polygon Name="Big1" Style="GradientRedOutline">
+    <Polygon Name="Big1" Fill="RedGradient">
       <Dependency Name="Big1P" />
       <Dependency Name="Big11" />
       <Dependency Name="Big12" />
     </Polygon>
+    <Segment Name="Big1PBig11" Style="RedLine" Step="GroupWithPrevious">
+      <Dependency Name="Big1P" />
+      <Dependency Name="Big11" />
+    </Segment>
+    <Segment Name="Big11Big12" Style="RedLine" Step="GroupWithPrevious">
+      <Dependency Name="Big11" />
+      <Dependency Name="Big12" />
+    </Segment>
+    <Segment Name="Big1PBig12" Style="RedLine" Step="GroupWithPrevious">
+      <Dependency Name="Big12" />
+      <Dependency Name="Big1P" />
+    </Segment>
     <FreePoint Name="Big2P" Style="Pivot" X="5" Y="-3.6" />
     <CircleByRadius Name="Big2Dial" Visible="false">
       <Dependency Name="One" />
@@ -124,11 +152,23 @@
       <Dependency Name="Big2P" />
       <Dependency Name="Big2A" />
     </PointByCoordinates>
-    <Polygon Name="Big2" Style="GradientBlueOutline">
+    <Polygon Name="Big2" Fill="BlueGradient">
       <Dependency Name="Big2P" />
       <Dependency Name="Big21" />
       <Dependency Name="Big22" />
     </Polygon>
+    <Segment Name="Big2PBig21" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="Big2P" />
+      <Dependency Name="Big21" />
+    </Segment>
+    <Segment Name="Big21Big22" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="Big21" />
+      <Dependency Name="Big22" />
+    </Segment>
+    <Segment Name="Big2PBig22" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="Big22" />
+      <Dependency Name="Big2P" />
+    </Segment>
     <FreePoint Name="MediumP" Style="Pivot" X="5.6" Y="2.2" />
     <CircleByRadius Name="MediumDial" Visible="false">
       <Dependency Name="One" />
@@ -149,11 +189,23 @@
       <Dependency Name="MediumP" />
       <Dependency Name="MediumA" />
     </PointByCoordinates>
-    <Polygon Name="Medium" Style="GradientGreenOutline">
+    <Polygon Name="Medium" Fill="GreenGradient">
       <Dependency Name="MediumP" />
       <Dependency Name="Medium1" />
       <Dependency Name="Medium2" />
     </Polygon>
+    <Segment Name="MediumPMedium1" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="MediumP" />
+      <Dependency Name="Medium1" />
+    </Segment>
+    <Segment Name="Medium1Medium2" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Medium1" />
+      <Dependency Name="Medium2" />
+    </Segment>
+    <Segment Name="MediumPMedium2" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Medium2" />
+      <Dependency Name="MediumP" />
+    </Segment>
     <FreePoint Name="SquareP" Style="Pivot" X="-5.4" Y="-3.2" />
     <CircleByRadius Name="SquareDial" Visible="false">
       <Dependency Name="One" />
@@ -178,12 +230,28 @@
       <Dependency Name="SquareP" />
       <Dependency Name="SquareA" />
     </PointByCoordinates>
-    <Polygon Name="Square" Style="GradientBrownOutline">
+    <Polygon Name="Square" Fill="BrownGradient">
       <Dependency Name="SquareP" />
       <Dependency Name="Square1" />
       <Dependency Name="Square2" />
       <Dependency Name="Square3" />
     </Polygon>
+    <Segment Name="SquarePSquare1" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="SquareP" />
+      <Dependency Name="Square1" />
+    </Segment>
+    <Segment Name="Square1Square2" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Square1" />
+      <Dependency Name="Square2" />
+    </Segment>
+    <Segment Name="Square2Square3" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Square2" />
+      <Dependency Name="Square3" />
+    </Segment>
+    <Segment Name="SquarePSquare3" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Square3" />
+      <Dependency Name="SquareP" />
+    </Segment>
     <FreePoint Name="Small1P" Style="Pivot" X="-0.6" Y="4.4" />
     <CircleByRadius Name="Small1Dial" Visible="false">
       <Dependency Name="One" />
@@ -204,11 +272,23 @@
       <Dependency Name="Small1P" />
       <Dependency Name="Small1A" />
     </PointByCoordinates>
-    <Polygon Name="Small1" Style="GradientPurpleOutline">
+    <Polygon Name="Small1" Fill="PurpleGradient">
       <Dependency Name="Small1P" />
       <Dependency Name="Small11" />
       <Dependency Name="Small12" />
     </Polygon>
+    <Segment Name="Small1PSmall11" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Small1P" />
+      <Dependency Name="Small11" />
+    </Segment>
+    <Segment Name="Small11Small12" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Small11" />
+      <Dependency Name="Small12" />
+    </Segment>
+    <Segment Name="Small1PSmall12" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Small12" />
+      <Dependency Name="Small1P" />
+    </Segment>
     <FreePoint Name="Small2P" Style="Pivot" X="-1.6" Y="-5" />
     <CircleByRadius Name="Small2Dial" Visible="false">
       <Dependency Name="One" />
@@ -229,11 +309,23 @@
       <Dependency Name="Small2P" />
       <Dependency Name="Small2A" />
     </PointByCoordinates>
-    <Polygon Name="Small2" Style="GradientCyanOutline">
+    <Polygon Name="Small2" Fill="CyanGradient">
       <Dependency Name="Small2P" />
       <Dependency Name="Small21" />
       <Dependency Name="Small22" />
     </Polygon>
+    <Segment Name="Small2PSmall21" Style="CyanLine" Step="GroupWithPrevious">
+      <Dependency Name="Small2P" />
+      <Dependency Name="Small21" />
+    </Segment>
+    <Segment Name="Small21Small22" Style="CyanLine" Step="GroupWithPrevious">
+      <Dependency Name="Small21" />
+      <Dependency Name="Small22" />
+    </Segment>
+    <Segment Name="Small2PSmall22" Style="CyanLine" Step="GroupWithPrevious">
+      <Dependency Name="Small22" />
+      <Dependency Name="Small2P" />
+    </Segment>
     <FreePoint Name="ParallelogramP" Style="Pivot" X="2.6" Y="4.9" />
     <CircleByRadius Name="ParallelogramDial" Visible="false">
       <Dependency Name="One" />
@@ -258,12 +350,28 @@
       <Dependency Name="ParallelogramP" />
       <Dependency Name="ParallelogramA" />
     </PointByCoordinates>
-    <Polygon Name="Parallelogram" Style="GradientOrangeOutline">
+    <Polygon Name="Parallelogram" Fill="OrangeGradient">
       <Dependency Name="ParallelogramP" />
       <Dependency Name="Parallelogram1" />
       <Dependency Name="Parallelogram2" />
       <Dependency Name="Parallelogram3" />
     </Polygon>
+    <Segment Name="ParallelogramPParallelogram1" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="ParallelogramP" />
+      <Dependency Name="Parallelogram1" />
+    </Segment>
+    <Segment Name="Parallelogram1Parallelogram2" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="Parallelogram1" />
+      <Dependency Name="Parallelogram2" />
+    </Segment>
+    <Segment Name="Parallelogram2Parallelogram3" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="Parallelogram2" />
+      <Dependency Name="Parallelogram3" />
+    </Segment>
+    <Segment Name="ParallelogramPParallelogram3" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="Parallelogram3" />
+      <Dependency Name="ParallelogramP" />
+    </Segment>
     <ShowHideControl Name="SolutionBox" Style="Explanation" Show="false" Text="Solution" Pin="TopLeft" OffsetX="16" OffsetY="16">
       <Dependency Name="SolvedBig1" />
       <Dependency Name="SolvedBig2" />

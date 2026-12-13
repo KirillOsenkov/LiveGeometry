@@ -15,16 +15,16 @@
     <TextStyle Name="Explanation" FontSize="16" Color="#FFE8E0FF" FontFamily="Segoe UI">
       <Dark Color="#FFE8E0FF" />
     </TextStyle>
-    <ShapeStyle Name="View" Color="#00000000" StrokeWidth="0.1">
+    <FillStyle Name="View">
       <Fill>
         <LinearGradientBrush EndPoint="0,1">
           <GradientStop Color="#FF241850" />
           <GradientStop Color="#FF0C0820" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="Slice" Fill="#24FFFFFF" Color="#00FFFFFF" StrokeWidth="0.1" />
-    <ShapeStyle Name="Rim" IsFilled="false" Color="#FFE0B050" StrokeWidth="10" />
+    </FillStyle>
+    <FillStyle Name="Slice" Fill="#24FFFFFF" />
+    <LineStyle Name="Rim" Color="#FFE0B050" StrokeWidth="10" />
     <LineStyle Name="Mirror" Color="#30FFFFFF" />
     <PointStyle Name="Blossom" Character="🌼" Size="72" Fill="#FFFFFFFF" />
     <PointStyle Name="Gem stone" Character="💎" Fill="#FFFFFFFF" />
@@ -158,7 +158,7 @@
     <PointByCoordinates Name="ViewEdge117" Visible="false" X="1.67907" Y="-0.265939" />
     <PointByCoordinates Name="ViewEdge118" Visible="false" X="1.690687" Y="-0.177698" />
     <PointByCoordinates Name="ViewEdge119" Visible="false" X="1.69767" Y="-0.088971" />
-    <Polygon Name="View" Style="View">
+    <Polygon Name="View" Fill="View">
       <Dependency Name="ViewEdge0" />
       <Dependency Name="ViewEdge1" />
       <Dependency Name="ViewEdge2" />
@@ -280,7 +280,7 @@
       <Dependency Name="ViewEdge118" />
       <Dependency Name="ViewEdge119" />
     </Polygon>
-    <Polygon Name="Slice" Style="Slice">
+    <Polygon Name="Slice" Fill="Slice">
       <Dependency Name="O" />
       <Dependency Name="ViewEdge0" />
       <Dependency Name="ViewEdge1" />

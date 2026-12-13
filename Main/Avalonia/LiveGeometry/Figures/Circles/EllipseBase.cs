@@ -52,14 +52,11 @@ public abstract partial class EllipseBase : ShapeBase<Shape>, IEllipse, IPerimet
         }
 
         // HitTest for the fill.  Use this instead of base.HitTest() because it is not working properly with ellipses.
-        ShapeStyle shapeStyle = Style as ShapeStyle;
-        if (shapeStyle != null)
+        if (Filled && fromEdge < 0)
         {
-            if (shapeStyle.IsFilled && fromEdge < 0)
-            {
-                return this;
-            }
+            return this;
         }
+
         return null;
     }
 

@@ -66,15 +66,7 @@ public class Bezier : ShapeBase<Path>, ILinearFigure
         BezierShape.Point2 = ToPhysical(p2);
         BezierShape.Point3 = ToPhysical(p3);
 
-        ShapeStyle shapeStyle = Style as ShapeStyle;
-        if (shapeStyle != null)
-        {
-            Figure.IsFilled = shapeStyle.IsFilled;
-        }
-        else
-        {
-            Figure.IsFilled = false;
-        }
+        Figure.IsFilled = Filled;
     }
 
     /// <summary>The length of the curve (what the Length tool measures; b.Length in expressions); NaN while a point is nowhere</summary>
@@ -137,15 +129,7 @@ public class Bezier : ShapeBase<Path>, ILinearFigure
         }
 
         // Fill HitTest
-        ShapeStyle shapeStyle = Style as ShapeStyle;
-        if (shapeStyle != null)
-        {
-            if (shapeStyle.IsFilled)
-            {
-                return HitTestShape(point);
-            }
-        }
-        return null;
+        return Filled ? HitTestShape(point) : null;
     }
 
     public double GetNearestParameterFromPoint(Point point)

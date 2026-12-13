@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Pink" Color="#00000000" StrokeWidth="2.5" Fill="#FFEC6E9F" Texture="FeltTip">
+    <FillStyle Name="Pink" Fill="#FFEC6E9F" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,8 +15,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Orange" Color="#00000000" StrokeWidth="2.5" Fill="#FFF6AE03" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="Orange" Fill="#FFF6AE03" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -25,7 +25,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Magenta" Color="#FFD72587" StrokeWidth="3">
       <Dark Color="#FFF0A8D0" />
     </LineStyle>
@@ -85,12 +85,12 @@
       <Dependency Name="P" />
       <Dependency Name="Q" />
     </PointByCoordinates>
-    <Polygon Name="poly7" Style="Pink">
+    <Polygon Name="poly7" Fill="Pink">
       <Dependency Name="O" />
       <Dependency Name="P" />
       <Dependency Name="X" />
     </Polygon>
-    <Polygon Name="poly8" Style="Orange">
+    <Polygon Name="poly8" Fill="Orange">
       <Dependency Name="X" />
       <Dependency Name="Fp" />
       <Dependency Name="Fq" />

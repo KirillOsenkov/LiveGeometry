@@ -12,18 +12,24 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Frame" Color="#FF000000" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF000000" StrokeWidth="3">
       <Dark Color="#FFE8EBF0" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Ink" Color="#FF000000" StrokeWidth="3">
       <Dark Color="#FFE8EBF0" />
     </LineStyle>
-    <ShapeStyle Name="Grey" Color="#FF000000" StrokeWidth="3" Fill="#FFC8C8C8">
-      <Dark Color="#FFE8EBF0" Fill="#FF6B7280" />
-    </ShapeStyle>
-    <ShapeStyle Name="RedMark" Color="#FFEF303F" StrokeWidth="3" Fill="#FFEF303F">
-      <Dark Color="#FFD9333F" Fill="#FFD9333F" />
-    </ShapeStyle>
+    <LineStyle Name="Grey" Color="#FF000000" StrokeWidth="3">
+      <Dark Color="#FFE8EBF0" />
+    </LineStyle>
+    <FillStyle Name="GreyFill" Fill="#FFC8C8C8">
+      <Dark Fill="#FF6B7280" />
+    </FillStyle>
+    <LineStyle Name="RedMark" Color="#FFEF303F" StrokeWidth="3">
+      <Dark Color="#FFD9333F" />
+    </LineStyle>
+    <FillStyle Name="RedMarkFill" Fill="#FFEF303F">
+      <Dark Fill="#FFD9333F" />
+    </FillStyle>
   </Styles>
   <Figures>
     <FreePoint Name="L" Visible="false" Locked="true" X="0" Y="0" />
@@ -65,21 +71,49 @@
       <Dependency Name="cR" />
       <Dependency Name="cTR" />
     </IntersectionPoint>
-    <Polygon Name="LET" Style="Grey">
+    <Polygon Name="LET" Fill="GreyFill">
       <Dependency Name="L" />
       <Dependency Name="E" />
       <Dependency Name="T" />
     </Polygon>
-    <Polygon Name="TFR" Style="Grey">
+    <Segment Name="EL" Style="Grey" Step="GroupWithPrevious">
+      <Dependency Name="L" />
+      <Dependency Name="E" />
+    </Segment>
+    <Segment Name="ET" Style="Grey" Step="GroupWithPrevious">
+      <Dependency Name="E" />
+      <Dependency Name="T" />
+    </Segment>
+    <Segment Name="LT" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="T" />
+      <Dependency Name="L" />
+    </Segment>
+    <Polygon Name="TFR" Fill="GreyFill">
       <Dependency Name="T" />
       <Dependency Name="F" />
       <Dependency Name="R" />
     </Polygon>
-    <Polygon Name="LTR" Style="Frame">
+    <Segment Name="FT" Style="Grey" Step="GroupWithPrevious">
+      <Dependency Name="T" />
+      <Dependency Name="F" />
+    </Segment>
+    <Segment Name="FR" Style="Grey" Step="GroupWithPrevious">
+      <Dependency Name="F" />
+      <Dependency Name="R" />
+    </Segment>
+    <Segment Name="RT" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="R" />
+      <Dependency Name="T" />
+    </Segment>
+    <Polygon Name="LTR" Filled="false">
       <Dependency Name="L" />
       <Dependency Name="T" />
       <Dependency Name="R" />
     </Polygon>
+    <Segment Name="LR" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="R" />
+      <Dependency Name="L" />
+    </Segment>
     <Segment Name="ER" Style="Ink">
       <Dependency Name="E" />
       <Dependency Name="R" />
@@ -92,7 +126,7 @@
       <Dependency Name="ER" />
       <Dependency Name="FL" />
     </IntersectionPoint>
-    <AngleArc Name="asked" Style="RedMark" Radius="40">
+    <AngleArc Name="asked" Style="RedMark" Fill="RedMarkFill" Filled="true" Radius="40">
       <Dependency Name="X" />
       <Dependency Name="L" />
       <Dependency Name="R" />

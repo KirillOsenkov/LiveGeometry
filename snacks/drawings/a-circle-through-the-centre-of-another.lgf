@@ -15,9 +15,9 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Frame" Color="#FF000000" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF000000" StrokeWidth="3">
       <Dark Color="#FFE8EBF0" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Dashed" Color="#FF000000" StrokeWidth="2.5" Dash="Dash">
       <Dark Color="#FFE8EBF0" />
     </LineStyle>
@@ -32,8 +32,8 @@
     </TextStyle>
   </Styles>
   <Figures>
-    <FreePoint Name="O" Style="Dot" Locked="true" X="0" Y="0" />
-    <FreePoint Name="K" Style="Dot" Locked="true" X="4" Y="0" />
+    <FreePoint Name="O" Locked="true" Style="Dot" X="0" Y="0" />
+    <FreePoint Name="K" Locked="true" Style="Dot" X="4" Y="0" />
     <Circle Name="large" Style="Frame">
       <Dependency Name="O" />
       <Dependency Name="K" />

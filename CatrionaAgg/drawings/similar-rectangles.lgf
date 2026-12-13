@@ -3,8 +3,11 @@
   <Viewport Left="-0.4849742261" Top="4.4849742261" Right="7.4131774564" Bottom="-0.4849742261" />
   <Scene Left="-0.4849742261" Top="4.4849742261" Right="7.4131774564" Bottom="-0.4849742261" />
   <Styles>
-    <ShapeStyle Name="Red" Color="#FF1E1E1E" StrokeWidth="5" Fill="#FFD80002" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    <LineStyle Name="Red" Color="#FF1E1E1E" StrokeWidth="5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="RedFill2" Fill="#FFD80002" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFD6383A" />
@@ -12,9 +15,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Blue" Color="#FF1E1E1E" StrokeWidth="5" Fill="#FF0100B2" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    </FillStyle>
+    <LineStyle Name="Blue" Color="#FF1E1E1E" StrokeWidth="5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="BlueFill2" Fill="#FF0100B2" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF3433D1" />
@@ -22,9 +28,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Yellow" Color="#FF1E1E1E" StrokeWidth="5" Fill="#FFFFFF01" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    </FillStyle>
+    <LineStyle Name="Yellow" Color="#FF1E1E1E" StrokeWidth="5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="YellowFill" Fill="#FFFFFF01" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFDBDB3D" />
@@ -32,88 +41,216 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="p1" Visible="false" X="0" Y="3" />
     <PointByCoordinates Name="p2" Visible="false" X="0.5773502692" Y="3" />
     <PointByCoordinates Name="p3" Visible="false" X="0.5773502692" Y="4" />
     <PointByCoordinates Name="p4" Visible="false" X="0" Y="4" />
-    <Polygon Name="poly5" Style="Red">
+    <Polygon Name="poly5" Fill="RedFill2">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
       <Dependency Name="p4" />
     </Polygon>
+    <Segment Name="p1p2" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p2p3" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p3p4" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p1p4" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p1" />
+    </Segment>
     <PointByCoordinates Name="p6" Visible="false" X="0.5773502692" Y="3" />
     <PointByCoordinates Name="p7" Visible="false" X="2.3094010768" Y="3" />
     <PointByCoordinates Name="p8" Visible="false" X="2.3094010768" Y="4" />
     <PointByCoordinates Name="p9" Visible="false" X="0.5773502692" Y="4" />
-    <Polygon Name="poly10" Style="Blue">
+    <Polygon Name="poly10" Fill="BlueFill2">
       <Dependency Name="p6" />
       <Dependency Name="p7" />
       <Dependency Name="p8" />
       <Dependency Name="p9" />
     </Polygon>
+    <Segment Name="p6p7" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="p7p8" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p8" />
+    </Segment>
+    <Segment Name="p8p9" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p8" />
+      <Dependency Name="p9" />
+    </Segment>
+    <Segment Name="p6p9" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p9" />
+      <Dependency Name="p6" />
+    </Segment>
     <PointByCoordinates Name="p11" Visible="false" X="2.3094010768" Y="3" />
     <PointByCoordinates Name="p12" Visible="false" X="2.8867513459" Y="3" />
     <PointByCoordinates Name="p13" Visible="false" X="2.8867513459" Y="4" />
     <PointByCoordinates Name="p14" Visible="false" X="2.3094010768" Y="4" />
-    <Polygon Name="poly15" Style="Red">
+    <Polygon Name="poly15" Fill="RedFill2">
       <Dependency Name="p11" />
       <Dependency Name="p12" />
       <Dependency Name="p13" />
       <Dependency Name="p14" />
     </Polygon>
+    <Segment Name="p11p12" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="p11" />
+      <Dependency Name="p12" />
+    </Segment>
+    <Segment Name="p12p13" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="p12" />
+      <Dependency Name="p13" />
+    </Segment>
+    <Segment Name="p13p14" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="p13" />
+      <Dependency Name="p14" />
+    </Segment>
+    <Segment Name="p11p14" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="p14" />
+      <Dependency Name="p11" />
+    </Segment>
     <PointByCoordinates Name="p16" Visible="false" X="2.8867513459" Y="3" />
     <PointByCoordinates Name="p17" Visible="false" X="4.6188021535" Y="3" />
     <PointByCoordinates Name="p18" Visible="false" X="4.6188021535" Y="4" />
     <PointByCoordinates Name="p19" Visible="false" X="2.8867513459" Y="4" />
-    <Polygon Name="poly20" Style="Blue">
+    <Polygon Name="poly20" Fill="BlueFill2">
       <Dependency Name="p16" />
       <Dependency Name="p17" />
       <Dependency Name="p18" />
       <Dependency Name="p19" />
     </Polygon>
+    <Segment Name="p16p17" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p16" />
+      <Dependency Name="p17" />
+    </Segment>
+    <Segment Name="p17p18" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p17" />
+      <Dependency Name="p18" />
+    </Segment>
+    <Segment Name="p18p19" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p18" />
+      <Dependency Name="p19" />
+    </Segment>
+    <Segment Name="p16p19" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p19" />
+      <Dependency Name="p16" />
+    </Segment>
     <PointByCoordinates Name="p21" Visible="false" X="4.6188021535" Y="3" />
     <PointByCoordinates Name="p22" Visible="false" X="5.1961524227" Y="3" />
     <PointByCoordinates Name="p23" Visible="false" X="5.1961524227" Y="4" />
     <PointByCoordinates Name="p24" Visible="false" X="4.6188021535" Y="4" />
-    <Polygon Name="poly25" Style="Red">
+    <Polygon Name="poly25" Fill="RedFill2">
       <Dependency Name="p21" />
       <Dependency Name="p22" />
       <Dependency Name="p23" />
       <Dependency Name="p24" />
     </Polygon>
+    <Segment Name="p21p22" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="p21" />
+      <Dependency Name="p22" />
+    </Segment>
+    <Segment Name="p22p23" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="p22" />
+      <Dependency Name="p23" />
+    </Segment>
+    <Segment Name="p23p24" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="p23" />
+      <Dependency Name="p24" />
+    </Segment>
+    <Segment Name="p21p24" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="p24" />
+      <Dependency Name="p21" />
+    </Segment>
     <PointByCoordinates Name="p26" Visible="false" X="5.1961524227" Y="3" />
     <PointByCoordinates Name="p27" Visible="false" X="6.9282032303" Y="3" />
     <PointByCoordinates Name="p28" Visible="false" X="6.9282032303" Y="4" />
     <PointByCoordinates Name="p29" Visible="false" X="5.1961524227" Y="4" />
-    <Polygon Name="poly30" Style="Yellow">
+    <Polygon Name="poly30" Fill="YellowFill">
       <Dependency Name="p26" />
       <Dependency Name="p27" />
       <Dependency Name="p28" />
       <Dependency Name="p29" />
     </Polygon>
+    <Segment Name="p26p27" Style="Yellow" Step="GroupWithPrevious">
+      <Dependency Name="p26" />
+      <Dependency Name="p27" />
+    </Segment>
+    <Segment Name="p27p28" Style="Yellow" Step="GroupWithPrevious">
+      <Dependency Name="p27" />
+      <Dependency Name="p28" />
+    </Segment>
+    <Segment Name="p28p29" Style="Yellow" Step="GroupWithPrevious">
+      <Dependency Name="p28" />
+      <Dependency Name="p29" />
+    </Segment>
+    <Segment Name="p26p29" Style="Yellow" Step="GroupWithPrevious">
+      <Dependency Name="p29" />
+      <Dependency Name="p26" />
+    </Segment>
     <PointByCoordinates Name="p31" Visible="false" X="0" Y="0" />
     <PointByCoordinates Name="p32" Visible="false" X="5.1961524227" Y="0" />
     <PointByCoordinates Name="p33" Visible="false" X="5.1961524227" Y="3" />
     <PointByCoordinates Name="p34" Visible="false" X="0" Y="3" />
-    <Polygon Name="poly35" Style="Yellow">
+    <Polygon Name="poly35" Fill="YellowFill">
       <Dependency Name="p31" />
       <Dependency Name="p32" />
       <Dependency Name="p33" />
       <Dependency Name="p34" />
     </Polygon>
+    <Segment Name="p31p32" Style="Yellow" Step="GroupWithPrevious">
+      <Dependency Name="p31" />
+      <Dependency Name="p32" />
+    </Segment>
+    <Segment Name="p32p33" Style="Yellow" Step="GroupWithPrevious">
+      <Dependency Name="p32" />
+      <Dependency Name="p33" />
+    </Segment>
+    <Segment Name="p33p34" Style="Yellow" Step="GroupWithPrevious">
+      <Dependency Name="p33" />
+      <Dependency Name="p34" />
+    </Segment>
+    <Segment Name="p31p34" Style="Yellow" Step="GroupWithPrevious">
+      <Dependency Name="p34" />
+      <Dependency Name="p31" />
+    </Segment>
     <PointByCoordinates Name="p36" Visible="false" X="5.1961524227" Y="0" />
     <PointByCoordinates Name="p37" Visible="false" X="6.9282032303" Y="0" />
     <PointByCoordinates Name="p38" Visible="false" X="6.9282032303" Y="3" />
     <PointByCoordinates Name="p39" Visible="false" X="5.1961524227" Y="3" />
-    <Polygon Name="poly40" Style="Red">
+    <Polygon Name="poly40" Fill="RedFill2">
       <Dependency Name="p36" />
       <Dependency Name="p37" />
       <Dependency Name="p38" />
       <Dependency Name="p39" />
     </Polygon>
+    <Segment Name="p36p37" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="p36" />
+      <Dependency Name="p37" />
+    </Segment>
+    <Segment Name="p37p38" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="p37" />
+      <Dependency Name="p38" />
+    </Segment>
+    <Segment Name="p38p39" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="p38" />
+      <Dependency Name="p39" />
+    </Segment>
+    <Segment Name="p36p39" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="p39" />
+      <Dependency Name="p36" />
+    </Segment>
   </Figures>
 </Drawing>

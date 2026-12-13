@@ -16,7 +16,7 @@ class StyleManager {
     static CoincidentLineStyleName = "CoincidentLine";
     static HandleStyleName = "Handle";
     static ShapeStyleName = "Shape";
-    static OutlinedShapeStyleName = "OutlinedShape";
+    static GreenShapeStyleName = "GreenShape";
     static TextStyleName = "Text";
     static HeadingStyleName = "Heading";
     static ExplanationStyleName = "Explanation";
@@ -29,7 +29,7 @@ class StyleManager {
     static ThickStrokeWidth = 2.5;
 
     /** The kinds of style a file may hold, by element name */
-    static StyleTypes = [LineStyle, ShapeStyle, PointStyle, TextStyle];
+    static StyleTypes = [LineStyle, FillStyle, PointStyle, TextStyle];
 
     constructor(drawing) {
         this.list = [];
@@ -141,27 +141,20 @@ class StyleManager {
         coincidentLineStyle.strokeWidth = 4;
         lineStyles.push(coincidentLineStyle);
 
-        // Shapes: outlined with a flat fill, outlined with a gradient, and gradients without an outline
-        const shapeStyle = new ShapeStyle();
+        // Fills: a flat one and a gradient per hue, and the two that were always there, the
+        // yellow of a new polygon (the theme's) and the classic green
+        const shapeStyle = new FillStyle();
         shapeStyle.name = StyleManager.ShapeStyleName;
-        shapeStyle.color = Color.transparent;
         shapeStyle.bindToTheme("fill", theme => new SolidColorBrush(theme.shapeFill));
-        const greenShapeStyle = new ShapeStyle();
-        greenShapeStyle.name = "GreenShape";
-        greenShapeStyle.color = Color.transparent;
+        const greenShapeStyle = new FillStyle();
+        greenShapeStyle.name = StyleManager.GreenShapeStyleName;
         greenShapeStyle.fill = new SolidColorBrush(Color.fromArgb(100, 200, 255, 200));
         greenShapeStyle.setOverride(AppTheme.Dark.name, "fill", new SolidColorBrush(Color.fromArgb(100, 128, 200, 128)));
         const shapeStyles = [];
-        shapeStyles.push(...StyleHue.All.map(hue => StyleManager.hueShape(
-            hue === StyleHue.Gray ? StyleManager.OutlinedShapeStyleName : hue.name + "Outline",
-            hue,
-            true,
-            false)));
-        shapeStyles.push(...StyleHue.All.map(hue => StyleManager.hueShape("Gradient" + hue.name + "Outline", hue, true, true)));
-        shapeStyles.push(...StyleHue.All.map(hue =>
-            hue === StyleHue.Brown ? shapeStyle
-                : hue === StyleHue.Green ? greenShapeStyle
-                    : StyleManager.hueShape(hue.name + "Shape", hue, false, true)));
+        shapeStyles.push(...StyleHue.All.map(hue => StyleManager.hueFill(hue.name + "Fill", hue, false)));
+        shapeStyles.push(...StyleHue.All.map(hue => StyleManager.hueFill(hue.name + "Gradient", hue, true)));
+        shapeStyles.push(shapeStyle);
+        shapeStyles.push(greenShapeStyle);
 
         // Text: labels and notes. Heading and Explanation: a drawing's caption (a heading in
         // the splash's blue, the explanation in the chrome's text color). The locus of a
@@ -268,19 +261,56 @@ class StyleManager {
         return style;
     }
 
-    /** A shape filled with the hue's gradient or with its lighter end alone, outlined in the hue or not at all */
-    static hueShape(name, hue, outlined, gradient) {
-        const style = new ShapeStyle();
+    /** The hue's gradient, or its lighter end alone */
+    static hueFill(name, hue, gradient) {
+        const style = new FillStyle();
         style.name = name;
-        style.color = outlined ? hue.stroke : Color.transparent;
-        style.strokeWidth = outlined ? StyleManager.ThinStrokeWidth : 1;
         style.fill = gradient ? hue.fill : hue.solidFill;
         style.setOverride(AppTheme.Dark.name, "fill", gradient ? hue.darkFill : hue.darkSolidFill);
-        if (outlined) {
-            style.setOverride(AppTheme.Dark.name, "color", hue.darkStroke);
+        return style;
+    }
+
+    /** The thin line of the hue: the default line for gray (LineStyleNameOf) */
+    static lineStyleNameOf(hue) {
+        return hue === StyleHue.Gray ? StyleManager.LineStyleName : hue.name + "Line";
+    }
+
+    /**
+     * What a default shape style of a file from before 2026-12-13 is now: the line of its
+     * outline (null for one without) and its fill; null for any other name
+     * (StyleManager.LegacyShapeNames)
+     */
+    static legacyShapeNames(styleName) {
+        if (styleName === "OutlinedShape") {
+            return { line: StyleManager.LineStyleName, fill: StyleHue.Gray.name + "Fill" };
         }
 
-        return style;
+        for (const hue of StyleHue.All) {
+            if (styleName === hue.name + "Outline") {
+                return { line: StyleManager.lineStyleNameOf(hue), fill: hue.name + "Fill" };
+            }
+
+            if (styleName === "Gradient" + hue.name + "Outline") {
+                return { line: StyleManager.lineStyleNameOf(hue), fill: hue.name + "Gradient" };
+            }
+
+            if (styleName === hue.name + "Shape" && styleName !== StyleManager.GreenShapeStyleName) {
+                return { line: null, fill: hue.name + "Gradient" };
+            }
+        }
+
+        return null;
+    }
+
+    static newDrawingDefaults = null;
+
+    /** The default style of that name as a new drawing has it, or null; only to look at (GetNewDrawingDefault) */
+    static getNewDrawingDefault(name) {
+        if (StyleManager.newDrawingDefaults == null) {
+            StyleManager.newDrawingDefaults = new Map(StyleManager.createDefaultStyles().map(style => [style.name, style]));
+        }
+
+        return StyleManager.newDrawingDefaults.get(name) ?? null;
     }
 
     /** A text style in the theme's ink */
@@ -317,42 +347,38 @@ class StyleManager {
         return figure.isBezierPath === true && figure.interior != null ? figure.interior : figure;
     }
 
-    /** The outlined shape for a figure drawn as an outline around an inside, the blue fill for a region, else the line for a figure a point can be on, the default fill for a shape that is none (a polygon), else either, else the first style that fits */
+    /** The default line for a figure that has an outline of its own (a segment, a circle, a sector), the default fill for a polygon, whose outline is its side segments, else the first style that fits */
     getDefaultStyle(figure) {
         const supportedStyles = this.getSupportedStyles(figure);
-        if (StyleManager.isOutlinedShape(figure)) {
-            const outlined = supportedStyles.find(style => style.name === StyleManager.OutlinedShapeStyleName);
-            if (outlined != null) {
-                return outlined;
-            }
-        }
 
-        // the area under a graph: outlined in green, a gradient inside (StyleManager.GetDefaultStyle)
+        // the area under a graph: outlined in green, a gradient inside (getDefaultFillStyle)
         if (figure.isGraphArea === true) {
-            const green = supportedStyles.find(style => style.name === "GradientGreenOutline");
+            const green = supportedStyles.find(style => style.name === "GreenLine");
             if (green != null) {
                 return green;
             }
         }
 
-        // a region in the blue fill, as a textbook shades the region asked for
-        if (figure.isRegionFigure === true) {
-            const blue = supportedStyles.find(style => style.name === "BlueShape");
-            if (blue != null) {
-                return blue;
-            }
-        }
-
-        const preferred = figure.isLinearFigure === true ? StyleManager.LineStyleName : StyleManager.ShapeStyleName;
-        return supportedStyles.find(style => style.name === preferred)
-            ?? supportedStyles.find(style => style.name === StyleManager.LineStyleName || style.name === StyleManager.ShapeStyleName)
+        return supportedStyles.find(style => style.name === StyleManager.LineStyleName)
+            ?? supportedStyles.find(style => style.name === StyleManager.ShapeStyleName)
             ?? supportedStyles[0]
             ?? null;
     }
 
-    /** An arc with an inside (a sector, a circular segment) draws its own outline around a fill; not a circle, whose default is the line, nor a polygon, whose outline is its side segments */
-    static isOutlinedShape(figure) {
-        return figure.isArc === true && figure.isShapeWithInterior === true;
+    /**
+     * The fill a figure with an inside has until another is picked, whether it shows it or
+     * not: the yellow of a polygon, but for a sector or a circular segment (gray, as its
+     * outline is), the area under a graph (green) and a region (blue)
+     */
+    getDefaultFillStyle(figure) {
+        const name = figure.isGraphArea === true ? "GreenGradient"
+            : figure.isRegionFigure === true ? "BlueGradient"
+                : figure.isArc === true && figure.isShapeWithInterior === true ? "GrayFill"
+                    : StyleManager.ShapeStyleName;
+        const isFill = style => style instanceof FillStyle;
+        return [this.getStyle(name), this.getStyle(StyleManager.ShapeStyleName)].find(style => style != null && isFill(style))
+            ?? this.list.find(isFill)
+            ?? null;
     }
 
     getSupportedStyles(figure) {

@@ -5,27 +5,27 @@
     <LineStyle Name="Frame" Color="#FF3B4250" StrokeWidth="1.5">
       <Dark Color="#FFD8DCE4" />
     </LineStyle>
-    <ShapeStyle Name="OnlyA" Fill="#C0F6B4B4" Color="#00000000">
+    <FillStyle Name="OnlyA" Fill="#C0F6B4B4">
       <Dark Fill="#C08A3030" />
-    </ShapeStyle>
-    <ShapeStyle Name="OnlyB" Fill="#C0B4CCF6" Color="#00000000">
+    </FillStyle>
+    <FillStyle Name="OnlyB" Fill="#C0B4CCF6">
       <Dark Fill="#C02E4E8A" />
-    </ShapeStyle>
-    <ShapeStyle Name="OnlyC" Fill="#C0F6E8A0" Color="#00000000">
+    </FillStyle>
+    <FillStyle Name="OnlyC" Fill="#C0F6E8A0">
       <Dark Fill="#C08A7A1E" />
-    </ShapeStyle>
-    <ShapeStyle Name="AandB" Fill="#C0D2B4F0" Color="#00000000">
+    </FillStyle>
+    <FillStyle Name="AandB" Fill="#C0D2B4F0">
       <Dark Fill="#C06A3F9A" />
-    </ShapeStyle>
-    <ShapeStyle Name="BandC" Fill="#C0B4E8C2" Color="#00000000">
+    </FillStyle>
+    <FillStyle Name="BandC" Fill="#C0B4E8C2">
       <Dark Fill="#C02E7A45" />
-    </ShapeStyle>
-    <ShapeStyle Name="AandC" Fill="#C0F6C6A0" Color="#00000000">
+    </FillStyle>
+    <FillStyle Name="AandC" Fill="#C0F6C6A0">
       <Dark Fill="#C08A4A1A" />
-    </ShapeStyle>
-    <ShapeStyle Name="All3" Fill="#D0C8C8C8" Color="#00000000">
+    </FillStyle>
+    <FillStyle Name="All3" Fill="#D0C8C8C8">
       <Dark Fill="#D0707070" />
-    </ShapeStyle>
+    </FillStyle>
   </Styles>
   <Figures>
     <Slider Name="a" X="-6" Y="-4" Value="2.2" Minimum="0.2" Maximum="4" />
@@ -70,34 +70,34 @@
       <Dependency Name="Ka" />
       <Dependency Name="Kc" />
     </Region>
-    <Region Name="ABC" Style="All3" Operation="Intersection">
+    <Region Name="ABC" Fill="All3" Operation="Intersection">
       <Dependency Name="Ka" />
       <Dependency Name="Kb" />
       <Dependency Name="Kc" />
     </Region>
-    <Region Name="ABonly" Style="AandB" Operation="Difference">
+    <Region Name="ABonly" Fill="AandB" Operation="Difference">
       <Dependency Name="AB" />
       <Dependency Name="Kc" />
     </Region>
-    <Region Name="BConly" Style="BandC" Operation="Difference">
+    <Region Name="BConly" Fill="BandC" Operation="Difference">
       <Dependency Name="BC" />
       <Dependency Name="Ka" />
     </Region>
-    <Region Name="AConly" Style="AandC" Operation="Difference">
+    <Region Name="AConly" Fill="AandC" Operation="Difference">
       <Dependency Name="AC" />
       <Dependency Name="Kb" />
     </Region>
-    <Region Name="Aonly" Style="OnlyA" Operation="Difference">
+    <Region Name="Aonly" Fill="OnlyA" Operation="Difference">
       <Dependency Name="Ka" />
       <Dependency Name="Kb" />
       <Dependency Name="Kc" />
     </Region>
-    <Region Name="Bonly" Style="OnlyB" Operation="Difference">
+    <Region Name="Bonly" Fill="OnlyB" Operation="Difference">
       <Dependency Name="Kb" />
       <Dependency Name="Ka" />
       <Dependency Name="Kc" />
     </Region>
-    <Region Name="Conly" Style="OnlyC" Operation="Difference">
+    <Region Name="Conly" Fill="OnlyC" Operation="Difference">
       <Dependency Name="Kc" />
       <Dependency Name="Ka" />
       <Dependency Name="Kb" />

@@ -6,8 +6,11 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Orange" Color="#FF1E1E1E" StrokeWidth="3.5" Fill="#FFFD7403" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    <LineStyle Name="Orange" Color="#FF1E1E1E" StrokeWidth="3.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="OrangeFill2" Fill="#FFFD7403" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFDB853D" />
@@ -15,9 +18,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Red" Color="#FF1E1E1E" StrokeWidth="3.5" Fill="#FFFC1304" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    </FillStyle>
+    <LineStyle Name="Red" Color="#FF1E1E1E" StrokeWidth="3.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="RedFill2" Fill="#FFFC1304" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFDB473D" />
@@ -25,10 +31,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="O" Visible="false" X="0" Y="0" />
@@ -62,16 +68,40 @@
     <PointByCoordinates Name="F" Visible="false" X="-(-A.Y)" Y="(-A.X) - 2 * (-A.Y)">
       <Dependency Name="A" />
     </PointByCoordinates>
-    <Polygon Name="poly5" Style="Orange">
+    <Polygon Name="poly5" Fill="OrangeFill2">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />
     </Polygon>
-    <Polygon Name="poly6" Style="Red">
+    <Segment Name="AB" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BC" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="AC" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="A" />
+    </Segment>
+    <Polygon Name="poly6" Fill="RedFill2">
       <Dependency Name="TL" />
       <Dependency Name="TR" />
       <Dependency Name="F" />
     </Polygon>
+    <Segment Name="TLTR" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="TL" />
+      <Dependency Name="TR" />
+    </Segment>
+    <Segment Name="FTR" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="TR" />
+      <Dependency Name="F" />
+    </Segment>
+    <Segment Name="FTL" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="F" />
+      <Dependency Name="TL" />
+    </Segment>
     <Circle Name="c7" Style="Frame">
       <Dependency Name="O" />
       <Dependency Name="p1" />

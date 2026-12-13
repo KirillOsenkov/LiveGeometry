@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Orange" Color="#00000000" StrokeWidth="2.5" Fill="#FFFECC9B" Texture="FeltTip">
+    <FillStyle Name="Orange" Fill="#FFFECC9B" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,10 +15,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="OrangeArrow" Color="#FFEE9A55" StrokeWidth="2.5">
       <Dark Color="#FFF6C8A2" />
     </LineStyle>
@@ -73,27 +73,59 @@
       <Dependency Name="Q" />
       <Dependency Name="X" />
     </Polygon>
-    <Region Name="r8" Style="Orange" Operation="Union">
+    <Region Name="r8" Fill="Orange" Operation="Union">
       <Dependency Name="poly5" />
       <Dependency Name="poly6" />
       <Dependency Name="poly7" />
     </Region>
-    <Polygon Name="poly9" Style="Frame">
+    <Polygon Name="poly9" Filled="false">
       <Dependency Name="W" />
       <Dependency Name="F" />
       <Dependency Name="P" />
     </Polygon>
-    <Polygon Name="poly10" Style="Frame">
+    <Segment Name="FW" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="W" />
+      <Dependency Name="F" />
+    </Segment>
+    <Segment Name="FP" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="F" />
+      <Dependency Name="P" />
+    </Segment>
+    <Segment Name="PW" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="W" />
+    </Segment>
+    <Polygon Name="poly10" Filled="false">
       <Dependency Name="P" />
       <Dependency Name="F" />
       <Dependency Name="B" />
     </Polygon>
-    <Polygon Name="poly11" Style="Frame">
+    <Segment Name="BF" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="F" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BP" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="P" />
+    </Segment>
+    <Polygon Name="poly11" Filled="false">
       <Dependency Name="P" />
       <Dependency Name="Q" />
       <Dependency Name="X" />
     </Polygon>
-    <CircleSegment Name="a12" Style="Frame">
+    <Segment Name="PQ" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="Q" />
+    </Segment>
+    <Segment Name="QX" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Q" />
+      <Dependency Name="X" />
+    </Segment>
+    <Segment Name="PX" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="X" />
+      <Dependency Name="P" />
+    </Segment>
+    <CircleSegment Name="a12" Style="Frame" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="p1" />
       <Dependency Name="W" />

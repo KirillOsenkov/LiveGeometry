@@ -3,7 +3,7 @@
   <Viewport Left="-3.42" Top="4.6626406871" Right="3.42" Bottom="-0.42" />
   <Scene Left="-3.42" Top="4.6626406871" Right="3.42" Bottom="-0.42" />
   <Styles>
-    <ShapeStyle Name="Yellow" Color="#00000000" StrokeWidth="2.5" Fill="#FFFFFF68" Texture="Crayon">
+    <FillStyle Name="Yellow" Fill="#FFFFFF68" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,8 +12,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Pink" Color="#00000000" StrokeWidth="2.5" Fill="#FFFDABDB" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Pink" Fill="#FFFDABDB" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -22,8 +22,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Orange" Color="#00000000" StrokeWidth="2.5" Fill="#FFFDCD7A" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Orange" Fill="#FFFDCD7A" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -32,7 +32,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="PinkLine" Color="#FFE85A5A" StrokeWidth="3">
       <Dark Color="#FF8A0A3A" />
     </LineStyle>
@@ -53,17 +53,17 @@
     <PointByCoordinates Name="T" Visible="false" X="0" Y="4.2426406871" />
     <PointByCoordinates Name="P" Visible="false" X="-1" Y="2.8284271247" />
     <PointByCoordinates Name="Q" Visible="false" X="0" Y="0" />
-    <Polygon Name="poly1" Style="Yellow">
+    <Polygon Name="poly1" Fill="Yellow">
       <Dependency Name="A" />
       <Dependency Name="Q" />
       <Dependency Name="P" />
     </Polygon>
-    <Polygon Name="poly2" Style="Pink">
+    <Polygon Name="poly2" Fill="Pink">
       <Dependency Name="P" />
       <Dependency Name="Q" />
       <Dependency Name="C" />
     </Polygon>
-    <Polygon Name="poly3" Style="Orange">
+    <Polygon Name="poly3" Fill="Orange">
       <Dependency Name="P" />
       <Dependency Name="C" />
       <Dependency Name="T" />

@@ -6,8 +6,10 @@ namespace LiveGeometry;
 [StyleFor(typeof(ILinearFigure))]
 [StyleFor(typeof(Slider))]
 [StyleFor(typeof(BezierPath.BezierPathPiece))]
-// a polygon on a line style is its outline, unfilled, as a circle on one is
-[StyleFor(typeof(PolygonBase))]
+// the outline of a shape that is no figure a point can be on (a circle or a sector is one);
+// a polygon has no outline of its own: its sides are segments
+[StyleFor(typeof(Region))]
+[StyleFor(typeof(GraphArea))]
 public class LineStyle : FigureStyle
 {
     public override FrameworkElement GetSampleGlyph()

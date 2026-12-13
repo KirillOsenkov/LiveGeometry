@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Purple" Color="#00000000" StrokeWidth="2.5" Fill="#FF4611BA" Texture="Crayon">
+    <FillStyle Name="Purple" Fill="#FF4611BA" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,8 +15,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Pink" Color="#00000000" StrokeWidth="2.5" Fill="#FFFD71B8" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Pink" Fill="#FFFD71B8" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -25,8 +25,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Orange" Color="#00000000" StrokeWidth="2.5" Fill="#FFFEB950" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Orange" Fill="#FFFEB950" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -35,10 +35,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="PurpleLine" Color="#FF3B1D9C" StrokeWidth="3">
       <Dark Color="#FFBAA9EF" />
     </LineStyle>
@@ -79,34 +79,66 @@
     <PointByCoordinates Name="E" Visible="false" X="2 * F.X" Y="0">
       <Dependency Name="F" />
     </PointByCoordinates>
-    <Polygon Name="poly4" Style="Purple">
+    <Polygon Name="poly4" Fill="Purple">
       <Dependency Name="O" />
       <Dependency Name="B" />
       <Dependency Name="TL" />
     </Polygon>
-    <Polygon Name="poly5" Style="Pink">
+    <Polygon Name="poly5" Fill="Pink">
       <Dependency Name="O" />
       <Dependency Name="C" />
       <Dependency Name="K" />
       <Dependency Name="B" />
     </Polygon>
-    <Polygon Name="poly6" Style="Orange">
+    <Polygon Name="poly6" Fill="Orange">
       <Dependency Name="O" />
       <Dependency Name="E" />
       <Dependency Name="C" />
     </Polygon>
-    <Polygon Name="poly7" Style="Frame">
+    <Polygon Name="poly7" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="F" />
       <Dependency Name="B" />
       <Dependency Name="TL" />
     </Polygon>
-    <Polygon Name="poly8" Style="Frame">
+    <Segment Name="FO" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="F" />
+    </Segment>
+    <Segment Name="BF" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="F" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BTL" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="TL" />
+    </Segment>
+    <Segment Name="OTL" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="TL" />
+      <Dependency Name="O" />
+    </Segment>
+    <Polygon Name="poly8" Filled="false">
       <Dependency Name="F" />
       <Dependency Name="E" />
       <Dependency Name="C" />
       <Dependency Name="K" />
     </Polygon>
+    <Segment Name="EF" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="F" />
+      <Dependency Name="E" />
+    </Segment>
+    <Segment Name="CE" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="E" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="CK" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="K" />
+    </Segment>
+    <Segment Name="FK" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="K" />
+      <Dependency Name="F" />
+    </Segment>
     <Segment Name="s9" Style="PurpleLine">
       <Dependency Name="O" />
       <Dependency Name="B" />

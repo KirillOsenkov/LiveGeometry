@@ -3,8 +3,11 @@
   <Viewport Left="-3.0161564946" Top="3.8345067987" Right="3.0161564946" Bottom="-1.284105687" />
   <Scene Left="-3.0161564946" Top="3.8345067987" Right="3.0161564946" Bottom="-1.284105687" />
   <Styles>
-    <ShapeStyle Name="Orange" Color="#FFF2A200" StrokeWidth="2" Fill="#FFFDD802" Texture="FeltTip">
-      <Dark Color="#FFFADC9E" Texture="None">
+    <LineStyle Name="Orange" Color="#FFF2A200" StrokeWidth="2">
+      <Dark Color="#FFFADC9E" />
+    </LineStyle>
+    <FillStyle Name="OrangeFill2" Fill="#FFFDD802" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFDBC43D" />
@@ -12,8 +15,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Yellow" Color="#00000000" StrokeWidth="2.5" Fill="#FFFCFF00" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="Yellow" Fill="#FFFCFF00" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -22,7 +25,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Purple" Color="#FFB04F92" StrokeWidth="2.5">
       <Dark Color="#FF6A1A80" />
     </LineStyle>
@@ -41,14 +44,14 @@
     <PointByCoordinates Name="p4" Visible="false" X="0" Y="1.7320508076" />
     <PointByCoordinates Name="p5" Visible="false" X="1.7320508076" Y="1.7320508076" />
     <PointByCoordinates Name="p6" Visible="false" X="-1.7320508076" Y="1.7320508076" />
-    <CircleSegment Name="a7" Style="Orange">
+    <CircleSegment Name="a7" Style="Orange" Fill="OrangeFill2">
       <Dependency Name="p4" />
       <Dependency Name="p5" />
       <Dependency Name="p6" />
     </CircleSegment>
     <PointByCoordinates Name="p8" Visible="false" X="-2.6457513111" Y="1.7320508076" />
     <PointByCoordinates Name="p9" Visible="false" X="2.6457513111" Y="1.7320508076" />
-    <CircleSegment Name="a10" Style="Yellow">
+    <CircleSegment Name="a10" Fill="Yellow" Outlined="false">
       <Dependency Name="p4" />
       <Dependency Name="p8" />
       <Dependency Name="p9" />

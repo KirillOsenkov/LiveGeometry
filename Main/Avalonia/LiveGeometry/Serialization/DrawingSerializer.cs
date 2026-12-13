@@ -100,14 +100,21 @@ public partial class DrawingSerializer
             WriteFigureList(figures, figureWriter);
         }
 
-        var usedStyles = new HashSet<string>(figureList
-            .Descendants()
-            .Attributes("Style")
-            .Select(a => a.Value));
+        var usedStyles = UsedStyles(figureList);
         WriteStyles(drawing, usedStyles, writer);
         figureList.Root.WriteTo(writer);
         writer.WriteEndElement();
         writer.WriteEndDocument();
+    }
+
+    /// <summary>The styles the written figures name: a Style, and the Fill of a figure with an inside</summary>
+    static HashSet<string> UsedStyles(XDocument figureList)
+    {
+        return new HashSet<string>(figureList
+            .Descendants()
+            .Attributes()
+            .Where(attribute => attribute.Name == "Style" || attribute.Name == "Fill")
+            .Select(attribute => attribute.Value));
     }
 
     void WriteCoordinateSystem(Drawing drawing, XmlWriter writer)
@@ -336,7 +343,7 @@ public partial class DrawingSerializer
             manager.NamesDefaults = DefaultStyleNames.None;
         }
 
-        var usedStyles = new HashSet<string>(figureList.Descendants().Attributes("Style").Select(a => a.Value));
+        var usedStyles = UsedStyles(figureList);
         writer.WriteStartElement("Drawing");
         writer.WriteStartElement("Styles");
         foreach (var style in manager.GetAllStyles())

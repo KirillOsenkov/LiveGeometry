@@ -3,7 +3,7 @@
   <Viewport Left="-4.56" Top="4.56" Right="4.56" Bottom="-4.56" />
   <Scene Left="-4.56" Top="4.56" Right="4.56" Bottom="-4.56" />
   <Styles>
-    <ShapeStyle Name="Yellow" Color="#00000000" StrokeWidth="2.5" Fill="#FFFFF901" Texture="FeltTip">
+    <FillStyle Name="Yellow" Fill="#FFFFF901" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,16 +12,16 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Square" Color="#FFF08A24" StrokeWidth="2.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Square" Color="#FFF08A24" StrokeWidth="2.5">
       <Dark Color="#FFF8CCA0" />
-    </ShapeStyle>
-    <ShapeStyle Name="Circle" Color="#FFF08A24" StrokeWidth="2.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Circle" Color="#FFF08A24" StrokeWidth="2.5">
       <Dark Color="#FFF8CCA0" />
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <TextStyle Name="ShapeMark" FontSize="26" Color="#FF1E1E1E" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FF1E1E1E" />
     </TextStyle>
@@ -36,38 +36,74 @@
     <PointByCoordinates Name="TR" Visible="false" X="2" Y="3.4641016151" />
     <PointByCoordinates Name="BL" Visible="false" X="-2" Y="-0.5358983849" />
     <PointByCoordinates Name="BR" Visible="false" X="2" Y="-0.5358983849" />
-    <Polygon Name="poly1" Style="Yellow">
+    <Polygon Name="poly1" Fill="Yellow">
       <Dependency Name="BL" />
       <Dependency Name="BR" />
       <Dependency Name="P" />
     </Polygon>
     <PointByCoordinates Name="p2" Visible="false" X="-1.1547005384" Y="2" />
     <PointByCoordinates Name="p3" Visible="false" X="1.1547005384" Y="2" />
-    <Polygon Name="poly4" Style="Yellow">
+    <Polygon Name="poly4" Fill="Yellow">
       <Dependency Name="p2" />
       <Dependency Name="p3" />
       <Dependency Name="O" />
     </Polygon>
-    <Polygon Name="poly5" Style="Square">
+    <Polygon Name="poly5" Filled="false">
       <Dependency Name="TL" />
       <Dependency Name="TR" />
       <Dependency Name="BR" />
       <Dependency Name="BL" />
     </Polygon>
+    <Segment Name="TLTR" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="TL" />
+      <Dependency Name="TR" />
+    </Segment>
+    <Segment Name="BRTR" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="TR" />
+      <Dependency Name="BR" />
+    </Segment>
+    <Segment Name="BLBR" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="BR" />
+      <Dependency Name="BL" />
+    </Segment>
+    <Segment Name="BLTL" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="BL" />
+      <Dependency Name="TL" />
+    </Segment>
     <Circle Name="c6" Style="Circle">
       <Dependency Name="O" />
       <Dependency Name="P" />
     </Circle>
-    <Polygon Name="poly7" Style="Frame">
+    <Polygon Name="poly7" Filled="false">
       <Dependency Name="A" />
       <Dependency Name="Bt" />
       <Dependency Name="P" />
     </Polygon>
-    <Polygon Name="poly8" Style="Frame">
+    <Segment Name="ABt" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="Bt" />
+    </Segment>
+    <Segment Name="BtP" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Bt" />
+      <Dependency Name="P" />
+    </Segment>
+    <Segment Name="AP" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="A" />
+    </Segment>
+    <Polygon Name="poly8" Filled="false">
       <Dependency Name="TL" />
       <Dependency Name="TR" />
       <Dependency Name="O" />
     </Polygon>
+    <Segment Name="OTR" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="TR" />
+      <Dependency Name="O" />
+    </Segment>
+    <Segment Name="OTL" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="TL" />
+    </Segment>
     <PointByCoordinates Name="at9" Style="Anchor" X="0" Y="-1.9" />
     <AttachedLabel Name="t10" Style="ShapeMark" Z="1" OffsetX="-19.12" OffsetY="-19.55" Text="24">
       <Dependency Name="at9" />

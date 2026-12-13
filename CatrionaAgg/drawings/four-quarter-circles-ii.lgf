@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Pink" Color="#00000000" StrokeWidth="2.5" Fill="#FFFEB6FE" Texture="FeltTip">
+    <FillStyle Name="Pink" Fill="#FFFEB6FE" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,13 +15,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="O" Visible="false" X="0" Y="0" />
@@ -71,15 +71,15 @@
       <Dependency Name="Pc" />
       <Dependency Name="W" />
     </CircleSector>
-    <Region Name="r11" Style="Pink" Operation="Difference">
+    <Region Name="r11" Fill="Pink" Operation="Difference">
       <Dependency Name="a7" />
       <Dependency Name="a8" />
     </Region>
-    <Region Name="r12" Style="Pink" Operation="Difference">
+    <Region Name="r12" Fill="Pink" Operation="Difference">
       <Dependency Name="a9" />
       <Dependency Name="a10" />
     </Region>
-    <CircleSegment Name="a13" Style="Frame">
+    <CircleSegment Name="a13" Style="Frame" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="p1" />
       <Dependency Name="p3" />

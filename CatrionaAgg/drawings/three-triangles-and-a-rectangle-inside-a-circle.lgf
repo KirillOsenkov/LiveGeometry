@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Lavender" Color="#00000000" StrokeWidth="2.5" Fill="#FFEAD5FB" Texture="Crayon">
+    <FillStyle Name="Lavender" Fill="#FFEAD5FB" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,9 +15,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Cyan" Color="#FF02A4D0" StrokeWidth="3.5" Fill="#FF92E7FA" Texture="Crayon">
-      <Dark Color="#FF9EE6FA" Texture="None">
+    </FillStyle>
+    <LineStyle Name="Cyan" Color="#FF02A4D0" StrokeWidth="3.5">
+      <Dark Color="#FF9EE6FA" />
+    </LineStyle>
+    <FillStyle Name="CyanFill2" Fill="#FF92E7FA" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF51D0EC" />
@@ -25,13 +28,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Purple" Color="#FF48189A" StrokeWidth="3.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Purple" Color="#FF48189A" StrokeWidth="3.5">
       <Dark Color="#FFC2A7F1" />
-    </ShapeStyle>
-    <ShapeStyle Name="Circle" Color="#FF7030C0" StrokeWidth="3.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Circle" Color="#FF7030C0" StrokeWidth="3.5">
       <Dark Color="#FFC9ADEB" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Pink" Color="#FFF573C1" StrokeWidth="3.5">
       <Dark Color="#FFF8A0D5" />
     </LineStyle>
@@ -126,32 +129,80 @@
       <Dependency Name="Q" />
       <Dependency Name="B2" />
     </Polygon>
-    <Region Name="r12" Style="Lavender" Operation="Union">
+    <Region Name="r12" Fill="Lavender" Operation="Union">
       <Dependency Name="poly9" />
       <Dependency Name="poly10" />
       <Dependency Name="poly11" />
     </Region>
-    <Polygon Name="poly13" Style="Cyan">
+    <Polygon Name="poly13" Fill="CyanFill2">
       <Dependency Name="P" />
       <Dependency Name="Pr" />
       <Dependency Name="p8" />
       <Dependency Name="R" />
     </Polygon>
-    <Polygon Name="poly14" Style="Purple">
+    <Segment Name="PPr" Style="Purple" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="Pr" />
+    </Segment>
+    <Segment Name="Prp8" Style="Cyan" Step="GroupWithPrevious">
+      <Dependency Name="Pr" />
+      <Dependency Name="p8" />
+    </Segment>
+    <Segment Name="Rp8" Style="Cyan" Step="GroupWithPrevious">
+      <Dependency Name="p8" />
+      <Dependency Name="R" />
+    </Segment>
+    <Segment Name="PR" Style="Cyan" Step="GroupWithPrevious">
+      <Dependency Name="R" />
+      <Dependency Name="P" />
+    </Segment>
+    <Polygon Name="poly14" Filled="false">
       <Dependency Name="B1" />
       <Dependency Name="B2" />
       <Dependency Name="Ap" />
     </Polygon>
-    <Polygon Name="poly15" Style="Purple">
+    <Segment Name="B1B2" Style="Purple" Step="GroupWithPrevious">
+      <Dependency Name="B1" />
+      <Dependency Name="B2" />
+    </Segment>
+    <Segment Name="ApB2" Style="Purple" Step="GroupWithPrevious">
+      <Dependency Name="B2" />
+      <Dependency Name="Ap" />
+    </Segment>
+    <Segment Name="ApB1" Style="Purple" Step="GroupWithPrevious">
+      <Dependency Name="Ap" />
+      <Dependency Name="B1" />
+    </Segment>
+    <Polygon Name="poly15" Filled="false">
       <Dependency Name="P" />
       <Dependency Name="Pr" />
       <Dependency Name="B1" />
     </Polygon>
-    <Polygon Name="poly16" Style="Purple">
+    <Segment Name="PrB1" Style="Purple" Step="GroupWithPrevious">
+      <Dependency Name="Pr" />
+      <Dependency Name="B1" />
+    </Segment>
+    <Segment Name="PB1" Style="Purple" Step="GroupWithPrevious">
+      <Dependency Name="B1" />
+      <Dependency Name="P" />
+    </Segment>
+    <Polygon Name="poly16" Filled="false">
       <Dependency Name="Ql" />
       <Dependency Name="Q" />
       <Dependency Name="B2" />
     </Polygon>
+    <Segment Name="QQl" Style="Purple" Step="GroupWithPrevious">
+      <Dependency Name="Ql" />
+      <Dependency Name="Q" />
+    </Segment>
+    <Segment Name="QB2" Style="Purple" Step="GroupWithPrevious">
+      <Dependency Name="Q" />
+      <Dependency Name="B2" />
+    </Segment>
+    <Segment Name="QlB2" Style="Purple" Step="GroupWithPrevious">
+      <Dependency Name="B2" />
+      <Dependency Name="Ql" />
+    </Segment>
     <Circle Name="c17" Style="Circle">
       <Dependency Name="O" />
       <Dependency Name="p1" />

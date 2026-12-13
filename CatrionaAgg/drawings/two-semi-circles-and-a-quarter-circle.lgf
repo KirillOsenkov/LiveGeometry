@@ -17,7 +17,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Blue" Color="#00000000" StrokeWidth="2.5" Fill="#FF5EC1F5" Texture="Crayon">
+    <FillStyle Name="Blue" Fill="#FF5EC1F5" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -26,8 +26,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Purple" Color="#00000000" StrokeWidth="2.5" Fill="#FFDDCBF8" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Purple" Fill="#FFDDCBF8" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -36,16 +36,16 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="BlueOutline" Color="#FF1636CE" StrokeWidth="2.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="BlueOutline" Color="#FF1636CE" StrokeWidth="2.5">
       <Dark Color="#FFA3B1F5" />
-    </ShapeStyle>
-    <ShapeStyle Name="PurpleOutline" Color="#FF8C2BE9" StrokeWidth="2.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="PurpleOutline" Color="#FF8C2BE9" StrokeWidth="2.5">
       <Dark Color="#FFCDA3F5" />
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="3">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -102,7 +102,7 @@
       <Dependency Name="LR" />
       <Dependency Name="k" />
     </IntersectionPoint>
-    <CircleSegment Name="blue" Style="Blue">
+    <CircleSegment Name="blue" Fill="Blue" Outlined="false">
       <Dependency Name="K" />
       <Dependency Name="L" />
       <Dependency Name="P" />
@@ -128,24 +128,24 @@
       <Dependency Name="n" />
       <Dependency Name="m" />
     </IntersectionPoint>
-    <CircleSector Name="purple" Style="Purple">
+    <CircleSector Name="purple" Fill="Purple" Outlined="false">
       <Dependency Name="Q" />
       <Dependency Name="P" />
       <Dependency Name="R" />
     </CircleSector>
     <!-- the outlines of both colored shapes over both fills, so that the edge of each shows where they overlap -->
-    <CircleSegment Name="blueOutline" Style="BlueOutline" Z="1">
+    <CircleSegment Name="blueOutline" Style="BlueOutline" Filled="false" Z="1">
       <Dependency Name="K" />
       <Dependency Name="L" />
       <Dependency Name="P" />
     </CircleSegment>
-    <CircleSector Name="purpleOutline" Style="PurpleOutline" Z="1">
+    <CircleSector Name="purpleOutline" Style="PurpleOutline" Filled="false" Z="1">
       <Dependency Name="Q" />
       <Dependency Name="P" />
       <Dependency Name="R" />
     </CircleSector>
     <!-- the large semicircle, inked over the colored shapes as she drew it -->
-    <CircleSegment Name="large" Style="Frame" Z="1">
+    <CircleSegment Name="large" Style="Frame" Filled="false" Z="1">
       <Dependency Name="O" />
       <Dependency Name="R" />
       <Dependency Name="L" />

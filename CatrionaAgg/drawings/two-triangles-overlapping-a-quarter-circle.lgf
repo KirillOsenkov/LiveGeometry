@@ -6,8 +6,11 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Blue" Color="#FF1E1E1E" StrokeWidth="2.5" Fill="#FFA8DCFE" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    <LineStyle Name="Blue" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="BlueFill2" Fill="#FFA8DCFE" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF60B0E4" />
@@ -15,10 +18,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Quarter" Color="#FF08108C" StrokeWidth="2.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Quarter" Color="#FF08108C" StrokeWidth="2.5">
       <Dark Color="#FF9FA4F9" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Arrow" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -62,17 +65,41 @@
     <PointByCoordinates Name="Rt" Visible="false" X="big" Y="0">
       <Dependency Name="big" />
     </PointByCoordinates>
-    <Polygon Name="poly6" Style="Blue">
+    <Polygon Name="poly6" Fill="BlueFill2">
       <Dependency Name="Lf" />
       <Dependency Name="V" />
       <Dependency Name="P" />
     </Polygon>
-    <Polygon Name="poly7" Style="Blue">
+    <Segment Name="LfV" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="Lf" />
+      <Dependency Name="V" />
+    </Segment>
+    <Segment Name="PV" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="V" />
+      <Dependency Name="P" />
+    </Segment>
+    <Segment Name="LfP" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="Lf" />
+    </Segment>
+    <Polygon Name="poly7" Fill="BlueFill2">
       <Dependency Name="V" />
       <Dependency Name="Rt" />
       <Dependency Name="P2" />
     </Polygon>
-    <CircleSector Name="a8" Style="Quarter">
+    <Segment Name="RtV" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="V" />
+      <Dependency Name="Rt" />
+    </Segment>
+    <Segment Name="RtP2" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="Rt" />
+      <Dependency Name="P2" />
+    </Segment>
+    <Segment Name="VP2" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="P2" />
+      <Dependency Name="V" />
+    </Segment>
+    <CircleSector Name="a8" Style="Quarter" Filled="false">
       <Dependency Name="Q" />
       <Dependency Name="p1" />
       <Dependency Name="p2" />

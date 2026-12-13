@@ -3,8 +3,11 @@
   <Viewport Left="-0.3704051835" Top="5.6619078057" Right="5.6619078057" Bottom="-0.3704051835" />
   <Scene Left="-0.3704051835" Top="5.6619078057" Right="5.6619078057" Bottom="-0.3704051835" />
   <Styles>
-    <ShapeStyle Name="Purple" Color="#FF6A20C8" StrokeWidth="2.5" Fill="#FF8A48DB" Texture="Crayon">
-      <Dark Color="#FFC8A7F1" Texture="None">
+    <LineStyle Name="Purple" Color="#FF6A20C8" StrokeWidth="2.5">
+      <Dark Color="#FFC8A7F1" />
+    </LineStyle>
+    <FillStyle Name="PurpleFill2" Fill="#FF8A48DB" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF8942E0" />
@@ -12,9 +15,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Lavender" Color="#FF1E1E1E" StrokeWidth="4.5" Fill="#FFD8BDF4" Texture="Crayon">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    </FillStyle>
+    <LineStyle Name="Lavender" Color="#FF1E1E1E" StrokeWidth="4.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="LavenderFill" Fill="#FFD8BDF4" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFA375D1" />
@@ -22,7 +28,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Arrow" Color="#FF1E1E1E" StrokeWidth="3">
       <Dark Color="#FF1E1E1E" />
     </LineStyle>
@@ -35,7 +41,7 @@
     <PointByCoordinates Name="O" Visible="false" X="0" Y="0" />
     <PointByCoordinates Name="p1" Visible="false" X="5.2915026221" Y="0" />
     <PointByCoordinates Name="p2" Visible="false" X="0" Y="5.2915026221" />
-    <CircleSector Name="a3" Style="Purple">
+    <CircleSector Name="a3" Style="Purple" Fill="PurpleFill2">
       <Dependency Name="O" />
       <Dependency Name="p1" />
       <Dependency Name="p2" />
@@ -46,7 +52,7 @@
     <PointByCoordinates Name="p7" Visible="false" X="(2 + 2)" Y="2 * 0.8660254037844386 * 2" />
     <PointByCoordinates Name="p8" Visible="false" X="2" Y="2 * 0.8660254037844386 * 2" />
     <PointByCoordinates Name="p9" Visible="false" X="(2 - 0.5 * 2)" Y="0.8660254037844386 * 2" />
-    <Polygon Name="poly10" Style="Lavender" Z="1">
+    <Polygon Name="poly10" Fill="LavenderFill" Z="1">
       <Dependency Name="p4" />
       <Dependency Name="p5" />
       <Dependency Name="p6" />
@@ -54,6 +60,30 @@
       <Dependency Name="p8" />
       <Dependency Name="p9" />
     </Polygon>
+    <Segment Name="p4p5" Style="Lavender" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="p5p6" Style="Lavender" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p6p7" Style="Lavender" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="p7p8" Style="Lavender" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p8" />
+    </Segment>
+    <Segment Name="p8p9" Style="Lavender" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p8" />
+      <Dependency Name="p9" />
+    </Segment>
+    <Segment Name="p4p9" Style="Lavender" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p9" />
+      <Dependency Name="p4" />
+    </Segment>
     <Number Name="n11" Formula="distance(p9, p8)">
       <Dependency Name="p9" />
       <Dependency Name="p8" />

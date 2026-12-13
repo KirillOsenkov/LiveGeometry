@@ -16,7 +16,7 @@
     <TextStyle Name="Explanation" FontSize="16" Color="#FF2E2A44" FontFamily="Segoe UI">
       <Dark Color="#FF2E2A44" />
     </TextStyle>
-    <ShapeStyle Name="Plate" Color="#00000000">
+    <FillStyle Name="Plate">
       <Fill>
         <LinearGradientBrush EndPoint="0,1">
           <GradientStop Color="#FFFFFFFF" />
@@ -24,17 +24,17 @@
           <GradientStop Color="#FFBDB3E8" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="Plate well" Color="#00000000">
+    </FillStyle>
+    <FillStyle Name="Plate well">
       <Fill>
         <LinearGradientBrush EndPoint="0,1">
           <GradientStop Color="#FFE6E2F8" />
           <GradientStop Color="#FFFFFFFF" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="No line" Color="#00000000" />
-    <ShapeStyle Name="Shadow" Color="#00000000">
+    <FillStyle Name="Shadow">
       <Fill>
         <LinearGradientBrush EndPoint="0,1">
           <GradientStop Color="#304E3F8F" />
@@ -42,11 +42,11 @@
           <GradientStop Color="#304E3F8F" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="Air" Fill="#FFE3FAF4" Color="#00000000" />
+    </FillStyle>
+    <FillStyle Name="Air" Fill="#FFE3FAF4" />
     <LineStyle Name="Bubble" Color="#CCFFFFFF" StrokeWidth="2" />
     <LineStyle Name="Bubble shine" Color="#FFFFFFFF" StrokeWidth="3.5" />
-    <ShapeStyle Name="Gummy" Color="#00000000">
+    <FillStyle Name="Gummy">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#C4C6FBDD" />
@@ -55,25 +55,27 @@
           <GradientStop Color="#EE00A68F" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Gummy rim" Color="#FF00897B" StrokeWidth="3" />
     <PointStyle Name="Gummy handle" Size="9" Fill="#FFFFFFFF" Color="#FF00897B" StrokeWidth="2" />
     <PointStyle Name="Dot" Size="11" Fill="#FFFFFFFF" Color="#FF00695C" StrokeWidth="2.5" />
-    <ShapeStyle Name="Gloss" Fill="#A6FFFFFF" Color="#00000000" />
+    <FillStyle Name="Gloss" Fill="#A6FFFFFF" />
     <LineStyle Name="Face line" Color="#FF00574D" StrokeWidth="2.5" />
-    <ShapeStyle Name="Eye white" Color="#FF00574D" StrokeWidth="2.5">
+    <LineStyle Name="Eye white" Color="#FF00574D" StrokeWidth="2.5" />
+    <FillStyle Name="Eye whiteFill">
       <Fill>
         <LinearGradientBrush EndPoint="0,1">
           <GradientStop Color="#FFFFFFFF" Offset="0.3" />
           <GradientStop Color="#FFE6E0F7" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="Mouth" Fill="#FF0E3F3B" Color="#00000000" />
-    <ShapeStyle Name="Pupil" Fill="#FF15292D" Color="#00000000" />
+    </FillStyle>
+    <FillStyle Name="Mouth" Fill="#FF0E3F3B" />
+    <FillStyle Name="Pupil" Fill="#FF15292D" />
     <PointStyle Name="Sparkle" Size="6" Fill="#FFFFFFFF" Color="#00FFFFFF" StrokeWidth="0" />
-    <ShapeStyle Name="Blush" Fill="#D9FF8AB5" Color="#00000000" />
-    <ShapeStyle Name="Gum" Color="#FFB0144F" StrokeWidth="2">
+    <FillStyle Name="Blush" Fill="#D9FF8AB5" />
+    <LineStyle Name="Gum" Color="#FFB0144F" StrokeWidth="2" />
+    <FillStyle Name="GumFill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFFFB3D9" />
@@ -81,8 +83,8 @@
           <GradientStop Color="#FFD81B60" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="Bubble film" Color="#00FFFFFF" StrokeWidth="0">
+    </FillStyle>
+    <FillStyle Name="Bubble film">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#CCFFFFFF" Offset="0.15" />
@@ -92,7 +94,7 @@
           <GradientStop Color="#5900897B" Offset="0.85" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Glint" Color="#E6FFFFFF" StrokeWidth="3.5" />
     <PointStyle Name="Shine" Fill="#F2FFFFFF" Color="#00FFFFFF" StrokeWidth="0" />
   </Styles>
@@ -104,7 +106,7 @@
     <PointByCoordinates Name="PlateRight" Visible="false" X="Core.X + 2.6875" Y="Core.Y - 1.6625">
       <Dependency Name="Core" />
     </PointByCoordinates>
-    <BezierPath Name="Plate" Style="Plate" Closed="true" Filled="true" Path="C 0,0.6 0,0.6 C 0,-0.6 0,-0.6">
+    <BezierPath Name="Plate" Fill="Plate" Closed="true" Filled="true" Path="C 0,0.6 0,0.6 C 0,-0.6 0,-0.6">
       <Sides Style="No line" />
       <Dependency Name="PlateLeft" />
       <Dependency Name="PlateRight" />
@@ -115,7 +117,7 @@
     <PointByCoordinates Name="WellRight" Visible="false" X="Core.X + 1.9375" Y="Core.Y - 1.6375">
       <Dependency Name="Core" />
     </PointByCoordinates>
-    <BezierPath Name="Well" Style="Plate well" Closed="true" Filled="true" Path="C 0,0.36667 0,0.36667 C 0,-0.36667 0,-0.36667">
+    <BezierPath Name="Well" Fill="Plate well" Closed="true" Filled="true" Path="C 0,0.36667 0,0.36667 C 0,-0.36667 0,-0.36667">
       <Sides Style="No line" />
       <Dependency Name="WellLeft" />
       <Dependency Name="WellRight" />
@@ -126,7 +128,7 @@
     <PointByCoordinates Name="ShadowRight" Visible="false" X="Core.X + 1.5125" Y="Core.Y - 1.59375">
       <Dependency Name="Core" />
     </PointByCoordinates>
-    <BezierPath Name="Shadow" Style="Shadow" Closed="true" Filled="true" Path="C 0,0.125 0,0.125 C 0,-0.125 0,-0.125">
+    <BezierPath Name="Shadow" Fill="Shadow" Closed="true" Filled="true" Path="C 0,0.125 0,0.125 C 0,-0.125 0,-0.125">
       <Sides Style="No line" />
       <Dependency Name="ShadowLeft" />
       <Dependency Name="ShadowRight" />
@@ -403,7 +405,7 @@
       <Dependency Name="Ball" />
       <Dependency Name="Gulp" />
     </PointByCoordinates>
-    <BezierPath Name="Bubble" Style="Air" Closed="true" Filled="true" Path="C a a C a a C a a C a a">
+    <BezierPath Name="Bubble" Fill="Air" Closed="true" Filled="true" Path="C a a C a a C a a C a a">
       <Sides Style="Bubble" />
       <Part Name="Piece1" Style="Bubble shine" />
       <Dependency Name="BubbleE" />
@@ -411,7 +413,7 @@
       <Dependency Name="BubbleW" />
       <Dependency Name="BubbleS" />
     </BezierPath>
-    <BezierPath Name="Blob" Style="Gummy" Closed="true" Filled="true" Path="C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a">
+    <BezierPath Name="Blob" Fill="Gummy" Closed="true" Filled="true" Path="C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a">
       <Sides Style="Gummy rim" />
       <Handles Style="Gummy handle" />
       <Dependency Name="Rim0" />
@@ -466,7 +468,7 @@
       <Dependency Name="Core" />
       <Dependency Name="Mood" />
     </PointByCoordinates>
-    <BezierPath Name="Gloss" Style="Gloss" Closed="true" Filled="true" Path="C a a C a a C a a C a a">
+    <BezierPath Name="Gloss" Fill="Gloss" Closed="true" Filled="true" Path="C a a C a a C a a C a a">
       <Sides Style="No line" />
       <Dependency Name="GlossA" />
       <Dependency Name="GlossB" />
@@ -484,7 +486,7 @@
     <PointByCoordinates Name="CheekLOut" Visible="false" X="CheekL.X - 0.13125" Y="CheekL.Y">
       <Dependency Name="CheekL" />
     </PointByCoordinates>
-    <BezierPath Name="CheekLBlush" Style="Blush" Closed="true" Filled="true" Path="C 0,0.125 0,0.125 C 0,-0.125 0,-0.125">
+    <BezierPath Name="CheekLBlush" Fill="Blush" Closed="true" Filled="true" Path="C 0,0.125 0,0.125 C 0,-0.125 0,-0.125">
       <Sides Style="No line" />
       <Dependency Name="CheekLOut" />
       <Dependency Name="CheekLIn" />
@@ -499,7 +501,7 @@
     <PointByCoordinates Name="CheekROut" Visible="false" X="CheekR.X + 0.13125" Y="CheekR.Y">
       <Dependency Name="CheekR" />
     </PointByCoordinates>
-    <BezierPath Name="CheekRBlush" Style="Blush" Closed="true" Filled="true" Path="C 0,0.125 0,0.125 C 0,-0.125 0,-0.125">
+    <BezierPath Name="CheekRBlush" Fill="Blush" Closed="true" Filled="true" Path="C 0,0.125 0,0.125 C 0,-0.125 0,-0.125">
       <Sides Style="No line" />
       <Dependency Name="CheekRIn" />
       <Dependency Name="CheekROut" />
@@ -512,7 +514,7 @@
       <Dependency Name="EyeL" />
       <Dependency Name="Mood" />
     </PointByCoordinates>
-    <Ellipse Name="EyeLWhite" Style="Eye white">
+    <Ellipse Name="EyeLWhite" Style="Eye white" Fill="Eye whiteFill" Filled="true">
       <Dependency Name="EyeL" />
       <Dependency Name="EyeLSide" />
       <Dependency Name="EyeLTop" />
@@ -525,7 +527,7 @@
       <Dependency Name="EyeR" />
       <Dependency Name="Mood" />
     </PointByCoordinates>
-    <Ellipse Name="EyeRWhite" Style="Eye white">
+    <Ellipse Name="EyeRWhite" Style="Eye white" Fill="Eye whiteFill" Filled="true">
       <Dependency Name="EyeR" />
       <Dependency Name="EyeRSide" />
       <Dependency Name="EyeRTop" />
@@ -554,7 +556,7 @@
       <Dependency Name="MouthC" />
       <Dependency Name="Mood" />
     </PointByCoordinates>
-    <BezierPath Name="Mouth" Style="Mouth" Closed="true" Filled="true" Path="C a a C a a C a a C a a C a a C a a">
+    <BezierPath Name="Mouth" Fill="Mouth" Closed="true" Filled="true" Path="C a a C a a C a a C a a C a a C a a">
       <Sides Style="Face line" />
       <Dependency Name="Lip0" />
       <Dependency Name="Lip1" />
@@ -571,7 +573,7 @@
       <Dependency Name="PupilL" />
       <Dependency Name="Mood" />
     </PointByCoordinates>
-    <Circle Name="PupilLDisc" Style="Pupil">
+    <Circle Name="PupilLDisc" Fill="Pupil" Outlined="false" Filled="true">
       <Dependency Name="PupilL" />
       <Dependency Name="PupilLEdge" />
     </Circle>
@@ -587,7 +589,7 @@
       <Dependency Name="PupilR" />
       <Dependency Name="Mood" />
     </PointByCoordinates>
-    <Circle Name="PupilRDisc" Style="Pupil">
+    <Circle Name="PupilRDisc" Fill="Pupil" Outlined="false" Filled="true">
       <Dependency Name="PupilR" />
       <Dependency Name="PupilREdge" />
     </Circle>
@@ -595,11 +597,11 @@
       <Dependency Name="PupilR" />
       <Dependency Name="PupilREdge" />
     </PointByCoordinates>
-    <Circle Name="BubbleFilm" Style="Bubble film">
+    <Circle Name="BubbleFilm" Fill="Bubble film" Outlined="false" Filled="true">
       <Dependency Name="Ball" />
       <Dependency Name="BubbleE" />
     </Circle>
-    <Circle Name="Gumball" Style="Gum">
+    <Circle Name="Gumball" Style="Gum" Fill="GumFill" Filled="true">
       <Dependency Name="Ball" />
       <Dependency Name="GumRight" />
     </Circle>

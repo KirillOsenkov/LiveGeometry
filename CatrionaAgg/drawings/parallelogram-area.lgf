@@ -3,8 +3,11 @@
   <Viewport Left="-0.6260990337" Top="5.0982349887" Right="9.5703709437" Bottom="-1.2260990337" />
   <Scene Left="-0.6260990337" Top="5.0982349887" Right="9.5703709437" Bottom="-1.2260990337" />
   <Styles>
-    <ShapeStyle Name="Lime" Color="#FF1E1E1E" StrokeWidth="3.5" Fill="#FFDAFC3A" Texture="Crayon">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    <LineStyle Name="Lime" Color="#FF1E1E1E" StrokeWidth="3.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="LimeFill" Fill="#FFDAFC3A" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFC7E244" />
@@ -12,7 +15,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Green" Color="#FF0ED018" StrokeWidth="3">
       <Dark Color="#FF0A6E12" />
     </LineStyle>
@@ -42,12 +45,28 @@
     <PointByCoordinates Name="C" Visible="false" X="8.94427191" Y="4.472135955" />
     <PointByCoordinates Name="D" Visible="false" X="2.2360679775" Y="4.472135955" />
     <PointByCoordinates Name="p1" Visible="false" X="8.3082039325" Y="0" />
-    <Polygon Name="poly2" Style="Lime">
+    <Polygon Name="poly2" Fill="LimeFill">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />
       <Dependency Name="D" />
     </Polygon>
+    <Segment Name="AB" Style="Lime" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BC" Style="Lime" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="CD" Style="Lime" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="D" />
+    </Segment>
+    <Segment Name="AD" Style="Lime" Step="GroupWithPrevious">
+      <Dependency Name="D" />
+      <Dependency Name="A" />
+    </Segment>
     <Segment Name="s3" Style="Green">
       <Dependency Name="A" />
       <Dependency Name="C" />

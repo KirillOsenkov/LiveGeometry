@@ -2,9 +2,12 @@
 <Drawing Version="1">
   <Viewport Left="-4" Top="4.5" Right="10" Bottom="-5" />
   <Styles>
-    <ShapeStyle Name="Axle" Fill="#FFFFFFFF" Color="#80000000" StrokeWidth="2">
-      <Dark Fill="#FF2A2E38" Color="#80FFFFFF" />
-    </ShapeStyle>
+    <LineStyle Name="Axle" Color="#80000000" StrokeWidth="2">
+      <Dark Color="#80FFFFFF" />
+    </LineStyle>
+    <FillStyle Name="AxleFill" Fill="#FFFFFFFF">
+      <Dark Fill="#FF2A2E38" />
+    </FillStyle>
     <PointStyle Name="Mark" Size="12" Fill="#FFFFFFFF" Color="#80000000" StrokeWidth="1.5">
       <Dark Fill="#FF2A2E38" Color="#80FFFFFF" />
     </PointStyle>
@@ -155,7 +158,7 @@
     <PointByCoordinates Name="Gold11_3" Visible="false" X="0 + 1.455 * cos(rad(0 + 120 * spin + 337.5))" Y="0 + 1.455 * sin(rad(0 + 120 * spin + 337.5))">
       <Dependency Name="spin" />
     </PointByCoordinates>
-    <Polygon Name="GoldGear" Style="GradientBrownOutline">
+    <Polygon Name="GoldGear" Fill="BrownGradient">
       <Dependency Name="Gold0_0" />
       <Dependency Name="Gold0_1" />
       <Dependency Name="Gold0_2" />
@@ -205,9 +208,201 @@
       <Dependency Name="Gold11_2" />
       <Dependency Name="Gold11_3" />
     </Polygon>
+    <Segment Name="Gold0_0Gold0_1" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold0_0" />
+      <Dependency Name="Gold0_1" />
+    </Segment>
+    <Segment Name="Gold0_1Gold0_2" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold0_1" />
+      <Dependency Name="Gold0_2" />
+    </Segment>
+    <Segment Name="Gold0_2Gold0_3" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold0_2" />
+      <Dependency Name="Gold0_3" />
+    </Segment>
+    <Segment Name="Gold1_0Gold0_3" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold0_3" />
+      <Dependency Name="Gold1_0" />
+    </Segment>
+    <Segment Name="Gold1_0Gold1_1" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold1_0" />
+      <Dependency Name="Gold1_1" />
+    </Segment>
+    <Segment Name="Gold1_1Gold1_2" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold1_1" />
+      <Dependency Name="Gold1_2" />
+    </Segment>
+    <Segment Name="Gold1_2Gold1_3" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold1_2" />
+      <Dependency Name="Gold1_3" />
+    </Segment>
+    <Segment Name="Gold2_0Gold1_3" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold1_3" />
+      <Dependency Name="Gold2_0" />
+    </Segment>
+    <Segment Name="Gold2_0Gold2_1" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold2_0" />
+      <Dependency Name="Gold2_1" />
+    </Segment>
+    <Segment Name="Gold2_1Gold2_2" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold2_1" />
+      <Dependency Name="Gold2_2" />
+    </Segment>
+    <Segment Name="Gold2_2Gold2_3" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold2_2" />
+      <Dependency Name="Gold2_3" />
+    </Segment>
+    <Segment Name="Gold3_0Gold2_3" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold2_3" />
+      <Dependency Name="Gold3_0" />
+    </Segment>
+    <Segment Name="Gold3_0Gold3_1" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold3_0" />
+      <Dependency Name="Gold3_1" />
+    </Segment>
+    <Segment Name="Gold3_1Gold3_2" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold3_1" />
+      <Dependency Name="Gold3_2" />
+    </Segment>
+    <Segment Name="Gold3_2Gold3_3" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold3_2" />
+      <Dependency Name="Gold3_3" />
+    </Segment>
+    <Segment Name="Gold4_0Gold3_3" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold3_3" />
+      <Dependency Name="Gold4_0" />
+    </Segment>
+    <Segment Name="Gold4_0Gold4_1" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold4_0" />
+      <Dependency Name="Gold4_1" />
+    </Segment>
+    <Segment Name="Gold4_1Gold4_2" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold4_1" />
+      <Dependency Name="Gold4_2" />
+    </Segment>
+    <Segment Name="Gold4_2Gold4_3" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold4_2" />
+      <Dependency Name="Gold4_3" />
+    </Segment>
+    <Segment Name="Gold5_0Gold4_3" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold4_3" />
+      <Dependency Name="Gold5_0" />
+    </Segment>
+    <Segment Name="Gold5_0Gold5_1" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold5_0" />
+      <Dependency Name="Gold5_1" />
+    </Segment>
+    <Segment Name="Gold5_1Gold5_2" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold5_1" />
+      <Dependency Name="Gold5_2" />
+    </Segment>
+    <Segment Name="Gold5_2Gold5_3" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold5_2" />
+      <Dependency Name="Gold5_3" />
+    </Segment>
+    <Segment Name="Gold6_0Gold5_3" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold5_3" />
+      <Dependency Name="Gold6_0" />
+    </Segment>
+    <Segment Name="Gold6_0Gold6_1" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold6_0" />
+      <Dependency Name="Gold6_1" />
+    </Segment>
+    <Segment Name="Gold6_1Gold6_2" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold6_1" />
+      <Dependency Name="Gold6_2" />
+    </Segment>
+    <Segment Name="Gold6_2Gold6_3" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold6_2" />
+      <Dependency Name="Gold6_3" />
+    </Segment>
+    <Segment Name="Gold7_0Gold6_3" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold6_3" />
+      <Dependency Name="Gold7_0" />
+    </Segment>
+    <Segment Name="Gold7_0Gold7_1" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold7_0" />
+      <Dependency Name="Gold7_1" />
+    </Segment>
+    <Segment Name="Gold7_1Gold7_2" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold7_1" />
+      <Dependency Name="Gold7_2" />
+    </Segment>
+    <Segment Name="Gold7_2Gold7_3" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold7_2" />
+      <Dependency Name="Gold7_3" />
+    </Segment>
+    <Segment Name="Gold8_0Gold7_3" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold7_3" />
+      <Dependency Name="Gold8_0" />
+    </Segment>
+    <Segment Name="Gold8_0Gold8_1" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold8_0" />
+      <Dependency Name="Gold8_1" />
+    </Segment>
+    <Segment Name="Gold8_1Gold8_2" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold8_1" />
+      <Dependency Name="Gold8_2" />
+    </Segment>
+    <Segment Name="Gold8_2Gold8_3" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold8_2" />
+      <Dependency Name="Gold8_3" />
+    </Segment>
+    <Segment Name="Gold9_0Gold8_3" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold8_3" />
+      <Dependency Name="Gold9_0" />
+    </Segment>
+    <Segment Name="Gold9_0Gold9_1" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold9_0" />
+      <Dependency Name="Gold9_1" />
+    </Segment>
+    <Segment Name="Gold9_1Gold9_2" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold9_1" />
+      <Dependency Name="Gold9_2" />
+    </Segment>
+    <Segment Name="Gold9_2Gold9_3" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold9_2" />
+      <Dependency Name="Gold9_3" />
+    </Segment>
+    <Segment Name="Gold10_0Gold9_3" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold9_3" />
+      <Dependency Name="Gold10_0" />
+    </Segment>
+    <Segment Name="Gold10_0Gold10_1" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold10_0" />
+      <Dependency Name="Gold10_1" />
+    </Segment>
+    <Segment Name="Gold10_1Gold10_2" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold10_1" />
+      <Dependency Name="Gold10_2" />
+    </Segment>
+    <Segment Name="Gold10_2Gold10_3" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold10_2" />
+      <Dependency Name="Gold10_3" />
+    </Segment>
+    <Segment Name="Gold11_0Gold10_3" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold10_3" />
+      <Dependency Name="Gold11_0" />
+    </Segment>
+    <Segment Name="Gold11_0Gold11_1" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold11_0" />
+      <Dependency Name="Gold11_1" />
+    </Segment>
+    <Segment Name="Gold11_1Gold11_2" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold11_1" />
+      <Dependency Name="Gold11_2" />
+    </Segment>
+    <Segment Name="Gold11_2Gold11_3" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold11_2" />
+      <Dependency Name="Gold11_3" />
+    </Segment>
+    <Segment Name="Gold0_0Gold11_3" Style="BrownLine" Step="GroupWithPrevious">
+      <Dependency Name="Gold11_3" />
+      <Dependency Name="Gold0_0" />
+    </Segment>
     <PointByCoordinates Name="GoldAxle" Visible="false" X="0" Y="0" />
     <PointByCoordinates Name="GoldAxleRim" Visible="false" X="0.396" Y="0" />
-    <Circle Name="GoldHole" Style="Axle">
+    <Circle Name="GoldHole" Style="Axle" Fill="AxleFill" Filled="true">
       <Dependency Name="GoldAxle" />
       <Dependency Name="GoldAxleRim" />
     </Circle>
@@ -454,7 +649,7 @@
     <PointByCoordinates Name="Green19_3" Visible="false" X="4.8 + 2.655 * cos(rad(171 + -72 * spin + 346.5))" Y="0 + 2.655 * sin(rad(171 + -72 * spin + 346.5))">
       <Dependency Name="spin" />
     </PointByCoordinates>
-    <Polygon Name="GreenGear" Style="GradientGreenOutline">
+    <Polygon Name="GreenGear" Fill="GreenGradient">
       <Dependency Name="Green0_0" />
       <Dependency Name="Green0_1" />
       <Dependency Name="Green0_2" />
@@ -536,9 +731,329 @@
       <Dependency Name="Green19_2" />
       <Dependency Name="Green19_3" />
     </Polygon>
+    <Segment Name="Green0_0Green0_1" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green0_0" />
+      <Dependency Name="Green0_1" />
+    </Segment>
+    <Segment Name="Green0_1Green0_2" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green0_1" />
+      <Dependency Name="Green0_2" />
+    </Segment>
+    <Segment Name="Green0_2Green0_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green0_2" />
+      <Dependency Name="Green0_3" />
+    </Segment>
+    <Segment Name="Green1_0Green0_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green0_3" />
+      <Dependency Name="Green1_0" />
+    </Segment>
+    <Segment Name="Green1_0Green1_1" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green1_0" />
+      <Dependency Name="Green1_1" />
+    </Segment>
+    <Segment Name="Green1_1Green1_2" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green1_1" />
+      <Dependency Name="Green1_2" />
+    </Segment>
+    <Segment Name="Green1_2Green1_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green1_2" />
+      <Dependency Name="Green1_3" />
+    </Segment>
+    <Segment Name="Green2_0Green1_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green1_3" />
+      <Dependency Name="Green2_0" />
+    </Segment>
+    <Segment Name="Green2_0Green2_1" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green2_0" />
+      <Dependency Name="Green2_1" />
+    </Segment>
+    <Segment Name="Green2_1Green2_2" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green2_1" />
+      <Dependency Name="Green2_2" />
+    </Segment>
+    <Segment Name="Green2_2Green2_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green2_2" />
+      <Dependency Name="Green2_3" />
+    </Segment>
+    <Segment Name="Green3_0Green2_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green2_3" />
+      <Dependency Name="Green3_0" />
+    </Segment>
+    <Segment Name="Green3_0Green3_1" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green3_0" />
+      <Dependency Name="Green3_1" />
+    </Segment>
+    <Segment Name="Green3_1Green3_2" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green3_1" />
+      <Dependency Name="Green3_2" />
+    </Segment>
+    <Segment Name="Green3_2Green3_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green3_2" />
+      <Dependency Name="Green3_3" />
+    </Segment>
+    <Segment Name="Green4_0Green3_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green3_3" />
+      <Dependency Name="Green4_0" />
+    </Segment>
+    <Segment Name="Green4_0Green4_1" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green4_0" />
+      <Dependency Name="Green4_1" />
+    </Segment>
+    <Segment Name="Green4_1Green4_2" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green4_1" />
+      <Dependency Name="Green4_2" />
+    </Segment>
+    <Segment Name="Green4_2Green4_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green4_2" />
+      <Dependency Name="Green4_3" />
+    </Segment>
+    <Segment Name="Green5_0Green4_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green4_3" />
+      <Dependency Name="Green5_0" />
+    </Segment>
+    <Segment Name="Green5_0Green5_1" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green5_0" />
+      <Dependency Name="Green5_1" />
+    </Segment>
+    <Segment Name="Green5_1Green5_2" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green5_1" />
+      <Dependency Name="Green5_2" />
+    </Segment>
+    <Segment Name="Green5_2Green5_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green5_2" />
+      <Dependency Name="Green5_3" />
+    </Segment>
+    <Segment Name="Green6_0Green5_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green5_3" />
+      <Dependency Name="Green6_0" />
+    </Segment>
+    <Segment Name="Green6_0Green6_1" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green6_0" />
+      <Dependency Name="Green6_1" />
+    </Segment>
+    <Segment Name="Green6_1Green6_2" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green6_1" />
+      <Dependency Name="Green6_2" />
+    </Segment>
+    <Segment Name="Green6_2Green6_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green6_2" />
+      <Dependency Name="Green6_3" />
+    </Segment>
+    <Segment Name="Green7_0Green6_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green6_3" />
+      <Dependency Name="Green7_0" />
+    </Segment>
+    <Segment Name="Green7_0Green7_1" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green7_0" />
+      <Dependency Name="Green7_1" />
+    </Segment>
+    <Segment Name="Green7_1Green7_2" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green7_1" />
+      <Dependency Name="Green7_2" />
+    </Segment>
+    <Segment Name="Green7_2Green7_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green7_2" />
+      <Dependency Name="Green7_3" />
+    </Segment>
+    <Segment Name="Green8_0Green7_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green7_3" />
+      <Dependency Name="Green8_0" />
+    </Segment>
+    <Segment Name="Green8_0Green8_1" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green8_0" />
+      <Dependency Name="Green8_1" />
+    </Segment>
+    <Segment Name="Green8_1Green8_2" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green8_1" />
+      <Dependency Name="Green8_2" />
+    </Segment>
+    <Segment Name="Green8_2Green8_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green8_2" />
+      <Dependency Name="Green8_3" />
+    </Segment>
+    <Segment Name="Green9_0Green8_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green8_3" />
+      <Dependency Name="Green9_0" />
+    </Segment>
+    <Segment Name="Green9_0Green9_1" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green9_0" />
+      <Dependency Name="Green9_1" />
+    </Segment>
+    <Segment Name="Green9_1Green9_2" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green9_1" />
+      <Dependency Name="Green9_2" />
+    </Segment>
+    <Segment Name="Green9_2Green9_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green9_2" />
+      <Dependency Name="Green9_3" />
+    </Segment>
+    <Segment Name="Green10_0Green9_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green9_3" />
+      <Dependency Name="Green10_0" />
+    </Segment>
+    <Segment Name="Green10_0Green10_1" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green10_0" />
+      <Dependency Name="Green10_1" />
+    </Segment>
+    <Segment Name="Green10_1Green10_2" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green10_1" />
+      <Dependency Name="Green10_2" />
+    </Segment>
+    <Segment Name="Green10_2Green10_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green10_2" />
+      <Dependency Name="Green10_3" />
+    </Segment>
+    <Segment Name="Green11_0Green10_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green10_3" />
+      <Dependency Name="Green11_0" />
+    </Segment>
+    <Segment Name="Green11_0Green11_1" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green11_0" />
+      <Dependency Name="Green11_1" />
+    </Segment>
+    <Segment Name="Green11_1Green11_2" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green11_1" />
+      <Dependency Name="Green11_2" />
+    </Segment>
+    <Segment Name="Green11_2Green11_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green11_2" />
+      <Dependency Name="Green11_3" />
+    </Segment>
+    <Segment Name="Green12_0Green11_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green11_3" />
+      <Dependency Name="Green12_0" />
+    </Segment>
+    <Segment Name="Green12_0Green12_1" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green12_0" />
+      <Dependency Name="Green12_1" />
+    </Segment>
+    <Segment Name="Green12_1Green12_2" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green12_1" />
+      <Dependency Name="Green12_2" />
+    </Segment>
+    <Segment Name="Green12_2Green12_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green12_2" />
+      <Dependency Name="Green12_3" />
+    </Segment>
+    <Segment Name="Green13_0Green12_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green12_3" />
+      <Dependency Name="Green13_0" />
+    </Segment>
+    <Segment Name="Green13_0Green13_1" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green13_0" />
+      <Dependency Name="Green13_1" />
+    </Segment>
+    <Segment Name="Green13_1Green13_2" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green13_1" />
+      <Dependency Name="Green13_2" />
+    </Segment>
+    <Segment Name="Green13_2Green13_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green13_2" />
+      <Dependency Name="Green13_3" />
+    </Segment>
+    <Segment Name="Green14_0Green13_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green13_3" />
+      <Dependency Name="Green14_0" />
+    </Segment>
+    <Segment Name="Green14_0Green14_1" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green14_0" />
+      <Dependency Name="Green14_1" />
+    </Segment>
+    <Segment Name="Green14_1Green14_2" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green14_1" />
+      <Dependency Name="Green14_2" />
+    </Segment>
+    <Segment Name="Green14_2Green14_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green14_2" />
+      <Dependency Name="Green14_3" />
+    </Segment>
+    <Segment Name="Green15_0Green14_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green14_3" />
+      <Dependency Name="Green15_0" />
+    </Segment>
+    <Segment Name="Green15_0Green15_1" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green15_0" />
+      <Dependency Name="Green15_1" />
+    </Segment>
+    <Segment Name="Green15_1Green15_2" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green15_1" />
+      <Dependency Name="Green15_2" />
+    </Segment>
+    <Segment Name="Green15_2Green15_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green15_2" />
+      <Dependency Name="Green15_3" />
+    </Segment>
+    <Segment Name="Green16_0Green15_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green15_3" />
+      <Dependency Name="Green16_0" />
+    </Segment>
+    <Segment Name="Green16_0Green16_1" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green16_0" />
+      <Dependency Name="Green16_1" />
+    </Segment>
+    <Segment Name="Green16_1Green16_2" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green16_1" />
+      <Dependency Name="Green16_2" />
+    </Segment>
+    <Segment Name="Green16_2Green16_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green16_2" />
+      <Dependency Name="Green16_3" />
+    </Segment>
+    <Segment Name="Green17_0Green16_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green16_3" />
+      <Dependency Name="Green17_0" />
+    </Segment>
+    <Segment Name="Green17_0Green17_1" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green17_0" />
+      <Dependency Name="Green17_1" />
+    </Segment>
+    <Segment Name="Green17_1Green17_2" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green17_1" />
+      <Dependency Name="Green17_2" />
+    </Segment>
+    <Segment Name="Green17_2Green17_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green17_2" />
+      <Dependency Name="Green17_3" />
+    </Segment>
+    <Segment Name="Green18_0Green17_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green17_3" />
+      <Dependency Name="Green18_0" />
+    </Segment>
+    <Segment Name="Green18_0Green18_1" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green18_0" />
+      <Dependency Name="Green18_1" />
+    </Segment>
+    <Segment Name="Green18_1Green18_2" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green18_1" />
+      <Dependency Name="Green18_2" />
+    </Segment>
+    <Segment Name="Green18_2Green18_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green18_2" />
+      <Dependency Name="Green18_3" />
+    </Segment>
+    <Segment Name="Green19_0Green18_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green18_3" />
+      <Dependency Name="Green19_0" />
+    </Segment>
+    <Segment Name="Green19_0Green19_1" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green19_0" />
+      <Dependency Name="Green19_1" />
+    </Segment>
+    <Segment Name="Green19_1Green19_2" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green19_1" />
+      <Dependency Name="Green19_2" />
+    </Segment>
+    <Segment Name="Green19_2Green19_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green19_2" />
+      <Dependency Name="Green19_3" />
+    </Segment>
+    <Segment Name="Green0_0Green19_3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="Green19_3" />
+      <Dependency Name="Green0_0" />
+    </Segment>
     <PointByCoordinates Name="GreenAxle" Visible="false" X="4.8" Y="0" />
     <PointByCoordinates Name="GreenAxleRim" Visible="false" X="5.46" Y="0" />
-    <Circle Name="GreenHole" Style="Axle">
+    <Circle Name="GreenHole" Style="Axle" Fill="AxleFill" Filled="true">
       <Dependency Name="GreenAxle" />
       <Dependency Name="GreenAxleRim" />
     </Circle>
@@ -641,7 +1156,7 @@
     <PointByCoordinates Name="Purple7_3" Visible="false" X="7.4997 + 0.855 * cos(rad(-445 + 180 * spin + 326.25))" Y="-3.2174 + 0.855 * sin(rad(-445 + 180 * spin + 326.25))">
       <Dependency Name="spin" />
     </PointByCoordinates>
-    <Polygon Name="PurpleGear" Style="GradientPurpleOutline">
+    <Polygon Name="PurpleGear" Fill="PurpleGradient">
       <Dependency Name="Purple0_0" />
       <Dependency Name="Purple0_1" />
       <Dependency Name="Purple0_2" />
@@ -675,9 +1190,137 @@
       <Dependency Name="Purple7_2" />
       <Dependency Name="Purple7_3" />
     </Polygon>
+    <Segment Name="Purple0_0Purple0_1" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple0_0" />
+      <Dependency Name="Purple0_1" />
+    </Segment>
+    <Segment Name="Purple0_1Purple0_2" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple0_1" />
+      <Dependency Name="Purple0_2" />
+    </Segment>
+    <Segment Name="Purple0_2Purple0_3" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple0_2" />
+      <Dependency Name="Purple0_3" />
+    </Segment>
+    <Segment Name="Purple1_0Purple0_3" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple0_3" />
+      <Dependency Name="Purple1_0" />
+    </Segment>
+    <Segment Name="Purple1_0Purple1_1" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple1_0" />
+      <Dependency Name="Purple1_1" />
+    </Segment>
+    <Segment Name="Purple1_1Purple1_2" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple1_1" />
+      <Dependency Name="Purple1_2" />
+    </Segment>
+    <Segment Name="Purple1_2Purple1_3" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple1_2" />
+      <Dependency Name="Purple1_3" />
+    </Segment>
+    <Segment Name="Purple2_0Purple1_3" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple1_3" />
+      <Dependency Name="Purple2_0" />
+    </Segment>
+    <Segment Name="Purple2_0Purple2_1" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple2_0" />
+      <Dependency Name="Purple2_1" />
+    </Segment>
+    <Segment Name="Purple2_1Purple2_2" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple2_1" />
+      <Dependency Name="Purple2_2" />
+    </Segment>
+    <Segment Name="Purple2_2Purple2_3" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple2_2" />
+      <Dependency Name="Purple2_3" />
+    </Segment>
+    <Segment Name="Purple3_0Purple2_3" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple2_3" />
+      <Dependency Name="Purple3_0" />
+    </Segment>
+    <Segment Name="Purple3_0Purple3_1" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple3_0" />
+      <Dependency Name="Purple3_1" />
+    </Segment>
+    <Segment Name="Purple3_1Purple3_2" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple3_1" />
+      <Dependency Name="Purple3_2" />
+    </Segment>
+    <Segment Name="Purple3_2Purple3_3" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple3_2" />
+      <Dependency Name="Purple3_3" />
+    </Segment>
+    <Segment Name="Purple4_0Purple3_3" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple3_3" />
+      <Dependency Name="Purple4_0" />
+    </Segment>
+    <Segment Name="Purple4_0Purple4_1" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple4_0" />
+      <Dependency Name="Purple4_1" />
+    </Segment>
+    <Segment Name="Purple4_1Purple4_2" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple4_1" />
+      <Dependency Name="Purple4_2" />
+    </Segment>
+    <Segment Name="Purple4_2Purple4_3" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple4_2" />
+      <Dependency Name="Purple4_3" />
+    </Segment>
+    <Segment Name="Purple5_0Purple4_3" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple4_3" />
+      <Dependency Name="Purple5_0" />
+    </Segment>
+    <Segment Name="Purple5_0Purple5_1" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple5_0" />
+      <Dependency Name="Purple5_1" />
+    </Segment>
+    <Segment Name="Purple5_1Purple5_2" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple5_1" />
+      <Dependency Name="Purple5_2" />
+    </Segment>
+    <Segment Name="Purple5_2Purple5_3" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple5_2" />
+      <Dependency Name="Purple5_3" />
+    </Segment>
+    <Segment Name="Purple6_0Purple5_3" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple5_3" />
+      <Dependency Name="Purple6_0" />
+    </Segment>
+    <Segment Name="Purple6_0Purple6_1" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple6_0" />
+      <Dependency Name="Purple6_1" />
+    </Segment>
+    <Segment Name="Purple6_1Purple6_2" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple6_1" />
+      <Dependency Name="Purple6_2" />
+    </Segment>
+    <Segment Name="Purple6_2Purple6_3" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple6_2" />
+      <Dependency Name="Purple6_3" />
+    </Segment>
+    <Segment Name="Purple7_0Purple6_3" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple6_3" />
+      <Dependency Name="Purple7_0" />
+    </Segment>
+    <Segment Name="Purple7_0Purple7_1" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple7_0" />
+      <Dependency Name="Purple7_1" />
+    </Segment>
+    <Segment Name="Purple7_1Purple7_2" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple7_1" />
+      <Dependency Name="Purple7_2" />
+    </Segment>
+    <Segment Name="Purple7_2Purple7_3" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple7_2" />
+      <Dependency Name="Purple7_3" />
+    </Segment>
+    <Segment Name="Purple0_0Purple7_3" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="Purple7_3" />
+      <Dependency Name="Purple0_0" />
+    </Segment>
     <PointByCoordinates Name="PurpleAxle" Visible="false" X="7.4997" Y="-3.2174" />
     <PointByCoordinates Name="PurpleAxleRim" Visible="false" X="7.7637" Y="-3.2174" />
-    <Circle Name="PurpleHole" Style="Axle">
+    <Circle Name="PurpleHole" Style="Axle" Fill="AxleFill" Filled="true">
       <Dependency Name="PurpleAxle" />
       <Dependency Name="PurpleAxleRim" />
     </Circle>

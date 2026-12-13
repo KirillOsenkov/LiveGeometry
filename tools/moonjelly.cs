@@ -104,13 +104,15 @@ styles.AppendLine("    </TextStyle>");
 styles.AppendLine("    <TextStyle Name=\"SpinText\" FontSize=\"14\" Color=\"#FFFFC6EA\" FontFamily=\"Segoe UI\" />");
 ShapeStyle("Beam", NoOutline, Gradient(Down, ("#14BFE4FF", 0), ("#09BFE4FF", 0.5), ("#00BFE4FF", 1)));
 
-// the bell's inside, its outline the glow: the same curve as the rim over it, so the glow
-// follows every change of the curve
+// the bell's inside; its glow is a second path on the same anchors under the rim, wide
+// and faint, so the glow follows every change of the curve (a path's own style is its
+// fill alone: the glow was the stroke of the inside until a fill said nothing of one)
 ShapeStyle(
     "BellFill",
-    $"Color=\"{GlowColor}\" StrokeWidth=\"{Format(GlowWidth)}\"",
+    NoOutline,
     Gradient("StartPoint=\"0.3,0\" EndPoint=\"0.7,1\"", ("#E8FFD6F1", 0), ("#C8F59BDD", 0.5), ("#A88E68F0", 1)));
 LineStyle("BellRim", "#F0FFE6F8", width: 2.5);
+LineStyle("BellGlow", GlowColor, GlowWidth);
 ShapeStyle("GonadFill", NoOutline, Gradient(Diagonal, ("#C0FF8BD8", 0), ("#C0B060F0", 1)));
 LineStyle("GonadEdge", "#70FFD4F2", width: 1.2);
 LineStyle("GonadInside", "#60FFD4F2", width: 1);
@@ -320,6 +322,14 @@ for (int tentacle = 1; tentacle <= tentacleTips.Length; tentacle++)
 
 // The bell, its tension a hidden label that grows with the squeeze
 HiddenLabel("Squeeze", $"{Format(RelaxedTension)} + {Format(SqueezeTension)} * Beat.X");
+BezierPath(
+    "BellGlow",
+    bellAnchors,
+    closed: true,
+    fill: null,
+    sides: "BellGlow",
+    tensionFrom: "Squeeze",
+    attributes: " IsHitTestVisible=\"false\" Step=\"GroupWithNext\"");
 BezierPath(
     "Bell",
     bellAnchors,
@@ -571,7 +581,8 @@ void BezierPath(
     string sides,
     IList<string> holes = null,
     double? tension = null,
-    string tensionFrom = null)
+    string tensionFrom = null,
+    string attributes = "")
 {
     var dependencies = new List<string>(anchors);
     if (holes != null)
@@ -590,7 +601,7 @@ void BezierPath(
     string path = string.Join(" ", Enumerable.Repeat("C a a", anchors.Count));
     string closedAttribute = closed ? " Closed=\"true\"" : "";
     string filledAttribute = fill != null ? " Filled=\"true\"" : "";
-    figures.AppendLine($"    <BezierPath Name=\"{name}\"{StyleAttribute(fill)}{closedAttribute}{filledAttribute}{tensionAttribute} Path=\"{path}\">");
+    figures.AppendLine($"    <BezierPath Name=\"{name}\"{attributes}{StyleAttribute(fill)}{closedAttribute}{filledAttribute}{tensionAttribute} Path=\"{path}\">");
     figures.AppendLine($"      <Sides Style=\"{sides}\" />");
     figures.AppendLine("      <Handles Style=\"JellyHandle\" />");
     WriteDependencies(dependencies);

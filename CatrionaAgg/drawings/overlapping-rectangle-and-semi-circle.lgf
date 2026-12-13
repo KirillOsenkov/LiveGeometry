@@ -6,12 +6,12 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Yellow" Color="#FFC8DC6A" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Yellow" Color="#FFC8DC6A" StrokeWidth="3">
       <Dark Color="#FFE1ECAC" />
-    </ShapeStyle>
-    <ShapeStyle Name="Green" Color="#FF5EBE8F" StrokeWidth="3" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Green" Color="#FF5EBE8F" StrokeWidth="3">
       <Dark Color="#FFB0E8CD" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Arrow" Color="#FF1505C4" StrokeWidth="3">
       <Dark Color="#FFA69EFA" />
     </LineStyle>
@@ -43,7 +43,7 @@
     <PointByCoordinates Name="X" Visible="false" X="-w" Y="sqrt(36 - w ^ 2)">
       <Dependency Name="w" />
     </PointByCoordinates>
-    <CircleSegment Name="a4" Style="Yellow">
+    <CircleSegment Name="a4" Style="Yellow" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="E" />
       <Dependency Name="W" />
@@ -59,12 +59,28 @@
       <Dependency Name="w" />
       <Dependency Name="r" />
     </PointByCoordinates>
-    <Polygon Name="poly9" Style="Green">
+    <Polygon Name="poly9" Filled="false">
       <Dependency Name="p5" />
       <Dependency Name="p6" />
       <Dependency Name="p7" />
       <Dependency Name="p8" />
     </Polygon>
+    <Segment Name="p5p6" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p6p7" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="p7p8" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p8" />
+    </Segment>
+    <Segment Name="p5p8" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="p8" />
+      <Dependency Name="p5" />
+    </Segment>
     <Number Name="n10" Formula="distance(X, E)">
       <Dependency Name="X" />
       <Dependency Name="E" />

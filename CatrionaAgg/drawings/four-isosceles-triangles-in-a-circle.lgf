@@ -3,9 +3,9 @@
   <Viewport Left="-5.7" Top="5.7" Right="5.7" Bottom="-5.7" />
   <Scene Left="-5.7" Top="5.7" Right="5.7" Bottom="-5.7" />
   <Styles>
-    <ShapeStyle Name="Circle" Color="#FF5F7878" StrokeWidth="4" IsFilled="false">
+    <LineStyle Name="Circle" Color="#FF5F7878" StrokeWidth="4">
       <Dark Color="#FFC6D2D2" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="4">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>

@@ -100,7 +100,7 @@
       <Dependency Name="B" />
       <Dependency Name="G" />
     </PointByCoordinates>
-    <Segment Name="GJ">
+    <Segment Name="GJ" Style="GreenLine">
       <Dependency Name="G" />
       <Dependency Name="J" />
     </Segment>
@@ -112,7 +112,7 @@
       <Dependency Name="K" />
       <Dependency Name="L" />
     </Segment>
-    <Segment Name="BL">
+    <Segment Name="BL" Style="GreenLine">
       <Dependency Name="L" />
       <Dependency Name="B" />
     </Segment>
@@ -135,7 +135,7 @@
       <Dependency Name="G" />
       <Dependency Name="I" />
     </PointByCoordinates>
-    <Segment Name="IM">
+    <Segment Name="IM" Style="GreenLine">
       <Dependency Name="I" />
       <Dependency Name="M" />
     </Segment>
@@ -147,7 +147,7 @@
       <Dependency Name="N" />
       <Dependency Name="O" />
     </Segment>
-    <Segment Name="GO">
+    <Segment Name="GO" Style="GreenLine">
       <Dependency Name="O" />
       <Dependency Name="G" />
     </Segment>
@@ -170,7 +170,7 @@
       <Dependency Name="H" />
       <Dependency Name="I" />
     </PointByCoordinates>
-    <Segment Name="HP">
+    <Segment Name="HP" Style="GreenLine">
       <Dependency Name="H" />
       <Dependency Name="P" />
     </Segment>
@@ -182,7 +182,7 @@
       <Dependency Name="Q" />
       <Dependency Name="R" />
     </Segment>
-    <Segment Name="IR">
+    <Segment Name="IR" Style="GreenLine">
       <Dependency Name="R" />
       <Dependency Name="I" />
     </Segment>
@@ -205,7 +205,7 @@
       <Dependency Name="F" />
       <Dependency Name="H" />
     </PointByCoordinates>
-    <Segment Name="FS">
+    <Segment Name="FS" Style="GreenLine">
       <Dependency Name="F" />
       <Dependency Name="S" />
     </Segment>
@@ -217,7 +217,7 @@
       <Dependency Name="T" />
       <Dependency Name="U" />
     </Segment>
-    <Segment Name="HU">
+    <Segment Name="HU" Style="GreenLine">
       <Dependency Name="U" />
       <Dependency Name="H" />
     </Segment>
@@ -240,7 +240,7 @@
       <Dependency Name="B" />
       <Dependency Name="F" />
     </PointByCoordinates>
-    <Segment Name="BV">
+    <Segment Name="BV" Style="GreenLine">
       <Dependency Name="B" />
       <Dependency Name="V" />
     </Segment>
@@ -252,7 +252,7 @@
       <Dependency Name="W" />
       <Dependency Name="X" />
     </Segment>
-    <Segment Name="FX">
+    <Segment Name="FX" Style="GreenLine">
       <Dependency Name="X" />
       <Dependency Name="F" />
     </Segment>
@@ -275,7 +275,7 @@
       <Dependency Name="J" />
       <Dependency Name="K" />
     </PointByCoordinates>
-    <Segment Name="JY">
+    <Segment Name="JY" Style="GreenLine">
       <Dependency Name="J" />
       <Dependency Name="Y" />
     </Segment>
@@ -287,7 +287,7 @@
       <Dependency Name="Z" />
       <Dependency Name="A1" />
     </Segment>
-    <Segment Name="KA1">
+    <Segment Name="KA1" Style="GreenLine">
       <Dependency Name="A1" />
       <Dependency Name="K" />
     </Segment>
@@ -310,7 +310,7 @@
       <Dependency Name="N" />
       <Dependency Name="O" />
     </PointByCoordinates>
-    <Segment Name="NB1">
+    <Segment Name="NB1" Style="GreenLine">
       <Dependency Name="N" />
       <Dependency Name="B1" />
     </Segment>
@@ -345,7 +345,7 @@
       <Dependency Name="M" />
       <Dependency Name="N" />
     </PointByCoordinates>
-    <Segment Name="ME1">
+    <Segment Name="ME1" Style="GreenLine">
       <Dependency Name="M" />
       <Dependency Name="E1" />
     </Segment>
@@ -357,7 +357,7 @@
       <Dependency Name="F1" />
       <Dependency Name="G1" />
     </Segment>
-    <Segment Name="NG1">
+    <Segment Name="NG1" Style="GreenLine">
       <Dependency Name="G1" />
       <Dependency Name="N" />
     </Segment>
@@ -380,7 +380,7 @@
       <Dependency Name="K" />
       <Dependency Name="L" />
     </PointByCoordinates>
-    <Segment Name="KH1">
+    <Segment Name="KH1" Style="GreenLine">
       <Dependency Name="K" />
       <Dependency Name="H1" />
     </Segment>
@@ -415,7 +415,7 @@
       <Dependency Name="V" />
       <Dependency Name="W" />
     </PointByCoordinates>
-    <Segment Name="VK1">
+    <Segment Name="VK1" Style="GreenLine">
       <Dependency Name="V" />
       <Dependency Name="K1" />
     </Segment>
@@ -427,7 +427,7 @@
       <Dependency Name="L1" />
       <Dependency Name="M1" />
     </Segment>
-    <Segment Name="WM1">
+    <Segment Name="WM1" Style="GreenLine">
       <Dependency Name="M1" />
       <Dependency Name="W" />
     </Segment>
@@ -450,7 +450,7 @@
       <Dependency Name="W" />
       <Dependency Name="X" />
     </PointByCoordinates>
-    <Segment Name="WN1">
+    <Segment Name="WN1" Style="GreenLine">
       <Dependency Name="W" />
       <Dependency Name="N1" />
     </Segment>
@@ -462,7 +462,7 @@
       <Dependency Name="O1" />
       <Dependency Name="P1" />
     </Segment>
-    <Segment Name="XP1">
+    <Segment Name="XP1" Style="GreenLine">
       <Dependency Name="P1" />
       <Dependency Name="X" />
     </Segment>
@@ -497,7 +497,7 @@
       <Dependency Name="R1" />
       <Dependency Name="S1" />
     </Segment>
-    <Segment Name="TS1">
+    <Segment Name="TS1" Style="GreenLine">
       <Dependency Name="S1" />
       <Dependency Name="T" />
     </Segment>
@@ -520,7 +520,7 @@
       <Dependency Name="T" />
       <Dependency Name="U" />
     </PointByCoordinates>
-    <Segment Name="TT1">
+    <Segment Name="TT1" Style="GreenLine">
       <Dependency Name="T" />
       <Dependency Name="T1" />
     </Segment>
@@ -532,7 +532,7 @@
       <Dependency Name="U1" />
       <Dependency Name="V1" />
     </Segment>
-    <Segment Name="UV1">
+    <Segment Name="UV1" Style="GreenLine">
       <Dependency Name="V1" />
       <Dependency Name="U" />
     </Segment>
@@ -567,7 +567,7 @@
       <Dependency Name="X1" />
       <Dependency Name="Y1" />
     </Segment>
-    <Segment Name="QY1">
+    <Segment Name="QY1" Style="GreenLine">
       <Dependency Name="Y1" />
       <Dependency Name="Q" />
     </Segment>
@@ -590,7 +590,7 @@
       <Dependency Name="Q" />
       <Dependency Name="R" />
     </PointByCoordinates>
-    <Segment Name="QZ1">
+    <Segment Name="QZ1" Style="GreenLine">
       <Dependency Name="Q" />
       <Dependency Name="Z1" />
     </Segment>
@@ -664,7 +664,7 @@
       <Dependency Name="I1" />
       <Dependency Name="J1" />
     </PointByCoordinates>
-    <Segment Name="I1F2">
+    <Segment Name="I1F2" Style="GreenLine">
       <Dependency Name="I1" />
       <Dependency Name="F2" />
     </Segment>
@@ -672,7 +672,7 @@
       <Dependency Name="F2" />
       <Dependency Name="G2" />
     </Segment>
-    <Segment Name="G2H2">
+    <Segment Name="G2H2" Style="GreenLine">
       <Dependency Name="G2" />
       <Dependency Name="H2" />
     </Segment>
@@ -855,7 +855,7 @@
       <Dependency Name="M1" />
       <Dependency Name="H2" />
     </Segment>
-    <Segment Name="H2U2">
+    <Segment Name="H2U2" Style="GreenLine">
       <Dependency Name="H2" />
       <Dependency Name="U2" />
     </Segment>
@@ -925,7 +925,7 @@
       <Dependency Name="U2" />
       <Dependency Name="V2" />
     </PointByCoordinates>
-    <Segment Name="U2A3">
+    <Segment Name="U2A3" Style="GreenLine">
       <Dependency Name="U2" />
       <Dependency Name="A3" />
     </Segment>
@@ -972,7 +972,7 @@
       <Dependency Name="E3" />
       <Dependency Name="F3" />
     </Segment>
-    <Segment Name="I1F3">
+    <Segment Name="I1F3" Style="GreenLine">
       <Dependency Name="F3" />
       <Dependency Name="I1" />
     </Segment>
@@ -1007,7 +1007,7 @@
       <Dependency Name="H3" />
       <Dependency Name="I3" />
     </Segment>
-    <Segment Name="A1I3">
+    <Segment Name="A1I3" Style="GreenLine">
       <Dependency Name="I3" />
       <Dependency Name="A1" />
     </Segment>
@@ -1030,7 +1030,7 @@
       <Dependency Name="B1" />
       <Dependency Name="C1" />
     </PointByCoordinates>
-    <Segment Name="B1J3">
+    <Segment Name="B1J3" Style="GreenLine">
       <Dependency Name="B1" />
       <Dependency Name="J3" />
     </Segment>
@@ -1100,7 +1100,7 @@
       <Dependency Name="A2" />
       <Dependency Name="Z1" />
     </PointByCoordinates>
-    <Segment Name="Z1P3">
+    <Segment Name="Z1P3" Style="GreenLine">
       <Dependency Name="Z1" />
       <Dependency Name="P3" />
     </Segment>
@@ -1221,7 +1221,7 @@
       <Dependency Name="Z3" />
       <Dependency Name="A4" />
     </Segment>
-    <Segment Name="S1A4">
+    <Segment Name="S1A4" Style="GreenLine">
       <Dependency Name="A4" />
       <Dependency Name="S1" />
     </Segment>
@@ -1412,7 +1412,7 @@
       <Dependency Name="O4" />
       <Dependency Name="P4" />
     </Segment>
-    <Segment Name="F3P4">
+    <Segment Name="F3P4" Style="GreenLine">
       <Dependency Name="P4" />
       <Dependency Name="F3" />
     </Segment>
@@ -1423,132 +1423,132 @@
       <Dependency Name="O4" />
       <Dependency Name="P4" />
     </Polygon>
-    <Polygon Name="GJYO" Style="GradientGreenOutline">
+    <Polygon Name="GJYO" Fill="GreenGradient">
       <Dependency Name="J" />
       <Dependency Name="G" />
       <Dependency Name="O" />
       <Dependency Name="Y" />
     </Polygon>
-    <Segment Name="OY">
+    <Segment Name="OY" Style="GreenLine">
       <Dependency Name="O" />
       <Dependency Name="Y" />
     </Segment>
-    <Polygon Name="NB1J3G1" Style="GradientGreenOutline">
+    <Polygon Name="NB1J3G1" Fill="GreenGradient">
       <Dependency Name="B1" />
       <Dependency Name="J3" />
       <Dependency Name="G1" />
       <Dependency Name="N" />
     </Polygon>
-    <Segment Name="G1J3">
+    <Segment Name="G1J3" Style="GreenLine">
       <Dependency Name="J3" />
       <Dependency Name="G1" />
     </Segment>
-    <Polygon Name="KA1I3H1" Style="GradientGreenOutline">
+    <Polygon Name="KA1I3H1" Fill="GreenGradient">
       <Dependency Name="I3" />
       <Dependency Name="A1" />
       <Dependency Name="K" />
       <Dependency Name="H1" />
     </Polygon>
-    <Segment Name="H1I3">
+    <Segment Name="H1I3" Style="GreenLine">
       <Dependency Name="H1" />
       <Dependency Name="I3" />
     </Segment>
-    <Polygon Name="I1F2P4F3" Style="GradientGreenOutline">
+    <Polygon Name="I1F2P4F3" Fill="GreenGradient">
       <Dependency Name="P4" />
       <Dependency Name="F3" />
       <Dependency Name="I1" />
       <Dependency Name="F2" />
     </Polygon>
-    <Segment Name="F2P4">
+    <Segment Name="F2P4" Style="GreenLine">
       <Dependency Name="F2" />
       <Dependency Name="P4" />
     </Segment>
-    <Polygon Name="G2H2U2A3" Style="GradientGreenOutline">
+    <Polygon Name="G2H2U2A3" Fill="GreenGradient">
       <Dependency Name="G2" />
       <Dependency Name="H2" />
       <Dependency Name="U2" />
       <Dependency Name="A3" />
     </Polygon>
-    <Segment Name="G2A3">
+    <Segment Name="G2A3" Style="GreenLine">
       <Dependency Name="A3" />
       <Dependency Name="G2" />
     </Segment>
-    <Polygon Name="BLK1V" Style="GradientGreenOutline">
+    <Polygon Name="BLK1V" Fill="GreenGradient">
       <Dependency Name="K1" />
       <Dependency Name="L" />
       <Dependency Name="B" />
       <Dependency Name="V" />
     </Polygon>
-    <Segment Name="LK1">
+    <Segment Name="LK1" Style="GreenLine">
       <Dependency Name="K1" />
       <Dependency Name="L" />
     </Segment>
-    <Polygon Name="WM1R2W2N1" Style="GradientGreenOutline">
+    <Polygon Name="WM1R2W2N1" Fill="GreenGradient">
       <Dependency Name="R2" />
       <Dependency Name="M1" />
       <Dependency Name="W" />
       <Dependency Name="N1" />
       <Dependency Name="W2" />
     </Polygon>
-    <Segment Name="M1R2">
+    <Segment Name="M1R2" Style="GreenLine">
       <Dependency Name="R2" />
       <Dependency Name="M1" />
     </Segment>
-    <Segment Name="N1W2">
+    <Segment Name="N1W2" Style="GreenLine">
       <Dependency Name="N1" />
       <Dependency Name="W2" />
     </Segment>
-    <Segment Name="R2W2">
+    <Segment Name="R2W2" Style="GreenLine">
       <Dependency Name="W2" />
       <Dependency Name="R2" />
     </Segment>
-    <Polygon Name="FSP1X" Style="GradientGreenOutline">
+    <Polygon Name="FSP1X" Fill="GreenGradient">
       <Dependency Name="X" />
       <Dependency Name="F" />
       <Dependency Name="S" />
       <Dependency Name="P1" />
     </Polygon>
-    <Segment Name="SP1">
+    <Segment Name="SP1" Style="GreenLine">
       <Dependency Name="S" />
       <Dependency Name="P1" />
     </Segment>
-    <Polygon Name="HPV1U" Style="GradientGreenOutline">
+    <Polygon Name="HPV1U" Fill="GreenGradient">
       <Dependency Name="H" />
       <Dependency Name="P" />
       <Dependency Name="V1" />
       <Dependency Name="U" />
     </Polygon>
-    <Segment Name="PV1">
+    <Segment Name="PV1" Style="GreenLine">
       <Dependency Name="P" />
       <Dependency Name="V1" />
     </Segment>
-    <Polygon Name="IME1R" Style="GradientGreenOutline">
+    <Polygon Name="IME1R" Fill="GreenGradient">
       <Dependency Name="I" />
       <Dependency Name="M" />
       <Dependency Name="E1" />
       <Dependency Name="R" />
     </Polygon>
-    <Segment Name="RE1">
+    <Segment Name="RE1" Style="GreenLine">
       <Dependency Name="E1" />
       <Dependency Name="R" />
     </Segment>
-    <Polygon Name="QY1P3Z1" Style="GradientGreenOutline">
+    <Polygon Name="QY1P3Z1" Fill="GreenGradient">
       <Dependency Name="Q" />
       <Dependency Name="Z1" />
       <Dependency Name="P3" />
       <Dependency Name="Y1" />
     </Polygon>
-    <Segment Name="Y1P3">
+    <Segment Name="Y1P3" Style="GreenLine">
       <Dependency Name="P3" />
       <Dependency Name="Y1" />
     </Segment>
-    <Polygon Name="TS1A4T1" Style="GradientGreenOutline">
+    <Polygon Name="TS1A4T1" Fill="GreenGradient">
       <Dependency Name="T" />
       <Dependency Name="T1" />
       <Dependency Name="A4" />
       <Dependency Name="S1" />
     </Polygon>
-    <Segment Name="T1A4">
+    <Segment Name="T1A4" Style="GreenLine">
       <Dependency Name="T1" />
       <Dependency Name="A4" />
     </Segment>

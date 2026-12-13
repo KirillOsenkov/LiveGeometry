@@ -3,7 +3,7 @@
   <Viewport Left="-4.2678511096" Top="4.2678511096" Right="4.2678511096" Bottom="-4.2678511096" />
   <Scene Left="-4.2678511096" Top="4.2678511096" Right="4.2678511096" Bottom="-4.2678511096" />
   <Styles>
-    <ShapeStyle Name="Magenta" Color="#00000000" StrokeWidth="2.5" Fill="#FFF40074" Texture="FeltTip">
+    <FillStyle Name="Magenta" Fill="#FFF40074" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,10 +12,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Teal" Color="#FF20907A" StrokeWidth="3.5">
       <Dark Color="#FFACECE0" />
     </LineStyle>
@@ -43,7 +43,7 @@
       <Dependency Name="p3" />
       <Dependency Name="p4" />
     </Polygon>
-    <Region Name="r7" Style="Magenta" Operation="Difference">
+    <Region Name="r7" Fill="Magenta" Operation="Difference">
       <Dependency Name="c5" />
       <Dependency Name="poly6" />
     </Region>

@@ -6,8 +6,11 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Pink" Color="#FFEA14A3" StrokeWidth="2.5" Fill="#FFF8C6F6" Texture="Crayon">
-      <Dark Color="#FFF7A1DA" Texture="None">
+    <LineStyle Name="Pink" Color="#FFEA14A3" StrokeWidth="2.5">
+      <Dark Color="#FFF7A1DA" />
+    </LineStyle>
+    <FillStyle Name="PinkFill" Fill="#FFF8C6F6" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFD07ACC" />
@@ -15,16 +18,16 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="LeftHexagon" Color="#FF1278EA" StrokeWidth="3" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="LeftHexagon" Color="#FF1278EA" StrokeWidth="3">
       <Dark Color="#FFA0CAF8" />
-    </ShapeStyle>
-    <ShapeStyle Name="RightHexagon" Color="#FF7A1AE0" StrokeWidth="3" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="RightHexagon" Color="#FF7A1AE0" StrokeWidth="3">
       <Dark Color="#FFCBA4F4" />
-    </ShapeStyle>
-    <ShapeStyle Name="BigHexagon" Color="#FF1010DA" StrokeWidth="3" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="BigHexagon" Color="#FF1010DA" StrokeWidth="3">
       <Dark Color="#FFA0A0F8" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="p1" Visible="false" X="0" Y="0" />
@@ -93,13 +96,29 @@
     <PointByCoordinates Name="p24" Visible="false" X="(4 - 0.5 * c)" Y="(1.7320508075688772 * (4 - c) + 0.8660254037844386 * c)">
       <Dependency Name="c" />
     </PointByCoordinates>
-    <Polygon Name="poly25" Style="Pink">
+    <Polygon Name="poly25" Fill="PinkFill">
       <Dependency Name="P" />
       <Dependency Name="p5" />
       <Dependency Name="Q" />
       <Dependency Name="p2" />
     </Polygon>
-    <Polygon Name="poly26" Style="LeftHexagon">
+    <Segment Name="Pp5" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="Qp5" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="Q" />
+    </Segment>
+    <Segment Name="Qp2" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="Q" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="Pp2" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="P" />
+    </Segment>
+    <Polygon Name="poly26" Filled="false">
       <Dependency Name="p13" />
       <Dependency Name="p14" />
       <Dependency Name="p15" />
@@ -107,7 +126,31 @@
       <Dependency Name="p17" />
       <Dependency Name="p18" />
     </Polygon>
-    <Polygon Name="poly27" Style="RightHexagon">
+    <Segment Name="p13p14" Style="LeftHexagon" Step="GroupWithPrevious">
+      <Dependency Name="p13" />
+      <Dependency Name="p14" />
+    </Segment>
+    <Segment Name="p14p15" Style="LeftHexagon" Step="GroupWithPrevious">
+      <Dependency Name="p14" />
+      <Dependency Name="p15" />
+    </Segment>
+    <Segment Name="p15p16" Style="LeftHexagon" Step="GroupWithPrevious">
+      <Dependency Name="p15" />
+      <Dependency Name="p16" />
+    </Segment>
+    <Segment Name="p16p17" Style="LeftHexagon" Step="GroupWithPrevious">
+      <Dependency Name="p16" />
+      <Dependency Name="p17" />
+    </Segment>
+    <Segment Name="p17p18" Style="LeftHexagon" Step="GroupWithPrevious">
+      <Dependency Name="p17" />
+      <Dependency Name="p18" />
+    </Segment>
+    <Segment Name="p13p18" Style="LeftHexagon" Step="GroupWithPrevious">
+      <Dependency Name="p18" />
+      <Dependency Name="p13" />
+    </Segment>
+    <Polygon Name="poly27" Filled="false">
       <Dependency Name="p19" />
       <Dependency Name="p20" />
       <Dependency Name="p21" />
@@ -115,7 +158,31 @@
       <Dependency Name="p23" />
       <Dependency Name="p24" />
     </Polygon>
-    <Polygon Name="poly28" Style="BigHexagon">
+    <Segment Name="p19p20" Style="RightHexagon" Step="GroupWithPrevious">
+      <Dependency Name="p19" />
+      <Dependency Name="p20" />
+    </Segment>
+    <Segment Name="p20p21" Style="RightHexagon" Step="GroupWithPrevious">
+      <Dependency Name="p20" />
+      <Dependency Name="p21" />
+    </Segment>
+    <Segment Name="p21p22" Style="RightHexagon" Step="GroupWithPrevious">
+      <Dependency Name="p21" />
+      <Dependency Name="p22" />
+    </Segment>
+    <Segment Name="p22p23" Style="RightHexagon" Step="GroupWithPrevious">
+      <Dependency Name="p22" />
+      <Dependency Name="p23" />
+    </Segment>
+    <Segment Name="p23p24" Style="RightHexagon" Step="GroupWithPrevious">
+      <Dependency Name="p23" />
+      <Dependency Name="p24" />
+    </Segment>
+    <Segment Name="p19p24" Style="RightHexagon" Step="GroupWithPrevious">
+      <Dependency Name="p24" />
+      <Dependency Name="p19" />
+    </Segment>
+    <Polygon Name="poly28" Filled="false">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
@@ -123,5 +190,29 @@
       <Dependency Name="p5" />
       <Dependency Name="p6" />
     </Polygon>
+    <Segment Name="p1p2" Style="BigHexagon" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p2p3" Style="BigHexagon" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p3p4" Style="BigHexagon" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p4p5" Style="BigHexagon" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="p5p6" Style="BigHexagon" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p1p6" Style="BigHexagon" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p1" />
+    </Segment>
   </Figures>
 </Drawing>

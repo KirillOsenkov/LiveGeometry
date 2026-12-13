@@ -230,6 +230,11 @@ The view, what a click, a drag or a key does on the canvas, the cursor, the orde
   points" on A and "Snap to grid" on G, from before those were the letters of the Arc tool
   and the grid: G with the Point tool on showed the grid and, silently, made every new
   point snap to it.
+- **A polygon and its sides** (2026-12-13): a polygon's outline is the segments along its
+  sides, drawn in the layer of lines, over every fill. A click on a side takes the
+  segment and a click inside the polygon, filled or not (Tab on a side offers the
+  polygon); Bring to front and Send to back on a polygon take its sides along. See "A
+  line for the outline, a fill for the inside" in `docs/styles.md`.
 - **Z order** (`Figures/ZOrder.cs`, 2026-10-10): every figure is drawn in its kind's
   `Layer` (the `ZOrder` enum, bottom up: Grid, Axes, SelectionHalos, Polygons - polygons,
   the interiors of Bezier paths - Labels, Figures - lines, circles, arcs, curves,

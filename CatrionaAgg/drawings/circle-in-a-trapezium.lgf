@@ -6,8 +6,11 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Green" Color="#FF4AAFBA" StrokeWidth="3.5" Fill="#FFCDE6BE" Texture="Crayon">
-      <Dark Color="#FFB0E3E8" Texture="None">
+    <LineStyle Name="Green" Color="#FF4AAFBA" StrokeWidth="3.5">
+      <Dark Color="#FFB0E3E8" />
+    </LineStyle>
+    <FillStyle Name="GreenFill2" Fill="#FFCDE6BE" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF99C67D" />
@@ -15,10 +18,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Magenta" Color="#FFDC3C88" StrokeWidth="3.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Magenta" Color="#FFDC3C88" StrokeWidth="3.5">
       <Dark Color="#FFEFA9CA" />
-    </ShapeStyle>
+    </LineStyle>
     <TextStyle Name="TealText" FontSize="24" Color="#FF4AAFBA" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FFB0E3E8" />
     </TextStyle>
@@ -64,16 +67,32 @@
       <Dependency Name="t" />
     </PointByCoordinates>
     <PointByCoordinates Name="p4" Visible="false" X="0" Y="1.5915494309" />
-    <Circle Name="c5" Style="Green">
+    <Circle Name="c5" Style="Green" Fill="GreenFill2" Filled="true">
       <Dependency Name="O" />
       <Dependency Name="p4" />
     </Circle>
-    <Polygon Name="poly6" Style="Magenta" Z="1">
+    <Polygon Name="poly6" Filled="false" Z="1">
       <Dependency Name="TL" />
       <Dependency Name="TR" />
       <Dependency Name="BR" />
       <Dependency Name="BL" />
     </Polygon>
+    <Segment Name="TLTR" Style="Magenta" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="TL" />
+      <Dependency Name="TR" />
+    </Segment>
+    <Segment Name="BRTR" Style="Magenta" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="TR" />
+      <Dependency Name="BR" />
+    </Segment>
+    <Segment Name="BLBR" Style="Magenta" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="BR" />
+      <Dependency Name="BL" />
+    </Segment>
+    <Segment Name="BLTL" Style="Magenta" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="BL" />
+      <Dependency Name="TL" />
+    </Segment>
     <PointByCoordinates Name="at7" Style="Anchor" X="3.5" Y="3.0415494309" />
     <AttachedLabel Name="t8" Style="TealText" Z="1" OffsetX="-136.92" OffsetY="-18.2" Text="Circumference = 10">
       <Dependency Name="at7" />

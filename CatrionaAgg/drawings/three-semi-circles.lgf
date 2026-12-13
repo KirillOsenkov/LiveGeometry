@@ -3,7 +3,7 @@
   <Viewport Left="-2.6839521721" Top="3.6101618548" Right="4.6101618548" Bottom="-3.6101618548" />
   <Scene Left="-2.6839521721" Top="3.6101618548" Right="4.6101618548" Bottom="-3.6101618548" />
   <Styles>
-    <ShapeStyle Name="Yellow" Color="#00000000" StrokeWidth="2.5" Fill="#FFFEFE5E" Texture="Crayon">
+    <FillStyle Name="Yellow" Fill="#FFFEFE5E" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,8 +12,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Green" Color="#00000000" StrokeWidth="2.5" Fill="#FFB6F173" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Green" Fill="#FFB6F173" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -22,8 +22,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Blue" Color="#00000000" StrokeWidth="2.5" Fill="#FF0EC4F3" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Blue" Fill="#FF0EC4F3" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -32,10 +32,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="A" Visible="false" X="0" Y="0" />
@@ -62,7 +62,7 @@
       <Dependency Name="p10" />
       <Dependency Name="p11" />
     </Polygon>
-    <Region Name="r13" Style="Yellow" Operation="Intersection">
+    <Region Name="r13" Fill="Yellow" Operation="Intersection">
       <Dependency Name="a7" />
       <Dependency Name="poly12" />
     </Region>
@@ -76,7 +76,7 @@
       <Dependency Name="p16" />
       <Dependency Name="p17" />
     </Polygon>
-    <Region Name="r19" Style="Green" Operation="Intersection">
+    <Region Name="r19" Fill="Green" Operation="Intersection">
       <Dependency Name="a7" />
       <Dependency Name="poly18" />
     </Region>
@@ -90,21 +90,21 @@
       <Dependency Name="p22" />
       <Dependency Name="p23" />
     </Polygon>
-    <Region Name="r25" Style="Blue" Operation="Intersection">
+    <Region Name="r25" Fill="Blue" Operation="Intersection">
       <Dependency Name="a7" />
       <Dependency Name="poly24" />
     </Region>
-    <CircleSegment Name="a26" Style="Frame">
+    <CircleSegment Name="a26" Style="Frame" Filled="false">
       <Dependency Name="A" />
       <Dependency Name="p1" />
       <Dependency Name="p2" />
     </CircleSegment>
-    <CircleSegment Name="a27" Style="Frame">
+    <CircleSegment Name="a27" Style="Frame" Filled="false">
       <Dependency Name="B" />
       <Dependency Name="p3" />
       <Dependency Name="p4" />
     </CircleSegment>
-    <CircleSegment Name="a28" Style="Frame">
+    <CircleSegment Name="a28" Style="Frame" Filled="false">
       <Dependency Name="C" />
       <Dependency Name="p6" />
       <Dependency Name="p5" />

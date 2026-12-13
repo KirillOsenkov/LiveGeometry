@@ -3,12 +3,12 @@
   <Viewport Left="-0.5224871131" Top="5.9865887282" Right="7.9865887282" Bottom="-0.9224871131" />
   <Scene Left="-0.5224871131" Top="5.9865887282" Right="7.9865887282" Bottom="-0.9224871131" />
   <Styles>
-    <ShapeStyle Name="Blue" Color="#FF0304F8" StrokeWidth="3.5" IsFilled="false">
+    <LineStyle Name="Blue" Color="#FF0304F8" StrokeWidth="3.5">
       <Dark Color="#FF6B7BFF" />
-    </ShapeStyle>
-    <ShapeStyle Name="Purple" Color="#FF5010C4" StrokeWidth="3.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Purple" Color="#FF5010C4" StrokeWidth="3.5">
       <Dark Color="#FFBFA1F7" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Red" Color="#FFF00707" StrokeWidth="3.5">
       <Dark Color="#FFFA9E9E" />
     </LineStyle>
@@ -30,18 +30,50 @@
     <PointByCoordinates Name="p2" Visible="false" X="4" Y="0" />
     <PointByCoordinates Name="p3" Visible="false" X="4" Y="4" />
     <PointByCoordinates Name="p4" Visible="false" X="0" Y="4" />
-    <Polygon Name="poly5" Style="Blue">
+    <Polygon Name="poly5" Filled="false">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
       <Dependency Name="p4" />
     </Polygon>
-    <Polygon Name="poly6" Style="Purple">
+    <Segment Name="p1p2" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p2p3" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p3p4" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p1p4" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p1" />
+    </Segment>
+    <Polygon Name="poly6" Filled="false">
       <Dependency Name="B" />
       <Dependency Name="R" />
       <Dependency Name="P" />
       <Dependency Name="L" />
     </Polygon>
+    <Segment Name="BR" Style="Purple" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="R" />
+    </Segment>
+    <Segment Name="PR" Style="Purple" Step="GroupWithPrevious">
+      <Dependency Name="R" />
+      <Dependency Name="P" />
+    </Segment>
+    <Segment Name="LP" Style="Purple" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="L" />
+    </Segment>
+    <Segment Name="BL" Style="Purple" Step="GroupWithPrevious">
+      <Dependency Name="L" />
+      <Dependency Name="B" />
+    </Segment>
     <Segment Name="s7" Style="Red">
       <Dependency Name="O" />
       <Dependency Name="P" />

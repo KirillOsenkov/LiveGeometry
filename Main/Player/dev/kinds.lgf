@@ -4,8 +4,10 @@
   <Styles>
     <LineStyle Color="#FF2F7BD6" StrokeWidth="2" Name="Blue" />
     <LineStyle Color="#FFD83B3B" StrokeWidth="2" Dash="Dash" Name="RedDashed" />
-    <ShapeStyle Fill="#60FFC000" IsFilled="true" Color="#FF806000" StrokeWidth="1.5" Name="Gold" />
-    <ShapeStyle Fill="#4040A0FF" IsFilled="true" Color="#FF2040A0" StrokeWidth="1.5" Name="Sky" />
+    <LineStyle Name="Gold" Color="#FF806000" StrokeWidth="1.5" />
+    <FillStyle Name="GoldFill" Fill="#60FFC000" />
+    <LineStyle Name="Sky" Color="#FF2040A0" StrokeWidth="1.5" />
+    <FillStyle Name="SkyFill" Fill="#4040A0FF" />
   </Styles>
   <Figures>
     <FreePoint Name="O" X="-8" Y="3" />
@@ -30,31 +32,31 @@
       <Dependency Name="A" />
       <Dependency Name="O" />
     </PointByCoordinates>
-    <Segment Name="AA2">
+    <Segment Name="AA2" Style="Gold">
       <Dependency Name="A" />
       <Dependency Name="A2" />
     </Segment>
-    <Segment Name="A2A3">
+    <Segment Name="A2A3" Style="Gold">
       <Dependency Name="A2" />
       <Dependency Name="A3" />
     </Segment>
-    <Segment Name="A3A4">
+    <Segment Name="A3A4" Style="Gold">
       <Dependency Name="A3" />
       <Dependency Name="A4" />
     </Segment>
-    <Segment Name="A4A5">
+    <Segment Name="A4A5" Style="Gold">
       <Dependency Name="A4" />
       <Dependency Name="A5" />
     </Segment>
-    <Segment Name="A5A6">
+    <Segment Name="A5A6" Style="Gold">
       <Dependency Name="A5" />
       <Dependency Name="A6" />
     </Segment>
-    <Segment Name="AA6">
+    <Segment Name="AA6" Style="Gold">
       <Dependency Name="A6" />
       <Dependency Name="A" />
     </Segment>
-    <Polygon Name="p" Style="Gold" Z="1">
+    <Polygon Name="p" Fill="GoldFill" Z="1">
       <Dependency Name="A" />
       <Dependency Name="A2" />
       <Dependency Name="A3" />
@@ -80,8 +82,8 @@
       <Dependency Name="E" />
     </Polyline>
     <LineByEquation Name="g" m="0.5" b="-2" />
-    <LineByEquation Name="h" A="1" B="1" C="3" Style="RedDashed" />
-    <CircleByEquation Name="c" X="6" Y="-3" R="2.5" Style="Sky" />
+    <LineByEquation Name="h" Style="RedDashed" A="1" B="1" C="3" />
+    <CircleByEquation Name="c" Style="Sky" Fill="SkyFill" Filled="true" X="6" Y="-3" R="2.5" />
     <FreePoint Name="F" X="7" Y="3" />
     <Number Name="n1" Value="30" />
     <LineAtAngle Name="k" Style="Blue">
@@ -115,7 +117,7 @@
     <FreePoint Name="M" X="0" Y="-4" />
     <FreePoint Name="N" X="2" Y="-4" />
     <FreePoint Name="Q" X="0" Y="-2" />
-    <CircleSector Name="Sector" Style="Gold">
+    <CircleSector Name="Sector" Style="Gold" Fill="GoldFill">
       <Dependency Name="M" />
       <Dependency Name="N" />
       <Dependency Name="Q" />
@@ -132,7 +134,7 @@
       <Dependency Name="U" />
       <Dependency Name="V" />
     </EllipseArc>
-    <EllipseSegment Name="Lens" Style="Sky">
+    <EllipseSegment Name="Lens" Style="Sky" Fill="SkyFill">
       <Dependency Name="R" />
       <Dependency Name="S" />
       <Dependency Name="T" />
@@ -156,7 +158,7 @@
     <FreePoint Name="X" X="9" Y="0" />
     <FreePoint Name="Y" X="10" Y="-2" />
     <FreePoint Name="Z" X="8" Y="-3" />
-    <BezierPath Name="Blob" Closed="true" Style="Gold" Path="C a a C a a C a a C a a">
+    <BezierPath Name="Blob" Fill="GoldFill" Closed="true" Path="C a a C a a C a a C a a">
       <Dependency Name="W" />
       <Dependency Name="X" />
       <Dependency Name="Y" />
@@ -254,7 +256,7 @@
     <GraphArea Name="Under" From="M1" To="-4">
       <Dependency Name="w" />
       <Dependency Name="M1" />
-      <Below Style="Gold" />
+      <Below Style="Gold" Fill="GoldFill" />
     </GraphArea>
     <FunctionGraph Name="wave" Function="2 * cos(x) - 4" />
     <GraphArea Name="Between" From="2" To="8" Between="true">

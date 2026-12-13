@@ -3,7 +3,7 @@
   <Viewport Left="-1.021" Top="5.521" Right="10.721" Bottom="-1.721" />
   <Scene Left="-1.021" Top="5.521" Right="10.721" Bottom="-1.721" />
   <Styles>
-    <ShapeStyle Name="Teal" Color="#00000000" StrokeWidth="2.5" Fill="#FF32C0C8" Texture="FeltTip">
+    <FillStyle Name="Teal" Fill="#FF32C0C8" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,7 +12,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Yellow" Color="#FFF4DE06" StrokeWidth="3.5">
       <Dark Color="#FFFAF19E" />
     </LineStyle>
@@ -51,7 +51,7 @@
       <Dependency Name="n1" />
       <Dependency Name="C" />
     </PointByCoordinates>
-    <Polygon Name="poly2" Style="Teal">
+    <Polygon Name="poly2" Fill="Teal">
       <Dependency Name="T" />
       <Dependency Name="M" />
       <Dependency Name="X" />

@@ -6,15 +6,15 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Clear" Color="#00000000" StrokeWidth="2.5">
+    <FillStyle Name="Clear">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#004C4C4C" />
           <GradientStop Color="#00000000" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="Green" Color="#00000000" StrokeWidth="2.5">
+    </FillStyle>
+    <FillStyle Name="Green">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFD8F6C6" />
@@ -29,8 +29,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Blue" Color="#00000000" StrokeWidth="2.5">
+    </FillStyle>
+    <FillStyle Name="Blue">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFC3EBFF" />
@@ -45,8 +45,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Lens" Color="#00000000" StrokeWidth="2.5">
+    </FillStyle>
+    <FillStyle Name="Lens">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFCFF0EA" />
@@ -61,13 +61,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="GreenLine" Color="#FF79B04A" StrokeWidth="3" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="GreenLine" Color="#FF79B04A" StrokeWidth="3">
       <Dark Color="#FFCAE8B0" />
-    </ShapeStyle>
-    <ShapeStyle Name="BlueLine" Color="#FF2A93D5" StrokeWidth="3" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="BlueLine" Color="#FF2A93D5" StrokeWidth="3">
       <Dark Color="#FFAAD4EE" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Ink" Color="#FF2B2B2B" StrokeWidth="2.5">
       <Dark Color="#FF2B2B2B" />
     </LineStyle>
@@ -125,23 +125,23 @@
       <Dependency Name="ux" />
       <Dependency Name="uy" />
     </PointByCoordinates>
-    <Circle Name="c4" Style="Clear">
+    <Circle Name="c4" Fill="Clear" Outlined="false" Filled="true">
       <Dependency Name="G" />
       <Dependency Name="Gr" />
     </Circle>
-    <Circle Name="c5" Style="Clear">
+    <Circle Name="c5" Fill="Clear" Outlined="false" Filled="true">
       <Dependency Name="O" />
       <Dependency Name="B" />
     </Circle>
-    <Region Name="r6" Style="Green" Operation="Difference">
+    <Region Name="r6" Fill="Green" Operation="Difference">
       <Dependency Name="c4" />
       <Dependency Name="c5" />
     </Region>
-    <Region Name="r7" Style="Blue" Operation="Difference">
+    <Region Name="r7" Fill="Blue" Operation="Difference">
       <Dependency Name="c5" />
       <Dependency Name="c4" />
     </Region>
-    <Region Name="r8" Style="Lens" Operation="Intersection">
+    <Region Name="r8" Fill="Lens" Operation="Intersection">
       <Dependency Name="c4" />
       <Dependency Name="c5" />
     </Region>

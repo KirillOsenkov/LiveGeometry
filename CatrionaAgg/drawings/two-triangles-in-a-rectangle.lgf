@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Yellow" Color="#00000000" StrokeWidth="2.5" Fill="#FFF2C53A" Texture="FeltTip">
+    <FillStyle Name="Yellow" Fill="#FFF2C53A" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,8 +15,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Orange" Color="#00000000" StrokeWidth="2.5" Fill="#FFF0845F" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="Orange" Fill="#FFF0845F" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -25,7 +25,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Gray" Color="#FF5A6070" StrokeWidth="2.5">
       <Dark Color="#FF8C929E" />
     </LineStyle>
@@ -58,12 +58,12 @@
       <Dependency Name="W" />
     </PointByCoordinates>
     <PointByCoordinates Name="F" Visible="false" X="4" Y="0" />
-    <Polygon Name="poly4" Style="Yellow">
+    <Polygon Name="poly4" Fill="Yellow">
       <Dependency Name="Tl" />
       <Dependency Name="W" />
       <Dependency Name="P" />
     </Polygon>
-    <Polygon Name="poly5" Style="Orange">
+    <Polygon Name="poly5" Fill="Orange">
       <Dependency Name="P" />
       <Dependency Name="W" />
       <Dependency Name="Br" />

@@ -65,6 +65,7 @@ public class GraphArea : ShapeBase<Path>, IShapeWithInterior, IRegion, IRenamabl
     readonly IntervalBound from;
     readonly IntervalBound to;
     IFigureStyle belowStyle;
+    IFigureStyle belowFillStyle;
     bool lowerIsGraph;
     List<GraphAreaPart> parts = new List<GraphAreaPart>();
     double area = double.NaN;
@@ -568,13 +569,13 @@ public class GraphArea : ShapeBase<Path>, IShapeWithInterior, IRegion, IRenamabl
     #region Drawing
 
     /// <summary>
-    /// The style of the parts where the graph is under the axis (under the second graph):
-    /// the area's own style until another is picked, and picking the area's own style again
-    /// makes it follow that style once more
+    /// The line around the parts where the graph is under the axis (under the second graph):
+    /// the area's own line until another is picked, and picking the area's own again
+    /// makes it follow that one once more
     /// </summary>
     [PropertyGridVisible]
-    [PropertyGridName("Style below")]
-    [PropertyGridSection(PropertyGridSection.Style, 10)]
+    [PropertyGridName("Outline below")]
+    [PropertyGridSection(PropertyGridSection.Style, 70)]
     [PropertyGridCustomValueProvider(typeof(StylePropertyValueProvider))]
     public IFigureStyle BelowStyle
     {
@@ -602,8 +603,42 @@ public class GraphArea : ShapeBase<Path>, IShapeWithInterior, IRegion, IRenamabl
         }
     }
 
-    /// <summary>Whether the parts below have a style of their own (else they take the area's)</summary>
+    /// <summary>Whether the parts below have a line of their own (else they take the area's)</summary>
     public bool HasOwnBelowStyle => belowStyle != null;
+
+    /// <summary>The fill of the parts below: the area's own until another is picked, as their line is (<see cref="BelowStyle"/>)</summary>
+    [PropertyGridVisible]
+    [PropertyGridName("Fill below")]
+    [PropertyGridSection(PropertyGridSection.Style, 80)]
+    [PropertyGridCustomValueProvider(typeof(StylePropertyValueProvider))]
+    public IFigureStyle BelowFillStyle
+    {
+        get => belowFillStyle ?? FillStyle;
+        set
+        {
+            var own = value == FillStyle ? null : value;
+            if (own == belowFillStyle)
+            {
+                return;
+            }
+
+            if (belowFillStyle != null)
+            {
+                belowFillStyle.PropertyChanged -= BelowStyle_PropertyChanged;
+            }
+
+            belowFillStyle = own;
+            if (belowFillStyle != null)
+            {
+                belowFillStyle.PropertyChanged += BelowStyle_PropertyChanged;
+            }
+
+            ApplyStyle();
+        }
+    }
+
+    /// <summary>Whether the parts below have a fill of their own (else they take the area's)</summary>
+    public bool HasOwnBelowFillStyle => belowFillStyle != null;
 
     void BelowStyle_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
@@ -619,7 +654,7 @@ public class GraphArea : ShapeBase<Path>, IShapeWithInterior, IRegion, IRenamabl
     {
         if (Style != null)
         {
-            this.Apply(belowShape, BelowStyle);
+            this.Apply(belowShape, BelowStyle, Filled ? BelowFillStyle : null, Outlined);
         }
 
         base.ApplyStyle();
@@ -773,13 +808,19 @@ public class GraphArea : ShapeBase<Path>, IShapeWithInterior, IRegion, IRenamabl
         to.SetText(element.ReadString("To"));
         lowerIsGraph = element.ReadBool("Between", false);
         var styleName = (string)element.Element(BelowElement)?.Attribute("Style");
-        if (styleName != null && Drawing?.StyleManager != null)
+        if (styleName != null && Drawing?.StyleManager?[styleName] is LineStyle belowLine)
         {
-            BelowStyle = Drawing.StyleManager[styleName];
+            BelowStyle = belowLine;
+        }
+
+        var fillName = (string)element.Element(BelowElement)?.Attribute("Fill");
+        if (fillName != null && Drawing?.StyleManager?[fillName] is FillStyle belowFill)
+        {
+            BelowFillStyle = belowFill;
         }
     }
 
-    /// <summary>The second graph is the second dependency when Between says so; the style below is a child, so that the file keeps it with the styles it uses</summary>
+    /// <summary>The second graph is the second dependency when Between says so; the styles below are a child, so that the file keeps them with the styles it uses</summary>
     public override void WriteXml(System.Xml.XmlWriter writer)
     {
         base.WriteXml(writer);
@@ -798,10 +839,19 @@ public class GraphArea : ShapeBase<Path>, IShapeWithInterior, IRegion, IRenamabl
             writer.WriteAttributeBool("Between", true);
         }
 
-        if (belowStyle != null)
+        if (belowStyle != null || belowFillStyle != null)
         {
             writer.WriteStartElement(BelowElement);
-            writer.WriteAttributeString("Style", belowStyle.Name);
+            if (belowStyle != null)
+            {
+                writer.WriteAttributeString("Style", belowStyle.Name);
+            }
+
+            if (belowFillStyle != null)
+            {
+                writer.WriteAttributeString("Fill", belowFillStyle.Name);
+            }
+
             writer.WriteEndElement();
         }
     }

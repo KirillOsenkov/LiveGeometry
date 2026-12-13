@@ -14,9 +14,12 @@
   <Viewport Left="-5.2" Top="5.2" Right="5.2" Bottom="-5.2" />
   <Scene Left="-5.2" Top="5.2" Right="5.2" Bottom="-5.2" />
   <Styles>
-    <ShapeStyle Name="Blue" Color="#FF0000FF" StrokeWidth="3" Fill="#FFB9B9FF">
-      <Dark Color="#FF9DA3FF" Fill="#FF7F86D6" />
-    </ShapeStyle>
+    <LineStyle Name="Blue" Color="#FF0000FF" StrokeWidth="3">
+      <Dark Color="#FF9DA3FF" />
+    </LineStyle>
+    <FillStyle Name="BlueFill2" Fill="#FFB9B9FF">
+      <Dark Fill="#FF7F86D6" />
+    </FillStyle>
   </Styles>
   <Figures>
     <FreePoint Name="A" Visible="false" Locked="true" X="-1" Y="-1" />
@@ -124,45 +127,125 @@
       <Dependency Name="K2" />
       <Dependency Name="O" />
     </ReflectedPoint>
-    <Polygon Name="t1" Style="Blue">
+    <Polygon Name="t1" Fill="BlueFill2">
       <Dependency Name="K1" />
       <Dependency Name="T" />
       <Dependency Name="Q1" />
     </Polygon>
-    <Polygon Name="t2" Style="Blue">
+    <Segment Name="TK1" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="K1" />
+      <Dependency Name="T" />
+    </Segment>
+    <Segment Name="TQ1" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="T" />
+      <Dependency Name="Q1" />
+    </Segment>
+    <Segment Name="K1Q1" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="Q1" />
+      <Dependency Name="K1" />
+    </Segment>
+    <Polygon Name="t2" Fill="BlueFill2">
       <Dependency Name="K1" />
       <Dependency Name="Q1" />
       <Dependency Name="TL" />
     </Polygon>
-    <Polygon Name="t3" Style="Blue">
+    <Segment Name="TLQ1" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="Q1" />
+      <Dependency Name="TL" />
+    </Segment>
+    <Segment Name="TLK1" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="TL" />
+      <Dependency Name="K1" />
+    </Segment>
+    <Polygon Name="t3" Fill="BlueFill2">
       <Dependency Name="K4" />
       <Dependency Name="TL" />
       <Dependency Name="A" />
     </Polygon>
-    <Polygon Name="t4" Style="Blue">
+    <Segment Name="TLK4" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="K4" />
+      <Dependency Name="TL" />
+    </Segment>
+    <Segment Name="ATL" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="TL" />
+      <Dependency Name="A" />
+    </Segment>
+    <Segment Name="AK4" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="K4" />
+    </Segment>
+    <Polygon Name="t4" Fill="BlueFill2">
       <Dependency Name="K4" />
       <Dependency Name="A" />
       <Dependency Name="TB" />
     </Polygon>
-    <Polygon Name="t5" Style="Blue">
+    <Segment Name="ATB" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="TB" />
+    </Segment>
+    <Segment Name="TBK4" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="TB" />
+      <Dependency Name="K4" />
+    </Segment>
+    <Polygon Name="t5" Fill="BlueFill2">
       <Dependency Name="K3" />
       <Dependency Name="TB" />
       <Dependency Name="B" />
     </Polygon>
-    <Polygon Name="t6" Style="Blue">
+    <Segment Name="TBK3" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="K3" />
+      <Dependency Name="TB" />
+    </Segment>
+    <Segment Name="BTB" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="TB" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BK3" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="K3" />
+    </Segment>
+    <Polygon Name="t6" Fill="BlueFill2">
       <Dependency Name="K3" />
       <Dependency Name="B" />
       <Dependency Name="TR" />
     </Polygon>
-    <Polygon Name="t7" Style="Blue">
+    <Segment Name="BTR" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="TR" />
+    </Segment>
+    <Segment Name="TRK3" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="TR" />
+      <Dependency Name="K3" />
+    </Segment>
+    <Polygon Name="t7" Fill="BlueFill2">
       <Dependency Name="K2" />
       <Dependency Name="TR" />
       <Dependency Name="Q2" />
     </Polygon>
-    <Polygon Name="t8" Style="Blue">
+    <Segment Name="TRK2" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="K2" />
+      <Dependency Name="TR" />
+    </Segment>
+    <Segment Name="TRQ2" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="TR" />
+      <Dependency Name="Q2" />
+    </Segment>
+    <Segment Name="K2Q2" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="Q2" />
+      <Dependency Name="K2" />
+    </Segment>
+    <Polygon Name="t8" Fill="BlueFill2">
       <Dependency Name="K2" />
       <Dependency Name="Q2" />
       <Dependency Name="T" />
     </Polygon>
+    <Segment Name="TQ2" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="Q2" />
+      <Dependency Name="T" />
+    </Segment>
+    <Segment Name="TK2" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="T" />
+      <Dependency Name="K2" />
+    </Segment>
   </Figures>
 </Drawing>

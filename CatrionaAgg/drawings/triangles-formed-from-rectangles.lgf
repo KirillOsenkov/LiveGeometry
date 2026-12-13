@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Orange" Color="#00000000" StrokeWidth="2.5" Fill="#FFFBA306" Texture="FeltTip">
+    <FillStyle Name="Orange" Fill="#FFFBA306" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,8 +15,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Gold" Color="#00000000" StrokeWidth="2.5" Fill="#FFFCC924" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="Gold" Fill="#FFFCC924" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -25,8 +25,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Yellow" Color="#00000000" StrokeWidth="2.5" Fill="#FFFFFE58" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="Yellow" Fill="#FFFFFE58" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -35,13 +35,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="OrangeLine" Color="#FFF06A04" StrokeWidth="2.5">
       <Dark Color="#FFF07A1A" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3.5" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Ground" Color="#FF1E1E1E" StrokeWidth="3.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -107,17 +107,17 @@
       <Dependency Name="n9" />
       <Dependency Name="R" />
     </PointByCoordinates>
-    <Polygon Name="poly10" Style="Orange">
+    <Polygon Name="poly10" Fill="Orange">
       <Dependency Name="A" />
       <Dependency Name="S" />
       <Dependency Name="X1" />
     </Polygon>
-    <Polygon Name="poly11" Style="Gold">
+    <Polygon Name="poly11" Fill="Gold">
       <Dependency Name="T" />
       <Dependency Name="R" />
       <Dependency Name="X2" />
     </Polygon>
-    <Polygon Name="poly12" Style="Yellow">
+    <Polygon Name="poly12" Fill="Yellow">
       <Dependency Name="X1" />
       <Dependency Name="X2" />
       <Dependency Name="B" />
@@ -144,18 +144,50 @@
     <PointByCoordinates Name="p18" Visible="false" X="0" Y="S.Y">
       <Dependency Name="S" />
     </PointByCoordinates>
-    <Polygon Name="poly19" Style="Frame" Z="1">
+    <Polygon Name="poly19" Filled="false" Z="1">
       <Dependency Name="p17" />
       <Dependency Name="O" />
       <Dependency Name="p18" />
       <Dependency Name="S" />
     </Polygon>
-    <Polygon Name="poly20" Style="Frame" Z="1">
+    <Segment Name="Op17" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p17" />
+      <Dependency Name="O" />
+    </Segment>
+    <Segment Name="Op18" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="p18" />
+    </Segment>
+    <Segment Name="Sp18" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p18" />
+      <Dependency Name="S" />
+    </Segment>
+    <Segment Name="Sp17" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="S" />
+      <Dependency Name="p17" />
+    </Segment>
+    <Polygon Name="poly20" Filled="false" Z="1">
       <Dependency Name="O" />
       <Dependency Name="B" />
       <Dependency Name="R" />
       <Dependency Name="T" />
     </Polygon>
+    <Segment Name="BO" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BR" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="R" />
+    </Segment>
+    <Segment Name="RT" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="R" />
+      <Dependency Name="T" />
+    </Segment>
+    <Segment Name="OT" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="T" />
+      <Dependency Name="O" />
+    </Segment>
     <PointByCoordinates Name="p21" Visible="false" X="A.X - 0.3" Y="0">
       <Dependency Name="A" />
     </PointByCoordinates>

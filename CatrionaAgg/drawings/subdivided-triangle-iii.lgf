@@ -3,7 +3,7 @@
   <Viewport Left="-0.4168392137" Top="1.4668392137" Right="6.3716851243" Bottom="-1.4668392137" />
   <Scene Left="-0.4168392137" Top="1.4668392137" Right="6.3716851243" Bottom="-1.4668392137" />
   <Styles>
-    <ShapeStyle Name="Yellow" Color="#00000000" StrokeWidth="2.5" Fill="#FFFEF15B" Texture="FeltTip">
+    <FillStyle Name="Yellow" Fill="#FFFEF15B" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,8 +12,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Orange" Color="#00000000" StrokeWidth="2.5" Fill="#FFFE8850" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="Orange" Fill="#FFFE8850" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -22,8 +22,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Red" Color="#00000000" StrokeWidth="2.5" Fill="#FFEB545A" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="Red" Fill="#FFEB545A" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -32,8 +32,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Pink" Color="#00000000" StrokeWidth="2.5" Fill="#FFFFB2D7" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="Pink" Fill="#FFFFB2D7" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -42,7 +42,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -61,22 +61,22 @@
     <PointByCoordinates Name="D" Visible="false" X="2.0680962813" Y="0.3646611731" />
     <PointByCoordinates Name="E" Visible="false" X="3.8867496293" Y="-0.6853388269" />
     <PointByCoordinates Name="F" Visible="false" X="5.2366036096" Y="0.9233545037" />
-    <Polygon Name="poly1" Style="Yellow">
+    <Polygon Name="poly1" Fill="Yellow">
       <Dependency Name="A" />
       <Dependency Name="D" />
       <Dependency Name="E" />
     </Polygon>
-    <Polygon Name="poly2" Style="Orange">
+    <Polygon Name="poly2" Fill="Orange">
       <Dependency Name="D" />
       <Dependency Name="F" />
       <Dependency Name="E" />
     </Polygon>
-    <Polygon Name="poly3" Style="Red">
+    <Polygon Name="poly3" Fill="Red">
       <Dependency Name="E" />
       <Dependency Name="F" />
       <Dependency Name="B" />
     </Polygon>
-    <Polygon Name="poly4" Style="Pink">
+    <Polygon Name="poly4" Fill="Pink">
       <Dependency Name="F" />
       <Dependency Name="T" />
       <Dependency Name="B" />

@@ -6,8 +6,11 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Green" Color="#FF1E1E1E" StrokeWidth="2.5" Fill="#FFC0E597" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    <LineStyle Name="Green" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="GreenFill2" Fill="#FFC0E597" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFA0D960" />
@@ -15,7 +18,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Circle" Color="#FF087665" StrokeWidth="3">
       <Dark Color="#FF9FF9EB" />
     </LineStyle>
@@ -58,11 +61,23 @@
       <Dependency Name="A" />
       <Dependency Name="s" />
     </PointByCoordinates>
-    <Polygon Name="poly5" Style="Green">
+    <Polygon Name="poly5" Fill="GreenFill2">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />
     </Polygon>
+    <Segment Name="AB" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BC" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="AC" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="A" />
+    </Segment>
     <Circle Name="c6" Style="Circle">
       <Dependency Name="O" />
       <Dependency Name="p1" />

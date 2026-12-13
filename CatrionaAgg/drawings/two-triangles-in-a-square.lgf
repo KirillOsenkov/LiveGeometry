@@ -3,8 +3,11 @@
   <Viewport Left="-0.42" Top="6.42" Right="6.42" Bottom="-0.42" />
   <Scene Left="-0.42" Top="6.42" Right="6.42" Bottom="-0.42" />
   <Styles>
-    <ShapeStyle Name="LightBlue" Color="#FF1E1E1E" StrokeWidth="2.5" Fill="#FF3FA8DB" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    <LineStyle Name="LightBlue" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="LightBlueFill" Fill="#FF3FA8DB" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF41ABDF" />
@@ -12,9 +15,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="DarkBlue" Color="#FF1E1E1E" StrokeWidth="2.5" Fill="#FF27639A" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    </FillStyle>
+    <LineStyle Name="DarkBlue" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="DarkBlueFill" Fill="#FF27639A" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF3588D3" />
@@ -22,10 +28,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -41,22 +47,58 @@
     <PointByCoordinates Name="BR" Visible="false" X="6" Y="0" />
     <PointByCoordinates Name="F" Visible="false" X="3.4641016151" Y="0" />
     <PointByCoordinates Name="P" Visible="false" X="2.1961524227" Y="2.1961524227" />
-    <Polygon Name="poly1" Style="LightBlue">
+    <Polygon Name="poly1" Fill="LightBlueFill">
       <Dependency Name="TL" />
       <Dependency Name="BL" />
       <Dependency Name="F" />
     </Polygon>
-    <Polygon Name="poly2" Style="DarkBlue">
+    <Segment Name="BLTL" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="TL" />
+      <Dependency Name="BL" />
+    </Segment>
+    <Segment Name="BLF" Style="LightBlue" Step="GroupWithPrevious">
+      <Dependency Name="BL" />
+      <Dependency Name="F" />
+    </Segment>
+    <Segment Name="FTL" Style="LightBlue" Step="GroupWithPrevious">
+      <Dependency Name="F" />
+      <Dependency Name="TL" />
+    </Segment>
+    <Polygon Name="poly2" Fill="DarkBlueFill">
       <Dependency Name="P" />
       <Dependency Name="F" />
       <Dependency Name="BR" />
     </Polygon>
-    <Polygon Name="poly3" Style="Frame">
+    <Segment Name="FP" Style="DarkBlue" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="F" />
+    </Segment>
+    <Segment Name="BRF" Style="DarkBlue" Step="GroupWithPrevious">
+      <Dependency Name="F" />
+      <Dependency Name="BR" />
+    </Segment>
+    <Segment Name="BRP" Style="DarkBlue" Step="GroupWithPrevious">
+      <Dependency Name="BR" />
+      <Dependency Name="P" />
+    </Segment>
+    <Polygon Name="poly3" Filled="false">
       <Dependency Name="BL" />
       <Dependency Name="BR" />
       <Dependency Name="TR" />
       <Dependency Name="TL" />
     </Polygon>
+    <Segment Name="BLBR" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="BL" />
+      <Dependency Name="BR" />
+    </Segment>
+    <Segment Name="BRTR" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="BR" />
+      <Dependency Name="TR" />
+    </Segment>
+    <Segment Name="TLTR" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="TR" />
+      <Dependency Name="TL" />
+    </Segment>
     <PointByCoordinates Name="p4" Visible="false" X="BL.X" Y="BL.Y">
       <Dependency Name="BL" />
     </PointByCoordinates>

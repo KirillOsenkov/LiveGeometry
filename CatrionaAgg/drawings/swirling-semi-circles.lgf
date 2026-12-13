@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Blue" Color="#00000000" StrokeWidth="2.5" Fill="#FF05A6FC" Texture="Crayon">
+    <FillStyle Name="Blue" Fill="#FF05A6FC" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,7 +15,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="BlueLine" Color="#FF0448F0" StrokeWidth="3">
       <Dark Color="#FF9EB9FA" />
     </LineStyle>
@@ -85,7 +85,7 @@
       <Dependency Name="a4" />
       <Dependency Name="a6" />
     </Region>
-    <Region Name="r9" Style="Blue" Operation="Difference">
+    <Region Name="r9" Fill="Blue" Operation="Difference">
       <Dependency Name="r8" />
       <Dependency Name="a5" />
       <Dependency Name="a7" />

@@ -4,7 +4,8 @@
   <Styles>
     <LineStyle Name="Line" Color="#FF2F7BD6" StrokeWidth="2.5" />
     <LineStyle Name="Gap" Color="#FFD83B3B" StrokeWidth="1.25" Dash="Dash" />
-    <ShapeStyle Name="Square" Fill="#38D83B3B" Color="#70D83B3B" />
+    <LineStyle Name="Square" Color="#70D83B3B" />
+    <FillStyle Name="SquareFill" Fill="#38D83B3B" />
   </Styles>
   <Figures>
     <FreePoint Name="A" X="0.6" Y="1.9" />
@@ -73,12 +74,24 @@
       <Dependency Name="A" />
       <Dependency Name="Fit" />
     </PointByCoordinates>
-    <Polygon Name="ASquare" Style="Square">
+    <Polygon Name="ASquare" Fill="SquareFill">
       <Dependency Name="A" />
       <Dependency Name="AFoot" />
       <Dependency Name="AFootAcross" />
       <Dependency Name="AAcross" />
     </Polygon>
+    <Segment Name="AFootAFootAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="AFoot" />
+      <Dependency Name="AFootAcross" />
+    </Segment>
+    <Segment Name="AAcrossAFootAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="AFootAcross" />
+      <Dependency Name="AAcross" />
+    </Segment>
+    <Segment Name="AAAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="AAcross" />
+      <Dependency Name="A" />
+    </Segment>
     <Segment Name="AGap" Style="Gap">
       <Dependency Name="A" />
       <Dependency Name="AFoot" />
@@ -95,12 +108,24 @@
       <Dependency Name="B" />
       <Dependency Name="Fit" />
     </PointByCoordinates>
-    <Polygon Name="BSquare" Style="Square">
+    <Polygon Name="BSquare" Fill="SquareFill">
       <Dependency Name="B" />
       <Dependency Name="BFoot" />
       <Dependency Name="BFootAcross" />
       <Dependency Name="BAcross" />
     </Polygon>
+    <Segment Name="BFootBFootAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="BFoot" />
+      <Dependency Name="BFootAcross" />
+    </Segment>
+    <Segment Name="BAcrossBFootAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="BFootAcross" />
+      <Dependency Name="BAcross" />
+    </Segment>
+    <Segment Name="BBAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="BAcross" />
+      <Dependency Name="B" />
+    </Segment>
     <Segment Name="BGap" Style="Gap">
       <Dependency Name="B" />
       <Dependency Name="BFoot" />
@@ -117,12 +142,24 @@
       <Dependency Name="C" />
       <Dependency Name="Fit" />
     </PointByCoordinates>
-    <Polygon Name="CSquare" Style="Square">
+    <Polygon Name="CSquare" Fill="SquareFill">
       <Dependency Name="C" />
       <Dependency Name="CFoot" />
       <Dependency Name="CFootAcross" />
       <Dependency Name="CAcross" />
     </Polygon>
+    <Segment Name="CFootCFootAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="CFoot" />
+      <Dependency Name="CFootAcross" />
+    </Segment>
+    <Segment Name="CAcrossCFootAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="CFootAcross" />
+      <Dependency Name="CAcross" />
+    </Segment>
+    <Segment Name="CCAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="CAcross" />
+      <Dependency Name="C" />
+    </Segment>
     <Segment Name="CGap" Style="Gap">
       <Dependency Name="C" />
       <Dependency Name="CFoot" />
@@ -139,12 +176,24 @@
       <Dependency Name="D" />
       <Dependency Name="Fit" />
     </PointByCoordinates>
-    <Polygon Name="DSquare" Style="Square">
+    <Polygon Name="DSquare" Fill="SquareFill">
       <Dependency Name="D" />
       <Dependency Name="DFoot" />
       <Dependency Name="DFootAcross" />
       <Dependency Name="DAcross" />
     </Polygon>
+    <Segment Name="DFootDFootAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="DFoot" />
+      <Dependency Name="DFootAcross" />
+    </Segment>
+    <Segment Name="DAcrossDFootAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="DFootAcross" />
+      <Dependency Name="DAcross" />
+    </Segment>
+    <Segment Name="DDAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="DAcross" />
+      <Dependency Name="D" />
+    </Segment>
     <Segment Name="DGap" Style="Gap">
       <Dependency Name="D" />
       <Dependency Name="DFoot" />
@@ -161,12 +210,24 @@
       <Dependency Name="E" />
       <Dependency Name="Fit" />
     </PointByCoordinates>
-    <Polygon Name="ESquare" Style="Square">
+    <Polygon Name="ESquare" Fill="SquareFill">
       <Dependency Name="E" />
       <Dependency Name="EFoot" />
       <Dependency Name="EFootAcross" />
       <Dependency Name="EAcross" />
     </Polygon>
+    <Segment Name="EFootEFootAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="EFoot" />
+      <Dependency Name="EFootAcross" />
+    </Segment>
+    <Segment Name="EAcrossEFootAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="EFootAcross" />
+      <Dependency Name="EAcross" />
+    </Segment>
+    <Segment Name="EEAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="EAcross" />
+      <Dependency Name="E" />
+    </Segment>
     <Segment Name="EGap" Style="Gap">
       <Dependency Name="E" />
       <Dependency Name="EFoot" />
@@ -183,12 +244,24 @@
       <Dependency Name="F" />
       <Dependency Name="Fit" />
     </PointByCoordinates>
-    <Polygon Name="FSquare" Style="Square">
+    <Polygon Name="FSquare" Fill="SquareFill">
       <Dependency Name="F" />
       <Dependency Name="FFoot" />
       <Dependency Name="FFootAcross" />
       <Dependency Name="FAcross" />
     </Polygon>
+    <Segment Name="FFootFFootAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="FFoot" />
+      <Dependency Name="FFootAcross" />
+    </Segment>
+    <Segment Name="FAcrossFFootAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="FFootAcross" />
+      <Dependency Name="FAcross" />
+    </Segment>
+    <Segment Name="FFAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="FAcross" />
+      <Dependency Name="F" />
+    </Segment>
     <Segment Name="FGap" Style="Gap">
       <Dependency Name="F" />
       <Dependency Name="FFoot" />
@@ -205,12 +278,24 @@
       <Dependency Name="G" />
       <Dependency Name="Fit" />
     </PointByCoordinates>
-    <Polygon Name="GSquare" Style="Square">
+    <Polygon Name="GSquare" Fill="SquareFill">
       <Dependency Name="G" />
       <Dependency Name="GFoot" />
       <Dependency Name="GFootAcross" />
       <Dependency Name="GAcross" />
     </Polygon>
+    <Segment Name="GFootGFootAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="GFoot" />
+      <Dependency Name="GFootAcross" />
+    </Segment>
+    <Segment Name="GAcrossGFootAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="GFootAcross" />
+      <Dependency Name="GAcross" />
+    </Segment>
+    <Segment Name="GGAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="GAcross" />
+      <Dependency Name="G" />
+    </Segment>
     <Segment Name="GGap" Style="Gap">
       <Dependency Name="G" />
       <Dependency Name="GFoot" />
@@ -227,12 +312,24 @@
       <Dependency Name="H" />
       <Dependency Name="Fit" />
     </PointByCoordinates>
-    <Polygon Name="HSquare" Style="Square">
+    <Polygon Name="HSquare" Fill="SquareFill">
       <Dependency Name="H" />
       <Dependency Name="HFoot" />
       <Dependency Name="HFootAcross" />
       <Dependency Name="HAcross" />
     </Polygon>
+    <Segment Name="HFootHFootAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="HFoot" />
+      <Dependency Name="HFootAcross" />
+    </Segment>
+    <Segment Name="HAcrossHFootAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="HFootAcross" />
+      <Dependency Name="HAcross" />
+    </Segment>
+    <Segment Name="HHAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="HAcross" />
+      <Dependency Name="H" />
+    </Segment>
     <Segment Name="HGap" Style="Gap">
       <Dependency Name="H" />
       <Dependency Name="HFoot" />
@@ -249,12 +346,24 @@
       <Dependency Name="I" />
       <Dependency Name="Fit" />
     </PointByCoordinates>
-    <Polygon Name="ISquare" Style="Square">
+    <Polygon Name="ISquare" Fill="SquareFill">
       <Dependency Name="I" />
       <Dependency Name="IFoot" />
       <Dependency Name="IFootAcross" />
       <Dependency Name="IAcross" />
     </Polygon>
+    <Segment Name="IFootIFootAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="IFoot" />
+      <Dependency Name="IFootAcross" />
+    </Segment>
+    <Segment Name="IAcrossIFootAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="IFootAcross" />
+      <Dependency Name="IAcross" />
+    </Segment>
+    <Segment Name="IIAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="IAcross" />
+      <Dependency Name="I" />
+    </Segment>
     <Segment Name="IGap" Style="Gap">
       <Dependency Name="I" />
       <Dependency Name="IFoot" />
@@ -271,12 +380,24 @@
       <Dependency Name="J" />
       <Dependency Name="Fit" />
     </PointByCoordinates>
-    <Polygon Name="JSquare" Style="Square">
+    <Polygon Name="JSquare" Fill="SquareFill">
       <Dependency Name="J" />
       <Dependency Name="JFoot" />
       <Dependency Name="JFootAcross" />
       <Dependency Name="JAcross" />
     </Polygon>
+    <Segment Name="JFootJFootAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="JFoot" />
+      <Dependency Name="JFootAcross" />
+    </Segment>
+    <Segment Name="JAcrossJFootAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="JFootAcross" />
+      <Dependency Name="JAcross" />
+    </Segment>
+    <Segment Name="JJAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="JAcross" />
+      <Dependency Name="J" />
+    </Segment>
     <Segment Name="JGap" Style="Gap">
       <Dependency Name="J" />
       <Dependency Name="JFoot" />
@@ -293,12 +414,24 @@
       <Dependency Name="K" />
       <Dependency Name="Fit" />
     </PointByCoordinates>
-    <Polygon Name="KSquare" Style="Square">
+    <Polygon Name="KSquare" Fill="SquareFill">
       <Dependency Name="K" />
       <Dependency Name="KFoot" />
       <Dependency Name="KFootAcross" />
       <Dependency Name="KAcross" />
     </Polygon>
+    <Segment Name="KFootKFootAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="KFoot" />
+      <Dependency Name="KFootAcross" />
+    </Segment>
+    <Segment Name="KAcrossKFootAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="KFootAcross" />
+      <Dependency Name="KAcross" />
+    </Segment>
+    <Segment Name="KKAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="KAcross" />
+      <Dependency Name="K" />
+    </Segment>
     <Segment Name="KGap" Style="Gap">
       <Dependency Name="K" />
       <Dependency Name="KFoot" />
@@ -315,12 +448,24 @@
       <Dependency Name="L" />
       <Dependency Name="Fit" />
     </PointByCoordinates>
-    <Polygon Name="LSquare" Style="Square">
+    <Polygon Name="LSquare" Fill="SquareFill">
       <Dependency Name="L" />
       <Dependency Name="LFoot" />
       <Dependency Name="LFootAcross" />
       <Dependency Name="LAcross" />
     </Polygon>
+    <Segment Name="LFootLFootAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="LFoot" />
+      <Dependency Name="LFootAcross" />
+    </Segment>
+    <Segment Name="LAcrossLFootAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="LFootAcross" />
+      <Dependency Name="LAcross" />
+    </Segment>
+    <Segment Name="LLAcross" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="LAcross" />
+      <Dependency Name="L" />
+    </Segment>
     <Segment Name="LGap" Style="Gap">
       <Dependency Name="L" />
       <Dependency Name="LFoot" />

@@ -26,7 +26,7 @@
       <Dependency Name="P" />
       <Dependency Name="Q" />
     </FunctionGraph>
-    <GraphArea Name="S" Style="GradientOrangeOutline" From="P" To="Q" Between="true">
+    <GraphArea Name="S" Style="OrangeLine" Fill="OrangeGradient" From="P" To="Q" Between="true">
       <Dependency Name="g" />
       <Dependency Name="f" />
       <Dependency Name="P" />
@@ -44,11 +44,15 @@
       <Dependency Name="f" />
       <Dependency Name="Down" />
     </IntersectionPoint>
-    <Polygon Name="PQR" Style="GradientPurpleOutline">
+    <Polygon Name="PQR" Fill="PurpleGradient">
       <Dependency Name="P" />
       <Dependency Name="Q" />
       <Dependency Name="R" />
     </Polygon>
+    <Segment Name="PQ" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="Q" />
+    </Segment>
     <Segment Name="PR" Style="Side">
       <Dependency Name="P" />
       <Dependency Name="R" />

@@ -18,7 +18,7 @@
     <TextStyle Name="Explanation" FontSize="16" Color="#FFE8E0FF" FontFamily="Segoe UI">
       <Dark Color="#FFE8E0FF" />
     </TextStyle>
-    <ShapeStyle Name="SlimeFill" Color="#00000000">
+    <FillStyle Name="SlimeFill">
       <Fill>
         <LinearGradientBrush EndPoint="1,0">
           <GradientStop Color="#FFFF6EC7" />
@@ -28,8 +28,8 @@
           <GradientStop Color="#FF40E0FF" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="SlimeShade" Color="#00000000">
+    </FillStyle>
+    <FillStyle Name="SlimeShade">
       <Fill>
         <LinearGradientBrush EndPoint="0,1">
           <GradientStop Color="#00190A50" />
@@ -37,18 +37,18 @@
           <GradientStop Color="#40190A50" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="SlimeRim" Color="#FFF3DDFF" StrokeWidth="2.5" />
     <LineStyle Name="NoLine" Color="#00FFFFFF" StrokeWidth="0.5" />
-    <ShapeStyle Name="GlossFill" Color="#00000000">
+    <FillStyle Name="GlossFill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#B3FFFFFF" />
           <GradientStop Color="#26FFFFFF" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="BubbleGlass" Color="#00000000">
+    </FillStyle>
+    <FillStyle Name="BubbleGlass">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#B3FFFFFF" />
@@ -56,26 +56,28 @@
           <GradientStop Color="#14FFFFFF" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
+    </FillStyle>
     <PointStyle Name="BubbleGlint" Size="5" Fill="#F2FFFFFF" Color="#00FFFFFF" StrokeWidth="0.1" />
     <LineStyle Name="BubbleRim" Color="#CCFFFFFF" StrokeWidth="1.5" />
-    <ShapeStyle Name="DropFill" Color="#00000000">
+    <FillStyle Name="DropFill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFE0A6FF" />
           <GradientStop Color="#FF7C4DFF" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
+    </FillStyle>
     <PointStyle Name="Glitter" Shape="Diamond" Size="8" Fill="#F2FFFFFF" Color="#00FFFFFF" StrokeWidth="0.1" />
     <PointStyle Name="Glitter2" Shape="Diamond" Size="5" Fill="#E6FFC4EC" Color="#00FFFFFF" StrokeWidth="0.1" />
     <PointStyle Name="LeftFist" Character="🤜" Size="64" Fill="#FFFFFFFF" />
     <PointStyle Name="RightFist" Character="🤛" Size="64" Fill="#FFFFFFFF" />
     <PointStyle Name="Dot" Size="9" Fill="#FFFFE066" Color="#FF2A1460" StrokeWidth="1.5" />
     <PointStyle Name="SlimeHandle" Size="7" Fill="#FFFFFFFF" Color="#FF40E0FF" StrokeWidth="1.5" />
-    <ShapeStyle Name="Star" Fill="#D9FFFFFF" Color="#D9FFFFFF" StrokeWidth="1.6" />
-    <ShapeStyle Name="Star2" Fill="#8CFFFFFF" Color="#8CFFFFFF" StrokeWidth="1.2" />
-    <ShapeStyle Name="Sparkle" Fill="#CCFFFFFF" Color="#00FFFFFF" StrokeWidth="0.5" />
+    <LineStyle Name="Star" Color="#D9FFFFFF" StrokeWidth="1.6" />
+    <FillStyle Name="StarFill" Fill="#D9FFFFFF" />
+    <LineStyle Name="Star2" Color="#8CFFFFFF" StrokeWidth="1.2" />
+    <FillStyle Name="Star2Fill" Fill="#8CFFFFFF" />
+    <FillStyle Name="Sparkle" Fill="#CCFFFFFF" />
   </Styles>
   <Figures>
     <FreePoint Name="Sky1a" Visible="false" X="0.95" Y="1.46" />
@@ -86,7 +88,7 @@
     <FreePoint Name="Sky1f" Visible="false" X="0.961031" Y="1.388969" />
     <FreePoint Name="Sky1g" Visible="false" X="1.01" Y="1.4" />
     <FreePoint Name="Sky1h" Visible="false" X="0.961031" Y="1.411031" />
-    <Polygon Name="Sparkle1" Style="Sparkle">
+    <Polygon Name="Sparkle1" Fill="Sparkle">
       <Dependency Name="Sky1a" />
       <Dependency Name="Sky1b" />
       <Dependency Name="Sky1c" />
@@ -104,7 +106,7 @@
     <FreePoint Name="Sky2f" Visible="false" X="-2.590808" Y="0.190808" />
     <FreePoint Name="Sky2g" Visible="false" X="-2.55" Y="0.2" />
     <FreePoint Name="Sky2h" Visible="false" X="-2.590808" Y="0.209192" />
-    <Polygon Name="Sparkle2" Style="Sparkle">
+    <Polygon Name="Sparkle2" Fill="Sparkle">
       <Dependency Name="Sky2a" />
       <Dependency Name="Sky2b" />
       <Dependency Name="Sky2c" />
@@ -122,7 +124,7 @@
     <FreePoint Name="Sky3f" Visible="false" X="2.510112" Y="-0.960112" />
     <FreePoint Name="Sky3g" Visible="false" X="2.555" Y="-0.95" />
     <FreePoint Name="Sky3h" Visible="false" X="2.510112" Y="-0.939888" />
-    <Polygon Name="Sparkle3" Style="Sparkle">
+    <Polygon Name="Sparkle3" Fill="Sparkle">
       <Dependency Name="Sky3a" />
       <Dependency Name="Sky3b" />
       <Dependency Name="Sky3c" />
@@ -140,7 +142,7 @@
     <FreePoint Name="Sky4f" Visible="false" X="-1.391727" Y="-1.458273" />
     <FreePoint Name="Sky4g" Visible="false" X="-1.355" Y="-1.45" />
     <FreePoint Name="Sky4h" Visible="false" X="-1.391727" Y="-1.441727" />
-    <Polygon Name="Sparkle4" Style="Sparkle">
+    <Polygon Name="Sparkle4" Fill="Sparkle">
       <Dependency Name="Sky4a" />
       <Dependency Name="Sky4b" />
       <Dependency Name="Sky4c" />
@@ -158,7 +160,7 @@
     <FreePoint Name="Sky5f" Visible="false" X="-3.192646" Y="-1.707354" />
     <FreePoint Name="Sky5g" Visible="false" X="-3.16" Y="-1.7" />
     <FreePoint Name="Sky5h" Visible="false" X="-3.192646" Y="-1.692646" />
-    <Polygon Name="Sparkle5" Style="Sparkle">
+    <Polygon Name="Sparkle5" Fill="Sparkle">
       <Dependency Name="Sky5a" />
       <Dependency Name="Sky5b" />
       <Dependency Name="Sky5c" />
@@ -171,211 +173,523 @@
     <FreePoint Name="Sky6a" Visible="false" X="-0.31463" Y="-1.917324" />
     <FreePoint Name="Sky6b" Visible="false" X="-0.325003" Y="-1.916688" />
     <FreePoint Name="Sky6c" Visible="false" X="-0.320367" Y="-1.925989" />
-    <Polygon Name="Star6" Style="Star2">
+    <Polygon Name="Star6" Fill="Star2Fill">
       <Dependency Name="Sky6a" />
       <Dependency Name="Sky6b" />
       <Dependency Name="Sky6c" />
     </Polygon>
+    <Segment Name="Sky6aSky6b" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky6a" />
+      <Dependency Name="Sky6b" />
+    </Segment>
+    <Segment Name="Sky6bSky6c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky6b" />
+      <Dependency Name="Sky6c" />
+    </Segment>
+    <Segment Name="Sky6aSky6c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky6c" />
+      <Dependency Name="Sky6a" />
+    </Segment>
     <FreePoint Name="Sky7a" Visible="false" X="-2.244648" Y="1.202712" />
     <FreePoint Name="Sky7b" Visible="false" X="-2.255025" Y="1.203279" />
     <FreePoint Name="Sky7c" Visible="false" X="-2.250327" Y="1.194009" />
-    <Polygon Name="Star7" Style="Star2">
+    <Polygon Name="Star7" Fill="Star2Fill">
       <Dependency Name="Sky7a" />
       <Dependency Name="Sky7b" />
       <Dependency Name="Sky7c" />
     </Polygon>
+    <Segment Name="Sky7aSky7b" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky7a" />
+      <Dependency Name="Sky7b" />
+    </Segment>
+    <Segment Name="Sky7bSky7c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky7b" />
+      <Dependency Name="Sky7c" />
+    </Segment>
+    <Segment Name="Sky7aSky7c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky7c" />
+      <Dependency Name="Sky7a" />
+    </Segment>
     <FreePoint Name="Sky8a" Visible="false" X="-1.187754" Y="-0.798032" />
     <FreePoint Name="Sky8b" Visible="false" X="-1.177827" Y="-0.807699" />
     <FreePoint Name="Sky8c" Visible="false" X="-1.174418" Y="-0.794269" />
-    <Polygon Name="Star8" Style="Star">
+    <Polygon Name="Star8" Fill="StarFill">
       <Dependency Name="Sky8a" />
       <Dependency Name="Sky8b" />
       <Dependency Name="Sky8c" />
     </Polygon>
+    <Segment Name="Sky8aSky8b" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky8a" />
+      <Dependency Name="Sky8b" />
+    </Segment>
+    <Segment Name="Sky8bSky8c" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky8b" />
+      <Dependency Name="Sky8c" />
+    </Segment>
+    <Segment Name="Sky8aSky8c" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky8c" />
+      <Dependency Name="Sky8a" />
+    </Segment>
     <FreePoint Name="Sky9a" Visible="false" X="-2.124615" Y="0.593835" />
     <FreePoint Name="Sky9b" Visible="false" X="-2.121014" Y="0.584086" />
     <FreePoint Name="Sky9c" Visible="false" X="-2.114372" Y="0.592079" />
-    <Polygon Name="Star9" Style="Star2">
+    <Polygon Name="Star9" Fill="Star2Fill">
       <Dependency Name="Sky9a" />
       <Dependency Name="Sky9b" />
       <Dependency Name="Sky9c" />
     </Polygon>
+    <Segment Name="Sky9aSky9b" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky9a" />
+      <Dependency Name="Sky9b" />
+    </Segment>
+    <Segment Name="Sky9bSky9c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky9b" />
+      <Dependency Name="Sky9c" />
+    </Segment>
+    <Segment Name="Sky9aSky9c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky9c" />
+      <Dependency Name="Sky9a" />
+    </Segment>
     <FreePoint Name="Sky10a" Visible="false" X="-0.245799" Y="1.121541" />
     <FreePoint Name="Sky10b" Visible="false" X="-0.238435" Y="1.114208" />
     <FreePoint Name="Sky10c" Visible="false" X="-0.235766" Y="1.124251" />
-    <Polygon Name="Star10" Style="Star2">
+    <Polygon Name="Star10" Fill="Star2Fill">
       <Dependency Name="Sky10a" />
       <Dependency Name="Sky10b" />
       <Dependency Name="Sky10c" />
     </Polygon>
+    <Segment Name="Sky10aSky10b" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky10a" />
+      <Dependency Name="Sky10b" />
+    </Segment>
+    <Segment Name="Sky10bSky10c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky10b" />
+      <Dependency Name="Sky10c" />
+    </Segment>
+    <Segment Name="Sky10aSky10c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky10c" />
+      <Dependency Name="Sky10a" />
+    </Segment>
     <FreePoint Name="Sky11a" Visible="false" X="0.325815" Y="-0.998522" />
     <FreePoint Name="Sky11b" Visible="false" X="0.315813" Y="-0.995703" />
     <FreePoint Name="Sky11c" Visible="false" X="0.318372" Y="-1.005775" />
-    <Polygon Name="Star11" Style="Star2">
+    <Polygon Name="Star11" Fill="Star2Fill">
       <Dependency Name="Sky11a" />
       <Dependency Name="Sky11b" />
       <Dependency Name="Sky11c" />
     </Polygon>
+    <Segment Name="Sky11aSky11b" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky11a" />
+      <Dependency Name="Sky11b" />
+    </Segment>
+    <Segment Name="Sky11bSky11c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky11b" />
+      <Dependency Name="Sky11c" />
+    </Segment>
+    <Segment Name="Sky11aSky11c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky11c" />
+      <Dependency Name="Sky11a" />
+    </Segment>
     <FreePoint Name="Sky12a" Visible="false" X="2.105772" Y="1.361638" />
     <FreePoint Name="Sky12b" Visible="false" X="2.095696" Y="1.36418" />
     <FreePoint Name="Sky12c" Visible="false" X="2.098532" Y="1.354182" />
-    <Polygon Name="Star12" Style="Star2">
+    <Polygon Name="Star12" Fill="Star2Fill">
       <Dependency Name="Sky12a" />
       <Dependency Name="Sky12b" />
       <Dependency Name="Sky12c" />
     </Polygon>
+    <Segment Name="Sky12aSky12b" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky12a" />
+      <Dependency Name="Sky12b" />
+    </Segment>
+    <Segment Name="Sky12bSky12c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky12b" />
+      <Dependency Name="Sky12c" />
+    </Segment>
+    <Segment Name="Sky12aSky12c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky12c" />
+      <Dependency Name="Sky12a" />
+    </Segment>
     <FreePoint Name="Sky13a" Visible="false" X="0.49472" Y="-0.547151" />
     <FreePoint Name="Sky13b" Visible="false" X="0.500173" Y="-0.555998" />
     <FreePoint Name="Sky13c" Visible="false" X="0.505108" Y="-0.546852" />
-    <Polygon Name="Star13" Style="Star2">
+    <Polygon Name="Star13" Fill="Star2Fill">
       <Dependency Name="Sky13a" />
       <Dependency Name="Sky13b" />
       <Dependency Name="Sky13c" />
     </Polygon>
+    <Segment Name="Sky13aSky13b" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky13a" />
+      <Dependency Name="Sky13b" />
+    </Segment>
+    <Segment Name="Sky13bSky13c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky13b" />
+      <Dependency Name="Sky13c" />
+    </Segment>
+    <Segment Name="Sky13aSky13c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky13c" />
+      <Dependency Name="Sky13a" />
+    </Segment>
     <FreePoint Name="Sky14a" Visible="false" X="0.407569" Y="1.612589" />
     <FreePoint Name="Sky14b" Visible="false" X="0.393973" Y="1.615261" />
     <FreePoint Name="Sky14c" Visible="false" X="0.398457" Y="1.60215" />
-    <Polygon Name="Star14" Style="Star">
+    <Polygon Name="Star14" Fill="StarFill">
       <Dependency Name="Sky14a" />
       <Dependency Name="Sky14b" />
       <Dependency Name="Sky14c" />
     </Polygon>
+    <Segment Name="Sky14aSky14b" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky14a" />
+      <Dependency Name="Sky14b" />
+    </Segment>
+    <Segment Name="Sky14bSky14c" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky14b" />
+      <Dependency Name="Sky14c" />
+    </Segment>
+    <Segment Name="Sky14aSky14c" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky14c" />
+      <Dependency Name="Sky14a" />
+    </Segment>
     <FreePoint Name="Sky15a" Visible="false" X="-1.107535" Y="0.752686" />
     <FreePoint Name="Sky15b" Visible="false" X="-1.098559" Y="0.742131" />
     <FreePoint Name="Sky15c" Visible="false" X="-1.093906" Y="0.755183" />
-    <Polygon Name="Star15" Style="Star">
+    <Polygon Name="Star15" Fill="StarFill">
       <Dependency Name="Sky15a" />
       <Dependency Name="Sky15b" />
       <Dependency Name="Sky15c" />
     </Polygon>
+    <Segment Name="Sky15aSky15b" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky15a" />
+      <Dependency Name="Sky15b" />
+    </Segment>
+    <Segment Name="Sky15bSky15c" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky15b" />
+      <Dependency Name="Sky15c" />
+    </Segment>
+    <Segment Name="Sky15aSky15c" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky15c" />
+      <Dependency Name="Sky15a" />
+    </Segment>
     <FreePoint Name="Sky16a" Visible="false" X="-0.256352" Y="-1.145136" />
     <FreePoint Name="Sky16b" Visible="false" X="-0.251036" Y="-1.157933" />
     <FreePoint Name="Sky16c" Visible="false" X="-0.242612" Y="-1.146931" />
-    <Polygon Name="Star16" Style="Star">
+    <Polygon Name="Star16" Fill="StarFill">
       <Dependency Name="Sky16a" />
       <Dependency Name="Sky16b" />
       <Dependency Name="Sky16c" />
     </Polygon>
+    <Segment Name="Sky16aSky16b" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky16a" />
+      <Dependency Name="Sky16b" />
+    </Segment>
+    <Segment Name="Sky16bSky16c" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky16b" />
+      <Dependency Name="Sky16c" />
+    </Segment>
+    <Segment Name="Sky16aSky16c" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky16c" />
+      <Dependency Name="Sky16a" />
+    </Segment>
     <FreePoint Name="Sky17a" Visible="false" X="-2.055439" Y="1.652533" />
     <FreePoint Name="Sky17b" Visible="false" X="-2.049474" Y="1.644023" />
     <FreePoint Name="Sky17c" Visible="false" X="-2.045087" Y="1.653444" />
-    <Polygon Name="Star17" Style="Star2">
+    <Polygon Name="Star17" Fill="Star2Fill">
       <Dependency Name="Sky17a" />
       <Dependency Name="Sky17b" />
       <Dependency Name="Sky17c" />
     </Polygon>
+    <Segment Name="Sky17aSky17b" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky17a" />
+      <Dependency Name="Sky17b" />
+    </Segment>
+    <Segment Name="Sky17bSky17c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky17b" />
+      <Dependency Name="Sky17c" />
+    </Segment>
+    <Segment Name="Sky17aSky17c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky17c" />
+      <Dependency Name="Sky17a" />
+    </Segment>
     <FreePoint Name="Sky18a" Visible="false" X="-0.708375" Y="-0.044224" />
     <FreePoint Name="Sky18b" Visible="false" X="-0.715814" Y="-0.051481" />
     <FreePoint Name="Sky18c" Visible="false" X="-0.70581" Y="-0.054295" />
-    <Polygon Name="Star18" Style="Star2">
+    <Polygon Name="Star18" Fill="Star2Fill">
       <Dependency Name="Sky18a" />
       <Dependency Name="Sky18b" />
       <Dependency Name="Sky18c" />
     </Polygon>
+    <Segment Name="Sky18aSky18b" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky18a" />
+      <Dependency Name="Sky18b" />
+    </Segment>
+    <Segment Name="Sky18bSky18c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky18b" />
+      <Dependency Name="Sky18c" />
+    </Segment>
+    <Segment Name="Sky18aSky18c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky18c" />
+      <Dependency Name="Sky18a" />
+    </Segment>
     <FreePoint Name="Sky19a" Visible="false" X="0.964818" Y="0.623025" />
     <FreePoint Name="Sky19b" Visible="false" X="0.969972" Y="0.614" />
     <FreePoint Name="Sky19c" Visible="false" X="0.97521" Y="0.622975" />
-    <Polygon Name="Star19" Style="Star2">
+    <Polygon Name="Star19" Fill="Star2Fill">
       <Dependency Name="Sky19a" />
       <Dependency Name="Sky19b" />
       <Dependency Name="Sky19c" />
     </Polygon>
+    <Segment Name="Sky19aSky19b" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky19a" />
+      <Dependency Name="Sky19b" />
+    </Segment>
+    <Segment Name="Sky19bSky19c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky19b" />
+      <Dependency Name="Sky19c" />
+    </Segment>
+    <Segment Name="Sky19aSky19c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky19c" />
+      <Dependency Name="Sky19a" />
+    </Segment>
     <FreePoint Name="Sky20a" Visible="false" X="-0.802096" Y="1.561236" />
     <FreePoint Name="Sky20b" Visible="false" X="-0.815022" Y="1.566227" />
     <FreePoint Name="Sky20c" Visible="false" X="-0.812882" Y="1.552537" />
-    <Polygon Name="Star20" Style="Star">
+    <Polygon Name="Star20" Fill="StarFill">
       <Dependency Name="Sky20a" />
       <Dependency Name="Sky20b" />
       <Dependency Name="Sky20c" />
     </Polygon>
+    <Segment Name="Sky20aSky20b" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky20a" />
+      <Dependency Name="Sky20b" />
+    </Segment>
+    <Segment Name="Sky20bSky20c" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky20b" />
+      <Dependency Name="Sky20c" />
+    </Segment>
+    <Segment Name="Sky20aSky20c" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky20c" />
+      <Dependency Name="Sky20a" />
+    </Segment>
     <FreePoint Name="Sky21a" Visible="false" X="0.37599" Y="-1.589653" />
     <FreePoint Name="Sky21b" Visible="false" X="0.366704" Y="-1.584986" />
     <FreePoint Name="Sky21c" Visible="false" X="0.367306" Y="-1.595361" />
-    <Polygon Name="Star21" Style="Star2">
+    <Polygon Name="Star21" Fill="Star2Fill">
       <Dependency Name="Sky21a" />
       <Dependency Name="Sky21b" />
       <Dependency Name="Sky21c" />
     </Polygon>
+    <Segment Name="Sky21aSky21b" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky21a" />
+      <Dependency Name="Sky21b" />
+    </Segment>
+    <Segment Name="Sky21bSky21c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky21b" />
+      <Dependency Name="Sky21c" />
+    </Segment>
+    <Segment Name="Sky21aSky21c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky21c" />
+      <Dependency Name="Sky21a" />
+    </Segment>
     <FreePoint Name="Sky22a" Visible="false" X="1.647903" Y="-0.788761" />
     <FreePoint Name="Sky22b" Visible="false" X="1.634975" Y="-0.783775" />
     <FreePoint Name="Sky22c" Visible="false" X="1.637121" Y="-0.797464" />
-    <Polygon Name="Star22" Style="Star">
+    <Polygon Name="Star22" Fill="StarFill">
       <Dependency Name="Sky22a" />
       <Dependency Name="Sky22b" />
       <Dependency Name="Sky22c" />
     </Polygon>
+    <Segment Name="Sky22aSky22b" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky22a" />
+      <Dependency Name="Sky22b" />
+    </Segment>
+    <Segment Name="Sky22bSky22c" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky22b" />
+      <Dependency Name="Sky22c" />
+    </Segment>
+    <Segment Name="Sky22aSky22c" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky22c" />
+      <Dependency Name="Sky22a" />
+    </Segment>
     <FreePoint Name="Sky23a" Visible="false" X="-0.799136" Y="-1.772047" />
     <FreePoint Name="Sky23b" Visible="false" X="-0.80732" Y="-1.783229" />
     <FreePoint Name="Sky23c" Visible="false" X="-0.793544" Y="-1.784725" />
-    <Polygon Name="Star23" Style="Star">
+    <Polygon Name="Star23" Fill="StarFill">
       <Dependency Name="Sky23a" />
       <Dependency Name="Sky23b" />
       <Dependency Name="Sky23c" />
     </Polygon>
+    <Segment Name="Sky23aSky23b" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky23a" />
+      <Dependency Name="Sky23b" />
+    </Segment>
+    <Segment Name="Sky23bSky23c" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky23b" />
+      <Dependency Name="Sky23c" />
+    </Segment>
+    <Segment Name="Sky23aSky23c" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky23c" />
+      <Dependency Name="Sky23a" />
+    </Segment>
     <FreePoint Name="Sky24a" Visible="false" X="1.195377" Y="-0.347338" />
     <FreePoint Name="Sky24b" Visible="false" X="1.185006" Y="-0.346675" />
     <FreePoint Name="Sky24c" Visible="false" X="1.189617" Y="-0.355988" />
-    <Polygon Name="Star24" Style="Star2">
+    <Polygon Name="Star24" Fill="Star2Fill">
       <Dependency Name="Sky24a" />
       <Dependency Name="Sky24b" />
       <Dependency Name="Sky24c" />
     </Polygon>
+    <Segment Name="Sky24aSky24b" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky24a" />
+      <Dependency Name="Sky24b" />
+    </Segment>
+    <Segment Name="Sky24bSky24c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky24b" />
+      <Dependency Name="Sky24c" />
+    </Segment>
+    <Segment Name="Sky24aSky24c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky24c" />
+      <Dependency Name="Sky24a" />
+    </Segment>
     <FreePoint Name="Sky25a" Visible="false" X="0.549807" Y="0.225997" />
     <FreePoint Name="Sky25b" Visible="false" X="0.544903" Y="0.216834" />
     <FreePoint Name="Sky25c" Visible="false" X="0.55529" Y="0.217169" />
-    <Polygon Name="Star25" Style="Star2">
+    <Polygon Name="Star25" Fill="Star2Fill">
       <Dependency Name="Sky25a" />
       <Dependency Name="Sky25b" />
       <Dependency Name="Sky25c" />
     </Polygon>
+    <Segment Name="Sky25aSky25b" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky25a" />
+      <Dependency Name="Sky25b" />
+    </Segment>
+    <Segment Name="Sky25bSky25c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky25b" />
+      <Dependency Name="Sky25c" />
+    </Segment>
+    <Segment Name="Sky25aSky25c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky25c" />
+      <Dependency Name="Sky25a" />
+    </Segment>
     <FreePoint Name="Sky26a" Visible="false" X="-2.485472" Y="-0.783405" />
     <FreePoint Name="Sky26b" Visible="false" X="-2.497976" Y="-0.789377" />
     <FreePoint Name="Sky26c" Visible="false" X="-2.486552" Y="-0.797219" />
-    <Polygon Name="Star26" Style="Star">
+    <Polygon Name="Star26" Fill="StarFill">
       <Dependency Name="Sky26a" />
       <Dependency Name="Sky26b" />
       <Dependency Name="Sky26c" />
     </Polygon>
+    <Segment Name="Sky26aSky26b" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky26a" />
+      <Dependency Name="Sky26b" />
+    </Segment>
+    <Segment Name="Sky26bSky26c" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky26b" />
+      <Dependency Name="Sky26c" />
+    </Segment>
+    <Segment Name="Sky26aSky26c" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky26c" />
+      <Dependency Name="Sky26a" />
+    </Segment>
     <FreePoint Name="Sky27a" Visible="false" X="-1.44716" Y="-0.034715" />
     <FreePoint Name="Sky27b" Visible="false" X="-1.455997" Y="-0.040183" />
     <FreePoint Name="Sky27c" Visible="false" X="-1.446843" Y="-0.045102" />
-    <Polygon Name="Star27" Style="Star2">
+    <Polygon Name="Star27" Fill="Star2Fill">
       <Dependency Name="Sky27a" />
       <Dependency Name="Sky27b" />
       <Dependency Name="Sky27c" />
     </Polygon>
+    <Segment Name="Sky27aSky27b" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky27a" />
+      <Dependency Name="Sky27b" />
+    </Segment>
+    <Segment Name="Sky27bSky27c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky27b" />
+      <Dependency Name="Sky27c" />
+    </Segment>
+    <Segment Name="Sky27aSky27c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky27c" />
+      <Dependency Name="Sky27a" />
+    </Segment>
     <FreePoint Name="Sky28a" Visible="false" X="-1.542158" Y="1.491583" />
     <FreePoint Name="Sky28b" Visible="false" X="-1.555292" Y="1.495999" />
     <FreePoint Name="Sky28c" Visible="false" X="-1.55255" Y="1.482417" />
-    <Polygon Name="Star28" Style="Star">
+    <Polygon Name="Star28" Fill="StarFill">
       <Dependency Name="Sky28a" />
       <Dependency Name="Sky28b" />
       <Dependency Name="Sky28c" />
     </Polygon>
+    <Segment Name="Sky28aSky28b" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky28a" />
+      <Dependency Name="Sky28b" />
+    </Segment>
+    <Segment Name="Sky28bSky28c" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky28b" />
+      <Dependency Name="Sky28c" />
+    </Segment>
+    <Segment Name="Sky28aSky28c" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky28c" />
+      <Dependency Name="Sky28a" />
+    </Segment>
     <FreePoint Name="Sky29a" Visible="false" X="0.315336" Y="0.812743" />
     <FreePoint Name="Sky29b" Visible="false" X="0.304956" Y="0.813249" />
     <FreePoint Name="Sky29c" Visible="false" X="0.309708" Y="0.804007" />
-    <Polygon Name="Star29" Style="Star2">
+    <Polygon Name="Star29" Fill="Star2Fill">
       <Dependency Name="Sky29a" />
       <Dependency Name="Sky29b" />
       <Dependency Name="Sky29c" />
     </Polygon>
+    <Segment Name="Sky29aSky29b" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky29a" />
+      <Dependency Name="Sky29b" />
+    </Segment>
+    <Segment Name="Sky29bSky29c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky29b" />
+      <Dependency Name="Sky29c" />
+    </Segment>
+    <Segment Name="Sky29aSky29c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky29c" />
+      <Dependency Name="Sky29a" />
+    </Segment>
     <FreePoint Name="Sky30a" Visible="false" X="2.202557" Y="0.10758" />
     <FreePoint Name="Sky30b" Visible="false" X="2.192157" Y="0.098424" />
     <FreePoint Name="Sky30c" Visible="false" X="2.205286" Y="0.093996" />
-    <Polygon Name="Star30" Style="Star">
+    <Polygon Name="Star30" Fill="StarFill">
       <Dependency Name="Sky30a" />
       <Dependency Name="Sky30b" />
       <Dependency Name="Sky30c" />
     </Polygon>
+    <Segment Name="Sky30aSky30b" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky30a" />
+      <Dependency Name="Sky30b" />
+    </Segment>
+    <Segment Name="Sky30bSky30c" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky30b" />
+      <Dependency Name="Sky30c" />
+    </Segment>
+    <Segment Name="Sky30aSky30c" Style="Star" Step="GroupWithPrevious">
+      <Dependency Name="Sky30c" />
+      <Dependency Name="Sky30a" />
+    </Segment>
     <FreePoint Name="Sky31a" Visible="false" X="-3.255114" Y="-0.376518" />
     <FreePoint Name="Sky31b" Visible="false" X="-3.265459" Y="-0.377509" />
     <FreePoint Name="Sky31c" Visible="false" X="-3.259428" Y="-0.385973" />
-    <Polygon Name="Star31" Style="Star2">
+    <Polygon Name="Star31" Fill="Star2Fill">
       <Dependency Name="Sky31a" />
       <Dependency Name="Sky31b" />
       <Dependency Name="Sky31c" />
     </Polygon>
+    <Segment Name="Sky31aSky31b" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky31a" />
+      <Dependency Name="Sky31b" />
+    </Segment>
+    <Segment Name="Sky31bSky31c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky31b" />
+      <Dependency Name="Sky31c" />
+    </Segment>
+    <Segment Name="Sky31aSky31c" Style="Star2" Step="GroupWithPrevious">
+      <Dependency Name="Sky31c" />
+      <Dependency Name="Sky31a" />
+    </Segment>
     <FreePoint Name="FistL" Style="LeftFist" X="-1.25" Y="0" />
     <FreePoint Name="FistR" Style="RightFist" X="1.25" Y="0" />
     <MidPoint Name="Middle" Visible="false">
@@ -659,7 +973,7 @@
       <Dependency Name="Bubble1R" />
       <Dependency Name="Bubble1T" />
     </PointByCoordinates>
-    <BezierPath Name="Bubble1" Style="BubbleGlass" Closed="true" Filled="true" Path="C a a C a a C a a C a a">
+    <BezierPath Name="Bubble1" Fill="BubbleGlass" Closed="true" Filled="true" Path="C a a C a a C a a C a a">
       <Sides Style="BubbleRim" />
       <Handles Style="SlimeHandle" />
       <Dependency Name="Bubble1E" />
@@ -705,7 +1019,7 @@
       <Dependency Name="Bubble2R" />
       <Dependency Name="Bubble2T" />
     </PointByCoordinates>
-    <BezierPath Name="Bubble2" Style="BubbleGlass" Closed="true" Filled="true" Path="C a a C a a C a a C a a">
+    <BezierPath Name="Bubble2" Fill="BubbleGlass" Closed="true" Filled="true" Path="C a a C a a C a a C a a">
       <Sides Style="BubbleRim" />
       <Handles Style="SlimeHandle" />
       <Dependency Name="Bubble2E" />
@@ -751,7 +1065,7 @@
       <Dependency Name="Bubble3R" />
       <Dependency Name="Bubble3T" />
     </PointByCoordinates>
-    <BezierPath Name="Bubble3" Style="BubbleGlass" Closed="true" Filled="true" Path="C a a C a a C a a C a a">
+    <BezierPath Name="Bubble3" Fill="BubbleGlass" Closed="true" Filled="true" Path="C a a C a a C a a C a a">
       <Sides Style="BubbleRim" />
       <Handles Style="SlimeHandle" />
       <Dependency Name="Bubble3E" />
@@ -762,7 +1076,7 @@
     <Label Name="Stretch" Visible="false" Text="[clamp(0.9 + 0.06 * (Frame.Y - 2.2), 0.9, 1.15)]" X="0" Y="0">
       <Dependency Name="Frame" />
     </Label>
-    <BezierPath Name="Slime" Style="SlimeFill" Closed="true" Filled="true" Tension="#27" Path="C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a">
+    <BezierPath Name="Slime" Fill="SlimeFill" Closed="true" Filled="true" Tension="#27" Path="C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a">
       <Sides Style="SlimeRim" />
       <Handles Style="SlimeHandle" />
       <Dependency Name="SlimeTipR" />
@@ -794,7 +1108,7 @@
       <Dependency Name="Bubble3" />
       <Dependency Name="Stretch" />
     </BezierPath>
-    <BezierPath Name="Shade" Style="SlimeShade" Closed="true" Filled="true" Tension="#27" Path="C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a">
+    <BezierPath Name="Shade" Fill="SlimeShade" Closed="true" Filled="true" Tension="#27" Path="C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a">
       <Sides Style="NoLine" />
       <Handles Style="SlimeHandle" />
       <Dependency Name="SlimeTipR" />
@@ -877,7 +1191,7 @@
       <Dependency Name="Body" />
       <Dependency Name="Shine" />
     </PointByCoordinates>
-    <BezierPath Name="Gloss" Style="GlossFill" Closed="true" Filled="true" Path="C 0,0 a C a 0,0 C 0,0 a C a 0,0">
+    <BezierPath Name="Gloss" Fill="GlossFill" Closed="true" Filled="true" Path="C 0,0 a C a 0,0 C 0,0 a C a 0,0">
       <Sides Style="NoLine" />
       <Handles Style="SlimeHandle" />
       <Dependency Name="Gloss1" />
@@ -917,7 +1231,7 @@
       <Dependency Name="Body" />
       <Dependency Name="Shine" />
     </PointByCoordinates>
-    <BezierPath Name="Gleam" Style="GlossFill" Closed="true" Filled="true" Path="C 0,0 a C a 0,0 C 0,0 a C a 0,0">
+    <BezierPath Name="Gleam" Fill="GlossFill" Closed="true" Filled="true" Path="C 0,0 a C a 0,0 C 0,0 a C a 0,0">
       <Sides Style="NoLine" />
       <Handles Style="SlimeHandle" />
       <Dependency Name="Gleam1" />
@@ -974,7 +1288,7 @@
       <Dependency Name="DropC" />
       <Dependency Name="Sag" />
     </PointByCoordinates>
-    <BezierPath Name="Drop" Style="DropFill" Closed="true" Filled="true" Path="C 0,0 a C a a C a a C a 0,0">
+    <BezierPath Name="Drop" Fill="DropFill" Closed="true" Filled="true" Path="C 0,0 a C a a C a a C a 0,0">
       <Sides Style="SlimeRim" />
       <Handles Style="SlimeHandle" />
       <Dependency Name="DropTop" />

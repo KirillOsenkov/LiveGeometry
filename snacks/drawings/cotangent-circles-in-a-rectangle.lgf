@@ -14,12 +14,12 @@
   <Viewport Left="-0.7" Top="8.4" Right="12.7" Bottom="-2.4" />
   <Scene Left="-0.7" Top="8.4" Right="12.7" Bottom="-2.4" />
   <Styles>
-    <ShapeStyle Name="BlueFrame" Color="#FF0000FF" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="BlueFrame" Color="#FF0000FF" StrokeWidth="3">
       <Dark Color="#FF9DA3FF" />
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF000000" StrokeWidth="3" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Frame" Color="#FF000000" StrokeWidth="3">
       <Dark Color="#FFE8EBF0" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <FreePoint Name="A" Visible="false" Locked="true" X="0" Y="0" />
@@ -147,11 +147,27 @@
       <Dependency Name="P" />
       <Dependency Name="F" />
     </Circle>
-    <Polygon Name="rectangle" Style="Frame">
+    <Polygon Name="rectangle" Filled="false">
       <Dependency Name="A" />
       <Dependency Name="RB" />
       <Dependency Name="RT" />
       <Dependency Name="LT" />
     </Polygon>
+    <Segment Name="ARB" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="RB" />
+    </Segment>
+    <Segment Name="RBRT" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="RB" />
+      <Dependency Name="RT" />
+    </Segment>
+    <Segment Name="LTRT" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="RT" />
+      <Dependency Name="LT" />
+    </Segment>
+    <Segment Name="ALT" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="LT" />
+      <Dependency Name="A" />
+    </Segment>
   </Figures>
 </Drawing>

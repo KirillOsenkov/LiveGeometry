@@ -3,8 +3,11 @@
   <Viewport Left="-6.84" Top="6.84" Right="6.84" Bottom="-2.2748778704" />
   <Scene Left="-6.84" Top="6.84" Right="6.84" Bottom="-2.2748778704" />
   <Styles>
-    <ShapeStyle Name="Yellow" Color="#FFFCE41A" StrokeWidth="3" Fill="#FFFFF601" Texture="FeltTip">
-      <Dark Color="#FFFAF09E" Texture="None">
+    <LineStyle Name="Yellow" Color="#FFFCE41A" StrokeWidth="3">
+      <Dark Color="#FFFAF09E" />
+    </LineStyle>
+    <FillStyle Name="YellowFill" Fill="#FFFFF601" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFDBD63D" />
@@ -12,7 +15,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Orange" Color="#FFF29A1A" StrokeWidth="3">
       <Dark Color="#FFFAD49E" />
     </LineStyle>
@@ -29,7 +32,7 @@
     <PointByCoordinates Name="p5" Visible="false" X="0" Y="3.4641016151" />
     <PointByCoordinates Name="p6" Visible="false" X="-4.8989794856" Y="3.4641016151" />
     <PointByCoordinates Name="p7" Visible="false" X="4.8989794856" Y="3.4641016151" />
-    <CircleSegment Name="a8" Style="Yellow">
+    <CircleSegment Name="a8" Style="Yellow" Fill="YellowFill">
       <Dependency Name="O" />
       <Dependency Name="p3" />
       <Dependency Name="p4" />

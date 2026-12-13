@@ -4,7 +4,7 @@
   <Styles>
     <PointStyle Name="7" Fill="#FF3FD6D6" />
     <LineStyle Name="8" Color="#FF808080" />
-    <ShapeStyle Name="9" Fill="#00FFFFFF" Color="#FFE040E0" StrokeWidth="3" />
+    <LineStyle Name="9" Color="#FFE040E0" StrokeWidth="3" />
     <PointStyle Name="10" Fill="#FFF070F0" Color="#FFA000A0">
       <Dark Color="#FFFF63FF" />
     </PointStyle>

@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Purple" Color="#00000000" StrokeWidth="2.5" Fill="#FFB38FDD" Texture="Crayon">
+    <FillStyle Name="Purple" Fill="#FFB38FDD" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,8 +15,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Blue" Color="#00000000" StrokeWidth="2.5" Fill="#FF45B6EF" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Blue" Fill="#FF45B6EF" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -25,10 +25,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="BlueLine" Color="#FF1E28C8" StrokeWidth="4">
       <Dark Color="#FFA6ABF2" />
     </LineStyle>
@@ -76,30 +76,62 @@
     <PointByCoordinates Name="E2" Visible="false" X="6" Y="6 * (6 - w) / w">
       <Dependency Name="w" />
     </PointByCoordinates>
-    <Polygon Name="poly4" Style="Purple">
+    <Polygon Name="poly4" Fill="Purple">
       <Dependency Name="O" />
       <Dependency Name="BR" />
       <Dependency Name="TR" />
       <Dependency Name="TL" />
     </Polygon>
-    <Polygon Name="poly5" Style="Blue">
+    <Polygon Name="poly5" Fill="Blue">
       <Dependency Name="O" />
       <Dependency Name="F" />
       <Dependency Name="K" />
       <Dependency Name="RT" />
     </Polygon>
-    <Polygon Name="poly6" Style="Frame">
+    <Polygon Name="poly6" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="BR" />
       <Dependency Name="TR" />
       <Dependency Name="TL" />
     </Polygon>
-    <Polygon Name="poly7" Style="Frame">
+    <Segment Name="BRO" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="BR" />
+    </Segment>
+    <Segment Name="BRTR" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="BR" />
+      <Dependency Name="TR" />
+    </Segment>
+    <Segment Name="TLTR" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="TR" />
+      <Dependency Name="TL" />
+    </Segment>
+    <Segment Name="OTL" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="TL" />
+      <Dependency Name="O" />
+    </Segment>
+    <Polygon Name="poly7" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="F" />
       <Dependency Name="K" />
       <Dependency Name="RT" />
     </Polygon>
+    <Segment Name="FO" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="F" />
+    </Segment>
+    <Segment Name="FK" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="F" />
+      <Dependency Name="K" />
+    </Segment>
+    <Segment Name="KRT" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="K" />
+      <Dependency Name="RT" />
+    </Segment>
+    <Segment Name="ORT" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="RT" />
+      <Dependency Name="O" />
+    </Segment>
     <Segment Name="s8" Style="BlueLine">
       <Dependency Name="TL" />
       <Dependency Name="BR" />

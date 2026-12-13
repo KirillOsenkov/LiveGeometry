@@ -3,7 +3,7 @@
   <Viewport Left="-0.3637306696" Top="4.3637306696" Right="5.5598830923" Bottom="-0.8637306696" />
   <Scene Left="-0.3637306696" Top="4.3637306696" Right="5.5598830923" Bottom="-0.8637306696" />
   <Styles>
-    <ShapeStyle Name="Pink" Color="#00000000" StrokeWidth="2.5" Fill="#FFD3015A" Texture="FeltTip">
+    <FillStyle Name="Pink" Fill="#FFD3015A" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,13 +12,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Dash" Color="#FF0A0544" StrokeWidth="3">
       <Dark Color="#FFA7A0F8" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="p1" Visible="false" X="0" Y="0" />
@@ -29,7 +29,7 @@
     <PointByCoordinates Name="R" Visible="false" X="5.1961524227" Y="3" />
     <PointByCoordinates Name="S" Visible="false" X="3.4641016151" Y="4" />
     <PointByCoordinates Name="P" Visible="false" X="2.3094010768" Y="2" />
-    <Polygon Name="poly3" Style="Pink">
+    <Polygon Name="poly3" Fill="Pink">
       <Dependency Name="M" />
       <Dependency Name="P" />
       <Dependency Name="Tr" />
@@ -296,17 +296,49 @@
       <Dependency Name="p67" />
       <Dependency Name="p68" />
     </Segment>
-    <Polygon Name="poly70" Style="Frame" Z="1">
+    <Polygon Name="poly70" Filled="false" Z="1">
       <Dependency Name="p1" />
       <Dependency Name="Q" />
       <Dependency Name="Tr" />
       <Dependency Name="p2" />
     </Polygon>
-    <Polygon Name="poly71" Style="Frame" Z="1">
+    <Segment Name="Qp1" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="Q" />
+    </Segment>
+    <Segment Name="QTr" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="Q" />
+      <Dependency Name="Tr" />
+    </Segment>
+    <Segment Name="Trp2" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="Tr" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p1p2" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p1" />
+    </Segment>
+    <Polygon Name="poly71" Filled="false" Z="1">
       <Dependency Name="Q" />
       <Dependency Name="R" />
       <Dependency Name="S" />
       <Dependency Name="M" />
     </Polygon>
+    <Segment Name="QR" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="Q" />
+      <Dependency Name="R" />
+    </Segment>
+    <Segment Name="RS" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="R" />
+      <Dependency Name="S" />
+    </Segment>
+    <Segment Name="MS" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="S" />
+      <Dependency Name="M" />
+    </Segment>
+    <Segment Name="MQ" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="M" />
+      <Dependency Name="Q" />
+    </Segment>
   </Figures>
 </Drawing>

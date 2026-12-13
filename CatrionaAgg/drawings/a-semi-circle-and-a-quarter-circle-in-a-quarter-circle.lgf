@@ -14,7 +14,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Red" Color="#00000000" StrokeWidth="3" Fill="#FFFD0302" Texture="FeltTip">
+    <FillStyle Name="Red" Fill="#FFFD0302" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -23,9 +23,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Yellow" Color="#FF1E1E1E" StrokeWidth="3" Fill="#FFFFFF01" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    </FillStyle>
+    <LineStyle Name="Yellow" Color="#FF1E1E1E" StrokeWidth="3">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="YellowFill" Fill="#FFFFFF01" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFDBDB3D" />
@@ -33,10 +36,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="3">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -163,12 +166,12 @@
       <Dependency Name="A" />
       <Dependency Name="B" />
     </CircleSegment>
-    <Region Name="red" Style="Red" Operation="Difference">
+    <Region Name="red" Fill="Red" Operation="Difference">
       <Dependency Name="large" />
       <Dependency Name="small" />
       <Dependency Name="half" />
     </Region>
-    <CircleSegment Name="yellow" Style="Yellow">
+    <CircleSegment Name="yellow" Style="Yellow" Fill="YellowFill">
       <Dependency Name="M" />
       <Dependency Name="A" />
       <Dependency Name="B" />
@@ -178,7 +181,7 @@
       <Dependency Name="U" />
       <Dependency Name="V" />
     </CircleArc>
-    <CircleSector Name="OXY" Style="Frame">
+    <CircleSector Name="OXY" Style="Frame" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="X" />
       <Dependency Name="Y" />

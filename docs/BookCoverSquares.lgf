@@ -9,18 +9,18 @@
     <LineStyle Name="Line" Color="#FF000000" StrokeWidth="3">
       <Dark Color="#FFD3D3D3" />
     </LineStyle>
-    <ShapeStyle Name="1" Fill="#FF2C8FB2" Color="#00FFFFFF">
+    <FillStyle Name="1" Fill="#FF2C8FB2">
       <Dark Fill="#46D8CC96" />
-    </ShapeStyle>
-    <ShapeStyle Name="2" Fill="#FF52C1DB" Color="#00FFFFFF">
+    </FillStyle>
+    <FillStyle Name="2" Fill="#FF52C1DB">
       <Dark Fill="#46D8CC96" />
-    </ShapeStyle>
-    <ShapeStyle Name="3" Fill="#FFA6B5B5" Color="#00FFFFFF">
+    </FillStyle>
+    <FillStyle Name="3" Fill="#FFA6B5B5">
       <Dark Fill="#46D8CC96" />
-    </ShapeStyle>
-    <ShapeStyle Name="4" Fill="#FFEEECE8" Color="#00FFFFFF">
+    </FillStyle>
+    <FillStyle Name="4" Fill="#FFEEECE8">
       <Dark Fill="#46D8CC96" />
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="1.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -94,7 +94,7 @@
       <Dependency Name="B" />
       <Dependency Name="C" />
     </MidPoint>
-    <Ray Name="AN" Style="FaintLine" Visible="false">
+    <Ray Name="AN" Visible="false" Style="FaintLine">
       <Dependency Name="A" />
       <Dependency Name="N" />
     </Ray>
@@ -130,7 +130,7 @@
       <Dependency Name="Q" />
       <Dependency Name="O" />
     </Segment>
-    <Polygon Name="BOQP" Style="1">
+    <Polygon Name="BOQP" Fill="1">
       <Dependency Name="O" />
       <Dependency Name="B" />
       <Dependency Name="P" />
@@ -160,7 +160,7 @@
       <Dependency Name="S" />
       <Dependency Name="C" />
     </Segment>
-    <Polygon Name="CORS" Style="1">
+    <Polygon Name="CORS" Fill="1">
       <Dependency Name="C" />
       <Dependency Name="O" />
       <Dependency Name="R" />
@@ -190,7 +190,7 @@
       <Dependency Name="U" />
       <Dependency Name="P" />
     </Segment>
-    <Polygon Name="MPUT" Style="1">
+    <Polygon Name="MPUT" Fill="1">
       <Dependency Name="P" />
       <Dependency Name="M" />
       <Dependency Name="T" />
@@ -220,7 +220,7 @@
       <Dependency Name="W" />
       <Dependency Name="T" />
     </Segment>
-    <Polygon Name="LTWV" Style="1">
+    <Polygon Name="LTWV" Fill="1">
       <Dependency Name="T" />
       <Dependency Name="L" />
       <Dependency Name="V" />
@@ -250,7 +250,7 @@
       <Dependency Name="Y" />
       <Dependency Name="V" />
     </Segment>
-    <Polygon Name="KVYX" Style="1">
+    <Polygon Name="KVYX" Fill="1">
       <Dependency Name="V" />
       <Dependency Name="K" />
       <Dependency Name="X" />
@@ -280,7 +280,7 @@
       <Dependency Name="A1" />
       <Dependency Name="X" />
     </Segment>
-    <Polygon Name="JXA1Z" Style="1">
+    <Polygon Name="JXA1Z" Fill="1">
       <Dependency Name="X" />
       <Dependency Name="J" />
       <Dependency Name="Z" />
@@ -310,7 +310,7 @@
       <Dependency Name="C1" />
       <Dependency Name="Z" />
     </Segment>
-    <Polygon Name="IZC1B1" Style="1">
+    <Polygon Name="IZC1B1" Fill="1">
       <Dependency Name="Z" />
       <Dependency Name="I" />
       <Dependency Name="B1" />
@@ -340,7 +340,7 @@
       <Dependency Name="E1" />
       <Dependency Name="B1" />
     </Segment>
-    <Polygon Name="HB1E1D1" Style="1">
+    <Polygon Name="HB1E1D1" Fill="1">
       <Dependency Name="B1" />
       <Dependency Name="H" />
       <Dependency Name="D1" />
@@ -370,7 +370,7 @@
       <Dependency Name="G1" />
       <Dependency Name="D1" />
     </Segment>
-    <Polygon Name="GD1G1F1" Style="1">
+    <Polygon Name="GD1G1F1" Fill="1">
       <Dependency Name="D1" />
       <Dependency Name="G" />
       <Dependency Name="F1" />
@@ -400,7 +400,7 @@
       <Dependency Name="I1" />
       <Dependency Name="F1" />
     </Segment>
-    <Polygon Name="FF1I1H1" Style="1">
+    <Polygon Name="FF1I1H1" Fill="1">
       <Dependency Name="F1" />
       <Dependency Name="F" />
       <Dependency Name="H1" />
@@ -430,7 +430,7 @@
       <Dependency Name="K1" />
       <Dependency Name="H1" />
     </Segment>
-    <Polygon Name="EH1K1J1" Style="1">
+    <Polygon Name="EH1K1J1" Fill="1">
       <Dependency Name="H1" />
       <Dependency Name="E" />
       <Dependency Name="J1" />
@@ -456,21 +456,21 @@
       <Dependency Name="L1" />
       <Dependency Name="J1" />
     </Segment>
-    <Polygon Name="DSL1J1" Style="1">
+    <Polygon Name="DSL1J1" Fill="1">
       <Dependency Name="J1" />
       <Dependency Name="D" />
       <Dependency Name="S" />
       <Dependency Name="L1" />
     </Polygon>
-    <Ray Name="AQ" Style="FaintLine" Visible="false">
+    <Ray Name="AQ" Visible="false" Style="FaintLine">
       <Dependency Name="A" />
       <Dependency Name="Q" />
     </Ray>
-    <Ray Name="AR" Style="FaintLine" Visible="false">
+    <Ray Name="AR" Visible="false" Style="FaintLine">
       <Dependency Name="A" />
       <Dependency Name="R" />
     </Ray>
-    <ParallelLine Name="g" Style="FaintLine" Visible="false">
+    <ParallelLine Name="g" Visible="false" Style="FaintLine">
       <Dependency Name="BC" />
       <Dependency Name="O" />
     </ParallelLine>
@@ -486,11 +486,11 @@
       <Dependency Name="AN" />
       <Dependency Name="d" />
     </IntersectionPoint>
-    <Ray Name="QN1" Style="FaintLine" Visible="false">
+    <Ray Name="QN1" Visible="false" Style="FaintLine">
       <Dependency Name="Q" />
       <Dependency Name="N1" />
     </Ray>
-    <Ray Name="RN1" Style="FaintLine" Visible="false">
+    <Ray Name="RN1" Visible="false" Style="FaintLine">
       <Dependency Name="R" />
       <Dependency Name="N1" />
     </Ray>
@@ -522,7 +522,7 @@
       <Dependency Name="Q1" />
       <Dependency Name="O" />
     </Segment>
-    <Polygon Name="OO1P1Q1" Style="2">
+    <Polygon Name="OO1P1Q1" Fill="2">
       <Dependency Name="O" />
       <Dependency Name="O1" />
       <Dependency Name="P1" />
@@ -552,7 +552,7 @@
       <Dependency Name="S1" />
       <Dependency Name="O1" />
     </Segment>
-    <Polygon Name="PO1S1R1" Style="2">
+    <Polygon Name="PO1S1R1" Fill="2">
       <Dependency Name="O1" />
       <Dependency Name="P" />
       <Dependency Name="R1" />
@@ -582,7 +582,7 @@
       <Dependency Name="U1" />
       <Dependency Name="R1" />
     </Segment>
-    <Polygon Name="TR1U1T1" Style="2">
+    <Polygon Name="TR1U1T1" Fill="2">
       <Dependency Name="R1" />
       <Dependency Name="T" />
       <Dependency Name="T1" />
@@ -612,7 +612,7 @@
       <Dependency Name="W1" />
       <Dependency Name="T1" />
     </Segment>
-    <Polygon Name="VT1W1V1" Style="2">
+    <Polygon Name="VT1W1V1" Fill="2">
       <Dependency Name="T1" />
       <Dependency Name="V" />
       <Dependency Name="V1" />
@@ -642,7 +642,7 @@
       <Dependency Name="Y1" />
       <Dependency Name="V1" />
     </Segment>
-    <Polygon Name="XV1Y1X1" Style="2">
+    <Polygon Name="XV1Y1X1" Fill="2">
       <Dependency Name="V1" />
       <Dependency Name="X" />
       <Dependency Name="X1" />
@@ -672,7 +672,7 @@
       <Dependency Name="A2" />
       <Dependency Name="X1" />
     </Segment>
-    <Polygon Name="ZX1A2Z1" Style="2">
+    <Polygon Name="ZX1A2Z1" Fill="2">
       <Dependency Name="X1" />
       <Dependency Name="Z" />
       <Dependency Name="Z1" />
@@ -702,7 +702,7 @@
       <Dependency Name="C2" />
       <Dependency Name="Z1" />
     </Segment>
-    <Polygon Name="B1Z1C2B2" Style="2">
+    <Polygon Name="B1Z1C2B2" Fill="2">
       <Dependency Name="Z1" />
       <Dependency Name="B1" />
       <Dependency Name="B2" />
@@ -732,7 +732,7 @@
       <Dependency Name="E2" />
       <Dependency Name="B2" />
     </Segment>
-    <Polygon Name="D1B2E2D2" Style="2">
+    <Polygon Name="D1B2E2D2" Fill="2">
       <Dependency Name="B2" />
       <Dependency Name="D1" />
       <Dependency Name="D2" />
@@ -762,7 +762,7 @@
       <Dependency Name="G2" />
       <Dependency Name="D2" />
     </Segment>
-    <Polygon Name="F1D2G2F2" Style="2">
+    <Polygon Name="F1D2G2F2" Fill="2">
       <Dependency Name="D2" />
       <Dependency Name="F1" />
       <Dependency Name="F2" />
@@ -792,7 +792,7 @@
       <Dependency Name="I2" />
       <Dependency Name="F2" />
     </Segment>
-    <Polygon Name="H1F2I2H2" Style="2">
+    <Polygon Name="H1F2I2H2" Fill="2">
       <Dependency Name="F2" />
       <Dependency Name="H1" />
       <Dependency Name="H2" />
@@ -822,7 +822,7 @@
       <Dependency Name="K2" />
       <Dependency Name="H2" />
     </Segment>
-    <Polygon Name="J1H2K2J2" Style="2">
+    <Polygon Name="J1H2K2J2" Fill="2">
       <Dependency Name="H2" />
       <Dependency Name="J1" />
       <Dependency Name="J2" />
@@ -852,7 +852,7 @@
       <Dependency Name="M2" />
       <Dependency Name="J2" />
     </Segment>
-    <Polygon Name="SJ2M2L2" Style="2">
+    <Polygon Name="SJ2M2L2" Fill="2">
       <Dependency Name="J2" />
       <Dependency Name="S" />
       <Dependency Name="L2" />
@@ -870,7 +870,7 @@
       <Dependency Name="O1" />
       <Dependency Name="N2" />
     </Circle>
-    <Ray Name="AS1" Style="FaintLine" Visible="false">
+    <Ray Name="AS1" Visible="false" Style="FaintLine">
       <Dependency Name="A" />
       <Dependency Name="S1" />
     </Ray>
@@ -878,11 +878,11 @@
       <Dependency Name="AQ" />
       <Dependency Name="f" />
     </IntersectionPoint>
-    <Ray Name="P1O2" Style="FaintLine" Visible="false">
+    <Ray Name="P1O2" Visible="false" Style="FaintLine">
       <Dependency Name="P1" />
       <Dependency Name="O2" />
     </Ray>
-    <Ray Name="S1O2" Style="FaintLine" Visible="false">
+    <Ray Name="S1O2" Visible="false" Style="FaintLine">
       <Dependency Name="S1" />
       <Dependency Name="O2" />
     </Ray>
@@ -914,7 +914,7 @@
       <Dependency Name="R2" />
       <Dependency Name="O1" />
     </Segment>
-    <Polygon Name="O1P2Q2R2" Style="3">
+    <Polygon Name="O1P2Q2R2" Fill="3">
       <Dependency Name="O1" />
       <Dependency Name="P2" />
       <Dependency Name="Q2" />
@@ -944,7 +944,7 @@
       <Dependency Name="T2" />
       <Dependency Name="P2" />
     </Segment>
-    <Polygon Name="R1P2T2S2" Style="3">
+    <Polygon Name="R1P2T2S2" Fill="3">
       <Dependency Name="P2" />
       <Dependency Name="R1" />
       <Dependency Name="S2" />
@@ -974,7 +974,7 @@
       <Dependency Name="V2" />
       <Dependency Name="S2" />
     </Segment>
-    <Polygon Name="T1S2V2U2" Style="3">
+    <Polygon Name="T1S2V2U2" Fill="3">
       <Dependency Name="S2" />
       <Dependency Name="T1" />
       <Dependency Name="U2" />
@@ -1004,7 +1004,7 @@
       <Dependency Name="X2" />
       <Dependency Name="U2" />
     </Segment>
-    <Polygon Name="V1U2X2W2" Style="3">
+    <Polygon Name="V1U2X2W2" Fill="3">
       <Dependency Name="U2" />
       <Dependency Name="V1" />
       <Dependency Name="W2" />
@@ -1034,7 +1034,7 @@
       <Dependency Name="Z2" />
       <Dependency Name="W2" />
     </Segment>
-    <Polygon Name="X1W2Z2Y2" Style="3">
+    <Polygon Name="X1W2Z2Y2" Fill="3">
       <Dependency Name="W2" />
       <Dependency Name="X1" />
       <Dependency Name="Y2" />
@@ -1064,7 +1064,7 @@
       <Dependency Name="B3" />
       <Dependency Name="Y2" />
     </Segment>
-    <Polygon Name="Z1Y2B3A3" Style="3">
+    <Polygon Name="Z1Y2B3A3" Fill="3">
       <Dependency Name="Y2" />
       <Dependency Name="Z1" />
       <Dependency Name="A3" />
@@ -1094,7 +1094,7 @@
       <Dependency Name="D3" />
       <Dependency Name="A3" />
     </Segment>
-    <Polygon Name="B2A3D3C3" Style="3">
+    <Polygon Name="B2A3D3C3" Fill="3">
       <Dependency Name="A3" />
       <Dependency Name="B2" />
       <Dependency Name="C3" />
@@ -1124,7 +1124,7 @@
       <Dependency Name="F3" />
       <Dependency Name="C3" />
     </Segment>
-    <Polygon Name="D2C3F3E3" Style="3">
+    <Polygon Name="D2C3F3E3" Fill="3">
       <Dependency Name="C3" />
       <Dependency Name="D2" />
       <Dependency Name="E3" />
@@ -1154,7 +1154,7 @@
       <Dependency Name="H3" />
       <Dependency Name="E3" />
     </Segment>
-    <Polygon Name="F2E3H3G3" Style="3">
+    <Polygon Name="F2E3H3G3" Fill="3">
       <Dependency Name="E3" />
       <Dependency Name="F2" />
       <Dependency Name="G3" />
@@ -1184,7 +1184,7 @@
       <Dependency Name="J3" />
       <Dependency Name="G3" />
     </Segment>
-    <Polygon Name="H2G3J3I3" Style="3">
+    <Polygon Name="H2G3J3I3" Fill="3">
       <Dependency Name="G3" />
       <Dependency Name="H2" />
       <Dependency Name="I3" />
@@ -1214,7 +1214,7 @@
       <Dependency Name="L3" />
       <Dependency Name="I3" />
     </Segment>
-    <Polygon Name="J2I3L3K3" Style="3">
+    <Polygon Name="J2I3L3K3" Fill="3">
       <Dependency Name="I3" />
       <Dependency Name="J2" />
       <Dependency Name="K3" />
@@ -1244,7 +1244,7 @@
       <Dependency Name="N3" />
       <Dependency Name="K3" />
     </Segment>
-    <Polygon Name="Q1K3N3M3" Style="3">
+    <Polygon Name="Q1K3N3M3" Fill="3">
       <Dependency Name="K3" />
       <Dependency Name="Q1" />
       <Dependency Name="M3" />
@@ -1266,11 +1266,11 @@
       <Dependency Name="AN" />
       <Dependency Name="m" />
     </IntersectionPoint>
-    <Ray Name="N3P3" Style="FaintLine" Visible="false">
+    <Ray Name="N3P3" Visible="false" Style="FaintLine">
       <Dependency Name="N3" />
       <Dependency Name="P3" />
     </Ray>
-    <Ray Name="Q2P3" Style="FaintLine" Visible="false">
+    <Ray Name="Q2P3" Visible="false" Style="FaintLine">
       <Dependency Name="Q2" />
       <Dependency Name="P3" />
     </Ray>
@@ -1302,7 +1302,7 @@
       <Dependency Name="S3" />
       <Dependency Name="R2" />
     </Segment>
-    <Polygon Name="R2Q3R3S3" Style="4">
+    <Polygon Name="R2Q3R3S3" Fill="4">
       <Dependency Name="R2" />
       <Dependency Name="Q3" />
       <Dependency Name="R3" />
@@ -1332,7 +1332,7 @@
       <Dependency Name="U3" />
       <Dependency Name="Q3" />
     </Segment>
-    <Polygon Name="P2Q3U3T3" Style="4">
+    <Polygon Name="P2Q3U3T3" Fill="4">
       <Dependency Name="Q3" />
       <Dependency Name="P2" />
       <Dependency Name="T3" />
@@ -1362,7 +1362,7 @@
       <Dependency Name="W3" />
       <Dependency Name="T3" />
     </Segment>
-    <Polygon Name="S2T3W3V3" Style="4">
+    <Polygon Name="S2T3W3V3" Fill="4">
       <Dependency Name="T3" />
       <Dependency Name="S2" />
       <Dependency Name="V3" />
@@ -1392,7 +1392,7 @@
       <Dependency Name="Y3" />
       <Dependency Name="V3" />
     </Segment>
-    <Polygon Name="U2V3Y3X3" Style="4">
+    <Polygon Name="U2V3Y3X3" Fill="4">
       <Dependency Name="V3" />
       <Dependency Name="U2" />
       <Dependency Name="X3" />
@@ -1422,7 +1422,7 @@
       <Dependency Name="A4" />
       <Dependency Name="X3" />
     </Segment>
-    <Polygon Name="W2X3A4Z3" Style="4">
+    <Polygon Name="W2X3A4Z3" Fill="4">
       <Dependency Name="X3" />
       <Dependency Name="W2" />
       <Dependency Name="Z3" />
@@ -1452,7 +1452,7 @@
       <Dependency Name="C4" />
       <Dependency Name="Z3" />
     </Segment>
-    <Polygon Name="Y2Z3C4B4" Style="4">
+    <Polygon Name="Y2Z3C4B4" Fill="4">
       <Dependency Name="Z3" />
       <Dependency Name="Y2" />
       <Dependency Name="B4" />
@@ -1482,7 +1482,7 @@
       <Dependency Name="E4" />
       <Dependency Name="B4" />
     </Segment>
-    <Polygon Name="A3B4E4D4" Style="4">
+    <Polygon Name="A3B4E4D4" Fill="4">
       <Dependency Name="B4" />
       <Dependency Name="A3" />
       <Dependency Name="D4" />
@@ -1512,7 +1512,7 @@
       <Dependency Name="G4" />
       <Dependency Name="D4" />
     </Segment>
-    <Polygon Name="C3D4G4F4" Style="4">
+    <Polygon Name="C3D4G4F4" Fill="4">
       <Dependency Name="D4" />
       <Dependency Name="C3" />
       <Dependency Name="F4" />
@@ -1542,7 +1542,7 @@
       <Dependency Name="I4" />
       <Dependency Name="F4" />
     </Segment>
-    <Polygon Name="E3F4I4H4" Style="4">
+    <Polygon Name="E3F4I4H4" Fill="4">
       <Dependency Name="F4" />
       <Dependency Name="E3" />
       <Dependency Name="H4" />
@@ -1572,7 +1572,7 @@
       <Dependency Name="K4" />
       <Dependency Name="H4" />
     </Segment>
-    <Polygon Name="G3H4K4J4" Style="4">
+    <Polygon Name="G3H4K4J4" Fill="4">
       <Dependency Name="H4" />
       <Dependency Name="G3" />
       <Dependency Name="J4" />
@@ -1602,7 +1602,7 @@
       <Dependency Name="M4" />
       <Dependency Name="J4" />
     </Segment>
-    <Polygon Name="I3J4M4L4" Style="4">
+    <Polygon Name="I3J4M4L4" Fill="4">
       <Dependency Name="J4" />
       <Dependency Name="I3" />
       <Dependency Name="L4" />
@@ -1632,7 +1632,7 @@
       <Dependency Name="O4" />
       <Dependency Name="L4" />
     </Segment>
-    <Polygon Name="K3L4O4N4" Style="4">
+    <Polygon Name="K3L4O4N4" Fill="4">
       <Dependency Name="L4" />
       <Dependency Name="K3" />
       <Dependency Name="N4" />

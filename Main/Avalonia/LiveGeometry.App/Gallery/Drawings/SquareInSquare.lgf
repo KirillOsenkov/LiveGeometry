@@ -8,7 +8,7 @@
     <LineStyle Name="4" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
     </LineStyle>
-    <ShapeStyle Name="5" Fill="#3E08FF00" Color="#00FFFFFF" />
+    <FillStyle Name="5" Fill="#3E08FF00" />
   </Styles>
   <Figures>
     <FreePoint Name="B" Style="1" X="3.0729166667" Y="-4.1354166666" />
@@ -49,7 +49,7 @@
       <Dependency Name="C" />
       <Dependency Name="B" />
     </Segment>
-    <Polygon Name="ABCD" Style="5">
+    <Polygon Name="ABCD" Fill="5">
       <Dependency Name="B" />
       <Dependency Name="A" />
       <Dependency Name="D" />
@@ -85,7 +85,7 @@
       <Dependency Name="d" />
       <Dependency Name="BC" />
     </IntersectionPoint>
-    <Polygon Name="EFGH" Style="5">
+    <Polygon Name="EFGH" Fill="5">
       <Dependency Name="H" />
       <Dependency Name="G" />
       <Dependency Name="F" />

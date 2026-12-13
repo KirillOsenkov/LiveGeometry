@@ -22,9 +22,12 @@
     <PointStyle Name="Open" Size="8" Fill="#FFFFFFFF" Color="#FF000000" StrokeWidth="2">
       <Dark Fill="#FF1E2228" Color="#FFE8EBF0" />
     </PointStyle>
-    <ShapeStyle Name="Grey" Color="#FF000000" StrokeWidth="3" Fill="#FFC8C8C8">
-      <Dark Color="#FFE8EBF0" Fill="#FF6B7280" />
-    </ShapeStyle>
+    <LineStyle Name="Grey" Color="#FF000000" StrokeWidth="3">
+      <Dark Color="#FFE8EBF0" />
+    </LineStyle>
+    <FillStyle Name="GreyFill" Fill="#FFC8C8C8">
+      <Dark Fill="#FF6B7280" />
+    </FillStyle>
     <LineStyle Name="Dashed" Color="#FF000000" StrokeWidth="2.5" Dash="Dash">
       <Dark Color="#FFE8EBF0" />
     </LineStyle>
@@ -51,11 +54,23 @@
     <PointInRegion Name="B" Style="Handle" X="0.81" Y="2.81">
       <Dependency Name="range" />
     </PointInRegion>
-    <Polygon Name="ABC" Style="Grey">
+    <Polygon Name="ABC" Fill="GreyFill">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />
     </Polygon>
+    <Segment Name="AB" Style="Grey" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BC" Style="Grey" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="AC" Style="Grey" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="A" />
+    </Segment>
     <LineTwoPoints Name="lineAB" Visible="false">
       <Dependency Name="A" />
       <Dependency Name="B" />

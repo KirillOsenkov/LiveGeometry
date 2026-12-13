@@ -6,12 +6,12 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Octagon" Color="#FFC40404" StrokeWidth="5" IsFilled="false">
+    <LineStyle Name="Octagon" Color="#FFC40404" StrokeWidth="5">
       <Dark Color="#FFFA9E9E" />
-    </ShapeStyle>
-    <ShapeStyle Name="Square" Color="#FF1E1E1E" StrokeWidth="5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Square" Color="#FF1E1E1E" StrokeWidth="5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Dashes" Color="#FF1E1E1E" StrokeWidth="3.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -88,7 +88,7 @@
       <Dependency Name="n20" />
       <Dependency Name="K" />
     </PointByCoordinates>
-    <Polygon Name="poly21" Style="Octagon">
+    <Polygon Name="poly21" Filled="false">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
@@ -98,12 +98,60 @@
       <Dependency Name="p7" />
       <Dependency Name="p8" />
     </Polygon>
-    <Polygon Name="poly22" Style="Square">
+    <Segment Name="p1p2" Style="Octagon" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p2p3" Style="Octagon" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p3p4" Style="Octagon" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p4p5" Style="Octagon" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="p5p6" Style="Octagon" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p6p7" Style="Octagon" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="p7p8" Style="Octagon" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p8" />
+    </Segment>
+    <Segment Name="p1p8" Style="Octagon" Step="GroupWithPrevious">
+      <Dependency Name="p8" />
+      <Dependency Name="p1" />
+    </Segment>
+    <Polygon Name="poly22" Filled="false">
       <Dependency Name="A" />
       <Dependency Name="K" />
       <Dependency Name="C" />
       <Dependency Name="L" />
     </Polygon>
+    <Segment Name="AK" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="K" />
+    </Segment>
+    <Segment Name="CK" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="K" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="CL" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="L" />
+    </Segment>
+    <Segment Name="AL" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="L" />
+      <Dependency Name="A" />
+    </Segment>
     <PointByCoordinates Name="p23" Visible="false" X="K.X" Y="K.Y">
       <Dependency Name="K" />
     </PointByCoordinates>

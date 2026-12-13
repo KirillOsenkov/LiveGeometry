@@ -3,7 +3,7 @@
   <Viewport Left="-1.63" Top="5.8261524227" Right="8.63" Bottom="-4.0941016151" />
   <Scene Left="-1.63" Top="5.8261524227" Right="8.63" Bottom="-4.0941016151" />
   <Styles>
-    <ShapeStyle Name="Red" Color="#00000000" StrokeWidth="2.5" Fill="#FFF2365A" Texture="Crayon">
+    <FillStyle Name="Red" Fill="#FFF2365A" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,8 +12,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Tan" Color="#00000000" StrokeWidth="2.5" Fill="#FFFCD5A0" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Tan" Fill="#FFFCD5A0" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -22,10 +22,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <TextStyle Name="ShapeMark" FontSize="36" Color="#FF1E1E1E" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FF1E1E1E" />
     </TextStyle>
@@ -74,25 +74,25 @@
       <Dependency Name="p17" />
       <Dependency Name="p18" />
     </Polygon>
-    <Region Name="r22" Style="Red" Operation="Difference">
+    <Region Name="r22" Fill="Red" Operation="Difference">
       <Dependency Name="poly21" />
       <Dependency Name="poly19" />
     </Region>
-    <Region Name="r23" Style="Red" Operation="Difference">
+    <Region Name="r23" Fill="Red" Operation="Difference">
       <Dependency Name="poly20" />
       <Dependency Name="poly19" />
     </Region>
-    <Region Name="r24" Style="Red" Operation="Intersection">
-      <Dependency Name="poly20" />
-      <Dependency Name="poly21" />
-      <Dependency Name="poly19" />
-    </Region>
-    <Region Name="r25" Style="Tan" Operation="Difference">
-      <Dependency Name="poly19" />
+    <Region Name="r24" Fill="Red" Operation="Intersection">
       <Dependency Name="poly20" />
       <Dependency Name="poly21" />
+      <Dependency Name="poly19" />
     </Region>
-    <Polygon Name="poly26" Style="Frame">
+    <Region Name="r25" Fill="Tan" Operation="Difference">
+      <Dependency Name="poly19" />
+      <Dependency Name="poly20" />
+      <Dependency Name="poly21" />
+    </Region>
+    <Polygon Name="poly26" Filled="false">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
@@ -100,7 +100,31 @@
       <Dependency Name="p5" />
       <Dependency Name="p6" />
     </Polygon>
-    <Polygon Name="poly27" Style="Frame">
+    <Segment Name="p1p2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p2p3" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p3p4" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p4p5" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="p5p6" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p1p6" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p1" />
+    </Segment>
+    <Polygon Name="poly27" Filled="false">
       <Dependency Name="p7" />
       <Dependency Name="p8" />
       <Dependency Name="p9" />
@@ -108,7 +132,31 @@
       <Dependency Name="p11" />
       <Dependency Name="p12" />
     </Polygon>
-    <Polygon Name="poly28" Style="Frame">
+    <Segment Name="p7p8" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p8" />
+    </Segment>
+    <Segment Name="p8p9" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p8" />
+      <Dependency Name="p9" />
+    </Segment>
+    <Segment Name="p9p10" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p9" />
+      <Dependency Name="p10" />
+    </Segment>
+    <Segment Name="p10p11" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p10" />
+      <Dependency Name="p11" />
+    </Segment>
+    <Segment Name="p11p12" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p11" />
+      <Dependency Name="p12" />
+    </Segment>
+    <Segment Name="p7p12" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p12" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Polygon Name="poly28" Filled="false">
       <Dependency Name="p13" />
       <Dependency Name="p14" />
       <Dependency Name="p15" />
@@ -116,6 +164,30 @@
       <Dependency Name="p17" />
       <Dependency Name="p18" />
     </Polygon>
+    <Segment Name="p13p14" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p13" />
+      <Dependency Name="p14" />
+    </Segment>
+    <Segment Name="p14p15" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p14" />
+      <Dependency Name="p15" />
+    </Segment>
+    <Segment Name="p15p16" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p15" />
+      <Dependency Name="p16" />
+    </Segment>
+    <Segment Name="p16p17" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p16" />
+      <Dependency Name="p17" />
+    </Segment>
+    <Segment Name="p17p18" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p17" />
+      <Dependency Name="p18" />
+    </Segment>
+    <Segment Name="p13p18" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p18" />
+      <Dependency Name="p13" />
+    </Segment>
     <PointByCoordinates Name="at29" Style="Anchor" X="3.7" Y="-2.4" />
     <AttachedLabel Name="t30" Style="ShapeMark" Z="1" OffsetX="-25.32" OffsetY="-26.3" Text="12">
       <Dependency Name="at29" />

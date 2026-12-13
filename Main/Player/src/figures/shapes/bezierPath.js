@@ -168,7 +168,7 @@ class BezierPathInterior extends ShapeBase {
         return true;
     }
 
-    /** What a shape style asks for (ShapeStyle.supportsFigure): a path on its default style was drawn unfilled */
+    /** What a fill style asks for (FillStyle.supportsFigure): a path on its default style was drawn unfilled */
     get isBezierPathInterior() {
         return true;
     }
@@ -289,6 +289,11 @@ class BezierPath extends CompositeFigure {
 
     get isBezierPath() {
         return true;
+    }
+
+    /** A file says the path's style, its inside's, as every figure's fill is said */
+    get styleAttributeName() {
+        return "Fill";
     }
 
     get isFigureParts() {

@@ -3,15 +3,21 @@
   <Viewport Left="-7" Top="6" Right="7" Bottom="-7" />
   <Scene Left="-5.5" Top="5.5" Right="5.75" Bottom="-6.25" />
   <Styles>
-    <ShapeStyle Name="Barn" Fill="#FFD9A066" Color="#FF8A5A2B" StrokeWidth="2">
-      <Dark Fill="#FF8A5A2B" Color="#FFE0B080" />
-    </ShapeStyle>
+    <LineStyle Name="Barn" Color="#FF8A5A2B" StrokeWidth="2">
+      <Dark Color="#FFE0B080" />
+    </LineStyle>
+    <FillStyle Name="BarnFill" Fill="#FFD9A066">
+      <Dark Fill="#FF8A5A2B" />
+    </FillStyle>
     <TextStyle Name="BarnName" FontSize="18" Color="#FF5A3A14" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FFF0D8B0" />
     </TextStyle>
-    <ShapeStyle Name="Grass" Fill="#B0BDEFB0" Color="#FF4CA85A" StrokeWidth="1.5">
-      <Dark Fill="#B02E6A3A" Color="#FF6FD08A" />
-    </ShapeStyle>
+    <LineStyle Name="Grass" Color="#FF4CA85A" StrokeWidth="1.5">
+      <Dark Color="#FF6FD08A" />
+    </LineStyle>
+    <FillStyle Name="GrassFill" Fill="#B0BDEFB0">
+      <Dark Fill="#B02E6A3A" />
+    </FillStyle>
     <PointStyle Name="Peg" Size="8" Fill="#FF3B4250" Color="#FF3B4250">
       <Dark Fill="#FFD8DCE4" Color="#FFD8DCE4" />
     </PointStyle>
@@ -23,12 +29,28 @@
     <PointByCoordinates Name="B" Visible="false" X="3" Y="0" />
     <PointByCoordinates Name="C" Visible="false" X="3" Y="2" />
     <PointByCoordinates Name="D" Visible="false" X="0" Y="2" />
-    <Polygon Name="Barn" Style="Barn" Z="1">
+    <Polygon Name="Barn" Fill="BarnFill" Z="1">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />
       <Dependency Name="D" />
     </Polygon>
+    <Segment Name="AB" Style="Barn" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BC" Style="Barn" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="CD" Style="Barn" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="D" />
+    </Segment>
+    <Segment Name="AD" Style="Barn" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="D" />
+      <Dependency Name="A" />
+    </Segment>
     <AttachedLabel Name="BarnLabel" Style="BarnName" OffsetX="-19.75" OffsetY="-12" Text="Barn">
       <Dependency Name="Barn" />
     </AttachedLabel>
@@ -65,7 +87,7 @@
       <Dependency Name="BackOut" />
       <Dependency Name="BackUp" />
     </CircleSector>
-    <Region Name="Grass" Style="Grass" Operation="Union">
+    <Region Name="Grass" Style="Grass" Fill="GrassFill" Outlined="true" Operation="Union">
       <Dependency Name="Front" />
       <Dependency Name="Side" />
       <Dependency Name="Back" />

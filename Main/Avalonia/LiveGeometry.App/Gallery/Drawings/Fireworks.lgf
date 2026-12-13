@@ -30,8 +30,9 @@
     <TextStyle Name="Explanation" FontSize="16" Color="#FFE8E0FF" FontFamily="Segoe UI">
       <Dark Color="#FFE8E0FF" />
     </TextStyle>
-    <ShapeStyle Name="City" Fill="#FF0B1226" Color="#FF0B1226" />
-    <ShapeStyle Name="Ring" IsFilled="false" Color="#B0FFFFFF" StrokeWidth="1.5" Dash="Dash" />
+    <LineStyle Name="City" Color="#FF0B1226" />
+    <FillStyle Name="CityFill" Fill="#FF0B1226" />
+    <LineStyle Name="Ring" Color="#B0FFFFFF" StrokeWidth="1.5" Dash="Dash" />
     <PointStyle Name="Fireworks" Character="🎆" Size="30" Fill="#00FFFFFF" />
     <PointStyle Name="Sparkling heart" Character="💖" Size="28" Fill="#FFFFFFFF" />
     <PointStyle Name="Sparkles" Character="✨" Size="20" Fill="#FFFFFFFF" />
@@ -511,7 +512,7 @@
     <PointByCoordinates Name="City24b" Visible="false" X="5.4" Y="-0.85" />
     <PointByCoordinates Name="CityRightTop" Visible="false" X="1000" Y="-1.15" />
     <PointByCoordinates Name="CityRight" Visible="false" X="1000" Y="-1000" />
-    <Polygon Name="City" Style="City">
+    <Polygon Name="City" Fill="CityFill">
       <Dependency Name="CityLeft" />
       <Dependency Name="CityLeftTop" />
       <Dependency Name="City0a" />
@@ -567,6 +568,222 @@
       <Dependency Name="CityRightTop" />
       <Dependency Name="CityRight" />
     </Polygon>
+    <Segment Name="CityLeftCityLeftTop" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="CityLeft" />
+      <Dependency Name="CityLeftTop" />
+    </Segment>
+    <Segment Name="City0aCityLeftTop" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="CityLeftTop" />
+      <Dependency Name="City0a" />
+    </Segment>
+    <Segment Name="City0aCity0b" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City0a" />
+      <Dependency Name="City0b" />
+    </Segment>
+    <Segment Name="City0bCity1a" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City0b" />
+      <Dependency Name="City1a" />
+    </Segment>
+    <Segment Name="City1aCity1b" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City1a" />
+      <Dependency Name="City1b" />
+    </Segment>
+    <Segment Name="City1bCity2a" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City1b" />
+      <Dependency Name="City2a" />
+    </Segment>
+    <Segment Name="City2aCity2b" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City2a" />
+      <Dependency Name="City2b" />
+    </Segment>
+    <Segment Name="City2bCity3a" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City2b" />
+      <Dependency Name="City3a" />
+    </Segment>
+    <Segment Name="City3aCity3b" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City3a" />
+      <Dependency Name="City3b" />
+    </Segment>
+    <Segment Name="City3bCity4a" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City3b" />
+      <Dependency Name="City4a" />
+    </Segment>
+    <Segment Name="City4aCity4b" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City4a" />
+      <Dependency Name="City4b" />
+    </Segment>
+    <Segment Name="City4bCity5a" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City4b" />
+      <Dependency Name="City5a" />
+    </Segment>
+    <Segment Name="City5aCity5b" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City5a" />
+      <Dependency Name="City5b" />
+    </Segment>
+    <Segment Name="City5bCity6a" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City5b" />
+      <Dependency Name="City6a" />
+    </Segment>
+    <Segment Name="City6aCity6b" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City6a" />
+      <Dependency Name="City6b" />
+    </Segment>
+    <Segment Name="City6bCity7a" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City6b" />
+      <Dependency Name="City7a" />
+    </Segment>
+    <Segment Name="City7aCity7b" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City7a" />
+      <Dependency Name="City7b" />
+    </Segment>
+    <Segment Name="City7bCity8a" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City7b" />
+      <Dependency Name="City8a" />
+    </Segment>
+    <Segment Name="City8aCity8b" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City8a" />
+      <Dependency Name="City8b" />
+    </Segment>
+    <Segment Name="City8bCity9a" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City8b" />
+      <Dependency Name="City9a" />
+    </Segment>
+    <Segment Name="City9aCity9b" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City9a" />
+      <Dependency Name="City9b" />
+    </Segment>
+    <Segment Name="City10aCity9b" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City9b" />
+      <Dependency Name="City10a" />
+    </Segment>
+    <Segment Name="City10aCity10b" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City10a" />
+      <Dependency Name="City10b" />
+    </Segment>
+    <Segment Name="City10bCity11a" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City10b" />
+      <Dependency Name="City11a" />
+    </Segment>
+    <Segment Name="City11aCity11b" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City11a" />
+      <Dependency Name="City11b" />
+    </Segment>
+    <Segment Name="City11bCity12a" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City11b" />
+      <Dependency Name="City12a" />
+    </Segment>
+    <Segment Name="City12aCity12b" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City12a" />
+      <Dependency Name="City12b" />
+    </Segment>
+    <Segment Name="City12bCity13a" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City12b" />
+      <Dependency Name="City13a" />
+    </Segment>
+    <Segment Name="City13aCity13b" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City13a" />
+      <Dependency Name="City13b" />
+    </Segment>
+    <Segment Name="City13bCity14a" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City13b" />
+      <Dependency Name="City14a" />
+    </Segment>
+    <Segment Name="City14aCity14b" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City14a" />
+      <Dependency Name="City14b" />
+    </Segment>
+    <Segment Name="City14bCity15a" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City14b" />
+      <Dependency Name="City15a" />
+    </Segment>
+    <Segment Name="City15aCity15b" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City15a" />
+      <Dependency Name="City15b" />
+    </Segment>
+    <Segment Name="City15bCity16a" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City15b" />
+      <Dependency Name="City16a" />
+    </Segment>
+    <Segment Name="City16aCity16b" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City16a" />
+      <Dependency Name="City16b" />
+    </Segment>
+    <Segment Name="City16bCity17a" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City16b" />
+      <Dependency Name="City17a" />
+    </Segment>
+    <Segment Name="City17aCity17b" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City17a" />
+      <Dependency Name="City17b" />
+    </Segment>
+    <Segment Name="City17bCity18a" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City17b" />
+      <Dependency Name="City18a" />
+    </Segment>
+    <Segment Name="City18aCity18b" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City18a" />
+      <Dependency Name="City18b" />
+    </Segment>
+    <Segment Name="City18bCity19a" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City18b" />
+      <Dependency Name="City19a" />
+    </Segment>
+    <Segment Name="City19aCity19b" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City19a" />
+      <Dependency Name="City19b" />
+    </Segment>
+    <Segment Name="City19bCity20a" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City19b" />
+      <Dependency Name="City20a" />
+    </Segment>
+    <Segment Name="City20aCity20b" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City20a" />
+      <Dependency Name="City20b" />
+    </Segment>
+    <Segment Name="City20bCity21a" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City20b" />
+      <Dependency Name="City21a" />
+    </Segment>
+    <Segment Name="City21aCity21b" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City21a" />
+      <Dependency Name="City21b" />
+    </Segment>
+    <Segment Name="City21bCity22a" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City21b" />
+      <Dependency Name="City22a" />
+    </Segment>
+    <Segment Name="City22aCity22b" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City22a" />
+      <Dependency Name="City22b" />
+    </Segment>
+    <Segment Name="City22bCity23a" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City22b" />
+      <Dependency Name="City23a" />
+    </Segment>
+    <Segment Name="City23aCity23b" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City23a" />
+      <Dependency Name="City23b" />
+    </Segment>
+    <Segment Name="City23bCity24a" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City23b" />
+      <Dependency Name="City24a" />
+    </Segment>
+    <Segment Name="City24aCity24b" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City24a" />
+      <Dependency Name="City24b" />
+    </Segment>
+    <Segment Name="City24bCityRightTop" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="City24b" />
+      <Dependency Name="CityRightTop" />
+    </Segment>
+    <Segment Name="CityRightCityRightTop" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="CityRightTop" />
+      <Dependency Name="CityRight" />
+    </Segment>
+    <Segment Name="CityLeftCityRight" Style="City" Step="GroupWithPrevious">
+      <Dependency Name="CityRight" />
+      <Dependency Name="CityLeft" />
+    </Segment>
     <PointByCoordinates Name="Window1" Style="Window" X="-2.69" Y="-1.07" />
     <PointByCoordinates Name="Window2" Style="Window" X="-2.77" Y="-0.98" />
     <PointByCoordinates Name="Window3" Style="Window" X="-2.37" Y="-0.98" />

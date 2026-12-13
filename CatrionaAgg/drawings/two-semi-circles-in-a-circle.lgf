@@ -6,8 +6,11 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Blue" Color="#FF2440E0" StrokeWidth="2.5" Fill="#FF52BCFB" Texture="Crayon">
-      <Dark Color="#FFA6B1F2" Texture="None">
+    <LineStyle Name="Blue" Color="#FF2440E0" StrokeWidth="2.5">
+      <Dark Color="#FFA6B1F2" />
+    </LineStyle>
+    <FillStyle Name="BlueFill2" Fill="#FF52BCFB" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF47ABE5" />
@@ -15,10 +18,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Circle" Color="#FF2440E0" StrokeWidth="2.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Circle" Color="#FF2440E0" StrokeWidth="2.5">
       <Dark Color="#FFA6B1F2" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="O" Visible="false" X="0" Y="0" />
@@ -52,12 +55,12 @@
     <PointByCoordinates Name="p9" Visible="false" X="L.Y" Y="0">
       <Dependency Name="L" />
     </PointByCoordinates>
-    <CircleSegment Name="a10" Style="Blue">
+    <CircleSegment Name="a10" Style="Blue" Fill="BlueFill2">
       <Dependency Name="p6" />
       <Dependency Name="p5" />
       <Dependency Name="L" />
     </CircleSegment>
-    <CircleSegment Name="a11" Style="Blue">
+    <CircleSegment Name="a11" Style="Blue" Fill="BlueFill2">
       <Dependency Name="p9" />
       <Dependency Name="p7" />
       <Dependency Name="p8" />

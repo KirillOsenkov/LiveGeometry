@@ -15,9 +15,9 @@
       <Dark Color="#FFD1D1D1" />
     </LineStyle>
     <PointStyle Name="12" Fill="#FFB0B0B0" Color="#FF0000FF" StrokeWidth="0.7" />
-    <ShapeStyle Name="13" Fill="#00FFFFFF" Color="#FF000000">
+    <LineStyle Name="13" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
+    </LineStyle>
     <PointStyle Name="14" Size="8" Fill="#FFC0C0C0" Color="#FF000000" StrokeWidth="0.7">
       <Dark Color="#FFD1D1D1" />
     </PointStyle>
@@ -27,25 +27,23 @@
     <PointStyle Name="18" Fill="#FFFFFFFF" Color="#FFFF0000" StrokeWidth="0.7" />
     <PointStyle Name="19" Size="8" Fill="#FFFFFFFF" Color="#FF0000FF" StrokeWidth="0.7" />
     <LineStyle Name="20" Color="#FFC0C0C0" />
-    <ShapeStyle Name="25" Fill="#FFFFFF00" Color="#FF000000">
-      <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
-    <ShapeStyle Name="26" Fill="#FF4CAF50" Color="#FF2E7D32">
+    <FillStyle Name="25" Fill="#FFFFFF00" />
+    <LineStyle Name="26" Color="#FF2E7D32">
       <Dark Color="#FF8AD48E" />
-    </ShapeStyle>
-    <ShapeStyle Name="27" Fill="#FF00FFFF" Color="#FF000000">
+    </LineStyle>
+    <FillStyle Name="26Fill" Fill="#FF4CAF50" />
+    <FillStyle Name="27" Fill="#FF00FFFF" />
+    <LineStyle Name="28" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
-    <ShapeStyle Name="28" Fill="#FFE3A31C" Color="#FF000000">
+    </LineStyle>
+    <FillStyle Name="28Fill" Fill="#FFE3A31C" />
+    <FillStyle Name="29" Fill="#FF80FFFF" />
+    <LineStyle Name="30" Color="#FFFFFFFF" />
+    <FillStyle Name="30Fill" Fill="#FFFFFFFF" />
+    <LineStyle Name="Roof" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
-    <ShapeStyle Name="29" Fill="#FF80FFFF" Color="#FF000000">
-      <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
-    <ShapeStyle Name="30" Fill="#FFFFFFFF" Color="#FFFFFFFF" />
-    <ShapeStyle Name="Roof" Fill="#FFC0392B" Color="#FF000000">
-      <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
+    </LineStyle>
+    <FillStyle Name="RoofFill" Fill="#FFC0392B" />
   </Styles>
   <Figures>
     <PointByCoordinates Name="GroundRayStart" Visible="false" Style="7" X="-100" Y="-2.368023" />
@@ -426,81 +424,217 @@
       <Dependency Name="Ladder length" />
       <Dependency Name="E" />
     </LengthMeasurement>
-    <Polygon Name="AHIJ" Style="25">
+    <Polygon Name="AHIJ" Fill="25">
       <Dependency Name="J" />
       <Dependency Name="I" />
       <Dependency Name="H" />
       <Dependency Name="A" />
     </Polygon>
+    <Segment Name="IJ" Style="28" Step="GroupWithPrevious">
+      <Dependency Name="J" />
+      <Dependency Name="I" />
+    </Segment>
+    <Segment Name="HI" Style="Roof" Step="GroupWithPrevious">
+      <Dependency Name="I" />
+      <Dependency Name="H" />
+    </Segment>
+    <Segment Name="AH" Style="28" Step="GroupWithPrevious">
+      <Dependency Name="H" />
+      <Dependency Name="A" />
+    </Segment>
+    <Segment Name="AJ" Style="28" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="J" />
+    </Segment>
     <PointByCoordinates Name="GroundLeft" Visible="false" Style="7" X="-1000" Y="-2.368023" />
     <PointByCoordinates Name="GroundRight" Visible="false" Style="7" X="1000" Y="-2.368023" />
     <PointByCoordinates Name="GroundFarRight" Visible="false" Style="7" X="1000" Y="-1000" />
     <PointByCoordinates Name="GroundFarLeft" Visible="false" Style="7" X="-1000" Y="-1000" />
-    <Polygon Name="GroundFarLeftGroundFarRightGroundRightGroundLeft" Style="26">
+    <Polygon Name="GroundFarLeftGroundFarRightGroundRightGroundLeft" Fill="26Fill">
       <Dependency Name="GroundLeft" />
       <Dependency Name="GroundRight" />
       <Dependency Name="GroundFarRight" />
       <Dependency Name="GroundFarLeft" />
     </Polygon>
-    <Polygon Name="OPQR" Style="27">
+    <Segment Name="GroundLeftGroundRight" Style="26" Step="GroupWithPrevious">
+      <Dependency Name="GroundLeft" />
+      <Dependency Name="GroundRight" />
+    </Segment>
+    <Segment Name="GroundFarRightGroundRight" Style="26" Step="GroupWithPrevious">
+      <Dependency Name="GroundRight" />
+      <Dependency Name="GroundFarRight" />
+    </Segment>
+    <Segment Name="GroundFarLeftGroundFarRight" Style="26" Step="GroupWithPrevious">
+      <Dependency Name="GroundFarRight" />
+      <Dependency Name="GroundFarLeft" />
+    </Segment>
+    <Segment Name="GroundFarLeftGroundLeft" Style="26" Step="GroupWithPrevious">
+      <Dependency Name="GroundFarLeft" />
+      <Dependency Name="GroundLeft" />
+    </Segment>
+    <Polygon Name="OPQR" Fill="27">
       <Dependency Name="O" />
       <Dependency Name="P" />
       <Dependency Name="Q" />
       <Dependency Name="R" />
     </Polygon>
-    <Polygon Name="AHIJ2" Style="28">
+    <Segment Name="OP2" Style="30" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="P" />
+    </Segment>
+    <Segment Name="PQ2" Style="30" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="Q" />
+    </Segment>
+    <Segment Name="QR2" Style="30" Step="GroupWithPrevious">
+      <Dependency Name="Q" />
+      <Dependency Name="R" />
+    </Segment>
+    <Segment Name="OR2" Style="30" Step="GroupWithPrevious">
+      <Dependency Name="R" />
+      <Dependency Name="O" />
+    </Segment>
+    <Polygon Name="AHIJ2" Fill="28Fill">
       <Dependency Name="J" />
       <Dependency Name="I" />
       <Dependency Name="H" />
       <Dependency Name="A" />
     </Polygon>
-    <Polygon Name="Roof" Style="Roof">
+    <Polygon Name="Roof" Fill="RoofFill">
       <Dependency Name="I" />
       <Dependency Name="RoofTop" />
       <Dependency Name="H" />
     </Polygon>
-    <Polygon Name="OPQR2" Style="29">
+    <Segment Name="IRoofTop" Style="Roof" Step="GroupWithPrevious">
+      <Dependency Name="I" />
+      <Dependency Name="RoofTop" />
+    </Segment>
+    <Segment Name="HRoofTop" Style="Roof" Step="GroupWithPrevious">
+      <Dependency Name="RoofTop" />
+      <Dependency Name="H" />
+    </Segment>
+    <Polygon Name="OPQR2" Fill="29">
       <Dependency Name="Q" />
       <Dependency Name="R" />
       <Dependency Name="O" />
       <Dependency Name="P" />
     </Polygon>
-    <Polygon Name="OPVG1" Style="30">
+    <Polygon Name="OPVG1" Fill="30Fill">
       <Dependency Name="P" />
       <Dependency Name="V" />
       <Dependency Name="G1" />
       <Dependency Name="O" />
     </Polygon>
-    <Polygon Name="QRD1Y" Style="30">
+    <Segment Name="PV" Style="30" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="V" />
+    </Segment>
+    <Segment Name="VG1" Style="30" Step="GroupWithPrevious">
+      <Dependency Name="V" />
+      <Dependency Name="G1" />
+    </Segment>
+    <Segment Name="OG1" Style="30" Step="GroupWithPrevious">
+      <Dependency Name="G1" />
+      <Dependency Name="O" />
+    </Segment>
+    <Polygon Name="QRD1Y" Fill="30Fill">
       <Dependency Name="Y" />
       <Dependency Name="Q" />
       <Dependency Name="R" />
       <Dependency Name="D1" />
     </Polygon>
-    <Polygon Name="PQZU" Style="30">
+    <Segment Name="QY" Style="30" Step="GroupWithPrevious">
+      <Dependency Name="Y" />
+      <Dependency Name="Q" />
+    </Segment>
+    <Segment Name="RD1" Style="30" Step="GroupWithPrevious">
+      <Dependency Name="R" />
+      <Dependency Name="D1" />
+    </Segment>
+    <Segment Name="YD1" Style="30" Step="GroupWithPrevious">
+      <Dependency Name="D1" />
+      <Dependency Name="Y" />
+    </Segment>
+    <Polygon Name="PQZU" Fill="30Fill">
       <Dependency Name="U" />
       <Dependency Name="Z" />
       <Dependency Name="Q" />
       <Dependency Name="P" />
     </Polygon>
-    <Polygon Name="ORC1H1" Style="30">
+    <Segment Name="UZ" Style="30" Step="GroupWithPrevious">
+      <Dependency Name="U" />
+      <Dependency Name="Z" />
+    </Segment>
+    <Segment Name="QZ" Style="30" Step="GroupWithPrevious">
+      <Dependency Name="Z" />
+      <Dependency Name="Q" />
+    </Segment>
+    <Segment Name="PU" Style="30" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="U" />
+    </Segment>
+    <Polygon Name="ORC1H1" Fill="30Fill">
       <Dependency Name="H1" />
       <Dependency Name="O" />
       <Dependency Name="R" />
       <Dependency Name="C1" />
     </Polygon>
-    <Polygon Name="V1W1Y1X1" Style="30">
+    <Segment Name="OH1" Style="30" Step="GroupWithPrevious">
+      <Dependency Name="H1" />
+      <Dependency Name="O" />
+    </Segment>
+    <Segment Name="RC1" Style="30" Step="GroupWithPrevious">
+      <Dependency Name="R" />
+      <Dependency Name="C1" />
+    </Segment>
+    <Segment Name="C1H1" Style="30" Step="GroupWithPrevious">
+      <Dependency Name="C1" />
+      <Dependency Name="H1" />
+    </Segment>
+    <Polygon Name="V1W1Y1X1" Fill="30Fill">
       <Dependency Name="W1" />
       <Dependency Name="V1" />
       <Dependency Name="X1" />
       <Dependency Name="Y1" />
     </Polygon>
-    <Polygon Name="Z1A2C2B2" Style="30">
+    <Segment Name="V1W1" Style="30" Step="GroupWithPrevious">
+      <Dependency Name="W1" />
+      <Dependency Name="V1" />
+    </Segment>
+    <Segment Name="V1X1" Style="30" Step="GroupWithPrevious">
+      <Dependency Name="V1" />
+      <Dependency Name="X1" />
+    </Segment>
+    <Segment Name="X1Y1" Style="30" Step="GroupWithPrevious">
+      <Dependency Name="X1" />
+      <Dependency Name="Y1" />
+    </Segment>
+    <Segment Name="W1Y1" Style="30" Step="GroupWithPrevious">
+      <Dependency Name="Y1" />
+      <Dependency Name="W1" />
+    </Segment>
+    <Polygon Name="Z1A2C2B2" Fill="30Fill">
       <Dependency Name="Z1" />
       <Dependency Name="A2" />
       <Dependency Name="C2" />
       <Dependency Name="B2" />
     </Polygon>
+    <Segment Name="Z1A2" Style="30" Step="GroupWithPrevious">
+      <Dependency Name="Z1" />
+      <Dependency Name="A2" />
+    </Segment>
+    <Segment Name="A2C2" Style="30" Step="GroupWithPrevious">
+      <Dependency Name="A2" />
+      <Dependency Name="C2" />
+    </Segment>
+    <Segment Name="B2C2" Style="30" Step="GroupWithPrevious">
+      <Dependency Name="C2" />
+      <Dependency Name="B2" />
+    </Segment>
+    <Segment Name="Z1B2" Style="30" Step="GroupWithPrevious">
+      <Dependency Name="B2" />
+      <Dependency Name="Z1" />
+    </Segment>
     <Label Name="Title" Style="Heading" Text="The Falling Ladder" Pin="TopRight" OffsetX="16" OffsetY="36.25" WrapWidth="400" Backdrop="true" />
     <Label Name="Description" Style="Explanation" Text="A ladder leans on a wall, with a bucket of paint hanging on it. It slips: the top slides down the wall, the foot slides out.\n\nWhat path does the bucket follow? Drag the ladder's top down and see. Then slide the bucket to the middle: what shape is it now?\n\nThe other green points move the house, resize it and raise its roof." Pin="TopRight" OffsetX="16" OffsetY="84.25" WrapWidth="400" Backdrop="true" />
   </Figures>

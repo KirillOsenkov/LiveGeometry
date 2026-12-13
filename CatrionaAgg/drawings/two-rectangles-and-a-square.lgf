@@ -3,7 +3,7 @@
   <Viewport Left="-0.21" Top="2.21" Right="3.21" Bottom="-1.21" />
   <Scene Left="-0.21" Top="2.21" Right="3.21" Bottom="-1.21" />
   <Styles>
-    <ShapeStyle Name="Purple" Color="#00000000" StrokeWidth="2.5" Fill="#FFAA8ACD" Texture="FeltTip">
+    <FillStyle Name="Purple" Fill="#FFAA8ACD" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,13 +12,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Rectangle" Color="#FF4A2FA0" StrokeWidth="4" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Rectangle" Color="#FF4A2FA0" StrokeWidth="4">
       <Dark Color="#FFBDB0E8" />
-    </ShapeStyle>
-    <ShapeStyle Name="Square" Color="#FF1E1E1E" StrokeWidth="4" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Square" Color="#FF1E1E1E" StrokeWidth="4">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="O" Visible="false" X="0" Y="0" />
@@ -49,7 +49,7 @@
       <Dependency Name="p8" />
       <Dependency Name="T" />
     </Polygon>
-    <Region Name="r10" Style="Purple" Operation="Difference">
+    <Region Name="r10" Fill="Purple" Operation="Difference">
       <Dependency Name="poly1" />
       <Dependency Name="poly5" />
       <Dependency Name="poly9" />
@@ -58,27 +58,75 @@
     <PointByCoordinates Name="p12" Visible="false" X="2" Y="0" />
     <PointByCoordinates Name="p13" Visible="false" X="2" Y="1" />
     <PointByCoordinates Name="p14" Visible="false" X="0" Y="1" />
-    <Polygon Name="poly15" Style="Rectangle">
+    <Polygon Name="poly15" Filled="false">
       <Dependency Name="p11" />
       <Dependency Name="p12" />
       <Dependency Name="p13" />
       <Dependency Name="p14" />
     </Polygon>
+    <Segment Name="p11p12" Style="Rectangle" Step="GroupWithPrevious">
+      <Dependency Name="p11" />
+      <Dependency Name="p12" />
+    </Segment>
+    <Segment Name="p12p13" Style="Rectangle" Step="GroupWithPrevious">
+      <Dependency Name="p12" />
+      <Dependency Name="p13" />
+    </Segment>
+    <Segment Name="p13p14" Style="Rectangle" Step="GroupWithPrevious">
+      <Dependency Name="p13" />
+      <Dependency Name="p14" />
+    </Segment>
+    <Segment Name="p11p14" Style="Rectangle" Step="GroupWithPrevious">
+      <Dependency Name="p14" />
+      <Dependency Name="p11" />
+    </Segment>
     <PointByCoordinates Name="p16" Visible="false" X="1" Y="1" />
     <PointByCoordinates Name="p17" Visible="false" X="3" Y="1" />
     <PointByCoordinates Name="p18" Visible="false" X="3" Y="2" />
     <PointByCoordinates Name="p19" Visible="false" X="1" Y="2" />
-    <Polygon Name="poly20" Style="Rectangle">
+    <Polygon Name="poly20" Filled="false">
       <Dependency Name="p16" />
       <Dependency Name="p17" />
       <Dependency Name="p18" />
       <Dependency Name="p19" />
     </Polygon>
-    <Polygon Name="poly21" Style="Square">
+    <Segment Name="p16p17" Style="Rectangle" Step="GroupWithPrevious">
+      <Dependency Name="p16" />
+      <Dependency Name="p17" />
+    </Segment>
+    <Segment Name="p17p18" Style="Rectangle" Step="GroupWithPrevious">
+      <Dependency Name="p17" />
+      <Dependency Name="p18" />
+    </Segment>
+    <Segment Name="p18p19" Style="Rectangle" Step="GroupWithPrevious">
+      <Dependency Name="p18" />
+      <Dependency Name="p19" />
+    </Segment>
+    <Segment Name="p16p19" Style="Rectangle" Step="GroupWithPrevious">
+      <Dependency Name="p19" />
+      <Dependency Name="p16" />
+    </Segment>
+    <Polygon Name="poly21" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="B" />
       <Dependency Name="R" />
       <Dependency Name="T" />
     </Polygon>
+    <Segment Name="BO" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BR" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="R" />
+    </Segment>
+    <Segment Name="RT" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="R" />
+      <Dependency Name="T" />
+    </Segment>
+    <Segment Name="OT" Style="Square" Step="GroupWithPrevious">
+      <Dependency Name="T" />
+      <Dependency Name="O" />
+    </Segment>
   </Figures>
 </Drawing>

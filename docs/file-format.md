@@ -22,19 +22,61 @@ loader still does for files from before; none of it needs extending.
   (`IntersectionPoint.UpgradeLegacyCircleAndLineOrder`). No file in the repo carries the mark
   (`LiveGeometry.Desktop.exe --modernize <folder>` writes into a file what loading it upgrades);
   the code stays for old files from elsewhere.
+- **Outline and fill in files** (2026-12-13; see "A line for the outline, a fill for the
+  inside" in `docs/styles.md`): a figure with an inside says `Style` for the line of its
+  outline, as every figure says its line, `Fill` for its fill style, and `Filled` and
+  `Outlined` where it is not what a figure of its kind is by itself
+  (`FigureBase.WriteFill`; each left out at its default, `Fill` at the default fill of
+  the kind). A polygon and a Bezier path, whose own style is the fill, say only `Fill`
+  (`FigureBase.StyleAttributeName`), and the path its own `Filled` as before. The parts
+  of an area under a graph that are below the axis: `<Below Style="RedLine"
+  Fill="RedGradient" />`, either left out when it is the area's own. The styles are
+  `<LineStyle>` and `<FillStyle Name Fill Texture>` (a gradient as a `<Fill>` child).
+  **A file from before** says `<ShapeStyle>` (stroke, fill, `IsFilled`) and one `Style`
+  per shape, and its polygons drew a stroke of their own. It is not read as such: its
+  XML is brought up to date first (`LegacyShapeStyles.Upgrade`, in `ReadDrawing`, a
+  paste and a tool the user defined; the player's `legacyShapeStyles.js` is the same,
+  line for line) and then read as a file of today, so nothing else of the reader knows
+  the old form, and a save writes the new one. No version number tells the two apart;
+  what does: a `ShapeStyle` element, a default shape style of then named by a figure
+  (`OutlinedShape`, `RedOutline`, `GradientRedOutline`, `RedShape`:
+  `StyleManager.LegacyShapeNames` says the line and the fill each is now), a polygon
+  or a path with a `Style`, and a fill named as the `Style` of a circle. The upgrade:
+  - a shape style becomes a line style under its name where its stroke draws something
+    (some alpha, some width) and a fill style where it fills; both, `Name` and
+    `NameFill`; the fill alone keeps the name, also where no figure draws its outline in
+    the line after all (`NameFillsAlone`). What it said for a theme goes to the one the
+    property is of.
+  - a polygon gets a segment in that line along every side that has no visible one
+    (`SideMaker`: after it in the list, `Step="GroupWithPrevious"`, at its Z, named
+    after its points as a segment is). A polygon was drawn under every segment and over
+    the polygons before it, so a side an earlier polygon was given takes the later
+    one's line unless the earlier is wider, and a segment the file had takes it only
+    where the polygon's stroke was the wider and so what was seen.
+  - a Bezier path keeps the fill; the stroke of its inside is dropped (its outline is
+    its pieces). Moon Jelly's glow was such a stroke: it is a second path under the bell.
+  - one case can't be told and is read as today's: a sector or a circular segment on a
+    line style was an outline alone, and is filled in the default gray now.
+  `LiveGeometry.Desktop.exe --modernize <folder>` writes the upgrade into the files and
+  nothing else of them (`MainView.ModernizeShapeStyles`); the drawings of the repo were
+  converted so, and the pictures of all 599 compared before and after (`--check` with
+  the build before the change and with this one): the same but for outlines that were
+  drawn twice and are drawn once, outlines now over the fills of other shapes, and the
+  flat ends at corners. The generators in `tools/` still write the old form, which the
+  reader takes; a drawing made again by one is converted the same way.
 - **Styles in files** (since 2026-09-29): a figure on the default style of its kind (a free
   point on `FreePoint`, a segment on `Line`) has no `Style` attribute, and gets it on loading
   (`EnsureStyleAssigned`); one on another default names it (`Style="PointOnFigure"` on an
   intersection point drawn green); only a custom style is carried as an element. The default
   names are the constants in `StyleManager` (`FreePoint`, `PointOnFigure`,
   `IntersectionPoint`, `Midpoint`, `DependentPoint` - `DependentPointStyle` in older files,
-  `Line`, `SliderTrack`, `CoincidentLine`, `Shape`, `OutlinedShape`, `Text`, `Heading`, `Explanation`, and the palette ones
-  named by hue: `RedLine`, `ThickRedLine`, `DashedRedLine`, `RedOutline`, `RedShape`,
+  `Line`, `SliderTrack`, `CoincidentLine`, `Shape`, `GreenShape`, `Text`, `Heading`, `Explanation`, and the palette ones
+  named by hue: `RedLine`, `ThickRedLine`, `DashedRedLine`, `RedFill`, `RedGradient`,
   `RedPoint`, `RedBead`... - see "The default styles"; the gray row of lines, `FaintLine`,
   `LightLine`, `InkLine`, `FaintDashedLine`, `DottedLine`, `DashDotLine`, `DashDotDotLine`,
   `SoftLine` - see "The gray row of lines"; `OtherLine` and `OtherShape` are gone, and
   `DottedLine` was gone from 2026-09-29 to 2026-11-01). Saved are the styles the figures name (`DrawingSerializer.Write` writes the
-  figures aside first and collects their `Style` attributes - a figure may name another's
+  figures aside first and collects their `Style` and `Fill` attributes - a figure may name another's
   style, a vector its arrow's) and a default the drawing changed; a default as a new drawing
   has it is left out (`StyleManager.IsUnchangedDefault`). `Name` comes first, and an
   attribute at the value a fresh style has (`IsFilled="true"`, `Dash="Solid"`) is left out; a
@@ -62,10 +104,8 @@ loader still does for files from before; none of it needs extending.
   (`dotnet tools/stylecensus.cs -- <folder>` lists what a folder's files carry, by values).
   The order matters: it is the style picker's, and a figure that isn't a point or a slider
   takes `Line` or `Shape` by name, else the first style that fits
-  (`StyleManager.GetDefaultStyle`) - but a sector or a circular segment, an arc with an
-  inside that draws its own outline (`StyleManager.IsOutlinedShape`), takes `OutlinedShape`
-  (2026-10-09: both a line and a shape, it took `Line`, which comes first, and had no
-  fill; a circle keeps the line, a polygon's outline is its side segments). Labels leave
+  (`StyleManager.GetDefaultStyle`; a polygon the fill `Shape`, its outline being its side
+  segments; the default fill of the other kinds: `GetDefaultFillStyle`). Labels leave
   out `DecimalsToShow` at the default. `LiveGeometry.Desktop.exe --rewrite <folder>` loads
   and saves every drawing of a folder, keeping each file's viewport.
 - **Steps in files** (2026-11-03, see "Steps" in `docs/app.md`): a figure's

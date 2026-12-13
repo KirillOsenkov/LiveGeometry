@@ -13,12 +13,12 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Frame" Color="#FF000000" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF000000" StrokeWidth="3">
       <Dark Color="#FFE8EBF0" />
-    </ShapeStyle>
-    <ShapeStyle Name="RedFrame" Color="#FFEF303F" StrokeWidth="3" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="RedFrame" Color="#FFEF303F" StrokeWidth="3">
       <Dark Color="#FFF0616C" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <FreePoint Name="A" Visible="false" Locked="true" X="0" Y="0" />
@@ -44,11 +44,23 @@
     <PointInRegion Name="B" Style="Handle" X="0" Y="3.12">
       <Dependency Name="Room" />
     </PointInRegion>
-    <Polygon Name="ABC" Style="Frame">
+    <Polygon Name="ABC" Filled="false">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />
     </Polygon>
+    <Segment Name="AB" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BC" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="AC" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="A" />
+    </Segment>
     <AngleBisector Name="bisectorA" Visible="false">
       <Dependency Name="A" />
       <Dependency Name="C" />

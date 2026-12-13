@@ -6,9 +6,9 @@
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="3.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
-    <ShapeStyle Name="Hexagon" Color="#FFEE4A10" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Hexagon" Color="#FFEE4A10" StrokeWidth="3">
       <Dark Color="#FFF9B79F" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Circle" Color="#FFE402A0" StrokeWidth="4">
       <Dark Color="#FFFA9EDE" />
     </LineStyle>
@@ -45,7 +45,7 @@
       <Dependency Name="p1" />
       <Dependency Name="p11" />
     </Segment>
-    <Polygon Name="poly13" Style="Hexagon" Z="1">
+    <Polygon Name="poly13" Filled="false" Z="1">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
@@ -53,6 +53,30 @@
       <Dependency Name="p5" />
       <Dependency Name="p6" />
     </Polygon>
+    <Segment Name="p1p2" Style="Hexagon" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p2p3" Style="Hexagon" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p3p4" Style="Hexagon" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p4p5" Style="Hexagon" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="p5p6" Style="Hexagon" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p1p6" Style="Hexagon" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p1" />
+    </Segment>
     <Circle Name="c14" Style="Circle">
       <Dependency Name="p7" />
       <Dependency Name="p8" />

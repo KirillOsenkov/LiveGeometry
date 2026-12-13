@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Yellow" Color="#00000000" StrokeWidth="2.5" Fill="#FFF2D82A" Texture="FeltTip">
+    <FillStyle Name="Yellow" Fill="#FFF2D82A" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,8 +15,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Green" Color="#00000000" StrokeWidth="2.5" Fill="#FF7CC040" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="Green" Fill="#FF7CC040" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -25,10 +25,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Teal" Color="#FF12876A" StrokeWidth="2.5">
       <Dark Color="#FFA5F3E0" />
     </LineStyle>
@@ -63,22 +63,38 @@
       <Dependency Name="n4" />
       <Dependency Name="BR" />
     </PointByCoordinates>
-    <Polygon Name="poly5" Style="Yellow">
+    <Polygon Name="poly5" Fill="Yellow">
       <Dependency Name="TL" />
       <Dependency Name="TR" />
       <Dependency Name="X" />
     </Polygon>
-    <Polygon Name="poly6" Style="Green">
+    <Polygon Name="poly6" Fill="Green">
       <Dependency Name="BL" />
       <Dependency Name="BR" />
       <Dependency Name="X" />
     </Polygon>
-    <Polygon Name="poly7" Style="Frame">
+    <Polygon Name="poly7" Filled="false">
       <Dependency Name="BL" />
       <Dependency Name="BR" />
       <Dependency Name="TR" />
       <Dependency Name="TL" />
     </Polygon>
+    <Segment Name="BLBR" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="BL" />
+      <Dependency Name="BR" />
+    </Segment>
+    <Segment Name="BRTR" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="BR" />
+      <Dependency Name="TR" />
+    </Segment>
+    <Segment Name="TLTR" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="TR" />
+      <Dependency Name="TL" />
+    </Segment>
+    <Segment Name="BLTL" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="TL" />
+      <Dependency Name="BL" />
+    </Segment>
     <Segment Name="s8" Style="Teal">
       <Dependency Name="TL" />
       <Dependency Name="BR" />

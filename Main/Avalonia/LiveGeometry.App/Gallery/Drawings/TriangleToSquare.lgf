@@ -82,33 +82,101 @@
       <Dependency Name="R" />
       <Dependency Name="slideSmall" />
     </PointByCoordinates>
-    <Polygon Name="LeftHalf" Style="GradientRedOutline">
+    <Polygon Name="LeftHalf" Fill="RedGradient">
       <Dependency Name="A2" />
       <Dependency Name="D2" />
       <Dependency Name="G2" />
     </Polygon>
-    <Polygon Name="RightHalf" Style="GradientPurpleOutline">
+    <Segment Name="A2D2" Style="RedLine" Step="GroupWithPrevious">
+      <Dependency Name="A2" />
+      <Dependency Name="D2" />
+    </Segment>
+    <Segment Name="D2G2" Style="RedLine" Step="GroupWithPrevious">
+      <Dependency Name="D2" />
+      <Dependency Name="G2" />
+    </Segment>
+    <Segment Name="A2G2" Style="RedLine" Step="GroupWithPrevious">
+      <Dependency Name="G2" />
+      <Dependency Name="A2" />
+    </Segment>
+    <Polygon Name="RightHalf" Fill="PurpleGradient">
       <Dependency Name="A3" />
       <Dependency Name="G3" />
       <Dependency Name="E" />
     </Polygon>
-    <Polygon Name="Slant" Style="GradientOrangeOutline">
+    <Segment Name="A3G3" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="A3" />
+      <Dependency Name="G3" />
+    </Segment>
+    <Segment Name="EG3" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="G3" />
+      <Dependency Name="E" />
+    </Segment>
+    <Segment Name="EA3" Style="PurpleLine" Step="GroupWithPrevious">
+      <Dependency Name="E" />
+      <Dependency Name="A3" />
+    </Segment>
+    <Polygon Name="Slant" Fill="OrangeGradient">
       <Dependency Name="B2" />
       <Dependency Name="Q2" />
       <Dependency Name="D2" />
     </Polygon>
-    <Polygon Name="Base" Style="GradientBlueOutline">
+    <Segment Name="B2Q2" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="B2" />
+      <Dependency Name="Q2" />
+    </Segment>
+    <Segment Name="D2Q2" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="Q2" />
+      <Dependency Name="D2" />
+    </Segment>
+    <Segment Name="B2D2" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="D2" />
+      <Dependency Name="B2" />
+    </Segment>
+    <Polygon Name="Base" Fill="BlueGradient">
       <Dependency Name="V" />
       <Dependency Name="C" />
       <Dependency Name="E" />
       <Dependency Name="Q" />
       <Dependency Name="R" />
     </Polygon>
-    <Polygon Name="Small" Style="GradientGreenOutline">
+    <Segment Name="CV" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="V" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="CE" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="E" />
+    </Segment>
+    <Segment Name="EQ" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="E" />
+      <Dependency Name="Q" />
+    </Segment>
+    <Segment Name="QR" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="Q" />
+      <Dependency Name="R" />
+    </Segment>
+    <Segment Name="RV" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="R" />
+      <Dependency Name="V" />
+    </Segment>
+    <Polygon Name="Small" Fill="GreenGradient">
       <Dependency Name="B3" />
       <Dependency Name="V3" />
       <Dependency Name="R3" />
     </Polygon>
+    <Segment Name="B3V3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="B3" />
+      <Dependency Name="V3" />
+    </Segment>
+    <Segment Name="R3V3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="V3" />
+      <Dependency Name="R3" />
+    </Segment>
+    <Segment Name="B3R3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="R3" />
+      <Dependency Name="B3" />
+    </Segment>
     <Label Name="Title" Style="Heading" Text="Triangle to Square in Five Pieces" Pin="TopRight" OffsetX="16" OffsetY="16" WrapWidth="400" Backdrop="true" />
     <Label Name="Description" Style="Explanation" Text="Another way to turn an equilateral triangle into a square, with five pieces and three moves. Drag the slider. First the top of the triangle splits in two, and the halves swing down on hinges into the corners: the triangle is now a rectangle, twice as wide as it is tall. Then the piece above the slanted cut slides up along it, the red corner riding along, which opens a notch at the top right, and the small triangle from the bottom left glides along the cut into the notch. The rectangle has squared up.\n\nThe slide is an old trick for turning any rectangle into another of the same area, as long as the new one is at least half as wide. Cut from a corner to the point on the far side where the new width ends, cut a small triangle off the bottom, and slide.\n\nFour pieces can do it too, with cleverer cuts: see The Haberdasher's Puzzle. Three can't, as was proved in 2024." Pin="TopRight" OffsetX="16" OffsetY="64" WrapWidth="400" Backdrop="true" />
   </Figures>

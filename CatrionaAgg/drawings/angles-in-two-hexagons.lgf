@@ -6,9 +6,9 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Green" Color="#FF10C828" StrokeWidth="3.5" IsFilled="false">
+    <LineStyle Name="Green" Color="#FF10C828" StrokeWidth="3.5">
       <Dark Color="#FFA1F7AC" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="4">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -55,7 +55,7 @@
       <Dependency Name="p5" />
       <Dependency Name="b" />
     </PointByCoordinates>
-    <Polygon Name="poly12" Style="Green">
+    <Polygon Name="poly12" Filled="false">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
@@ -63,7 +63,31 @@
       <Dependency Name="p5" />
       <Dependency Name="p6" />
     </Polygon>
-    <Polygon Name="poly13" Style="Green">
+    <Segment Name="p1p2" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p2p3" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p3p4" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p4p5" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="p5p6" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p1p6" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p1" />
+    </Segment>
+    <Polygon Name="poly13" Filled="false">
       <Dependency Name="p5" />
       <Dependency Name="p10" />
       <Dependency Name="Ts" />
@@ -71,6 +95,30 @@
       <Dependency Name="Rs" />
       <Dependency Name="p11" />
     </Polygon>
+    <Segment Name="p5p10" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p10" />
+    </Segment>
+    <Segment Name="Tsp10" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="p10" />
+      <Dependency Name="Ts" />
+    </Segment>
+    <Segment Name="HTs" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="Ts" />
+      <Dependency Name="H" />
+    </Segment>
+    <Segment Name="HRs" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="H" />
+      <Dependency Name="Rs" />
+    </Segment>
+    <Segment Name="Rsp11" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="Rs" />
+      <Dependency Name="p11" />
+    </Segment>
+    <Segment Name="p5p11" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="p11" />
+      <Dependency Name="p5" />
+    </Segment>
     <Segment Name="s14" Style="Ink">
       <Dependency Name="p3" />
       <Dependency Name="Ts" />

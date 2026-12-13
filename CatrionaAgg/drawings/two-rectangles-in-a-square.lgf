@@ -3,7 +3,7 @@
   <Viewport Left="-0.231" Top="3.231" Right="3.231" Bottom="-0.531" />
   <Scene Left="-0.231" Top="3.231" Right="3.231" Bottom="-0.531" />
   <Styles>
-    <ShapeStyle Name="Green" Color="#00000000" StrokeWidth="2.5" Fill="#FF78E8A4" Texture="Crayon">
+    <FillStyle Name="Green" Fill="#FF78E8A4" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,13 +12,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="GreenLine" Color="#FF02C820" StrokeWidth="3" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="GreenLine" Color="#FF02C820" StrokeWidth="3">
       <Dark Color="#FF9EFAAC" />
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <PointStyle Name="Dot12" Size="12" Fill="#FF1E1E1E" Color="#FF1E1E1E" StrokeWidth="1">
       <Dark Fill="#FFE6E6E6" Color="#FFE6E6E6" />
     </PointStyle>
@@ -44,32 +44,80 @@
       <Dependency Name="p7" />
       <Dependency Name="p8" />
     </Polygon>
-    <Region Name="r11" Style="Green" Operation="Union">
+    <Region Name="r11" Fill="Green" Operation="Union">
       <Dependency Name="poly9" />
       <Dependency Name="poly10" />
     </Region>
-    <Polygon Name="poly12" Style="GreenLine">
+    <Polygon Name="poly12" Filled="false">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
       <Dependency Name="p4" />
     </Polygon>
-    <Polygon Name="poly13" Style="GreenLine">
+    <Segment Name="p1p2" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p2p3" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p3p4" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p1p4" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p1" />
+    </Segment>
+    <Polygon Name="poly13" Filled="false">
       <Dependency Name="p5" />
       <Dependency Name="p6" />
       <Dependency Name="p7" />
       <Dependency Name="p8" />
     </Polygon>
+    <Segment Name="p5p6" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p6p7" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="p7p8" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p8" />
+    </Segment>
+    <Segment Name="p5p8" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="p8" />
+      <Dependency Name="p5" />
+    </Segment>
     <PointByCoordinates Name="p14" Visible="false" X="0" Y="0" />
     <PointByCoordinates Name="p15" Visible="false" X="3" Y="0" />
     <PointByCoordinates Name="p16" Visible="false" X="3" Y="3" />
     <PointByCoordinates Name="p17" Visible="false" X="0" Y="3" />
-    <Polygon Name="poly18" Style="Frame">
+    <Polygon Name="poly18" Filled="false">
       <Dependency Name="p14" />
       <Dependency Name="p15" />
       <Dependency Name="p16" />
       <Dependency Name="p17" />
     </Polygon>
+    <Segment Name="p14p15" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p14" />
+      <Dependency Name="p15" />
+    </Segment>
+    <Segment Name="p15p16" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p15" />
+      <Dependency Name="p16" />
+    </Segment>
+    <Segment Name="p16p17" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p16" />
+      <Dependency Name="p17" />
+    </Segment>
+    <Segment Name="p14p17" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p17" />
+      <Dependency Name="p14" />
+    </Segment>
     <PointByCoordinates Name="d19" Style="Dot12" X="0" Y="0" />
     <PointByCoordinates Name="d20" Style="Dot12" X="0" Y="3" />
     <PointByCoordinates Name="d21" Style="Dot12" X="1" Y="0" />

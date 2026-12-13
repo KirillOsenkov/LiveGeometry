@@ -110,29 +110,89 @@
       <Dependency Name="E" />
       <Dependency Name="aboutE" />
     </RotatedPoint>
-    <Polygon Name="PieceB" Style="GradientBlueOutline">
+    <Polygon Name="PieceB" Fill="BlueGradient">
       <Dependency Name="D1" />
       <Dependency Name="L1" />
       <Dependency Name="E" />
       <Dependency Name="B1" />
     </Polygon>
-    <Polygon Name="PieceA" Style="GradientRedOutline">
+    <Segment Name="D1L1" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="D1" />
+      <Dependency Name="L1" />
+    </Segment>
+    <Segment Name="EL1" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="L1" />
+      <Dependency Name="E" />
+    </Segment>
+    <Segment Name="EB1" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="E" />
+      <Dependency Name="B1" />
+    </Segment>
+    <Segment Name="B1D1" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="B1" />
+      <Dependency Name="D1" />
+    </Segment>
+    <Polygon Name="PieceA" Fill="RedGradient">
       <Dependency Name="A2" />
       <Dependency Name="J2" />
       <Dependency Name="L3" />
       <Dependency Name="D1" />
     </Polygon>
-    <Polygon Name="PieceC" Style="GradientGreenOutline">
+    <Segment Name="A2J2" Style="RedLine" Step="GroupWithPrevious">
+      <Dependency Name="A2" />
+      <Dependency Name="J2" />
+    </Segment>
+    <Segment Name="J2L3" Style="RedLine" Step="GroupWithPrevious">
+      <Dependency Name="J2" />
+      <Dependency Name="L3" />
+    </Segment>
+    <Segment Name="D1L3" Style="RedLine" Step="GroupWithPrevious">
+      <Dependency Name="L3" />
+      <Dependency Name="D1" />
+    </Segment>
+    <Segment Name="D1A2" Style="RedLine" Step="GroupWithPrevious">
+      <Dependency Name="D1" />
+      <Dependency Name="A2" />
+    </Segment>
+    <Polygon Name="PieceC" Fill="GreenGradient">
       <Dependency Name="M1" />
       <Dependency Name="K1" />
       <Dependency Name="C1" />
       <Dependency Name="E" />
     </Polygon>
-    <Polygon Name="PieceK" Style="GradientOrangeOutline">
+    <Segment Name="K1M1" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="M1" />
+      <Dependency Name="K1" />
+    </Segment>
+    <Segment Name="C1K1" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="K1" />
+      <Dependency Name="C1" />
+    </Segment>
+    <Segment Name="EC1" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="C1" />
+      <Dependency Name="E" />
+    </Segment>
+    <Segment Name="EM1" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="E" />
+      <Dependency Name="M1" />
+    </Segment>
+    <Polygon Name="PieceK" Fill="OrangeGradient">
       <Dependency Name="J4" />
       <Dependency Name="K1" />
       <Dependency Name="M3" />
     </Polygon>
+    <Segment Name="K1J4" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="J4" />
+      <Dependency Name="K1" />
+    </Segment>
+    <Segment Name="K1M3" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="K1" />
+      <Dependency Name="M3" />
+    </Segment>
+    <Segment Name="M3J4" Style="OrangeLine" Step="GroupWithPrevious">
+      <Dependency Name="M3" />
+      <Dependency Name="J4" />
+    </Segment>
     <Label Name="Title" Style="Heading" Text="The Haberdasher's Puzzle" Pin="TopRight" OffsetX="16" OffsetY="16" WrapWidth="400" Backdrop="true" />
     <Label Name="Description" Style="Explanation" Text="Cut an equilateral triangle into four pieces that fit together into a square. Drag the slider: the pieces swing on three hinges, like links of a bracelet, and the triangle becomes the square. Swing them back and it is a triangle again.\n\nHenry Dudeney, an English puzzle maker, set this problem in 1902 and asked for the fewest pieces. His own answer took five (see Triangle to Square in Five Pieces). A reader, C. W. McElroy, sent in this one with four, and Dudeney liked it so much that he had a model made of mahogany with brass hinges. For a hundred years nobody knew whether three pieces could do it. In 2024 it was proved that they can't.\n\nThe cuts hide a surprise. In the square, the three corners of the triangle meet at one point on a cut, and it looks like the middle of that cut. It isn't quite: the two parts are 51 and 49 hundredths of it. A model made by guessing the middle never closes." Pin="TopRight" OffsetX="16" OffsetY="64" WrapWidth="400" Backdrop="true" />
   </Figures>

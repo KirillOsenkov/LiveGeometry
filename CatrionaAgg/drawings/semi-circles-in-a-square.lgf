@@ -3,7 +3,7 @@
   <Viewport Left="-11.4" Top="11.4" Right="11.4" Bottom="-11.4" />
   <Scene Left="-11.4" Top="11.4" Right="11.4" Bottom="-11.4" />
   <Styles>
-    <ShapeStyle Name="Yellow" Color="#00000000" StrokeWidth="2.5" Fill="#FFF7E204" Texture="FeltTip">
+    <FillStyle Name="Yellow" Fill="#FFF7E204" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,10 +12,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Pink" Color="#FFF04896" StrokeWidth="3.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Pink" Color="#FFF04896" StrokeWidth="3.5">
       <Dark Color="#FFF7A1C9" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Orange" Color="#FFF58A35" StrokeWidth="3.5">
       <Dark Color="#FFFAC79E" />
     </LineStyle>
@@ -46,11 +46,11 @@
       <Dependency Name="p2" />
       <Dependency Name="p3" />
     </Polygon>
-    <Region Name="r10" Style="Yellow" Operation="Difference">
+    <Region Name="r10" Fill="Yellow" Operation="Difference">
       <Dependency Name="poly9" />
       <Dependency Name="a8" />
     </Region>
-    <Region Name="r11" Style="Yellow" Operation="Difference">
+    <Region Name="r11" Fill="Yellow" Operation="Difference">
       <Dependency Name="a8" />
       <Dependency Name="poly6" />
     </Region>
@@ -68,11 +68,11 @@
       <Dependency Name="p3" />
       <Dependency Name="p4" />
     </Polygon>
-    <Region Name="r15" Style="Yellow" Operation="Difference">
+    <Region Name="r15" Fill="Yellow" Operation="Difference">
       <Dependency Name="poly14" />
       <Dependency Name="a13" />
     </Region>
-    <Region Name="r16" Style="Yellow" Operation="Difference">
+    <Region Name="r16" Fill="Yellow" Operation="Difference">
       <Dependency Name="a13" />
       <Dependency Name="poly6" />
     </Region>
@@ -90,11 +90,11 @@
       <Dependency Name="p4" />
       <Dependency Name="p5" />
     </Polygon>
-    <Region Name="r20" Style="Yellow" Operation="Difference">
+    <Region Name="r20" Fill="Yellow" Operation="Difference">
       <Dependency Name="poly19" />
       <Dependency Name="a18" />
     </Region>
-    <Region Name="r21" Style="Yellow" Operation="Difference">
+    <Region Name="r21" Fill="Yellow" Operation="Difference">
       <Dependency Name="a18" />
       <Dependency Name="poly6" />
     </Region>
@@ -112,20 +112,36 @@
       <Dependency Name="p5" />
       <Dependency Name="p2" />
     </Polygon>
-    <Region Name="r25" Style="Yellow" Operation="Difference">
+    <Region Name="r25" Fill="Yellow" Operation="Difference">
       <Dependency Name="poly24" />
       <Dependency Name="a23" />
     </Region>
-    <Region Name="r26" Style="Yellow" Operation="Difference">
+    <Region Name="r26" Fill="Yellow" Operation="Difference">
       <Dependency Name="a23" />
       <Dependency Name="poly6" />
     </Region>
-    <Polygon Name="poly27" Style="Pink">
+    <Polygon Name="poly27" Filled="false">
       <Dependency Name="p2" />
       <Dependency Name="p3" />
       <Dependency Name="p4" />
       <Dependency Name="p5" />
     </Polygon>
+    <Segment Name="p2p3" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p3p4" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p4p5" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="p2p5" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p2" />
+    </Segment>
     <Segment Name="s28" Style="Orange">
       <Dependency Name="p2" />
       <Dependency Name="p4" />

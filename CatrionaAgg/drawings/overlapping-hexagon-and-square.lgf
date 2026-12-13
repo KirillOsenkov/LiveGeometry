@@ -11,7 +11,7 @@
   <Viewport Left="-2.28" Top="2.0120508076" Right="2.28" Bottom="-2.0120508076" />
   <Scene Left="-2.28" Top="2.0120508076" Right="2.28" Bottom="-2.0120508076" />
   <Styles>
-    <ShapeStyle Name="Green" Color="#00000000" StrokeWidth="2.5" Fill="#FF96F7D8" Texture="Crayon">
+    <FillStyle Name="Green" Fill="#FF96F7D8" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -20,13 +20,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="GreenLine" Color="#FF05C98C" StrokeWidth="3">
       <Dark Color="#FF9EFADD" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <FreePoint Name="A" Visible="false" X="-1" Y="-1.7320508076" />
@@ -48,7 +48,7 @@
       <Dependency Name="B" />
     </PointByCoordinates>
     <!-- the two outlines are inked over the green segments (Z 1), as she drew them -->
-    <Polygon Name="ABCDEF" Style="Frame" Z="1">
+    <Polygon Name="ABCDEF" Filled="false" Z="1">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />
@@ -56,6 +56,30 @@
       <Dependency Name="E" />
       <Dependency Name="F" />
     </Polygon>
+    <Segment Name="AB2" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BC" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="CD2" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="D" />
+    </Segment>
+    <Segment Name="DE" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="D" />
+      <Dependency Name="E" />
+    </Segment>
+    <Segment Name="EF" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="E" />
+      <Dependency Name="F" />
+    </Segment>
+    <Segment Name="AF" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="F" />
+      <Dependency Name="A" />
+    </Segment>
     <MidPoint Name="O" Visible="false">
       <Dependency Name="A" />
       <Dependency Name="D" />
@@ -81,12 +105,28 @@
       <Dependency Name="A" />
       <Dependency Name="G" />
     </PointByCoordinates>
-    <Polygon Name="AGHI" Style="Frame" Z="1">
+    <Polygon Name="AGHI" Filled="false" Z="1">
       <Dependency Name="A" />
       <Dependency Name="G" />
       <Dependency Name="H" />
       <Dependency Name="I" />
     </Polygon>
+    <Segment Name="AG" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="G" />
+    </Segment>
+    <Segment Name="GH" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="G" />
+      <Dependency Name="H" />
+    </Segment>
+    <Segment Name="HI" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="H" />
+      <Dependency Name="I" />
+    </Segment>
+    <Segment Name="AI" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="I" />
+      <Dependency Name="A" />
+    </Segment>
     <!-- where the square's top side crosses the hexagon -->
     <Segment Name="IH" Visible="false">
       <Dependency Name="I" />
@@ -100,7 +140,7 @@
       <Dependency Name="IH" />
       <Dependency Name="CD" />
     </IntersectionPoint>
-    <Polygon Name="OTCB" Style="Green">
+    <Polygon Name="OTCB" Fill="Green">
       <Dependency Name="O" />
       <Dependency Name="T" />
       <Dependency Name="C" />

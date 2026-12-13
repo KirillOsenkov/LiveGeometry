@@ -3,7 +3,7 @@
   <Viewport Left="-4.56" Top="4.56" Right="4.56" Bottom="-4.56" />
   <Scene Left="-4.56" Top="4.56" Right="4.56" Bottom="-4.56" />
   <Styles>
-    <ShapeStyle Name="Yellow" Color="#00000000" StrokeWidth="2.5" Fill="#FFFEEE45" Texture="Crayon">
+    <FillStyle Name="Yellow" Fill="#FFFEEE45" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,9 +12,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Inner" Color="#FFEE9A20" StrokeWidth="2.5" Fill="#FFFEEE45" Texture="Crayon">
-      <Dark Color="#FFF8D4A0" Texture="None">
+    </FillStyle>
+    <LineStyle Name="Inner" Color="#FFEE9A20" StrokeWidth="2.5">
+      <Dark Color="#FFF8D4A0" />
+    </LineStyle>
+    <FillStyle Name="InnerFill" Fill="#FFFEEE45" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFE4D646" />
@@ -22,16 +25,16 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Red" Color="#FFE2231A" StrokeWidth="3" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Red" Color="#FFE2231A" StrokeWidth="3">
       <Dark Color="#FFF4A7A4" />
-    </ShapeStyle>
-    <ShapeStyle Name="Pink" Color="#FFF8045B" StrokeWidth="3" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Pink" Color="#FFF8045B" StrokeWidth="3">
       <Dark Color="#FFFA9EBF" />
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="p1" Visible="false" X="0" Y="0" />
@@ -48,11 +51,11 @@
       <Dependency Name="p6" />
       <Dependency Name="p2" />
     </Circle>
-    <Region Name="r9" Style="Yellow" Operation="Difference">
+    <Region Name="r9" Fill="Yellow" Operation="Difference">
       <Dependency Name="c7" />
       <Dependency Name="c8" />
     </Region>
-    <Circle Name="c10" Style="Inner">
+    <Circle Name="c10" Style="Inner" Fill="InnerFill" Filled="true">
       <Dependency Name="p1" />
       <Dependency Name="p5" />
     </Circle>
@@ -64,10 +67,22 @@
       <Dependency Name="p1" />
       <Dependency Name="p2" />
     </Circle>
-    <Polygon Name="poly13" Style="Frame" Z="1">
+    <Polygon Name="poly13" Filled="false" Z="1">
       <Dependency Name="p2" />
       <Dependency Name="p3" />
       <Dependency Name="p4" />
     </Polygon>
+    <Segment Name="p2p3" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p3p4" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p2p4" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p2" />
+    </Segment>
   </Figures>
 </Drawing>

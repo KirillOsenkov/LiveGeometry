@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-16"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Drawing Version="0" Creator="System.Windows.Application">
   <Viewport Left="-19.9895833333" Top="9.15625" Right="20.0104166667" Bottom="-9.14125" />
   <Styles>
@@ -7,9 +7,6 @@
     <PointStyle Size="10" Fill="#C8C0C0C0" IsFilled="true" Color="#64000000" StrokeWidth="1" Name="DependentPointStyle" />
     <LineStyle Color="#64000000" StrokeWidth="1" Name="3" />
     <LineStyle Color="#C80000FF" StrokeWidth="1" Name="OtherLine" />
-    <ShapeStyle Fill="#64FFFFC8" IsFilled="true" Color="#00FFFFFF" StrokeWidth="1" Name="4" />
-    <ShapeStyle Fill="#64C8FFC8" IsFilled="true" Color="#00FFFFFF" StrokeWidth="1" Name="OtherShape" />
-    <ShapeStyle Fill="#64FFFFC8" IsFilled="true" Color="#64000000" StrokeWidth="1" Name="5" />
     <TextStyle FontSize="18" Color="#FF000000" FontFamily="Segoe UI" Bold="false" Italic="false" Underline="false" Name="6" />
     <TextStyle FontSize="40" Color="#FF000000" FontFamily="Segoe UI" Bold="false" Italic="false" Underline="false" Name="7" />
     <TextStyle FontSize="18" Color="#FF000000" FontFamily="Segoe UI" Bold="false" Italic="false" Underline="false" Name="8" />

@@ -13,7 +13,8 @@
       <Dark Color="#FFE8E0FF" />
     </TextStyle>
     <PointStyle Name="Knob" Size="13" Fill="#FFFFD966" Color="#FFFFFFFF" StrokeWidth="2" />
-    <ShapeStyle Name="Prism" Color="#E0DDF4FF" StrokeWidth="2">
+    <LineStyle Name="Prism" Color="#E0DDF4FF" StrokeWidth="2" />
+    <FillStyle Name="PrismFill">
       <Fill>
         <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
           <GradientStop Color="#40E8F8FF" />
@@ -21,15 +22,16 @@
           <GradientStop Color="#40B8E0FF" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="Lamp" Color="#FF9AA4B8" StrokeWidth="1.5">
+    </FillStyle>
+    <LineStyle Name="Lamp" Color="#FF9AA4B8" StrokeWidth="1.5" />
+    <FillStyle Name="LampFill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FF5A6478" />
           <GradientStop Color="#FF2A3040" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="LampGlass" Color="#FFFFFFF0" StrokeWidth="5" />
     <LineStyle Name="WhiteGlow" Color="#40FFFFFF" StrokeWidth="14" />
     <LineStyle Name="White" Color="#FFFFFFFF" StrokeWidth="3" />
@@ -75,11 +77,23 @@
       <Dependency Name="M" />
       <Dependency Name="K" />
     </PointByCoordinates>
-    <Polygon Name="Glass" Style="Prism">
+    <Polygon Name="Glass" Fill="PrismFill">
       <Dependency Name="K" />
       <Dependency Name="K2" />
       <Dependency Name="K3" />
     </Polygon>
+    <Segment Name="KK2" Style="Prism" Step="GroupWithPrevious">
+      <Dependency Name="K" />
+      <Dependency Name="K2" />
+    </Segment>
+    <Segment Name="K2K3" Style="Prism" Step="GroupWithPrevious">
+      <Dependency Name="K2" />
+      <Dependency Name="K3" />
+    </Segment>
+    <Segment Name="KK3" Style="Prism" Step="GroupWithPrevious">
+      <Dependency Name="K3" />
+      <Dependency Name="K" />
+    </Segment>
     <Number Name="s1x" Formula="K2.X - K.X">
       <Dependency Name="K2" />
       <Dependency Name="K" />
@@ -181,7 +195,7 @@
       <Dependency Name="bx" />
       <Dependency Name="by" />
     </PointByCoordinates>
-    <Polygon Name="LampBody" Style="Lamp">
+    <Polygon Name="LampBody" Fill="LampFill">
       <Dependency Name="Lamp1" />
       <Dependency Name="Lamp2" />
       <Dependency Name="Lamp3" />
@@ -191,6 +205,34 @@
       <Dependency Name="Lamp7" />
       <Dependency Name="Lamp8" />
     </Polygon>
+    <Segment Name="Lamp1Lamp2" Style="Lamp" Step="GroupWithPrevious">
+      <Dependency Name="Lamp1" />
+      <Dependency Name="Lamp2" />
+    </Segment>
+    <Segment Name="Lamp2Lamp3" Style="Lamp" Step="GroupWithPrevious">
+      <Dependency Name="Lamp2" />
+      <Dependency Name="Lamp3" />
+    </Segment>
+    <Segment Name="Lamp3Lamp4" Style="Lamp" Step="GroupWithPrevious">
+      <Dependency Name="Lamp3" />
+      <Dependency Name="Lamp4" />
+    </Segment>
+    <Segment Name="Lamp4Lamp5" Style="Lamp" Step="GroupWithPrevious">
+      <Dependency Name="Lamp4" />
+      <Dependency Name="Lamp5" />
+    </Segment>
+    <Segment Name="Lamp5Lamp6" Style="Lamp" Step="GroupWithPrevious">
+      <Dependency Name="Lamp5" />
+      <Dependency Name="Lamp6" />
+    </Segment>
+    <Segment Name="Lamp6Lamp7" Style="Lamp" Step="GroupWithPrevious">
+      <Dependency Name="Lamp6" />
+      <Dependency Name="Lamp7" />
+    </Segment>
+    <Segment Name="Lamp7Lamp8" Style="Lamp" Step="GroupWithPrevious">
+      <Dependency Name="Lamp7" />
+      <Dependency Name="Lamp8" />
+    </Segment>
     <Segment Name="LampFront" Style="LampGlass">
       <Dependency Name="Lamp1" />
       <Dependency Name="Lamp8" />

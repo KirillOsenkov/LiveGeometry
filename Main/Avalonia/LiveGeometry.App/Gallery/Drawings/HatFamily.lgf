@@ -2,14 +2,17 @@
 <Drawing Version="1">
   <Viewport Left="-6" Top="4" Right="6" Bottom="-4" />
   <Styles>
-    <ShapeStyle Name="HatMain" Color="#FF3A3F47" StrokeWidth="1.5">
+    <LineStyle Name="HatMain" Color="#FF3A3F47" StrokeWidth="1.5">
+      <Dark Color="#FF101215" />
+    </LineStyle>
+    <FillStyle Name="HatMainFill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFFFA375" />
           <GradientStop Color="#FFFF7448" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#FF101215">
+      <Dark>
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFFFD27A" />
@@ -17,15 +20,18 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="HatFlipped" Color="#FF3A3F47" StrokeWidth="1.5">
+    </FillStyle>
+    <LineStyle Name="HatFlipped" Color="#FF3A3F47" StrokeWidth="1.5">
+      <Dark Color="#FF101215" />
+    </LineStyle>
+    <FillStyle Name="HatFlippedFill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FF9B7EE8" />
           <GradientStop Color="#FF5B3BB0" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#FF101215">
+      <Dark>
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFD6B4FF" />
@@ -33,15 +39,18 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Hat1" Color="#FF3A3F47" StrokeWidth="1.5">
+    </FillStyle>
+    <LineStyle Name="Hat1" Color="#FF3A3F47" StrokeWidth="1.5">
+      <Dark Color="#FF101215" />
+    </LineStyle>
+    <FillStyle Name="Hat1Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFD3EBFC" />
           <GradientStop Color="#FFA6D0F2" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#FF101215">
+      <Dark>
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF36C0FA" />
@@ -49,15 +58,18 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Hat2" Color="#FF3A3F47" StrokeWidth="1.5">
+    </FillStyle>
+    <LineStyle Name="Hat2" Color="#FF3A3F47" StrokeWidth="1.5">
+      <Dark Color="#FF101215" />
+    </LineStyle>
+    <FillStyle Name="Hat2Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFDDF3D6" />
           <GradientStop Color="#FFB2DFA9" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#FF101215">
+      <Dark>
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF8FDFFF" />
@@ -65,15 +77,18 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Hat3" Color="#FF3A3F47" StrokeWidth="1.5">
+    </FillStyle>
+    <LineStyle Name="Hat3" Color="#FF3A3F47" StrokeWidth="1.5">
+      <Dark Color="#FF101215" />
+    </LineStyle>
+    <FillStyle Name="Hat3Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFFFF2C8" />
           <GradientStop Color="#FFF5D98A" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#FF101215">
+      <Dark>
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF3FE0C0" />
@@ -81,7 +96,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Tick" Color="#FF9BA2AC" StrokeWidth="2">
       <Dark Color="#FF7A818C" />
     </LineStyle>
@@ -384,7 +399,7 @@
     <PointByCoordinates Name="P79" Visible="false" X="2.961538 * L.X + 2.598076 * L.Y" Y="0.6 + 0.732791 * L.X + 0.576923 * L.Y">
       <Dependency Name="L" />
     </PointByCoordinates>
-    <Polygon Name="Tile2" Style="Hat2">
+    <Polygon Name="Tile2" Fill="Hat2Fill">
       <Dependency Name="P1" />
       <Dependency Name="P2" />
       <Dependency Name="P3" />
@@ -399,7 +414,59 @@
       <Dependency Name="P12" />
       <Dependency Name="P13" />
     </Polygon>
-    <Polygon Name="Tile3" Style="Hat1">
+    <Segment Name="P1P2" Style="HatMain" Step="GroupWithPrevious">
+      <Dependency Name="P1" />
+      <Dependency Name="P2" />
+    </Segment>
+    <Segment Name="P2P3" Style="HatMain" Step="GroupWithPrevious">
+      <Dependency Name="P2" />
+      <Dependency Name="P3" />
+    </Segment>
+    <Segment Name="P3P4" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P3" />
+      <Dependency Name="P4" />
+    </Segment>
+    <Segment Name="P4P5" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P4" />
+      <Dependency Name="P5" />
+    </Segment>
+    <Segment Name="P5P6" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P5" />
+      <Dependency Name="P6" />
+    </Segment>
+    <Segment Name="P6P7" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P6" />
+      <Dependency Name="P7" />
+    </Segment>
+    <Segment Name="P7P8" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P7" />
+      <Dependency Name="P8" />
+    </Segment>
+    <Segment Name="P8P9" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P8" />
+      <Dependency Name="P9" />
+    </Segment>
+    <Segment Name="P9P10" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P9" />
+      <Dependency Name="P10" />
+    </Segment>
+    <Segment Name="P10P11" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P10" />
+      <Dependency Name="P11" />
+    </Segment>
+    <Segment Name="P11P12" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P11" />
+      <Dependency Name="P12" />
+    </Segment>
+    <Segment Name="P12P13" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P12" />
+      <Dependency Name="P13" />
+    </Segment>
+    <Segment Name="P1P13" Style="HatMain" Step="GroupWithPrevious">
+      <Dependency Name="P13" />
+      <Dependency Name="P1" />
+    </Segment>
+    <Polygon Name="Tile3" Fill="Hat1Fill">
       <Dependency Name="P14" />
       <Dependency Name="P15" />
       <Dependency Name="P16" />
@@ -414,7 +481,59 @@
       <Dependency Name="P25" />
       <Dependency Name="P26" />
     </Polygon>
-    <Polygon Name="Tile4" Style="Hat3">
+    <Segment Name="P14P15" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P14" />
+      <Dependency Name="P15" />
+    </Segment>
+    <Segment Name="P15P16" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P15" />
+      <Dependency Name="P16" />
+    </Segment>
+    <Segment Name="P16P17" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P16" />
+      <Dependency Name="P17" />
+    </Segment>
+    <Segment Name="P17P18" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P17" />
+      <Dependency Name="P18" />
+    </Segment>
+    <Segment Name="P18P19" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P18" />
+      <Dependency Name="P19" />
+    </Segment>
+    <Segment Name="P19P20" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P19" />
+      <Dependency Name="P20" />
+    </Segment>
+    <Segment Name="P20P21" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P20" />
+      <Dependency Name="P21" />
+    </Segment>
+    <Segment Name="P21P22" Style="HatMain" Step="GroupWithPrevious">
+      <Dependency Name="P21" />
+      <Dependency Name="P22" />
+    </Segment>
+    <Segment Name="P22P23" Style="HatMain" Step="GroupWithPrevious">
+      <Dependency Name="P22" />
+      <Dependency Name="P23" />
+    </Segment>
+    <Segment Name="P23P24" Style="HatMain" Step="GroupWithPrevious">
+      <Dependency Name="P23" />
+      <Dependency Name="P24" />
+    </Segment>
+    <Segment Name="P24P25" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P24" />
+      <Dependency Name="P25" />
+    </Segment>
+    <Segment Name="P25P26" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P25" />
+      <Dependency Name="P26" />
+    </Segment>
+    <Segment Name="P14P26" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P26" />
+      <Dependency Name="P14" />
+    </Segment>
+    <Polygon Name="Tile4" Fill="Hat3Fill">
       <Dependency Name="P27" />
       <Dependency Name="P28" />
       <Dependency Name="P29" />
@@ -429,7 +548,59 @@
       <Dependency Name="P38" />
       <Dependency Name="P39" />
     </Polygon>
-    <Polygon Name="Tile5" Style="Hat1">
+    <Segment Name="P27P28" Style="HatMain" Step="GroupWithPrevious">
+      <Dependency Name="P27" />
+      <Dependency Name="P28" />
+    </Segment>
+    <Segment Name="P28P29" Style="HatMain" Step="GroupWithPrevious">
+      <Dependency Name="P28" />
+      <Dependency Name="P29" />
+    </Segment>
+    <Segment Name="P29P30" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P29" />
+      <Dependency Name="P30" />
+    </Segment>
+    <Segment Name="P30P31" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P30" />
+      <Dependency Name="P31" />
+    </Segment>
+    <Segment Name="P31P32" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P31" />
+      <Dependency Name="P32" />
+    </Segment>
+    <Segment Name="P32P33" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P32" />
+      <Dependency Name="P33" />
+    </Segment>
+    <Segment Name="P33P34" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P33" />
+      <Dependency Name="P34" />
+    </Segment>
+    <Segment Name="P34P35" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P34" />
+      <Dependency Name="P35" />
+    </Segment>
+    <Segment Name="P35P36" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P35" />
+      <Dependency Name="P36" />
+    </Segment>
+    <Segment Name="P36P37" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P36" />
+      <Dependency Name="P37" />
+    </Segment>
+    <Segment Name="P37P38" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P37" />
+      <Dependency Name="P38" />
+    </Segment>
+    <Segment Name="P38P39" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P38" />
+      <Dependency Name="P39" />
+    </Segment>
+    <Segment Name="P27P39" Style="HatMain" Step="GroupWithPrevious">
+      <Dependency Name="P39" />
+      <Dependency Name="P27" />
+    </Segment>
+    <Polygon Name="Tile5" Fill="Hat1Fill">
       <Dependency Name="P40" />
       <Dependency Name="P24" />
       <Dependency Name="P41" />
@@ -444,7 +615,51 @@
       <Dependency Name="P47" />
       <Dependency Name="P48" />
     </Polygon>
-    <Polygon Name="Tile6" Style="Hat3">
+    <Segment Name="P24P40" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P40" />
+      <Dependency Name="P24" />
+    </Segment>
+    <Segment Name="P24P41" Style="HatMain" Step="GroupWithPrevious">
+      <Dependency Name="P24" />
+      <Dependency Name="P41" />
+    </Segment>
+    <Segment Name="P38P41" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P41" />
+      <Dependency Name="P38" />
+    </Segment>
+    <Segment Name="P36P42" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P36" />
+      <Dependency Name="P42" />
+    </Segment>
+    <Segment Name="P42P43" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P42" />
+      <Dependency Name="P43" />
+    </Segment>
+    <Segment Name="P43P44" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P43" />
+      <Dependency Name="P44" />
+    </Segment>
+    <Segment Name="P44P45" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P44" />
+      <Dependency Name="P45" />
+    </Segment>
+    <Segment Name="P45P46" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P45" />
+      <Dependency Name="P46" />
+    </Segment>
+    <Segment Name="P46P47" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P46" />
+      <Dependency Name="P47" />
+    </Segment>
+    <Segment Name="P47P48" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P47" />
+      <Dependency Name="P48" />
+    </Segment>
+    <Segment Name="P40P48" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P48" />
+      <Dependency Name="P40" />
+    </Segment>
+    <Polygon Name="Tile6" Fill="Hat3Fill">
       <Dependency Name="P49" />
       <Dependency Name="P50" />
       <Dependency Name="P3" />
@@ -459,7 +674,51 @@
       <Dependency Name="P56" />
       <Dependency Name="P57" />
     </Polygon>
-    <Polygon Name="Tile7" Style="HatFlipped">
+    <Segment Name="P49P50" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P49" />
+      <Dependency Name="P50" />
+    </Segment>
+    <Segment Name="P3P50" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P50" />
+      <Dependency Name="P3" />
+    </Segment>
+    <Segment Name="P3P21" Style="HatMain" Step="GroupWithPrevious">
+      <Dependency Name="P3" />
+      <Dependency Name="P21" />
+    </Segment>
+    <Segment Name="P19P51" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P19" />
+      <Dependency Name="P51" />
+    </Segment>
+    <Segment Name="P51P52" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P51" />
+      <Dependency Name="P52" />
+    </Segment>
+    <Segment Name="P52P53" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P52" />
+      <Dependency Name="P53" />
+    </Segment>
+    <Segment Name="P53P54" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P53" />
+      <Dependency Name="P54" />
+    </Segment>
+    <Segment Name="P54P55" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P54" />
+      <Dependency Name="P55" />
+    </Segment>
+    <Segment Name="P55P56" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P55" />
+      <Dependency Name="P56" />
+    </Segment>
+    <Segment Name="P56P57" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P56" />
+      <Dependency Name="P57" />
+    </Segment>
+    <Segment Name="P49P57" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P57" />
+      <Dependency Name="P49" />
+    </Segment>
+    <Polygon Name="Tile7" Fill="HatFlippedFill">
       <Dependency Name="P58" />
       <Dependency Name="P59" />
       <Dependency Name="P60" />
@@ -474,7 +733,31 @@
       <Dependency Name="P61" />
       <Dependency Name="P62" />
     </Polygon>
-    <Polygon Name="Tile8" Style="Hat1">
+    <Segment Name="P58P59" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P58" />
+      <Dependency Name="P59" />
+    </Segment>
+    <Segment Name="P59P60" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P59" />
+      <Dependency Name="P60" />
+    </Segment>
+    <Segment Name="P47P60" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P60" />
+      <Dependency Name="P47" />
+    </Segment>
+    <Segment Name="P15P61" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P15" />
+      <Dependency Name="P61" />
+    </Segment>
+    <Segment Name="P61P62" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P61" />
+      <Dependency Name="P62" />
+    </Segment>
+    <Segment Name="P58P62" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P62" />
+      <Dependency Name="P58" />
+    </Segment>
+    <Polygon Name="Tile8" Fill="Hat1Fill">
       <Dependency Name="P63" />
       <Dependency Name="P64" />
       <Dependency Name="P29" />
@@ -489,7 +772,51 @@
       <Dependency Name="P70" />
       <Dependency Name="P71" />
     </Polygon>
-    <Polygon Name="Tile9" Style="HatFlipped">
+    <Segment Name="P63P64" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P63" />
+      <Dependency Name="P64" />
+    </Segment>
+    <Segment Name="P29P64" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P64" />
+      <Dependency Name="P29" />
+    </Segment>
+    <Segment Name="P12P29" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P29" />
+      <Dependency Name="P12" />
+    </Segment>
+    <Segment Name="P10P65" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P10" />
+      <Dependency Name="P65" />
+    </Segment>
+    <Segment Name="P65P66" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P65" />
+      <Dependency Name="P66" />
+    </Segment>
+    <Segment Name="P66P67" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P66" />
+      <Dependency Name="P67" />
+    </Segment>
+    <Segment Name="P67P68" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P67" />
+      <Dependency Name="P68" />
+    </Segment>
+    <Segment Name="P68P69" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P68" />
+      <Dependency Name="P69" />
+    </Segment>
+    <Segment Name="P69P70" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P69" />
+      <Dependency Name="P70" />
+    </Segment>
+    <Segment Name="P70P71" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P70" />
+      <Dependency Name="P71" />
+    </Segment>
+    <Segment Name="P63P71" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P71" />
+      <Dependency Name="P63" />
+    </Segment>
+    <Polygon Name="Tile9" Fill="HatFlippedFill">
       <Dependency Name="P6" />
       <Dependency Name="P7" />
       <Dependency Name="P72" />
@@ -504,7 +831,31 @@
       <Dependency Name="P4" />
       <Dependency Name="P5" />
     </Polygon>
-    <Polygon Name="Tile10" Style="HatFlipped">
+    <Segment Name="P7P72" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P7" />
+      <Dependency Name="P72" />
+    </Segment>
+    <Segment Name="P72P73" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P72" />
+      <Dependency Name="P73" />
+    </Segment>
+    <Segment Name="P73P74" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P73" />
+      <Dependency Name="P74" />
+    </Segment>
+    <Segment Name="P74P75" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P74" />
+      <Dependency Name="P75" />
+    </Segment>
+    <Segment Name="P55P75" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P75" />
+      <Dependency Name="P55" />
+    </Segment>
+    <Segment Name="P4P50" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P50" />
+      <Dependency Name="P4" />
+    </Segment>
+    <Polygon Name="Tile10" Fill="HatFlippedFill">
       <Dependency Name="P32" />
       <Dependency Name="P33" />
       <Dependency Name="P76" />
@@ -519,7 +870,31 @@
       <Dependency Name="P30" />
       <Dependency Name="P31" />
     </Polygon>
-    <Polygon Name="Tile" Style="HatMain">
+    <Segment Name="P33P76" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P33" />
+      <Dependency Name="P76" />
+    </Segment>
+    <Segment Name="P76P77" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P76" />
+      <Dependency Name="P77" />
+    </Segment>
+    <Segment Name="P77P78" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P77" />
+      <Dependency Name="P78" />
+    </Segment>
+    <Segment Name="P78P79" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P78" />
+      <Dependency Name="P79" />
+    </Segment>
+    <Segment Name="P69P79" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P79" />
+      <Dependency Name="P69" />
+    </Segment>
+    <Segment Name="P30P64" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P64" />
+      <Dependency Name="P30" />
+    </Segment>
+    <Polygon Name="Tile" Fill="HatMainFill">
       <Dependency Name="P23" />
       <Dependency Name="P22" />
       <Dependency Name="P21" />
@@ -534,6 +909,14 @@
       <Dependency Name="P41" />
       <Dependency Name="P24" />
     </Polygon>
+    <Segment Name="P13P29" Style="HatMain" Step="GroupWithPrevious">
+      <Dependency Name="P13" />
+      <Dependency Name="P29" />
+    </Segment>
+    <Segment Name="P39P41" Style="HatMain" Step="GroupWithPrevious">
+      <Dependency Name="P39" />
+      <Dependency Name="P41" />
+    </Segment>
     <Label Name="Title" Style="Heading" Text="The Hat Family" Pin="TopRight" OffsetX="16" OffsetY="16" WrapWidth="400" Backdrop="true" />
     <Label Name="Description" Style="Explanation" Text="Every side of the hat is a short or a long side of one of its kites. Give all the short sides one length a and all the long ones another length b, keep the angles, and the copies still fit together the same way. The hat's finders call such a shape Tile(a, b).\n\nSlide the green point. Every shape on the way is an aperiodic monotile, except the two ends, which tile in a repeating pattern, and Tile(1, 1) in the middle, whose sides are all equal: it can repeat too, but only with flipped copies. Bend each of its sides into the same curve, and you get the spectre: flipped copies no longer fit, and its tilings never repeat." Pin="TopRight" OffsetX="16" OffsetY="64" WrapWidth="400" Backdrop="true" />
   </Figures>

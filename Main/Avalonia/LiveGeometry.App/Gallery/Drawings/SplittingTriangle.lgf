@@ -5,10 +5,10 @@
     <LineStyle Name="4" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
     </LineStyle>
-    <ShapeStyle Name="5" Fill="#FFFFFF00" Color="#00FFFFFF" />
-    <ShapeStyle Name="10" Fill="#FF66FF00" Color="#00FFFFFF" />
-    <ShapeStyle Name="11" Fill="#FF00FFFF" Color="#00FFFFFF" />
-    <ShapeStyle Name="12" Fill="#FF00CCFF" Color="#00FFFFFF" />
+    <FillStyle Name="5" Fill="#FFFFFF00" />
+    <FillStyle Name="10" Fill="#FF66FF00" />
+    <FillStyle Name="11" Fill="#FF00FFFF" />
+    <FillStyle Name="12" Fill="#FF00CCFF" />
   </Styles>
   <Figures>
     <FreePoint Name="A" X="-3.40625" Y="-0.9895833334" />
@@ -46,22 +46,22 @@
       <Dependency Name="E" />
       <Dependency Name="D" />
     </Segment>
-    <Polygon Name="BDE" Style="11">
+    <Polygon Name="BDE" Fill="11">
       <Dependency Name="D" />
       <Dependency Name="B" />
       <Dependency Name="E" />
     </Polygon>
-    <Polygon Name="CEF" Style="12">
+    <Polygon Name="CEF" Fill="12">
       <Dependency Name="E" />
       <Dependency Name="F" />
       <Dependency Name="C" />
     </Polygon>
-    <Polygon Name="DEF" Style="10">
+    <Polygon Name="DEF" Fill="10">
       <Dependency Name="D" />
       <Dependency Name="F" />
       <Dependency Name="E" />
     </Polygon>
-    <Polygon Name="ADF" Style="5">
+    <Polygon Name="ADF" Fill="5">
       <Dependency Name="A" />
       <Dependency Name="D" />
       <Dependency Name="F" />

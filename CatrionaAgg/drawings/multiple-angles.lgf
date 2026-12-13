@@ -9,34 +9,49 @@
     <PointStyle Name="Dot" Size="8" Fill="#FF1E1E1E" Color="#FF1E1E1E" StrokeWidth="1">
       <Dark Fill="#FFE6E6E6" Color="#FFE6E6E6" />
     </PointStyle>
-    <ShapeStyle Name="BlueWedge" Color="#FF0341CC" StrokeWidth="1" Fill="#FF0341CC">
-      <Dark Color="#FF9EBAFA" Fill="#FF9EBAFA" />
-    </ShapeStyle>
+    <LineStyle Name="BlueWedge" Color="#FF0341CC" StrokeWidth="1">
+      <Dark Color="#FF9EBAFA" />
+    </LineStyle>
+    <FillStyle Name="BlueWedgeFill" Fill="#FF0341CC">
+      <Dark Fill="#FF9EBAFA" />
+    </FillStyle>
     <TextStyle Name="BlueMark" FontSize="27" Color="#FF0341CC" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FF9EBAFA" />
     </TextStyle>
     <PointStyle Name="Anchor" Size="1" Fill="#00000000" Color="#00000000" StrokeWidth="0" />
-    <ShapeStyle Name="RedWedge" Color="#FFFB1231" StrokeWidth="1" Fill="#FFFB1231">
-      <Dark Color="#FFFA9EAA" Fill="#FFFA9EAA" />
-    </ShapeStyle>
+    <LineStyle Name="RedWedge" Color="#FFFB1231" StrokeWidth="1">
+      <Dark Color="#FFFA9EAA" />
+    </LineStyle>
+    <FillStyle Name="RedWedgeFill" Fill="#FFFB1231">
+      <Dark Fill="#FFFA9EAA" />
+    </FillStyle>
     <TextStyle Name="RedMark" FontSize="27" Color="#FFFB1231" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FFFA9EAA" />
     </TextStyle>
-    <ShapeStyle Name="GreenWedge" Color="#FF0BA80B" StrokeWidth="1" Fill="#FF0BA80B">
-      <Dark Color="#FF9FF99F" Fill="#FF9FF99F" />
-    </ShapeStyle>
+    <LineStyle Name="GreenWedge" Color="#FF0BA80B" StrokeWidth="1">
+      <Dark Color="#FF9FF99F" />
+    </LineStyle>
+    <FillStyle Name="GreenWedgeFill" Fill="#FF0BA80B">
+      <Dark Fill="#FF9FF99F" />
+    </FillStyle>
     <TextStyle Name="GreenMark" FontSize="27" Color="#FF0BA80B" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FF9FF99F" />
     </TextStyle>
-    <ShapeStyle Name="OrangeWedge" Color="#FFFD981F" StrokeWidth="1" Fill="#FFFD981F">
-      <Dark Color="#FFFAD09E" Fill="#FFFAD09E" />
-    </ShapeStyle>
+    <LineStyle Name="OrangeWedge" Color="#FFFD981F" StrokeWidth="1">
+      <Dark Color="#FFFAD09E" />
+    </LineStyle>
+    <FillStyle Name="OrangeWedgeFill" Fill="#FFFD981F">
+      <Dark Fill="#FFFAD09E" />
+    </FillStyle>
     <TextStyle Name="OrangeMark" FontSize="27" Color="#FFFD981F" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FFFAD09E" />
     </TextStyle>
-    <ShapeStyle Name="PurpleWedge" Color="#FF230278" StrokeWidth="1" Fill="#FF230278">
-      <Dark Color="#FFB89EFA" Fill="#FFB89EFA" />
-    </ShapeStyle>
+    <LineStyle Name="PurpleWedge" Color="#FF230278" StrokeWidth="1">
+      <Dark Color="#FFB89EFA" />
+    </LineStyle>
+    <FillStyle Name="PurpleWedgeFill" Fill="#FF230278">
+      <Dark Fill="#FFB89EFA" />
+    </FillStyle>
     <TextStyle Name="PurpleMark" FontSize="27" Color="#FF230278" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FFB89EFA" />
     </TextStyle>
@@ -95,7 +110,7 @@
     <PointByCoordinates Name="d11" Style="Dot" X="B.X" Y="B.Y">
       <Dependency Name="B" />
     </PointByCoordinates>
-    <AngleArc Name="angle12" Style="BlueWedge" Radius="28">
+    <AngleArc Name="angle12" Style="BlueWedge" Fill="BlueWedgeFill" Filled="true" Radius="28">
       <Dependency Name="T" />
       <Dependency Name="A" />
       <Dependency Name="M" />
@@ -104,7 +119,7 @@
     <AttachedLabel Name="t14" Style="BlueMark" Z="1" OffsetX="-27.18" OffsetY="-19.55" Text="50°">
       <Dependency Name="at13" />
     </AttachedLabel>
-    <AngleArc Name="angle15" Style="RedWedge" Radius="28">
+    <AngleArc Name="angle15" Style="RedWedge" Fill="RedWedgeFill" Filled="true" Radius="28">
       <Dependency Name="X" />
       <Dependency Name="T" />
       <Dependency Name="S" />
@@ -113,7 +128,7 @@
     <AttachedLabel Name="t17" Style="RedMark" Z="1" OffsetX="-27.18" OffsetY="-19.55" Text="70°">
       <Dependency Name="at16" />
     </AttachedLabel>
-    <AngleArc Name="angle18" Style="GreenWedge" Radius="28">
+    <AngleArc Name="angle18" Style="GreenWedge" Fill="GreenWedgeFill" Filled="true" Radius="28">
       <Dependency Name="S" />
       <Dependency Name="T" />
       <Dependency Name="A" />
@@ -122,7 +137,7 @@
     <AttachedLabel Name="t20" Style="GreenMark" Z="1" OffsetX="-11.06" OffsetY="-19.55" Text="?">
       <Dependency Name="at19" />
     </AttachedLabel>
-    <AngleArc Name="angle21" Style="OrangeWedge" Radius="28">
+    <AngleArc Name="angle21" Style="OrangeWedge" Fill="OrangeWedgeFill" Filled="true" Radius="28">
       <Dependency Name="M" />
       <Dependency Name="T" />
       <Dependency Name="A" />
@@ -131,7 +146,7 @@
     <AttachedLabel Name="t23" Style="OrangeMark" Z="1" OffsetX="-27.18" OffsetY="-19.55" Text="80°">
       <Dependency Name="at22" />
     </AttachedLabel>
-    <AngleArc Name="angle24" Style="PurpleWedge" Radius="28">
+    <AngleArc Name="angle24" Style="PurpleWedge" Fill="PurpleWedgeFill" Filled="true" Radius="28">
       <Dependency Name="B" />
       <Dependency Name="A" />
       <Dependency Name="S" />

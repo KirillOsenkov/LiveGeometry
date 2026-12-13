@@ -100,7 +100,7 @@ class Arrow extends Polygon {
             return new SolidColorBrush(resolved.color);
         }
 
-        return (resolved instanceof ShapeStyle ? resolved.fill : null) ?? new SolidColorBrush(Color.black);
+        return (resolved instanceof FillStyle ? resolved.fill : null) ?? new SolidColorBrush(Color.black);
     }
 }
 

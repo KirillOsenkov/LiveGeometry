@@ -3,14 +3,17 @@
   <Viewport Left="-5.016" Top="5.016" Right="5.016" Bottom="-1.116" />
   <Scene Left="-5.016" Top="5.016" Right="5.016" Bottom="-1.116" />
   <Styles>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Blue" Color="#FF1E1E1E" StrokeWidth="2.5" Fill="#FF0187FA" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    <LineStyle Name="Blue" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="BlueFill2" Fill="#FF0187FA" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF3D92DB" />
@@ -18,9 +21,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Purple" Color="#FF1E1E1E" StrokeWidth="2.5" Fill="#FF8402AE" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    </FillStyle>
+    <LineStyle Name="Purple" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="PurpleFill2" Fill="#FF8402AE" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFAA33D1" />
@@ -28,7 +34,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="PurpleArrow" Color="#FF8A12B5" StrokeWidth="2.5">
       <Dark Color="#FFE0A2F6" />
     </LineStyle>
@@ -41,7 +47,7 @@
     <PointByCoordinates Name="M" Visible="false" X="0" Y="0" />
     <PointByCoordinates Name="C" Visible="false" X="4" Y="0" />
     <PointByCoordinates Name="p1" Visible="false" X="-4" Y="0" />
-    <CircleSegment Name="a2" Style="Frame">
+    <CircleSegment Name="a2" Style="Frame" Filled="false">
       <Dependency Name="M" />
       <Dependency Name="C" />
       <Dependency Name="p1" />
@@ -88,16 +94,40 @@
       <Dependency Name="C" />
       <Dependency Name="b" />
     </PointByCoordinates>
-    <Polygon Name="poly6" Style="Blue">
+    <Polygon Name="poly6" Fill="BlueFill2">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />
     </Polygon>
-    <Polygon Name="poly7" Style="Purple">
+    <Segment Name="AB" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BC" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="AC" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="A" />
+    </Segment>
+    <Polygon Name="poly7" Fill="PurpleFill2">
       <Dependency Name="A2" />
       <Dependency Name="B2" />
       <Dependency Name="C" />
     </Polygon>
+    <Segment Name="A2B2" Style="Purple" Step="GroupWithPrevious">
+      <Dependency Name="A2" />
+      <Dependency Name="B2" />
+    </Segment>
+    <Segment Name="CB2" Style="Purple" Step="GroupWithPrevious">
+      <Dependency Name="B2" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="CA2" Style="Purple" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="A2" />
+    </Segment>
     <Number Name="n8" Formula="distance(A2, B2)">
       <Dependency Name="A2" />
       <Dependency Name="B2" />

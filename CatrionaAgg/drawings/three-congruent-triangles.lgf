@@ -3,7 +3,7 @@
   <Viewport Left="-3.8465887282" Top="2.1145379206" Right="2.3824871131" Bottom="-3.8465887282" />
   <Scene Left="-3.8465887282" Top="2.1145379206" Right="2.3824871131" Bottom="-3.8465887282" />
   <Styles>
-    <ShapeStyle Name="Mint" Color="#00000000" StrokeWidth="2.5" Fill="#FFCCFEEE" Texture="Crayon">
+    <FillStyle Name="Mint" Fill="#FFCCFEEE" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,10 +12,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Green" Color="#FF10C882" StrokeWidth="3" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Green" Color="#FF10C882" StrokeWidth="3">
       <Dark Color="#FFA1F7D6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="GreenMark" Color="#FF10C882" StrokeWidth="2.5">
       <Dark Color="#FFA1F7D6" />
     </LineStyle>
@@ -53,26 +53,62 @@
       <Dependency Name="D" />
       <Dependency Name="F" />
     </Polygon>
-    <Region Name="r4" Style="Mint" Operation="Union">
+    <Region Name="r4" Fill="Mint" Operation="Union">
       <Dependency Name="poly1" />
       <Dependency Name="poly2" />
       <Dependency Name="poly3" />
     </Region>
-    <Polygon Name="poly5" Style="Green">
+    <Polygon Name="poly5" Filled="false">
       <Dependency Name="T" />
       <Dependency Name="B" />
       <Dependency Name="D" />
     </Polygon>
-    <Polygon Name="poly6" Style="Green">
+    <Segment Name="BT" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="T" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BD" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="D" />
+    </Segment>
+    <Segment Name="DT" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="D" />
+      <Dependency Name="T" />
+    </Segment>
+    <Polygon Name="poly6" Filled="false">
       <Dependency Name="A" />
       <Dependency Name="C" />
       <Dependency Name="E" />
     </Polygon>
-    <Polygon Name="poly7" Style="Green">
+    <Segment Name="AC" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="CE" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="E" />
+    </Segment>
+    <Segment Name="AE" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="E" />
+      <Dependency Name="A" />
+    </Segment>
+    <Polygon Name="poly7" Filled="false">
       <Dependency Name="C" />
       <Dependency Name="D" />
       <Dependency Name="F" />
     </Polygon>
+    <Segment Name="CD" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="D" />
+    </Segment>
+    <Segment Name="DF" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="D" />
+      <Dependency Name="F" />
+    </Segment>
+    <Segment Name="CF" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="F" />
+      <Dependency Name="C" />
+    </Segment>
     <Number Name="n8" Formula="distance(T, B)">
       <Dependency Name="T" />
       <Dependency Name="B" />

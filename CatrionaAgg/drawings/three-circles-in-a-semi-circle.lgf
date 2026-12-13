@@ -3,8 +3,11 @@
   <Viewport Left="-3.42" Top="3.42" Right="3.42" Bottom="-0.42" />
   <Scene Left="-3.42" Top="3.42" Right="3.42" Bottom="-0.42" />
   <Styles>
-    <ShapeStyle Name="Yellow" Color="#FF0896E8" StrokeWidth="3.5" Fill="#FFFEFEA5" Texture="FeltTip">
-      <Dark Color="#FF9ED8FA" Texture="None">
+    <LineStyle Name="Yellow" Color="#FF0896E8" StrokeWidth="3.5">
+      <Dark Color="#FF9ED8FA" />
+    </LineStyle>
+    <FillStyle Name="YellowFill" Fill="#FFFEFEA5" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFE6E65E" />
@@ -12,26 +15,26 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Circle" Color="#00000000" StrokeWidth="2.5" Fill="#FFFFFFFF">
+    </FillStyle>
+    <FillStyle Name="Circle" Fill="#FFFFFFFF">
       <Dark Fill="#FF2B2B2B" />
-    </ShapeStyle>
-    <ShapeStyle Name="Rim" Color="#FFEC8A26" StrokeWidth="3" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Rim" Color="#FFEC8A26" StrokeWidth="3">
       <Dark Color="#FFF07A1A" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="p1" Visible="false" X="0" Y="0" />
     <PointByCoordinates Name="p2" Visible="false" X="3" Y="0" />
     <PointByCoordinates Name="p3" Visible="false" X="-3" Y="0" />
-    <CircleSegment Name="a4" Style="Yellow">
+    <CircleSegment Name="a4" Style="Yellow" Fill="YellowFill">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
     </CircleSegment>
     <PointByCoordinates Name="p5" Visible="false" X="-1.7320508076" Y="1" />
     <PointByCoordinates Name="p6" Visible="false" X="-0.7320508076" Y="1" />
-    <Circle Name="c7" Style="Circle">
+    <Circle Name="c7" Fill="Circle" Outlined="false" Filled="true">
       <Dependency Name="p5" />
       <Dependency Name="p6" />
     </Circle>
@@ -41,7 +44,7 @@
     </Circle>
     <PointByCoordinates Name="p9" Visible="false" X="0" Y="2" />
     <PointByCoordinates Name="p10" Visible="false" X="1" Y="2" />
-    <Circle Name="c11" Style="Circle">
+    <Circle Name="c11" Fill="Circle" Outlined="false" Filled="true">
       <Dependency Name="p9" />
       <Dependency Name="p10" />
     </Circle>
@@ -51,7 +54,7 @@
     </Circle>
     <PointByCoordinates Name="p13" Visible="false" X="1.7320508076" Y="1" />
     <PointByCoordinates Name="p14" Visible="false" X="2.7320508076" Y="1" />
-    <Circle Name="c15" Style="Circle">
+    <Circle Name="c15" Fill="Circle" Outlined="false" Filled="true">
       <Dependency Name="p13" />
       <Dependency Name="p14" />
     </Circle>

@@ -5,12 +5,14 @@
     <LineStyle Name="4" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
     </LineStyle>
-    <ShapeStyle Name="5" Fill="#80FFFF00" Color="#FF000000">
+    <LineStyle Name="5" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
-    <ShapeStyle Name="6" Fill="#6E99FFFF" Color="#FF000000">
+    </LineStyle>
+    <FillStyle Name="5Fill" Fill="#80FFFF00" />
+    <LineStyle Name="6" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
+    </LineStyle>
+    <FillStyle Name="6Fill" Fill="#6E99FFFF" />
     <LineStyle Name="10" Color="#6E999999" StrokeWidth="5" />
   </Styles>
   <Figures>
@@ -77,17 +79,41 @@
       <Dependency Name="G" />
       <Dependency Name="B" />
     </LineTwoPoints>
-    <Polygon Name="BCA2" Style="5">
+    <Polygon Name="BCA2" Fill="5Fill">
       <Dependency Name="A2" />
       <Dependency Name="C" />
       <Dependency Name="B" />
     </Polygon>
-    <Polygon Name="BGFA2" Locked="true" Style="6">
+    <Segment Name="CA22" Style="5" Step="GroupWithPrevious">
+      <Dependency Name="A2" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="BC2" Style="5" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BA22" Style="6" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="A2" />
+    </Segment>
+    <Polygon Name="BGFA2" Locked="true" Fill="6Fill">
       <Dependency Name="A2" />
       <Dependency Name="F" />
       <Dependency Name="G" />
       <Dependency Name="B" />
     </Polygon>
+    <Segment Name="FA22" Style="6" Step="GroupWithPrevious">
+      <Dependency Name="A2" />
+      <Dependency Name="F" />
+    </Segment>
+    <Segment Name="FG" Style="6" Step="GroupWithPrevious">
+      <Dependency Name="F" />
+      <Dependency Name="G" />
+    </Segment>
+    <Segment Name="BG2" Style="6" Step="GroupWithPrevious">
+      <Dependency Name="G" />
+      <Dependency Name="B" />
+    </Segment>
     <PerpendicularLine Name="m" Visible="false" Style="4" RightAngleCorner="0">
       <Dependency Name="BA2" />
       <Dependency Name="C" />
@@ -112,12 +138,12 @@
     <PointLabel Name="PointLabel491" OffsetX="-13.2" OffsetY="1.6">
       <Dependency Name="a" />
     </PointLabel>
-    <LineTwoPoints Name="FG" Visible="false" Locked="true" Style="4">
+    <LineTwoPoints Name="FG2" Visible="false" Locked="true" Style="4">
       <Dependency Name="F" />
       <Dependency Name="G" />
     </LineTwoPoints>
     <IntersectionPoint Name="I" Visible="false" Style="FreePoint" Algorithm="IntersectLineAndLine">
-      <Dependency Name="FG" />
+      <Dependency Name="FG2" />
       <Dependency Name="BC" />
     </IntersectionPoint>
     <CircleByRadius Name="f" Visible="false" Style="4">
@@ -138,7 +164,7 @@
       <Dependency Name="I" />
     </LineTwoPoints>
     <IntersectionPoint Name="H3" Visible="false" Style="FreePoint" Algorithm="IntersectLineAndLine">
-      <Dependency Name="FG" />
+      <Dependency Name="FG2" />
       <Dependency Name="CA2" />
     </IntersectionPoint>
     <LineTwoPoints Name="IH3" Visible="false" Style="4">
@@ -158,26 +184,42 @@
       <Dependency Name="p" />
       <Dependency Name="q" />
     </IntersectionPoint>
-    <Polygon Name="IKJH3" Style="6">
+    <Polygon Name="IKJH3" Fill="6Fill">
       <Dependency Name="H3" />
       <Dependency Name="J" />
       <Dependency Name="K" />
       <Dependency Name="I" />
     </Polygon>
-    <LineTwoPoints Name="JH3" Visible="false" Style="4">
+    <Segment Name="JH3" Style="6" Step="GroupWithPrevious">
+      <Dependency Name="H3" />
+      <Dependency Name="J" />
+    </Segment>
+    <Segment Name="JK" Style="6" Step="GroupWithPrevious">
+      <Dependency Name="J" />
+      <Dependency Name="K" />
+    </Segment>
+    <Segment Name="IK2" Style="6" Step="GroupWithPrevious">
+      <Dependency Name="K" />
+      <Dependency Name="I" />
+    </Segment>
+    <Segment Name="IH32" Style="6" Step="GroupWithPrevious">
+      <Dependency Name="I" />
+      <Dependency Name="H3" />
+    </Segment>
+    <LineTwoPoints Name="JH32" Visible="false" Style="4">
       <Dependency Name="J" />
       <Dependency Name="H3" />
     </LineTwoPoints>
-    <LineTwoPoints Name="JK" Visible="false" Style="4">
+    <LineTwoPoints Name="JK2" Visible="false" Style="4">
       <Dependency Name="J" />
       <Dependency Name="K" />
     </LineTwoPoints>
     <IntersectionPoint Name="M" Visible="false" Style="FreePoint" Algorithm="IntersectLineAndLine">
-      <Dependency Name="JK" />
+      <Dependency Name="JK2" />
       <Dependency Name="BC" />
     </IntersectionPoint>
     <PerpendicularLine Name="r" Visible="false" Style="4" RightAngleCorner="0">
-      <Dependency Name="JK" />
+      <Dependency Name="JK2" />
       <Dependency Name="M" />
     </PerpendicularLine>
     <CircleByRadius Name="s" Visible="false" Style="4">
@@ -194,7 +236,7 @@
       <Dependency Name="M" />
     </LineTwoPoints>
     <IntersectionPoint Name="L" Visible="false" Style="FreePoint" Algorithm="IntersectLineAndLine">
-      <Dependency Name="JK" />
+      <Dependency Name="JK2" />
       <Dependency Name="CA2" />
     </IntersectionPoint>
     <LineTwoPoints Name="LM" Visible="false" Style="4">
@@ -202,7 +244,7 @@
       <Dependency Name="L" />
     </LineTwoPoints>
     <PerpendicularLine Name="t" Visible="false" Style="4" RightAngleCorner="0">
-      <Dependency Name="JK" />
+      <Dependency Name="JK2" />
       <Dependency Name="L" />
     </PerpendicularLine>
     <CircleByRadius Name="u" Visible="false" Style="4">
@@ -214,26 +256,42 @@
       <Dependency Name="t" />
       <Dependency Name="u" />
     </IntersectionPoint>
-    <Polygon Name="LMON" Style="6">
+    <Polygon Name="LMON" Fill="6Fill">
       <Dependency Name="L" />
       <Dependency Name="N" />
       <Dependency Name="O" />
       <Dependency Name="M" />
     </Polygon>
-    <LineTwoPoints Name="LN" Visible="false" Style="4">
+    <Segment Name="LN" Style="6" Step="GroupWithPrevious">
+      <Dependency Name="L" />
+      <Dependency Name="N" />
+    </Segment>
+    <Segment Name="NO" Style="6" Step="GroupWithPrevious">
+      <Dependency Name="N" />
+      <Dependency Name="O" />
+    </Segment>
+    <Segment Name="MO2" Style="6" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="M" />
+    </Segment>
+    <Segment Name="LM2" Style="6" Step="GroupWithPrevious">
+      <Dependency Name="M" />
+      <Dependency Name="L" />
+    </Segment>
+    <LineTwoPoints Name="LN2" Visible="false" Style="4">
       <Dependency Name="N" />
       <Dependency Name="L" />
     </LineTwoPoints>
-    <LineTwoPoints Name="NO" Visible="false" Style="4">
+    <LineTwoPoints Name="NO2" Visible="false" Style="4">
       <Dependency Name="N" />
       <Dependency Name="O" />
     </LineTwoPoints>
     <IntersectionPoint Name="Q" Visible="false" Style="FreePoint" Algorithm="IntersectLineAndLine">
-      <Dependency Name="NO" />
+      <Dependency Name="NO2" />
       <Dependency Name="BC" />
     </IntersectionPoint>
     <PerpendicularLine Name="v" Visible="false" Style="4" RightAngleCorner="0">
-      <Dependency Name="NO" />
+      <Dependency Name="NO2" />
       <Dependency Name="Q" />
     </PerpendicularLine>
     <CircleByRadius Name="w" Visible="false" Style="4">
@@ -250,7 +308,7 @@
       <Dependency Name="Q" />
     </LineTwoPoints>
     <IntersectionPoint Name="P" Visible="false" Style="FreePoint" Algorithm="IntersectLineAndLine">
-      <Dependency Name="NO" />
+      <Dependency Name="NO2" />
       <Dependency Name="CA2" />
     </IntersectionPoint>
     <LineTwoPoints Name="PQ" Visible="false" Style="4">
@@ -258,7 +316,7 @@
       <Dependency Name="P" />
     </LineTwoPoints>
     <PerpendicularLine Name="z" Visible="false" Style="4" RightAngleCorner="0">
-      <Dependency Name="NO" />
+      <Dependency Name="NO2" />
       <Dependency Name="P" />
     </PerpendicularLine>
     <CircleByRadius Name="c1" Visible="false" Style="4">
@@ -270,22 +328,38 @@
       <Dependency Name="z" />
       <Dependency Name="c1" />
     </IntersectionPoint>
-    <Polygon Name="PQSR" Style="6">
+    <Polygon Name="PQSR" Fill="6Fill">
       <Dependency Name="P" />
       <Dependency Name="R" />
       <Dependency Name="S" />
       <Dependency Name="Q" />
     </Polygon>
-    <LineTwoPoints Name="PR" Visible="false" Style="4">
+    <Segment Name="PR" Style="6" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="R" />
+    </Segment>
+    <Segment Name="RS" Style="6" Step="GroupWithPrevious">
+      <Dependency Name="R" />
+      <Dependency Name="S" />
+    </Segment>
+    <Segment Name="QS2" Style="6" Step="GroupWithPrevious">
+      <Dependency Name="S" />
+      <Dependency Name="Q" />
+    </Segment>
+    <Segment Name="PQ2" Style="6" Step="GroupWithPrevious">
+      <Dependency Name="Q" />
+      <Dependency Name="P" />
+    </Segment>
+    <LineTwoPoints Name="PR2" Visible="false" Style="4">
       <Dependency Name="R" />
       <Dependency Name="P" />
     </LineTwoPoints>
-    <LineTwoPoints Name="RS" Visible="false" Style="4">
+    <LineTwoPoints Name="RS2" Visible="false" Style="4">
       <Dependency Name="R" />
       <Dependency Name="S" />
     </LineTwoPoints>
     <IntersectionPoint Name="U" Visible="false" Style="FreePoint" Algorithm="IntersectLineAndLine">
-      <Dependency Name="RS" />
+      <Dependency Name="RS2" />
       <Dependency Name="BC" />
     </IntersectionPoint>
     <CircleByRadius Name="d1" Visible="false" Style="4">
@@ -294,7 +368,7 @@
       <Dependency Name="U" />
     </CircleByRadius>
     <PerpendicularLine Name="g1" Visible="false" Style="4" RightAngleCorner="0">
-      <Dependency Name="RS" />
+      <Dependency Name="RS2" />
       <Dependency Name="U" />
     </PerpendicularLine>
     <IntersectionPoint Name="W" Visible="false" Style="FreePoint" Algorithm="IntersectEllipseAndLine1">
@@ -306,7 +380,7 @@
       <Dependency Name="U" />
     </LineTwoPoints>
     <IntersectionPoint Name="T" Visible="false" Style="FreePoint" Algorithm="IntersectLineAndLine">
-      <Dependency Name="RS" />
+      <Dependency Name="RS2" />
       <Dependency Name="CA2" />
     </IntersectionPoint>
     <LineTwoPoints Name="TU" Visible="false" Style="4">
@@ -319,24 +393,40 @@
       <Dependency Name="T" />
     </CircleByRadius>
     <PerpendicularLine Name="h1" Visible="false" Style="4" RightAngleCorner="0">
-      <Dependency Name="RS" />
+      <Dependency Name="RS2" />
       <Dependency Name="T" />
     </PerpendicularLine>
     <IntersectionPoint Name="V" Visible="false" Style="FreePoint" Algorithm="IntersectEllipseAndLine1">
       <Dependency Name="f1" />
       <Dependency Name="h1" />
     </IntersectionPoint>
-    <Polygon Name="TUWV" Style="6">
+    <Polygon Name="TUWV" Fill="6Fill">
       <Dependency Name="T" />
       <Dependency Name="V" />
       <Dependency Name="W" />
       <Dependency Name="U" />
     </Polygon>
-    <LineTwoPoints Name="TV" Visible="false" Style="4">
+    <Segment Name="TV" Style="6" Step="GroupWithPrevious">
+      <Dependency Name="T" />
+      <Dependency Name="V" />
+    </Segment>
+    <Segment Name="VW" Style="6" Step="GroupWithPrevious">
+      <Dependency Name="V" />
+      <Dependency Name="W" />
+    </Segment>
+    <Segment Name="UW2" Style="6" Step="GroupWithPrevious">
+      <Dependency Name="W" />
+      <Dependency Name="U" />
+    </Segment>
+    <Segment Name="TU2" Style="6" Step="GroupWithPrevious">
+      <Dependency Name="U" />
+      <Dependency Name="T" />
+    </Segment>
+    <LineTwoPoints Name="TV2" Visible="false" Style="4">
       <Dependency Name="V" />
       <Dependency Name="T" />
     </LineTwoPoints>
-    <LineTwoPoints Name="VW" Visible="false" Style="4">
+    <LineTwoPoints Name="VW2" Visible="false" Style="4">
       <Dependency Name="V" />
       <Dependency Name="W" />
     </LineTwoPoints>

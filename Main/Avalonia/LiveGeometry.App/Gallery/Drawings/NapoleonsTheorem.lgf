@@ -8,9 +8,9 @@
     <LineStyle Name="4" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
     </LineStyle>
-    <ShapeStyle Name="5" Fill="#5DFFFF96" Color="#00FFFFFF" />
-    <ShapeStyle Name="11" Fill="#9975FF6C" Color="#00FFFFFF" />
-    <ShapeStyle Name="12" Fill="#7C7AE4FF" Color="#00FFFFFF" />
+    <FillStyle Name="5" Fill="#5DFFFF96" />
+    <FillStyle Name="11" Fill="#9975FF6C" />
+    <FillStyle Name="12" Fill="#7C7AE4FF" />
     <LineStyle Name="14" Color="#FF000000" StrokeWidth="2">
       <Dark Color="#FFD1D1D1" />
     </LineStyle>
@@ -19,7 +19,7 @@
     <FreePoint Name="A" Style="1" X="-2.0729166667" Y="0.8229166667" />
     <FreePoint Name="B" Style="1" X="3.3854166667" Y="-1.78125" />
     <FreePoint Name="C" Style="1" X="-0.0520833333" Y="-3.2395833333" />
-    <Polygon Name="ABC" Style="11">
+    <Polygon Name="ABC" Fill="11">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />
@@ -48,7 +48,7 @@
       <Dependency Name="d" />
       <Dependency Name="c" />
     </IntersectionPoint>
-    <Polygon Name="ABD" Style="12">
+    <Polygon Name="ABD" Fill="12">
       <Dependency Name="A" />
       <Dependency Name="D" />
       <Dependency Name="B" />
@@ -73,7 +73,7 @@
       <Dependency Name="g" />
       <Dependency Name="f" />
     </IntersectionPoint>
-    <Polygon Name="BCE" Style="12">
+    <Polygon Name="BCE" Fill="12">
       <Dependency Name="B" />
       <Dependency Name="E" />
       <Dependency Name="C" />
@@ -98,7 +98,7 @@
       <Dependency Name="k" />
       <Dependency Name="h" />
     </IntersectionPoint>
-    <Polygon Name="ACF" Style="12">
+    <Polygon Name="ACF" Fill="12">
       <Dependency Name="F" />
       <Dependency Name="A" />
       <Dependency Name="C" />
@@ -147,7 +147,7 @@
       <Dependency Name="s" />
       <Dependency Name="r" />
     </IntersectionPoint>
-    <Polygon Name="GHI" Style="5">
+    <Polygon Name="GHI" Fill="5">
       <Dependency Name="H" />
       <Dependency Name="G" />
       <Dependency Name="I" />

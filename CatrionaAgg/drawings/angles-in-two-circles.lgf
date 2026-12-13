@@ -9,9 +9,9 @@
     <LineStyle Name="Ground" Color="#FF8CCB1A" StrokeWidth="3.5">
       <Dark Color="#FFD7F3A5" />
     </LineStyle>
-    <ShapeStyle Name="Circle" Color="#FF038045" StrokeWidth="3.5" IsFilled="false">
+    <LineStyle Name="Circle" Color="#FF038045" StrokeWidth="3.5">
       <Dark Color="#FF9EFACF" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Brown" Color="#FF3F3414" StrokeWidth="3.5">
       <Dark Color="#FFE8DAB0" />
     </LineStyle>

@@ -58,8 +58,8 @@ How figures are built and worked out: the dependency graph, crossings, regions, 
   areas under graphs, other regions) by an `Operation` - Difference (the first without the
   others), Intersection, Union, Xor (2026-12-05: what an odd number of the operands cover;
   the Xor of the areas under two graphs is the area between them, whichever side of the
-  axis they are on) - with no edge of its own: the inside alone, filled (the palette's `BlueShape` by
-  default, so that it is told from the yellow polygon it lies over; an outlined style
+  axis they are on) - with no edge of its own: the inside alone, filled (the palette's `BlueGradient` by
+  default, `BlueShape` until 2026-12-13, so that it is told from the yellow polygon it lies over; Outlined ticked
   draws its true edge), in the Polygons layer, `<Region Operation="Union">` with its
   operands as dependencies. Disjoint parts are one region (a union of two circles apart);
   a set that comes to nothing (an intersection pulled apart) exists with area 0 and draws
@@ -121,7 +121,7 @@ How figures are built and worked out: the dependency graph, crossings, regions, 
   and the x-axis, or between two graphs, from one end to the other, each end as a graph's
   (an expression or a point). A figure with an inside (`IRegion`, `IShapeWithInterior`):
   the region tools, a point inside, the Area tool and the page's Area row take it; letter
-  S, `GradientGreenOutline` by default (2026-12-05; it was the regions' `BlueShape`). `Area` is the integral of |f - g|, never negative,
+  S, `GreenLine` with `GreenGradient` by default (`GradientGreenOutline` from 2026-12-05 to 2026-12-13; it was the regions' `BlueShape`). `Area` is the integral of |f - g|, never negative,
   the same whichever end comes first; `Integral` (a row of the page beside Area, and
   `S.Integral` in expressions) is the integral of f - g from From to To, negative under the
   axis and negative again from right to left. Worked out by `GraphAreaSampler`, which the
@@ -137,8 +137,9 @@ How figures are built and worked out: the dependency graph, crossings, regions, 
   the same polygons the tracer orients by). At a pole - a stretch that ends at a gap or a
   jump where a value is past the clamp (1/x across 0, tan x) - Area and Integral have no
   value; the shape is drawn clamped. A piece where the upper graph is under the lower one
-  (the axis) is drawn in `BelowStyle` (row "Style below"; saved as a `<Below Style="..."/>`
-  child, so that the file keeps the style with the ones it uses, and a paste brings it):
+  (the axis) is drawn in `BelowStyle` and `BelowFillStyle` (rows "Outline below" and "Fill
+  below", one "Style below" until 2026-12-13; saved as a `<Below Style="..." Fill="..."/>`
+  child, so that the file keeps the styles with the ones it uses, and a paste brings them):
   the area's own style until another is picked, and picking the area's own again makes it
   follow that one once more. Its second shape (`belowShape`) takes the visibility and the
   opacity of the first by binding, and has a selection halo of its own. A gradient is laid
@@ -314,11 +315,11 @@ How figures are built and worked out: the dependency graph, crossings, regions, 
   the length of an elliptical arc is Simpson's rule over t. They said r²·angle/π (a quarter
   disc of radius 2 had the area 4), and "not a number" for every ellipse - so did an Area
   or length measurement on one, and a circle given such an arc for its radius. Convert
-  to sector / segment / arc (`EllipseArc.Convert`) trades a default style for its
-  counterpart of the same hue (`StyleManager.ConvertStyle`, by the names a hue's styles
-  have, `LineStyleNameOf`...): a red arc becomes a red-outlined, flat-filled sector and
-  back to a red line, so the shape is seen at once; a style of the user's own stays where
-  its kind fits, else the new kind's default (a sector's shape style on an arc didn't). A point
+  to sector / segment / arc (`EllipseArc.Convert`) keeps the line as it is
+  (`StyleManager.ConvertStyle`): a red arc becomes a sector outlined in red and filled in
+  the sector's default gray, so the shape is seen at once, and a red line again; between a
+  sector and a segment the fill, Filled and Outlined stay too (until 2026-12-13 a default
+  line was traded for the outlined shape style of its hue and back). A point
   put on an arc from beyond its ends goes to the nearer end, the short way round
   (`GetNearestParameterFromPoint`). A point on a function graph exists wherever the
   function has a value: its place is not hit-tested, since a graph is hit by its samples
@@ -450,9 +451,9 @@ How figures are built and worked out: the dependency graph, crossings, regions, 
   mark, and it moved with every zoom. Its grid says the angle in degrees, like the number.
   Its Radius (`AngleArc.DefaultSize`, 20 px since 2026-10-08) is also the side of the
   square it draws at 90° (the square was `RightAngleMark.Size`, the perpendicular's own,
-  whatever the radius said). A mark takes a shape style as a circle does (`[StyleFor(typeof(AngleArc))]` on
-  `ShapeStyle`, not `IShapeWithInterior`, which the Area tool takes), the default being
-  the line: filled, the angle between the vertex and the first arc (the square of a right
+  whatever the radius said). A mark has a Fill and a Filled as a circle does (`FigureLooks.CanBeFilled`
+  names `AngleArc`; it is no `IShapeWithInterior`, which the Area tool takes), not filled
+  by default: filled, the angle between the vertex and the first arc (the square of a right
   angle) is filled, by a second path under the arcs (`AngleArc.FillShape`: a path's stroke
   outlines every figure in it, and the sector's radii must not be drawn over the sides;
   the arcs' own figures say `IsFilled = false`, or an open figure fills up to its chord),

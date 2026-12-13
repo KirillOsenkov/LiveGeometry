@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Purple" Color="#00000000" StrokeWidth="2.5" Fill="#FFAD8ECB" Texture="FeltTip">
+    <FillStyle Name="Purple" Fill="#FFAD8ECB" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,13 +15,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="3">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Pink" Color="#FFEC8AAA" StrokeWidth="2.5">
       <Dark Color="#FFF1A7BF" />
     </LineStyle>
@@ -48,17 +48,33 @@
       <Dependency Name="B" />
     </PointByCoordinates>
     <PointByCoordinates Name="TL" Visible="false" X="0" Y="4" />
-    <Polygon Name="poly4" Style="Purple">
+    <Polygon Name="poly4" Fill="Purple">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="X" />
     </Polygon>
-    <Polygon Name="poly5" Style="Frame">
+    <Polygon Name="poly5" Filled="false">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="TR" />
       <Dependency Name="TL" />
     </Polygon>
+    <Segment Name="AB" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BTR" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="TR" />
+    </Segment>
+    <Segment Name="TLTR" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="TR" />
+      <Dependency Name="TL" />
+    </Segment>
+    <Segment Name="ATL" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="TL" />
+      <Dependency Name="A" />
+    </Segment>
     <Segment Name="s6" Style="Ink">
       <Dependency Name="A" />
       <Dependency Name="T" />

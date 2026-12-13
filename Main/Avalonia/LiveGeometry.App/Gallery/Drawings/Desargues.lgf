@@ -26,29 +26,30 @@
     <PointStyle Name="12" Fill="#FF000000" Color="#FF000000">
       <Dark Fill="#FFD1D1D1" Color="#FFD1D1D1" />
     </PointStyle>
-    <ShapeStyle Name="14" Fill="#FFD5E3E3" Color="#FF8A8A8A" StrokeWidth="3">
+    <LineStyle Name="14" Color="#FF8A8A8A" StrokeWidth="3" />
+    <FillStyle Name="14Fill" Fill="#FFD5E3E3">
       <Dark Fill="#FF3C5C5C" />
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="15" Color="#FF8A8A8A" />
   </Styles>
   <Figures>
     <FreePoint Name="D" Style="1" X="-5.7315276974" Y="6.0834636087" />
     <FreePoint Name="F" Style="3" X="-5.4298683449" Y="3.0417318043" />
     <FreePoint Name="E" X="-6.8627502693" Y="4.6757199637" />
-    <Polygon Name="DEF" Style="14">
+    <Polygon Name="DEF" Fill="14Fill">
       <Dependency Name="D" />
       <Dependency Name="F" />
       <Dependency Name="E" />
     </Polygon>
-    <Segment Name="DF" Style="4">
+    <Segment Name="DF" Style="14">
       <Dependency Name="D" />
       <Dependency Name="F" />
     </Segment>
-    <Segment Name="EF" Style="4">
+    <Segment Name="EF" Style="14">
       <Dependency Name="F" />
       <Dependency Name="E" />
     </Segment>
-    <Segment Name="DE" Style="4">
+    <Segment Name="DE" Style="14">
       <Dependency Name="E" />
       <Dependency Name="D" />
     </Segment>
@@ -74,20 +75,20 @@
     <PointOnFigure Name="C" Style="FreePoint" X="-5.13849887814865" Y="5.132750452926316" Parameter="1.4131967991276">
       <Dependency Name="EG" />
     </PointOnFigure>
-    <Polygon Name="ABC" Style="14">
+    <Polygon Name="ABC" Fill="14Fill">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />
     </Polygon>
-    <Segment Name="AB" Style="4">
+    <Segment Name="AB" Style="14">
       <Dependency Name="A" />
       <Dependency Name="B" />
     </Segment>
-    <Segment Name="BC" Style="4">
+    <Segment Name="BC" Style="14">
       <Dependency Name="B" />
       <Dependency Name="C" />
     </Segment>
-    <Segment Name="AC" Style="4">
+    <Segment Name="AC" Style="14">
       <Dependency Name="C" />
       <Dependency Name="A" />
     </Segment>

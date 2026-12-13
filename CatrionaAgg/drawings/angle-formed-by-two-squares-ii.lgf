@@ -6,9 +6,9 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Frame" Color="#FF3002F8" StrokeWidth="4.5" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF3002F8" StrokeWidth="4.5">
       <Dark Color="#FFAF9EFA" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Magenta" Color="#FFF305EC" StrokeWidth="3.5">
       <Dark Color="#FFFA9EF7" />
     </LineStyle>
@@ -46,18 +46,50 @@
       <Dependency Name="P" />
       <Dependency Name="T" />
     </PointByCoordinates>
-    <Polygon Name="poly9" Style="Frame">
+    <Polygon Name="poly9" Filled="false">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
       <Dependency Name="P" />
     </Polygon>
-    <Polygon Name="poly10" Style="Frame">
+    <Segment Name="p1p2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p2p3" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="Pp3" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="P" />
+    </Segment>
+    <Segment Name="Pp1" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="p1" />
+    </Segment>
+    <Polygon Name="poly10" Filled="false">
       <Dependency Name="P" />
       <Dependency Name="T" />
       <Dependency Name="p7" />
       <Dependency Name="p8" />
     </Polygon>
+    <Segment Name="PT" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="T" />
+    </Segment>
+    <Segment Name="Tp7" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="T" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="p7p8" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p8" />
+    </Segment>
+    <Segment Name="Pp8" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p8" />
+      <Dependency Name="P" />
+    </Segment>
     <Segment Name="s11" Style="Magenta">
       <Dependency Name="T" />
       <Dependency Name="p1" />

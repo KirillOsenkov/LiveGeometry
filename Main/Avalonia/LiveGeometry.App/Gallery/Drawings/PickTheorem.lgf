@@ -8,9 +8,7 @@
     <LineStyle Name="8" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
     </LineStyle>
-    <ShapeStyle Name="13" Fill="#8000F2FF" Color="#FF000000">
-      <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
+    <FillStyle Name="13" Fill="#8000F2FF" />
   </Styles>
   <Figures>
     <FreePoint Name="A" Style="7" X="-5" Y="1" />
@@ -53,7 +51,7 @@
       <Dependency Name="H" />
       <Dependency Name="A" />
     </Segment>
-    <Polygon Name="ABCDEFGH" Style="13">
+    <Polygon Name="ABCDEFGH" Fill="13">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />

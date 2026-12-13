@@ -2,39 +2,51 @@
 <Drawing Version="1">
   <Viewport Left="-200" Top="150" Right="200" Bottom="-200" />
   <Styles>
-    <ShapeStyle Name="One" Fill="#A0F28C8C" Color="#C0303030" StrokeWidth="1.5">
-      <Dark Fill="#A0C04040" Color="#C0E0E0E0" />
-    </ShapeStyle>
+    <FillStyle Name="One" Fill="#A0F28C8C">
+      <Dark Fill="#A0C04040" />
+    </FillStyle>
     <PointStyle Name="PipOne" Size="11" Fill="#FFB81E1E" Color="#60000000">
       <Dark Fill="#FFFF8080" Color="#60FFFFFF" />
     </PointStyle>
-    <ShapeStyle Name="Six" Fill="#A08CB8F2" Color="#C0303030" StrokeWidth="1.5">
-      <Dark Fill="#A04060C0" Color="#C0E0E0E0" />
-    </ShapeStyle>
+    <FillStyle Name="Six" Fill="#A08CB8F2">
+      <Dark Fill="#A04060C0" />
+    </FillStyle>
     <PointStyle Name="PipSix" Size="11" Fill="#FF1E4FB8" Color="#60000000">
       <Dark Fill="#FF80A8FF" Color="#60FFFFFF" />
     </PointStyle>
-    <ShapeStyle Name="Two" Fill="#A0F2E08C" Color="#C0303030" StrokeWidth="1.5">
-      <Dark Fill="#A0C0A030" Color="#C0E0E0E0" />
-    </ShapeStyle>
+    <LineStyle Name="Two" Color="#C0303030" StrokeWidth="1.5">
+      <Dark Color="#C0E0E0E0" />
+    </LineStyle>
+    <FillStyle Name="TwoFill" Fill="#A0F2E08C">
+      <Dark Fill="#A0C0A030" />
+    </FillStyle>
     <PointStyle Name="PipTwo" Size="11" Fill="#FFA08A00" Color="#60000000">
       <Dark Fill="#FFFFE060" Color="#60FFFFFF" />
     </PointStyle>
-    <ShapeStyle Name="Five" Fill="#A0A0E0A0" Color="#C0303030" StrokeWidth="1.5">
-      <Dark Fill="#A040A050" Color="#C0E0E0E0" />
-    </ShapeStyle>
+    <LineStyle Name="Five" Color="#C0303030" StrokeWidth="1.5">
+      <Dark Color="#C0E0E0E0" />
+    </LineStyle>
+    <FillStyle Name="FiveFill" Fill="#A0A0E0A0">
+      <Dark Fill="#A040A050" />
+    </FillStyle>
     <PointStyle Name="PipFive" Size="11" Fill="#FF1E8A3C" Color="#60000000">
       <Dark Fill="#FF80E8A0" Color="#60FFFFFF" />
     </PointStyle>
-    <ShapeStyle Name="Three" Fill="#A0D0A0F0" Color="#C0303030" StrokeWidth="1.5">
-      <Dark Fill="#A08050C0" Color="#C0E0E0E0" />
-    </ShapeStyle>
+    <LineStyle Name="Three" Color="#C0303030" StrokeWidth="1.5">
+      <Dark Color="#C0E0E0E0" />
+    </LineStyle>
+    <FillStyle Name="ThreeFill" Fill="#A0D0A0F0">
+      <Dark Fill="#A08050C0" />
+    </FillStyle>
     <PointStyle Name="PipThree" Size="11" Fill="#FF7A2EB8" Color="#60000000">
       <Dark Fill="#FFD0A0FF" Color="#60FFFFFF" />
     </PointStyle>
-    <ShapeStyle Name="Four" Fill="#A0F2B88C" Color="#C0303030" StrokeWidth="1.5">
-      <Dark Fill="#A0C07030" Color="#C0E0E0E0" />
-    </ShapeStyle>
+    <LineStyle Name="Four" Color="#C0303030" StrokeWidth="1.5">
+      <Dark Color="#C0E0E0E0" />
+    </LineStyle>
+    <FillStyle Name="FourFill" Fill="#A0F2B88C">
+      <Dark Fill="#A0C07030" />
+    </FillStyle>
     <PointStyle Name="PipFour" Size="11" Fill="#FFC05A10" Color="#60000000">
       <Dark Fill="#FFFFB070" Color="#60FFFFFF" />
     </PointStyle>
@@ -74,37 +86,85 @@
       <Dependency Name="turn" />
       <Dependency Name="tilt" />
     </PointByCoordinates>
-    <Polygon Name="FaceOne" Style="One">
+    <Polygon Name="FaceOne" Fill="One">
       <Dependency Name="CornerLBF" />
       <Dependency Name="CornerRBF" />
       <Dependency Name="CornerRTF" />
       <Dependency Name="CornerLTF" />
     </Polygon>
-    <Polygon Name="FaceSix" Style="Six">
+    <Segment Name="CornerLBFCornerRBF" Style="Five" Step="GroupWithPrevious">
+      <Dependency Name="CornerLBF" />
+      <Dependency Name="CornerRBF" />
+    </Segment>
+    <Segment Name="CornerRBFCornerRTF" Style="Three" Step="GroupWithPrevious">
+      <Dependency Name="CornerRBF" />
+      <Dependency Name="CornerRTF" />
+    </Segment>
+    <Segment Name="CornerLTFCornerRTF" Style="Two" Step="GroupWithPrevious">
+      <Dependency Name="CornerRTF" />
+      <Dependency Name="CornerLTF" />
+    </Segment>
+    <Segment Name="CornerLBFCornerLTF" Style="Four" Step="GroupWithPrevious">
+      <Dependency Name="CornerLTF" />
+      <Dependency Name="CornerLBF" />
+    </Segment>
+    <Polygon Name="FaceSix" Fill="Six">
       <Dependency Name="CornerLBK" />
       <Dependency Name="CornerRBK" />
       <Dependency Name="CornerRTK" />
       <Dependency Name="CornerLTK" />
     </Polygon>
-    <Polygon Name="FaceTwo" Style="Two">
+    <Segment Name="CornerLBKCornerRBK" Style="Five" Step="GroupWithPrevious">
+      <Dependency Name="CornerLBK" />
+      <Dependency Name="CornerRBK" />
+    </Segment>
+    <Segment Name="CornerRBKCornerRTK" Style="Three" Step="GroupWithPrevious">
+      <Dependency Name="CornerRBK" />
+      <Dependency Name="CornerRTK" />
+    </Segment>
+    <Segment Name="CornerLTKCornerRTK" Style="Two" Step="GroupWithPrevious">
+      <Dependency Name="CornerRTK" />
+      <Dependency Name="CornerLTK" />
+    </Segment>
+    <Segment Name="CornerLBKCornerLTK" Style="Four" Step="GroupWithPrevious">
+      <Dependency Name="CornerLTK" />
+      <Dependency Name="CornerLBK" />
+    </Segment>
+    <Polygon Name="FaceTwo" Fill="TwoFill">
       <Dependency Name="CornerLTK" />
       <Dependency Name="CornerRTK" />
       <Dependency Name="CornerRTF" />
       <Dependency Name="CornerLTF" />
     </Polygon>
-    <Polygon Name="FaceFive" Style="Five">
+    <Segment Name="CornerRTFCornerRTK" Style="Three" Step="GroupWithPrevious">
+      <Dependency Name="CornerRTK" />
+      <Dependency Name="CornerRTF" />
+    </Segment>
+    <Segment Name="CornerLTFCornerLTK" Style="Four" Step="GroupWithPrevious">
+      <Dependency Name="CornerLTF" />
+      <Dependency Name="CornerLTK" />
+    </Segment>
+    <Polygon Name="FaceFive" Fill="FiveFill">
       <Dependency Name="CornerLBK" />
       <Dependency Name="CornerRBK" />
       <Dependency Name="CornerRBF" />
       <Dependency Name="CornerLBF" />
     </Polygon>
-    <Polygon Name="FaceThree" Style="Three">
+    <Segment Name="CornerRBFCornerRBK" Style="Three" Step="GroupWithPrevious">
+      <Dependency Name="CornerRBK" />
+      <Dependency Name="CornerRBF" />
+    </Segment>
+    <Segment Name="CornerLBFCornerLBK" Style="Four" Step="GroupWithPrevious">
+      <Dependency Name="CornerLBF" />
+      <Dependency Name="CornerLBK" />
+    </Segment>
+    <Polygon Name="FaceThree" Fill="ThreeFill">
       <Dependency Name="CornerRBK" />
       <Dependency Name="CornerRTK" />
       <Dependency Name="CornerRTF" />
       <Dependency Name="CornerRBF" />
     </Polygon>
-    <Polygon Name="FaceFour" Style="Four">
+    <Polygon Name="FaceFour" Fill="FourFill">
       <Dependency Name="CornerLBK" />
       <Dependency Name="CornerLTK" />
       <Dependency Name="CornerLTF" />

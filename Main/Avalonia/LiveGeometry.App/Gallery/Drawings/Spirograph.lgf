@@ -2,12 +2,13 @@
 <Drawing Version="1">
   <Viewport Left="-7.5" Top="6" Right="7.5" Bottom="-7.5" />
   <Styles>
-    <ShapeStyle Name="Ring" IsFilled="false" Color="#FFB8BCC8" StrokeWidth="10">
+    <LineStyle Name="Ring" Color="#FFB8BCC8" StrokeWidth="10">
       <Dark Color="#FF4A5061" />
-    </ShapeStyle>
-    <ShapeStyle Name="Roller" Fill="#18808080" Color="#FF8A94A6" StrokeWidth="2">
+    </LineStyle>
+    <LineStyle Name="Roller" Color="#FF8A94A6" StrokeWidth="2">
       <Dark Color="#FF9AA6B8" />
-    </ShapeStyle>
+    </LineStyle>
+    <FillStyle Name="RollerFill" Fill="#18808080" />
     <PointStyle Name="Hub" Size="12" Fill="#FFFFE066" Color="#FF806000" StrokeWidth="1.5" />
     <PointStyle Name="Pen" Size="12" Fill="#FFE0362B" Color="#FF7A1A14" />
     <PointStyle Name="Pen2" Fill="#FF2F7BD6" Color="#FF163C6B" />
@@ -37,7 +38,7 @@
     <PointOnFigure Name="C" Style="Hub" X="2.175634888947325" Y="2.741644183696192" Parameter="0.9">
       <Dependency Name="Track" />
     </PointOnFigure>
-    <CircleByRadius Name="Roller" Style="Roller">
+    <CircleByRadius Name="Roller" Style="Roller" Fill="RollerFill" Filled="true">
       <Dependency Name="r" />
       <Dependency Name="C" />
     </CircleByRadius>

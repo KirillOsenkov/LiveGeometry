@@ -9,9 +9,12 @@
     <LineStyle Name="Orange" Color="#FFE06A10" StrokeWidth="3">
       <Dark Color="#FFF8C6A0" />
     </LineStyle>
-    <ShapeStyle Name="Red" Color="#FFE8124E" StrokeWidth="1" Fill="#FFE8124E">
-      <Dark Color="#FFF8A0B9" Fill="#FFF8A0B9" />
-    </ShapeStyle>
+    <LineStyle Name="Red" Color="#FFE8124E" StrokeWidth="1">
+      <Dark Color="#FFF8A0B9" />
+    </LineStyle>
+    <FillStyle Name="RedFill2" Fill="#FFE8124E">
+      <Dark Fill="#FFF8A0B9" />
+    </FillStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="4">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -87,7 +90,7 @@
       <Dependency Name="C" />
       <Dependency Name="n11" />
     </PointByCoordinates>
-    <CircleSector Name="a14" Style="Red">
+    <CircleSector Name="a14" Style="Red" Fill="RedFill2">
       <Dependency Name="P" />
       <Dependency Name="p12" />
       <Dependency Name="p13" />
@@ -110,7 +113,7 @@
       <Dependency Name="E" />
       <Dependency Name="n16" />
     </PointByCoordinates>
-    <CircleSector Name="a19" Style="Red">
+    <CircleSector Name="a19" Style="Red" Fill="RedFill2">
       <Dependency Name="D" />
       <Dependency Name="p17" />
       <Dependency Name="p18" />
@@ -133,7 +136,7 @@
       <Dependency Name="A" />
       <Dependency Name="n21" />
     </PointByCoordinates>
-    <CircleSector Name="a24" Style="Red">
+    <CircleSector Name="a24" Style="Red" Fill="RedFill2">
       <Dependency Name="F" />
       <Dependency Name="p22" />
       <Dependency Name="p23" />

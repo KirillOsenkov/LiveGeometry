@@ -6,18 +6,21 @@
     <LineStyle Name="Pink" Color="#FFE04A94" StrokeWidth="3">
       <Dark Color="#FFF0A8CC" />
     </LineStyle>
-    <ShapeStyle Name="Circle" Color="#FF2EA3B5" StrokeWidth="4" IsFilled="false">
+    <LineStyle Name="Circle" Color="#FF2EA3B5" StrokeWidth="4">
       <Dark Color="#FFAEE2EA" />
-    </ShapeStyle>
-    <ShapeStyle Name="Box" Color="#FF2D3FA6" StrokeWidth="3" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Box" Color="#FF2D3FA6" StrokeWidth="3">
       <Dark Color="#FFAFB7E9" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="BoxLine" Color="#FF2D3FA6" StrokeWidth="3">
       <Dark Color="#FFAFB7E9" />
     </LineStyle>
-    <ShapeStyle Name="PinkDot" Color="#FFE04A94" StrokeWidth="1" Fill="#FFE04A94">
-      <Dark Color="#FFF0A8CC" Fill="#FFF0A8CC" />
-    </ShapeStyle>
+    <LineStyle Name="PinkDot" Color="#FFE04A94" StrokeWidth="1">
+      <Dark Color="#FFF0A8CC" />
+    </LineStyle>
+    <FillStyle Name="PinkDotFill" Fill="#FFE04A94">
+      <Dark Fill="#FFF0A8CC" />
+    </FillStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="p1" Visible="false" X="-0.12" Y="4" />
@@ -66,12 +69,28 @@
     <PointByCoordinates Name="p23" Visible="false" X="3.4142135624" Y="0.5857864376" />
     <PointByCoordinates Name="p24" Visible="false" X="3.4142135624" Y="3.4142135624" />
     <PointByCoordinates Name="p25" Visible="false" X="0.5857864376" Y="3.4142135624" />
-    <Polygon Name="poly26" Style="Box">
+    <Polygon Name="poly26" Filled="false">
       <Dependency Name="p22" />
       <Dependency Name="p23" />
       <Dependency Name="p24" />
       <Dependency Name="p25" />
     </Polygon>
+    <Segment Name="p22p23" Style="Box" Step="GroupWithPrevious">
+      <Dependency Name="p22" />
+      <Dependency Name="p23" />
+    </Segment>
+    <Segment Name="p23p24" Style="Box" Step="GroupWithPrevious">
+      <Dependency Name="p23" />
+      <Dependency Name="p24" />
+    </Segment>
+    <Segment Name="p24p25" Style="Box" Step="GroupWithPrevious">
+      <Dependency Name="p24" />
+      <Dependency Name="p25" />
+    </Segment>
+    <Segment Name="p22p25" Style="Box" Step="GroupWithPrevious">
+      <Dependency Name="p25" />
+      <Dependency Name="p22" />
+    </Segment>
     <PointByCoordinates Name="p27" Visible="false" X="6" Y="2" />
     <PointByCoordinates Name="p28" Visible="false" X="8" Y="2" />
     <Circle Name="c29" Style="Circle">
@@ -82,12 +101,28 @@
     <PointByCoordinates Name="p31" Visible="false" X="6.894427191" Y="0.211145618" />
     <PointByCoordinates Name="p32" Visible="false" X="6.894427191" Y="3.788854382" />
     <PointByCoordinates Name="p33" Visible="false" X="5.105572809" Y="3.788854382" />
-    <Polygon Name="poly34" Style="Box">
+    <Polygon Name="poly34" Filled="false">
       <Dependency Name="p30" />
       <Dependency Name="p31" />
       <Dependency Name="p32" />
       <Dependency Name="p33" />
     </Polygon>
+    <Segment Name="p30p31" Style="Box" Step="GroupWithPrevious">
+      <Dependency Name="p30" />
+      <Dependency Name="p31" />
+    </Segment>
+    <Segment Name="p31p32" Style="Box" Step="GroupWithPrevious">
+      <Dependency Name="p31" />
+      <Dependency Name="p32" />
+    </Segment>
+    <Segment Name="p32p33" Style="Box" Step="GroupWithPrevious">
+      <Dependency Name="p32" />
+      <Dependency Name="p33" />
+    </Segment>
+    <Segment Name="p30p33" Style="Box" Step="GroupWithPrevious">
+      <Dependency Name="p33" />
+      <Dependency Name="p30" />
+    </Segment>
     <PointByCoordinates Name="p35" Visible="false" X="5.105572809" Y="2" />
     <PointByCoordinates Name="p36" Visible="false" X="6.894427191" Y="2" />
     <Segment Name="s37" Style="BoxLine">
@@ -104,12 +139,28 @@
     <PointByCoordinates Name="p42" Visible="false" X="10.632455532" Y="0.1026334039" />
     <PointByCoordinates Name="p43" Visible="false" X="10.632455532" Y="3.8973665961" />
     <PointByCoordinates Name="p44" Visible="false" X="9.367544468" Y="3.8973665961" />
-    <Polygon Name="poly45" Style="Box">
+    <Polygon Name="poly45" Filled="false">
       <Dependency Name="p41" />
       <Dependency Name="p42" />
       <Dependency Name="p43" />
       <Dependency Name="p44" />
     </Polygon>
+    <Segment Name="p41p42" Style="Box" Step="GroupWithPrevious">
+      <Dependency Name="p41" />
+      <Dependency Name="p42" />
+    </Segment>
+    <Segment Name="p42p43" Style="Box" Step="GroupWithPrevious">
+      <Dependency Name="p42" />
+      <Dependency Name="p43" />
+    </Segment>
+    <Segment Name="p43p44" Style="Box" Step="GroupWithPrevious">
+      <Dependency Name="p43" />
+      <Dependency Name="p44" />
+    </Segment>
+    <Segment Name="p41p44" Style="Box" Step="GroupWithPrevious">
+      <Dependency Name="p44" />
+      <Dependency Name="p41" />
+    </Segment>
     <PointByCoordinates Name="p46" Visible="false" X="9.367544468" Y="1.367544468" />
     <PointByCoordinates Name="p47" Visible="false" X="10.632455532" Y="1.367544468" />
     <Segment Name="s48" Style="BoxLine">
@@ -124,19 +175,19 @@
     </Segment>
     <PointByCoordinates Name="p52" Visible="false" X="12.75" Y="2.3" />
     <PointByCoordinates Name="p53" Visible="false" X="12.85" Y="2.3" />
-    <Circle Name="c54" Style="PinkDot">
+    <Circle Name="c54" Style="PinkDot" Fill="PinkDotFill" Filled="true">
       <Dependency Name="p52" />
       <Dependency Name="p53" />
     </Circle>
     <PointByCoordinates Name="p55" Visible="false" X="13.17" Y="2.3" />
     <PointByCoordinates Name="p56" Visible="false" X="13.27" Y="2.3" />
-    <Circle Name="c57" Style="PinkDot">
+    <Circle Name="c57" Style="PinkDot" Fill="PinkDotFill" Filled="true">
       <Dependency Name="p55" />
       <Dependency Name="p56" />
     </Circle>
     <PointByCoordinates Name="p58" Visible="false" X="13.59" Y="2.3" />
     <PointByCoordinates Name="p59" Visible="false" X="13.69" Y="2.3" />
-    <Circle Name="c60" Style="PinkDot">
+    <Circle Name="c60" Style="PinkDot" Fill="PinkDotFill" Filled="true">
       <Dependency Name="p58" />
       <Dependency Name="p59" />
     </Circle>

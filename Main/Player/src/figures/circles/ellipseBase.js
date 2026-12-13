@@ -50,8 +50,7 @@ class EllipseBase extends ShapeBase {
         }
 
         // the fill
-        const style = this.resolvedStyle;
-        if (style != null && style.isFilled === true && fromEdge < 0) {
+        if (this.canBeFilled && this.filled && fromEdge < 0) {
             return this;
         }
 

@@ -3,7 +3,7 @@
   <Viewport Left="-4.707" Top="11.3672540378" Right="29.607" Bottom="-10.7672540378" />
   <Scene Left="-4.707" Top="11.3672540378" Right="29.607" Bottom="-10.7672540378" />
   <Styles>
-    <ShapeStyle Name="Blue" Color="#00000000" StrokeWidth="2.5" Fill="#FF66C4E6" Texture="Crayon">
+    <FillStyle Name="Blue" Fill="#FF66C4E6" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,8 +12,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Green" Color="#00000000" StrokeWidth="2.5" Fill="#FFE6F9AD" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Green" Fill="#FFE6F9AD" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -22,8 +22,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Aqua" Color="#00000000" StrokeWidth="2.5" Fill="#FFA8F5DF" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Aqua" Fill="#FFA8F5DF" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -32,13 +32,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="GreenLine" Color="#FF1B9A1B" StrokeWidth="3.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="GreenLine" Color="#FF1B9A1B" StrokeWidth="3.5">
       <Dark Color="#FFA8F0A8" />
-    </ShapeStyle>
-    <ShapeStyle Name="BlueLine" Color="#FF080680" StrokeWidth="3.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="BlueLine" Color="#FF080680" StrokeWidth="3.5">
       <Dark Color="#FFA09EFA" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Arrow" Color="#FF2A1A10" StrokeWidth="3">
       <Dark Color="#FFE8C6B0" />
     </LineStyle>
@@ -76,19 +76,19 @@
       <Dependency Name="p11" />
       <Dependency Name="p12" />
     </Polygon>
-    <Region Name="r15" Style="Blue" Operation="Difference">
+    <Region Name="r15" Fill="Blue" Operation="Difference">
       <Dependency Name="poly13" />
       <Dependency Name="poly14" />
     </Region>
-    <Region Name="r16" Style="Green" Operation="Difference">
+    <Region Name="r16" Fill="Green" Operation="Difference">
       <Dependency Name="poly14" />
       <Dependency Name="poly13" />
     </Region>
-    <Region Name="r17" Style="Aqua" Operation="Intersection">
+    <Region Name="r17" Fill="Aqua" Operation="Intersection">
       <Dependency Name="poly13" />
       <Dependency Name="poly14" />
     </Region>
-    <Polygon Name="poly18" Style="GreenLine">
+    <Polygon Name="poly18" Filled="false">
       <Dependency Name="p7" />
       <Dependency Name="p8" />
       <Dependency Name="p9" />
@@ -96,7 +96,31 @@
       <Dependency Name="p11" />
       <Dependency Name="p12" />
     </Polygon>
-    <Polygon Name="poly19" Style="BlueLine">
+    <Segment Name="p7p8" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p8" />
+    </Segment>
+    <Segment Name="p8p9" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="p8" />
+      <Dependency Name="p9" />
+    </Segment>
+    <Segment Name="p9p10" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="p9" />
+      <Dependency Name="p10" />
+    </Segment>
+    <Segment Name="p10p11" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="p10" />
+      <Dependency Name="p11" />
+    </Segment>
+    <Segment Name="p11p12" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="p11" />
+      <Dependency Name="p12" />
+    </Segment>
+    <Segment Name="p7p12" Style="GreenLine" Step="GroupWithPrevious">
+      <Dependency Name="p12" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Polygon Name="poly19" Filled="false">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
@@ -104,6 +128,30 @@
       <Dependency Name="p5" />
       <Dependency Name="p6" />
     </Polygon>
+    <Segment Name="p1p2" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p2p3" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p3p4" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p4p5" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="p5p6" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p1p6" Style="BlueLine" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p1" />
+    </Segment>
     <Number Name="n20" Formula="distance(p1, p2)">
       <Dependency Name="p1" />
       <Dependency Name="p2" />

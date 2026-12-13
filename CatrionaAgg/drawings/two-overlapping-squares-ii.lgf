@@ -3,7 +3,7 @@
   <Viewport Left="-0.5634891303" Top="5.9300522763" Right="8.6133338493" Bottom="-1.1634891303" />
   <Scene Left="-0.5634891303" Top="5.9300522763" Right="8.6133338493" Bottom="-1.1634891303" />
   <Styles>
-    <ShapeStyle Name="Yellow" Color="#00000000" StrokeWidth="2.5" Fill="#FFFFEC02" Texture="FeltTip">
+    <FillStyle Name="Yellow" Fill="#FFFFEC02" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,8 +12,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Orange" Color="#00000000" StrokeWidth="2.5" Fill="#FFFE9A10" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="Orange" Fill="#FFFE9A10" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -22,10 +22,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="Q" Visible="false" X="4.472135955" Y="0" />
@@ -35,30 +35,62 @@
     <PointByCoordinates Name="X" Visible="false" X="4.472135955" Y="4.472135955" />
     <PointByCoordinates Name="p1" Visible="false" X="0" Y="0" />
     <PointByCoordinates Name="p2" Visible="false" X="0" Y="4.472135955" />
-    <Polygon Name="poly3" Style="Yellow">
+    <Polygon Name="poly3" Fill="Yellow">
       <Dependency Name="p1" />
       <Dependency Name="Q" />
       <Dependency Name="L" />
       <Dependency Name="X" />
       <Dependency Name="p2" />
     </Polygon>
-    <Polygon Name="poly4" Style="Orange">
+    <Polygon Name="poly4" Fill="Orange">
       <Dependency Name="Q" />
       <Dependency Name="R" />
       <Dependency Name="U" />
       <Dependency Name="X" />
     </Polygon>
-    <Polygon Name="poly5" Style="Frame" Z="1">
+    <Polygon Name="poly5" Filled="false" Z="1">
       <Dependency Name="p1" />
       <Dependency Name="Q" />
       <Dependency Name="X" />
       <Dependency Name="p2" />
     </Polygon>
-    <Polygon Name="poly6" Style="Frame" Z="1">
+    <Segment Name="Qp1" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="Q" />
+    </Segment>
+    <Segment Name="QX" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="Q" />
+      <Dependency Name="X" />
+    </Segment>
+    <Segment Name="Xp2" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="X" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p1p2" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p1" />
+    </Segment>
+    <Polygon Name="poly6" Filled="false" Z="1">
       <Dependency Name="Q" />
       <Dependency Name="R" />
       <Dependency Name="U" />
       <Dependency Name="L" />
     </Polygon>
+    <Segment Name="QR" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="Q" />
+      <Dependency Name="R" />
+    </Segment>
+    <Segment Name="RU" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="R" />
+      <Dependency Name="U" />
+    </Segment>
+    <Segment Name="LU" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="U" />
+      <Dependency Name="L" />
+    </Segment>
+    <Segment Name="LQ" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="L" />
+      <Dependency Name="Q" />
+    </Segment>
   </Figures>
 </Drawing>

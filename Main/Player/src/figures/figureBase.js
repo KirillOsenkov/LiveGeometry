@@ -25,6 +25,9 @@ class FigureBase {
         this.layerValue = 0;
         this.zValue = 0;
         this.styleValue = null;
+        this.fillStyleValue = null;
+        this.filledValue = null;
+        this.outlinedValue = null;
         this.selectedValue = false;
         this.enabled = true;
 
@@ -122,7 +125,7 @@ class FigureBase {
         this.auxiliary = Xml.readBool(element, "Auxiliary", false);
         this.isHitTestVisible = Xml.readBool(element, "IsHitTestVisible", true);
         this.z = Xml.readInt(element, "Z", 0);
-        const styleName = element.getAttribute("Style");
+        const styleName = element.getAttribute(this.styleAttributeName);
         if (styleName != null && this.drawing != null && this.drawing.styleManager != null) {
             const style = this.drawing.styleManager.get(styleName);
             if (style != null) {
@@ -130,7 +133,87 @@ class FigureBase {
             }
         }
 
+        this.readFill(element);
         this.flipped = Xml.readBool(element, "Flipped", false);
+    }
+
+    // Fill and outline (FigureBase.cs, "Fill and outline"): a figure with an inside has a
+    // fill style for it and says whether it shows it (filled). Its outline is a line style:
+    // its own style where it draws the outline itself (a circle, a sector, a region), and
+    // then it says whether it draws it (outlined); the segments along its sides for a
+    // polygon, whose own style is its fill (styleIsFill).
+
+    /** Whether the figure has an inside to fill */
+    get canBeFilled() {
+        return FigureLooks.canBeFilled(this);
+    }
+
+    /** Whether the figure's own style is its fill and its outline is its side segments: a polygon */
+    get styleIsFill() {
+        return this.canBeFilled && FigureLooks.styleIsFill(this);
+    }
+
+    /** The attribute of a file that names the figure's own style: Fill where that is what it is */
+    get styleAttributeName() {
+        return this.styleIsFill ? "Fill" : "Style";
+    }
+
+    /** What the inside is filled with while filled: a second style beside the line of the outline, or the figure's own style */
+    get fillStyle() {
+        return this.styleIsFill ? this.style : this.fillStyleValue;
+    }
+
+    set fillStyle(value) {
+        if (this.styleIsFill) {
+            this.style = value;
+            return;
+        }
+
+        if (this.fillStyleValue === value) {
+            return;
+        }
+
+        this.fillStyleValue = value;
+        this.applyStyle();
+    }
+
+    /** Whether the inside is filled; a file says it only where a figure of the kind isn't so by itself */
+    get filled() {
+        return this.filledValue ?? FigureLooks.filledByDefault(this);
+    }
+
+    set filled(value) {
+        this.filledValue = value;
+        this.applyStyle();
+    }
+
+    /** Whether the figure draws its outline, in its line style */
+    get outlined() {
+        return this.outlinedValue ?? FigureLooks.outlinedByDefault(this);
+    }
+
+    set outlined(value) {
+        this.outlinedValue = value;
+        this.applyStyle();
+    }
+
+    readFill(element) {
+        if (!this.canBeFilled) {
+            return;
+        }
+
+        if (!this.styleIsFill) {
+            const fillName = element.getAttribute("Fill");
+            const fill = fillName != null ? this.drawing?.styleManager?.get(fillName) : null;
+            if (fill instanceof FillStyle) {
+                this.fillStyleValue = fill;
+            }
+
+            this.outlinedValue = Xml.readBool(element, "Outlined", FigureLooks.outlinedByDefault(this));
+        }
+
+        this.filledValue = Xml.readBool(element, "Filled", FigureLooks.filledByDefault(this));
+        this.applyStyle();
     }
 
     get serializable() {
@@ -271,6 +354,11 @@ class FigureBase {
     ensureStyleAssigned() {
         if (this.style == null && this.drawing != null) {
             this.style = this.drawing.styleManager.assignDefaultStyle(this);
+        }
+
+        // the fill of its kind too, for a figure with an outline of its own
+        if (this.fillStyleValue == null && this.drawing != null && this.canBeFilled && !this.styleIsFill) {
+            this.fillStyle = this.drawing.styleManager.getDefaultFillStyle(this);
         }
     }
 

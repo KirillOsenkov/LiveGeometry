@@ -19,23 +19,23 @@
     <TextStyle Name="Answer" FontSize="18" Color="#FFC62828" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FFC62828" />
     </TextStyle>
-    <ShapeStyle Name="Beach" Color="#00000000">
+    <FillStyle Name="Beach">
       <Fill>
         <LinearGradientBrush EndPoint="0,1">
           <GradientStop Color="#FFF6E7BC" />
           <GradientStop Color="#FFE3CB8F" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Grass edge" Color="#FF78B556" StrokeWidth="1.5" />
-    <ShapeStyle Name="Water" Color="#00000000">
+    <FillStyle Name="Water">
       <Fill>
         <LinearGradientBrush EndPoint="0,1">
           <GradientStop Color="#FF9BE2EE" />
           <GradientStop Color="#FF2675A3" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Foam" Color="#D9FFFFFF" StrokeWidth="2.5" />
     <LineStyle Name="Across" Color="#FF16384F" StrokeWidth="2.5" Dash="Dot" />
     <LineStyle Name="Walk" Color="#FF7A4A1E" StrokeWidth="2.5" Dash="Dash" />
@@ -80,7 +80,7 @@
     <PointByCoordinates Name="Beach10" Visible="false" X="0.21" Y="0.78" />
     <PointByCoordinates Name="Beach11" Visible="false" X="-1.38" Y="0.31" />
     <PointByCoordinates Name="Beach12" Visible="false" X="-2.87" Y="1.25" />
-    <BezierPath Name="Beach" Style="Beach" Closed="true" Filled="true" Path="C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a">
+    <BezierPath Name="Beach" Fill="Beach" Closed="true" Filled="true" Path="C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a">
       <Sides Style="Grass edge" />
       <Dependency Name="Beach1" />
       <Dependency Name="Beach2" />
@@ -107,7 +107,7 @@
     <PointByCoordinates Name="Shore10" Visible="false" X="0.2" Y="0.95" />
     <PointByCoordinates Name="Shore11" Visible="false" X="-1.3" Y="0.55" />
     <PointByCoordinates Name="Shore12" Visible="false" X="-2.7" Y="1.35" />
-    <BezierPath Name="Lake" Style="Water" Closed="true" Filled="true" Path="C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a">
+    <BezierPath Name="Lake" Fill="Water" Closed="true" Filled="true" Path="C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a">
       <Sides Style="Foam" />
       <Dependency Name="Shore1" />
       <Dependency Name="Shore2" />

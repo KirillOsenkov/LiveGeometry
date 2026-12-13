@@ -17,11 +17,11 @@
     <TextStyle Name="Explanation" FontSize="16" Color="#FF123044" FontFamily="Segoe UI">
       <Dark Color="#FF123044" />
     </TextStyle>
-    <ShapeStyle Name="Lagoon" Fill="#FFB6EEF2" Color="#00000000" />
+    <FillStyle Name="Lagoon" Fill="#FFB6EEF2" />
     <LineStyle Name="Lagoon edge" Color="#FFB6EEF2" />
-    <ShapeStyle Name="Sand" Fill="#FFF7DFA0" Color="#00000000" />
+    <FillStyle Name="Sand" Fill="#FFF7DFA0" />
     <LineStyle Name="Shore" Color="#FFE2BC6C" StrokeWidth="3" />
-    <ShapeStyle Name="Jungle" Fill="#FF8BCB6A" Color="#00000000" />
+    <FillStyle Name="Jungle" Fill="#FF8BCB6A" />
     <LineStyle Name="Jungle edge" Color="#FF6AAE4E" StrokeWidth="2" />
     <LineStyle Name="Trail" Color="#FFB03A2E" StrokeWidth="3" Dash="Dash" />
     <LineStyle Name="Between" Color="#AAB03A2E" StrokeWidth="2" Dash="Dot" />
@@ -34,7 +34,7 @@
     <PointStyle Name="Palm tree 2" Character="🌴" Size="50" Fill="#FFFFFFFF" />
     <PointStyle Name="Skull and crossbones" Character="☠️" Size="40" Fill="#FFFFFFFF" />
     <PointStyle Name="Triangular flag" Character="🚩" Size="34" Fill="#FFFFFFFF" />
-    <ShapeStyle Name="Secret" Fill="#40FFD54F" Color="#FFFFA000" StrokeWidth="2.5" />
+    <FillStyle Name="Secret" Fill="#40FFD54F" />
     <LineStyle Name="SecretCorner" Color="#FFFFA000" StrokeWidth="2.5" />
     <PointStyle Name="Cross mark" Character="❌" Size="40" Fill="#FFFFFFFF" />
     <PointStyle Name="Sailboat" Character="⛵" Size="48" Fill="#FFFFFFFF" />
@@ -71,7 +71,7 @@
     <PointByCoordinates Name="LagoonEdge17" Visible="false" X="1.193666" Y="-1.066487" />
     <PointByCoordinates Name="LagoonEdge18" Visible="false" X="1.421163" Y="-0.6331" />
     <PointByCoordinates Name="LagoonEdge19" Visible="false" X="1.760824" Y="-0.30621" />
-    <BezierPath Name="Lagoon" Style="Lagoon" Closed="true" Filled="true" Path="C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a">
+    <BezierPath Name="Lagoon" Fill="Lagoon" Closed="true" Filled="true" Path="C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a">
       <Sides Style="Lagoon edge" />
       <Dependency Name="LagoonEdge0" />
       <Dependency Name="LagoonEdge1" />
@@ -114,7 +114,7 @@
     <PointByCoordinates Name="Coast17" Visible="false" X="1.026552" Y="-0.869334" />
     <PointByCoordinates Name="Coast18" Visible="false" X="1.2222" Y="-0.509196" />
     <PointByCoordinates Name="Coast19" Visible="false" X="1.514308" Y="-0.237555" />
-    <BezierPath Name="Island" Style="Sand" Closed="true" Filled="true" Path="C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a">
+    <BezierPath Name="Island" Fill="Sand" Closed="true" Filled="true" Path="C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a">
       <Sides Style="Shore" />
       <Dependency Name="Coast0" />
       <Dependency Name="Coast1" />
@@ -153,7 +153,7 @@
     <PointByCoordinates Name="JungleEdge13" Visible="false" X="0.125221" Y="-0.104562" />
     <PointByCoordinates Name="JungleEdge14" Visible="false" X="0.375977" Y="0.01654" />
     <PointByCoordinates Name="JungleEdge15" Visible="false" X="0.810318" Y="0.107718" />
-    <BezierPath Name="Jungle" Style="Jungle" Closed="true" Filled="true" Path="C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a">
+    <BezierPath Name="Jungle" Fill="Jungle" Closed="true" Filled="true" Path="C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a C a a">
       <Sides Style="Jungle edge" />
       <Dependency Name="JungleEdge0" />
       <Dependency Name="JungleEdge1" />
@@ -216,7 +216,7 @@
       <Dependency Name="Flag1" />
       <Dependency Name="Flag2" />
     </MidPoint>
-    <Polygon Name="Secret" Visible="false" Style="Secret">
+    <Polygon Name="Secret" Visible="false" Fill="Secret">
       <Dependency Name="Big palm" />
       <Dependency Name="Treasure" />
       <Dependency Name="Little palm" />

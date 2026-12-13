@@ -171,14 +171,26 @@ public partial class MainView
     /// pixels - at the zoom this window shows the drawing at, which for a captioned drawing
     /// is the gallery's fit, so the labels stay exactly where they were on the desktop
     /// (2026-09-23; the window should be a landscape one) - and Version="1". Nothing else in
-    /// the file changes.
+    /// the file changes. A third, for every folder of drawings (2026-12-13): a shape style
+    /// becomes a line style and a fill style, and a polygon drawn with a stroke gets its
+    /// side segments (<see cref="ModernizeShapeStyles"/>).
     /// </summary>
     async void RunModernize(string folder)
     {
         ShowEditor();
+
+        // after the first frame: Environment.Exit from inside the startup job never returns,
+        // and a folder whose files need no drawing opened got there without a wait
+        await Task.Delay(50);
         int changedFiles = 0;
         foreach (var file in Directory.GetFiles(folder, "*.lgf"))
         {
+            if (ModernizeShapeStyles(file))
+            {
+                Console.WriteLine(Path.GetFileName(file) + ": shape styles to line and fill styles");
+                changedFiles++;
+            }
+
             var document = XDocument.Load(file, LoadOptions.PreserveWhitespace);
             bool legacyOrder = (string)document.Root.Attribute("IntersectionOrder") == "Legacy";
             bool unitOffsets = document.Root.ReadDouble("Version") < 1;
@@ -242,6 +254,61 @@ public partial class MainView
 
         Console.WriteLine("modernized " + changedFiles + " files");
         Environment.Exit(0);
+    }
+
+    /// <summary>
+    /// The XML of a drawing from before 2026-12-13 as <see cref="LegacyShapeStyles"/> reads
+    /// it, written back: the styles and the figures it changes and the sides it adds, and
+    /// nothing else of the file - comments, the order of attributes and every number stay
+    /// (a load and a save, <see cref="RunRewrite"/>, writes all of it anew). A style made of
+    /// a shape style that no figure names then is left out, as a save leaves it out, unless
+    /// it stands for a default by its name. The file is indented as the app writes it, with
+    /// the line ends it had.
+    /// </summary>
+    public static bool ModernizeShapeStyles(string file)
+    {
+        string text = File.ReadAllText(file);
+        var document = XDocument.Parse(text);
+        string before = document.ToString();
+        var made = LegacyShapeStyles.Upgrade(document.Root);
+        if (document.ToString() == before)
+        {
+            return false;
+        }
+
+        var named = new HashSet<string>(document.Root
+            .Descendants()
+            .Attributes()
+            .Where(attribute => attribute.Name == "Style" || attribute.Name == "Fill")
+            .Select(attribute => attribute.Value));
+        foreach (var style in document.Root.Element("Styles")?.Elements().ToList() ?? [])
+        {
+            string name = (string)style.Attribute("Name");
+            if (made.Contains(name) && !named.Contains(name) && StyleManager.GetNewDrawingDefault(name) == null)
+            {
+                style.Remove();
+            }
+        }
+
+        string lineEnd = text.Contains("\r\n") || !text.Contains('\n') ? "\r\n" : "\n";
+        var settings = new XmlWriterSettings() { Indent = true, Encoding = new UTF8Encoding(false), NewLineChars = lineEnd };
+        using (var stream = new MemoryStream())
+        {
+            using (var writer = XmlWriter.Create(stream, settings))
+            {
+                document.Save(writer);
+            }
+
+            string written = Encoding.UTF8.GetString(stream.ToArray());
+            if (text.EndsWith("\n"))
+            {
+                written += lineEnd;
+            }
+
+            File.WriteAllText(file, written, new UTF8Encoding(false));
+        }
+
+        return true;
     }
 
     public static string RewriteFolder { get; set; }

@@ -14,9 +14,12 @@
     <PointStyle Name="Dot" Size="11" Fill="#FF000000" Color="#FF000000" StrokeWidth="0">
       <Dark Fill="#FFE8EBF0" Color="#FFE8EBF0" />
     </PointStyle>
-    <ShapeStyle Name="Red" Color="#FF000000" StrokeWidth="3" Fill="#FFEF303F">
-      <Dark Color="#FFE8EBF0" Fill="#FFD9333F" />
-    </ShapeStyle>
+    <LineStyle Name="Red" Color="#FF000000" StrokeWidth="3">
+      <Dark Color="#FFE8EBF0" />
+    </LineStyle>
+    <FillStyle Name="RedFill2" Fill="#FFEF303F">
+      <Dark Fill="#FFD9333F" />
+    </FillStyle>
     <LineStyle Name="Ink" Color="#FF000000" StrokeWidth="3">
       <Dark Color="#FFE8EBF0" />
     </LineStyle>
@@ -152,11 +155,27 @@
       <Dependency Name="s2" />
       <Dependency Name="s4" />
     </IntersectionPoint>
-    <Polygon Name="red" Style="Red">
+    <Polygon Name="red" Fill="RedFill2">
       <Dependency Name="O" />
       <Dependency Name="H2" />
       <Dependency Name="X" />
       <Dependency Name="V2" />
     </Polygon>
+    <Segment Name="OH2" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="H2" />
+    </Segment>
+    <Segment Name="XH2" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="H2" />
+      <Dependency Name="X" />
+    </Segment>
+    <Segment Name="XV2" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="X" />
+      <Dependency Name="V2" />
+    </Segment>
+    <Segment Name="OV2" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="V2" />
+      <Dependency Name="O" />
+    </Segment>
   </Figures>
 </Drawing>

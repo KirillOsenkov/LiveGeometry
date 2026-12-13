@@ -71,7 +71,18 @@ The property grid (rows, editors, verbs, typed text), where the side panel goes,
   `PropertyChanged` with a name - the row is hidden, not taken away, so a box being typed in
   keeps the keyboard (a label's Decimals show only while its text has a `[...]` part,
   `Label.ShowsDecimals`, and come as the first one is typed; the Text setter raises the
-  change). Where rows and buttons go: see "The order of a page is declared". The grid refreshes a row's value on `PropertyChanged` with
+  change). A check box that says whether what a row picks is shown has no row of its own:
+  `[PropertyGridBesideCaption(rowName)]` on its property puts it right after the caption of
+  the named row, in the caption's column, without a caption, its name in a tooltip (Filled
+  beside "Fill", Outlined beside "Outline"; `PropertyGrid.Arrange`,
+  `LabeledValueEditor.AddBesideCaption`). It stays a row to everything else: its condition
+  hides the box alone, a `PropertyChanged` with its name refreshes it, the context menu
+  offers it by its name, and on a page that doesn't show the named row (none, or one its
+  condition hides when the page is built) it is a row like any other. A row may have
+  several beside its caption: a Bezier path's Filled names its style row, captioned Fill,
+  which the Outlined it has from every figure names too and never shows. A group's box is
+  hidden while none of its members shows.
+  Where rows and buttons go: see "The order of a page is declared". The grid refreshes a row's value on `PropertyChanged` with
   its name, and rebuilds itself (posted) on a `PropertyChanged` with a null name: for a set
   after which the rows change shape - what is editable, a caption, which buttons (a
   translated point's Free direction). A property setter that changes the figure list (the length

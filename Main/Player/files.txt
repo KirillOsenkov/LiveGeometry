@@ -12,12 +12,14 @@ styles/lineStyle.js
 styles/crayonTile.js
 styles/feltTipTile.js
 styles/fillTextures.js
+styles/fillStyle.js
 styles/shapeStyle.js
 styles/pointStyle.js
 styles/textStyle.js
 styles/styleManager.js
 figures/zOrder.js
 figures/figureTypes.js
+figures/figureLooks.js
 figures/nameDisplay.js
 figures/angleSweep.js
 figures/figureBase.js
@@ -118,6 +120,7 @@ expressions/parser/treeBuilder.js
 expressions/parser/compiler.js
 expressions/drawingExpression.js
 serialization/serializer.js
+serialization/legacyShapeStyles.js
 serialization/drawingDeserializer.js
 drawing.js
 actions/actions.js

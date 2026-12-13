@@ -14,21 +14,27 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Blue" Color="#FF0000FF" StrokeWidth="3" Fill="#B3B9B9FF">
-      <Dark Color="#FF9DA3FF" Fill="#B37F86D6" />
-    </ShapeStyle>
-    <ShapeStyle Name="Red" Color="#FF000000" StrokeWidth="3" Fill="#FFEF303F">
-      <Dark Color="#FFE8EBF0" Fill="#FFD9333F" />
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF000000" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Blue" Color="#FF0000FF" StrokeWidth="3">
+      <Dark Color="#FF9DA3FF" />
+    </LineStyle>
+    <FillStyle Name="BlueFill2" Fill="#B3B9B9FF">
+      <Dark Fill="#B37F86D6" />
+    </FillStyle>
+    <LineStyle Name="Red" Color="#FF000000" StrokeWidth="3">
       <Dark Color="#FFE8EBF0" />
-    </ShapeStyle>
+    </LineStyle>
+    <FillStyle Name="RedFill2" Fill="#FFEF303F">
+      <Dark Fill="#FFD9333F" />
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF000000" StrokeWidth="3">
+      <Dark Color="#FFE8EBF0" />
+    </LineStyle>
     <LineStyle Name="Ink" Color="#FF000000" StrokeWidth="3">
       <Dark Color="#FFE8EBF0" />
     </LineStyle>
-    <ShapeStyle Name="Mark" Color="#FF000000" StrokeWidth="2" IsFilled="false">
+    <LineStyle Name="Mark" Color="#FF000000" StrokeWidth="2">
       <Dark Color="#FFE8EBF0" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <FreePoint Name="A" Visible="false" Locked="true" X="0" Y="0" />
@@ -66,12 +72,28 @@
       <Dependency Name="B" />
       <Dependency Name="K" />
     </Segment>
-    <Polygon Name="Rectangle" Style="Frame">
+    <Polygon Name="Rectangle" Filled="false">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="K" />
       <Dependency Name="H" />
     </Polygon>
+    <Segment Name="AB2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BK2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="K" />
+    </Segment>
+    <Segment Name="HK" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="K" />
+      <Dependency Name="H" />
+    </Segment>
+    <Segment Name="AH2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="H" />
+      <Dependency Name="A" />
+    </Segment>
     <PointInRegion Name="P" Style="Handle" X="6" Y="2">
       <Dependency Name="Rectangle" />
     </PointInRegion>
@@ -87,25 +109,61 @@
       <Dependency Name="p" />
       <Dependency Name="BK" />
     </IntersectionPoint>
-    <Polygon Name="LowerRed" Style="Red">
+    <Polygon Name="LowerRed" Fill="RedFill2">
       <Dependency Name="A" />
       <Dependency Name="L" />
       <Dependency Name="P" />
     </Polygon>
-    <Polygon Name="UpperRed" Style="Red">
+    <Segment Name="AL" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="L" />
+    </Segment>
+    <Segment Name="LP" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="L" />
+      <Dependency Name="P" />
+    </Segment>
+    <Segment Name="AP" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="A" />
+    </Segment>
+    <Polygon Name="UpperRed" Fill="RedFill2">
       <Dependency Name="K" />
       <Dependency Name="P" />
       <Dependency Name="Q" />
     </Polygon>
+    <Segment Name="KP" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="K" />
+      <Dependency Name="P" />
+    </Segment>
+    <Segment Name="PQ" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="Q" />
+    </Segment>
+    <Segment Name="KQ" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="Q" />
+      <Dependency Name="K" />
+    </Segment>
     <Segment Name="LQ" Style="Ink">
       <Dependency Name="L" />
       <Dependency Name="Q" />
     </Segment>
-    <Polygon Name="Shaded" Style="Blue">
+    <Polygon Name="Shaded" Fill="BlueFill2">
       <Dependency Name="H" />
       <Dependency Name="P" />
       <Dependency Name="B" />
     </Polygon>
+    <Segment Name="HP" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="H" />
+      <Dependency Name="P" />
+    </Segment>
+    <Segment Name="BP" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BH" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="H" />
+    </Segment>
     <!-- the right-angle marks at L and Q: squares of side AB/32 (five midpoints), the circle of that radius about
          the corner cut by the lines of the two sides (the lines, not the sides: with P on the top or bottom side the
          corner of the mark would be past the side's end), the fourth corner by a reflection in a midpoint; an
@@ -151,12 +209,28 @@
       <Dependency Name="L" />
       <Dependency Name="mL" />
     </ReflectedPoint>
-    <Polygon Name="RightAngleL" Style="Mark">
+    <Polygon Name="RightAngleL" Filled="false">
       <Dependency Name="L" />
       <Dependency Name="L1" />
       <Dependency Name="L3" />
       <Dependency Name="L2" />
     </Polygon>
+    <Segment Name="LL1" Style="Mark" Step="GroupWithPrevious">
+      <Dependency Name="L" />
+      <Dependency Name="L1" />
+    </Segment>
+    <Segment Name="L1L3" Style="Mark" Step="GroupWithPrevious">
+      <Dependency Name="L1" />
+      <Dependency Name="L3" />
+    </Segment>
+    <Segment Name="L2L3" Style="Mark" Step="GroupWithPrevious">
+      <Dependency Name="L3" />
+      <Dependency Name="L2" />
+    </Segment>
+    <Segment Name="LL2" Style="Mark" Step="GroupWithPrevious">
+      <Dependency Name="L2" />
+      <Dependency Name="L" />
+    </Segment>
     <CircleByRadius Name="cQ" Visible="false">
       <Dependency Name="A" />
       <Dependency Name="m1" />
@@ -182,11 +256,27 @@
       <Dependency Name="Q" />
       <Dependency Name="mQ" />
     </ReflectedPoint>
-    <Polygon Name="RightAngleQ" Style="Mark">
+    <Polygon Name="RightAngleQ" Filled="false">
       <Dependency Name="Q" />
       <Dependency Name="Q1" />
       <Dependency Name="Q3" />
       <Dependency Name="Q2" />
     </Polygon>
+    <Segment Name="QQ1" Style="Mark" Step="GroupWithPrevious">
+      <Dependency Name="Q" />
+      <Dependency Name="Q1" />
+    </Segment>
+    <Segment Name="Q1Q3" Style="Mark" Step="GroupWithPrevious">
+      <Dependency Name="Q1" />
+      <Dependency Name="Q3" />
+    </Segment>
+    <Segment Name="Q2Q3" Style="Mark" Step="GroupWithPrevious">
+      <Dependency Name="Q3" />
+      <Dependency Name="Q2" />
+    </Segment>
+    <Segment Name="QQ2" Style="Mark" Step="GroupWithPrevious">
+      <Dependency Name="Q2" />
+      <Dependency Name="Q" />
+    </Segment>
   </Figures>
 </Drawing>

@@ -12,9 +12,12 @@
   a hole, a handle's point) is one `LayoutChange`: worked out on a copy of the `Layout`
   (anchors, handles, sides, holes, the parameters of the points on it) and put in place
   whole, the old one back on undo. Closed and Filled are two check boxes (an open
-  path fills as if a straight line closed it). Parts: the sides (`BezierPathPiece`,
-  selected and styled one by one, "Sides" row), the inside (`BezierPathInterior`, the
-  path's own style, "Fill"), the handles (`BezierPathHandle`, the `Handle` point style,
+  path fills as if a straight line closed it; Filled is the box beside "Fill", as on
+  every figure with an inside). Parts: the sides (`BezierPathPiece`,
+  selected and styled one by one, "Outline" row - "Sides" until 2026-12-13), the inside
+  (`BezierPathInterior`, the path's own style, "Fill": a fill style, which draws no
+  stroke around the inside - see "A line for the outline, a fill for the inside" in
+  `docs/styles.md`; a file says it as `Fill`), the handles (`BezierPathHandle`, the `Handle` point style,
   offered to them alone, "Handles" row; never selected: a click on one keeps the
   selection). A handle shows only next to an anchor that is selected or dragged - its own
   two and the neighbors' that face it (`IsHandleShown`) - with dotted lines in the ink at

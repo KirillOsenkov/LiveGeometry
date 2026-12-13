@@ -9,12 +9,18 @@
     <LineStyle Name="Altitude" Color="#FF2F7BD6" StrokeWidth="1.5" Dash="Dash">
       <Dark Color="#FF62AEFF" />
     </LineStyle>
-    <ShapeStyle Name="Knife" Fill="#D0F5C98A" Color="#FFB7791F" StrokeWidth="1.5">
-      <Dark Fill="#D0A06A1E" Color="#FFE8B45A" />
-    </ShapeStyle>
-    <ShapeStyle Name="Twin" Fill="#5070A8E8" Color="#FF2F7BD6" StrokeWidth="2">
-      <Dark Fill="#604F7AB8" Color="#FF62AEFF" />
-    </ShapeStyle>
+    <LineStyle Name="Knife" Color="#FFB7791F" StrokeWidth="1.5">
+      <Dark Color="#FFE8B45A" />
+    </LineStyle>
+    <FillStyle Name="KnifeFill" Fill="#D0F5C98A">
+      <Dark Fill="#D0A06A1E" />
+    </FillStyle>
+    <LineStyle Name="Twin" Color="#FF2F7BD6" StrokeWidth="2">
+      <Dark Color="#FF62AEFF" />
+    </LineStyle>
+    <FillStyle Name="TwinFill" Fill="#5070A8E8">
+      <Dark Fill="#604F7AB8" />
+    </FillStyle>
   </Styles>
   <Figures>
     <FreePoint Name="A" X="-4" Y="0" />
@@ -53,7 +59,7 @@
       <Dependency Name="B" />
       <Dependency Name="C" />
     </CircleSegment>
-    <Region Name="Knife" Style="Knife" Operation="Difference">
+    <Region Name="Knife" Style="Knife" Fill="KnifeFill" Outlined="true" Operation="Difference">
       <Dependency Name="Big" />
       <Dependency Name="Left" />
       <Dependency Name="Right" />
@@ -71,7 +77,7 @@
       <Dependency Name="C" />
       <Dependency Name="D" />
     </MidPoint>
-    <Circle Name="Twin" Style="Twin">
+    <Circle Name="Twin" Style="Twin" Fill="TwinFill" Filled="true">
       <Dependency Name="N" />
       <Dependency Name="C" />
     </Circle>

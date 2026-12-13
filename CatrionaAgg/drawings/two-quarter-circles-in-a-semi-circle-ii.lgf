@@ -3,8 +3,11 @@
   <Viewport Left="-4.052834047" Top="3.2244069222" Right="2.3959797975" Bottom="-1.2244069222" />
   <Scene Left="-4.052834047" Top="3.2244069222" Right="2.3959797975" Bottom="-1.2244069222" />
   <Styles>
-    <ShapeStyle Name="Pink" Color="#FF1E1E1E" StrokeWidth="3" Fill="#FFFFB8C6" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    <LineStyle Name="Pink" Color="#FF1E1E1E" StrokeWidth="3">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="PinkFill" Fill="#FFFFB8C6" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFDD6C82" />
@@ -12,9 +15,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="DarkPink" Color="#FF1E1E1E" StrokeWidth="3" Fill="#FFE56C81" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    </FillStyle>
+    <LineStyle Name="DarkPink" Color="#FF1E1E1E" StrokeWidth="3">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="DarkPinkFill" Fill="#FFE56C81" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFE64863" />
@@ -22,10 +28,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Semicircle" Color="#FF8C2A78" StrokeWidth="3" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Semicircle" Color="#FF8C2A78" StrokeWidth="3">
       <Dark Color="#FFE8B0DD" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Diameter" Color="#FF8C2A78" StrokeWidth="3">
       <Dark Color="#FFE8B0DD" />
     </LineStyle>
@@ -42,17 +48,17 @@
     <PointByCoordinates Name="F" Visible="false" X="0" Y="-0.8284271247" />
     <PointByCoordinates Name="M" Visible="false" X="-0.8284271247" Y="0" />
     <PointByCoordinates Name="W" Visible="false" X="-3.6568542495" Y="0" />
-    <CircleSector Name="a1" Style="Pink">
+    <CircleSector Name="a1" Style="Pink" Fill="PinkFill">
       <Dependency Name="C" />
       <Dependency Name="A" />
       <Dependency Name="F" />
     </CircleSector>
-    <CircleSector Name="a2" Style="DarkPink">
+    <CircleSector Name="a2" Style="DarkPink" Fill="DarkPinkFill">
       <Dependency Name="D" />
       <Dependency Name="E" />
       <Dependency Name="C" />
     </CircleSector>
-    <CircleSegment Name="a3" Style="Semicircle">
+    <CircleSegment Name="a3" Style="Semicircle" Filled="false">
       <Dependency Name="M" />
       <Dependency Name="E" />
       <Dependency Name="W" />

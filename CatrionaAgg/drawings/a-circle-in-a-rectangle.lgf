@@ -3,15 +3,15 @@
   <Viewport Left="-0.42" Top="4.92" Right="6.42" Bottom="-0.42" />
   <Scene Left="-0.42" Top="4.92" Right="6.42" Bottom="-0.42" />
   <Styles>
-    <ShapeStyle Name="Clear" Color="#00000000" StrokeWidth="2.5">
+    <FillStyle Name="Clear">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#004C4C4C" />
           <GradientStop Color="#00000000" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="Yellow" Color="#00000000" StrokeWidth="2.5" Fill="#FFFFFFA4" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="Yellow" Fill="#FFFFFFA4" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -20,8 +20,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Lavender" Color="#00000000" StrokeWidth="2.5" Fill="#FFBCADEA" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="Lavender" Fill="#FFBCADEA" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -30,8 +30,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="DarkGreen" Color="#00000000" StrokeWidth="2.5" Fill="#FF68955F" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="DarkGreen" Fill="#FF68955F" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -40,8 +40,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="DarkRed" Color="#00000000" StrokeWidth="2.5" Fill="#FFBB5469" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="DarkRed" Fill="#FFBB5469" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -50,8 +50,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="LightGreen" Color="#00000000" StrokeWidth="2.5" Fill="#FFBBE0B5" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="LightGreen" Fill="#FFBBE0B5" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -60,8 +60,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Pink" Color="#00000000" StrokeWidth="2.5" Fill="#FFEA8ECF" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="Pink" Fill="#FFEA8ECF" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -70,16 +70,16 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
-    <ShapeStyle Name="Circle" Color="#FF1E1E1E" StrokeWidth="2.5" IsFilled="false">
+    <LineStyle Name="Circle" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <PointStyle Name="Dot" Size="8" Fill="#FF1E1E1E" Color="#FF1E1E1E" StrokeWidth="1">
       <Dark Fill="#FFE6E6E6" Color="#FFE6E6E6" />
     </PointStyle>
@@ -101,43 +101,43 @@
     <PointByCoordinates Name="N" Visible="false" X="3" Y="1.5" />
     <PointByCoordinates Name="C" Visible="false" X="4.5" Y="1.5" />
     <PointByCoordinates Name="E" Visible="false" X="6" Y="1.5" />
-    <Polygon Name="poly1" Style="Yellow">
+    <Polygon Name="poly1" Fill="Yellow">
       <Dependency Name="A" />
       <Dependency Name="X" />
       <Dependency Name="TR" />
       <Dependency Name="TL" />
     </Polygon>
-    <Polygon Name="poly2" Style="Lavender">
+    <Polygon Name="poly2" Fill="Lavender">
       <Dependency Name="O" />
       <Dependency Name="X" />
       <Dependency Name="A" />
     </Polygon>
-    <CircleSegment Name="a3" Style="DarkGreen">
+    <CircleSegment Name="a3" Fill="DarkGreen" Outlined="false">
       <Dependency Name="C" />
       <Dependency Name="E" />
       <Dependency Name="N" />
     </CircleSegment>
-    <CircleSegment Name="a4" Style="DarkRed">
+    <CircleSegment Name="a4" Fill="DarkRed" Outlined="false">
       <Dependency Name="C" />
       <Dependency Name="N" />
       <Dependency Name="E" />
     </CircleSegment>
-    <Polygon Name="poly5" Style="Clear">
+    <Polygon Name="poly5" Fill="Clear">
       <Dependency Name="X" />
       <Dependency Name="E" />
       <Dependency Name="TR" />
     </Polygon>
-    <Region Name="r6" Style="LightGreen" Operation="Difference">
+    <Region Name="r6" Fill="LightGreen" Operation="Difference">
       <Dependency Name="poly5" />
       <Dependency Name="a3" />
     </Region>
-    <Polygon Name="poly7" Style="Clear">
+    <Polygon Name="poly7" Fill="Clear">
       <Dependency Name="O" />
       <Dependency Name="BR" />
       <Dependency Name="E" />
       <Dependency Name="X" />
     </Polygon>
-    <Region Name="r8" Style="Pink" Operation="Difference">
+    <Region Name="r8" Fill="Pink" Operation="Difference">
       <Dependency Name="poly7" />
       <Dependency Name="a4" />
     </Region>
@@ -153,12 +153,28 @@
       <Dependency Name="C" />
       <Dependency Name="E" />
     </Circle>
-    <Polygon Name="poly12" Style="Frame">
+    <Polygon Name="poly12" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="BR" />
       <Dependency Name="TR" />
       <Dependency Name="TL" />
     </Polygon>
+    <Segment Name="BRO" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="BR" />
+    </Segment>
+    <Segment Name="BRTR" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="BR" />
+      <Dependency Name="TR" />
+    </Segment>
+    <Segment Name="TLTR" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="TR" />
+      <Dependency Name="TL" />
+    </Segment>
+    <Segment Name="OTL" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="TL" />
+      <Dependency Name="O" />
+    </Segment>
     <PointByCoordinates Name="d13" Style="Dot" X="C.X" Y="C.Y">
       <Dependency Name="C" />
     </PointByCoordinates>

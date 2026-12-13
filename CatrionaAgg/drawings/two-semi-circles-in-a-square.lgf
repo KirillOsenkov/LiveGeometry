@@ -6,9 +6,9 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4.5" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Pink" Color="#FFD31D49" StrokeWidth="3">
       <Dark Color="#FFF3A5B8" />
     </LineStyle>
@@ -81,12 +81,28 @@
     <PointByCoordinates Name="p5" Visible="false" X="10" Y="0" />
     <PointByCoordinates Name="p6" Visible="false" X="10" Y="10" />
     <PointByCoordinates Name="p7" Visible="false" X="0" Y="10" />
-    <Polygon Name="poly8" Style="Frame">
+    <Polygon Name="poly8" Filled="false">
       <Dependency Name="p4" />
       <Dependency Name="p5" />
       <Dependency Name="p6" />
       <Dependency Name="p7" />
     </Polygon>
+    <Segment Name="p4p5" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="p5p6" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p6p7" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="p4p7" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p4" />
+    </Segment>
     <PointByCoordinates Name="p9" Visible="false" X="5" Y="0" />
     <PointByCoordinates Name="p10" Visible="false" X="10" Y="0" />
     <CircleArc Name="a11" Style="Pink">

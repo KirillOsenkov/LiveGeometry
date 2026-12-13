@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Purple" Color="#00000000" StrokeWidth="2.5" Fill="#FFAF82EE" Texture="Crayon">
+    <FillStyle Name="Purple" Fill="#FFAF82EE" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,8 +15,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Red" Color="#00000000" StrokeWidth="2.5" Fill="#FFFB7AA0" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Red" Fill="#FFFB7AA0" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -25,16 +25,16 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="PurpleLine" Color="#FF7A10C8" StrokeWidth="3">
       <Dark Color="#FFD3A1F7" />
     </LineStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="3">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="O" Visible="false" X="0" Y="0" />
@@ -74,12 +74,12 @@
     <PointByCoordinates Name="SF" Visible="false" X="0.75 * F.X" Y="0">
       <Dependency Name="F" />
     </PointByCoordinates>
-    <Polygon Name="poly4" Style="Purple">
+    <Polygon Name="poly4" Fill="Purple">
       <Dependency Name="TL" />
       <Dependency Name="TR" />
       <Dependency Name="Q" />
     </Polygon>
-    <Polygon Name="poly5" Style="Red">
+    <Polygon Name="poly5" Fill="Red">
       <Dependency Name="TR" />
       <Dependency Name="F" />
       <Dependency Name="Q" />
@@ -100,17 +100,49 @@
       <Dependency Name="p8" />
       <Dependency Name="p9" />
     </Segment>
-    <Polygon Name="poly11" Style="Frame" Z="1">
+    <Polygon Name="poly11" Filled="false" Z="1">
       <Dependency Name="O" />
       <Dependency Name="BR" />
       <Dependency Name="TR" />
       <Dependency Name="TL" />
     </Polygon>
-    <Polygon Name="poly12" Style="Frame" Z="1">
+    <Segment Name="BRO" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="BR" />
+    </Segment>
+    <Segment Name="BRTR" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="BR" />
+      <Dependency Name="TR" />
+    </Segment>
+    <Segment Name="TLTR" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="TR" />
+      <Dependency Name="TL" />
+    </Segment>
+    <Segment Name="OTL" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="TL" />
+      <Dependency Name="O" />
+    </Segment>
+    <Polygon Name="poly12" Filled="false" Z="1">
       <Dependency Name="BR" />
       <Dependency Name="SF" />
       <Dependency Name="ST" />
       <Dependency Name="Q" />
     </Polygon>
+    <Segment Name="BRSF" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="BR" />
+      <Dependency Name="SF" />
+    </Segment>
+    <Segment Name="SFST" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="SF" />
+      <Dependency Name="ST" />
+    </Segment>
+    <Segment Name="QST" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="ST" />
+      <Dependency Name="Q" />
+    </Segment>
+    <Segment Name="BRQ" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="Q" />
+      <Dependency Name="BR" />
+    </Segment>
   </Figures>
 </Drawing>

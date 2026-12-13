@@ -6,10 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Clear" Color="#00000000" StrokeWidth="0" IsFilled="false">
-      <Dark Color="#00000000" />
-    </ShapeStyle>
-    <ShapeStyle Name="Orange" Color="#00000000" StrokeWidth="2.5" Fill="#FFFEC690" Texture="Crayon">
+    <FillStyle Name="Orange" Fill="#FFFEC690" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -18,10 +15,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Magenta" Color="#FFC8287A" StrokeWidth="2.5">
       <Dark Color="#FFEEAACD" />
     </LineStyle>
@@ -56,15 +53,15 @@
     <PointByCoordinates Name="E2" Visible="false" X="(M.X + 12.5 * 0.9135454576)" Y="(M.Y + 12.5 * 0.4067366431)">
       <Dependency Name="M" />
     </PointByCoordinates>
-    <Circle Name="c4" Style="Clear">
+    <Circle Name="c4" Outlined="false">
       <Dependency Name="O" />
       <Dependency Name="E1" />
     </Circle>
-    <Circle Name="c5" Style="Clear">
+    <Circle Name="c5" Outlined="false">
       <Dependency Name="O" />
       <Dependency Name="I1" />
     </Circle>
-    <Region Name="r6" Style="Orange" Operation="Difference">
+    <Region Name="r6" Fill="Orange" Operation="Difference">
       <Dependency Name="c4" />
       <Dependency Name="c5" />
     </Region>

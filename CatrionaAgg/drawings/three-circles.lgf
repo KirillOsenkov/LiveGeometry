@@ -6,11 +6,14 @@
     <LineStyle Name="Cyan" Color="#FF21CFE8" StrokeWidth="3">
       <Dark Color="#FFA3EBF5" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3.5" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
-    <ShapeStyle Name="Blue" Color="#FF1E6FF8" StrokeWidth="3.5" Fill="#FFC8EFFB" Texture="Crayon">
-      <Dark Color="#FF9EC0FA" Texture="None">
+    </LineStyle>
+    <LineStyle Name="Blue" Color="#FF1E6FF8" StrokeWidth="3.5">
+      <Dark Color="#FF9EC0FA" />
+    </LineStyle>
+    <FillStyle Name="BlueFill2" Fill="#FFC8EFFB" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF7ABDD1" />
@@ -18,7 +21,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <PointStyle Name="Dot11" Size="11" Fill="#FF1E1E1E" Color="#FF1E1E1E" StrokeWidth="1">
       <Dark Fill="#FFE6E6E6" Color="#FFE6E6E6" />
     </PointStyle>
@@ -52,7 +55,7 @@
     </Circle>
     <PointByCoordinates Name="p10" Visible="false" X="6" Y="0" />
     <PointByCoordinates Name="p11" Visible="false" X="9" Y="0" />
-    <Circle Name="c12" Style="Blue">
+    <Circle Name="c12" Style="Blue" Fill="BlueFill2" Filled="true">
       <Dependency Name="p10" />
       <Dependency Name="p11" />
     </Circle>

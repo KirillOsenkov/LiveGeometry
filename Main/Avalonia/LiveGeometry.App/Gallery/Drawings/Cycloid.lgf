@@ -8,9 +8,10 @@
       <Dark Color="#FF6F7D55" />
     </LineStyle>
     <LineStyle Name="Rail" Color="#00000000" />
-    <ShapeStyle Name="Tire" Fill="#30808080" Color="#FF404040" StrokeWidth="6">
+    <LineStyle Name="Tire" Color="#FF404040" StrokeWidth="6">
       <Dark Color="#FFC0C0C0" />
-    </ShapeStyle>
+    </LineStyle>
+    <FillStyle Name="TireFill" Fill="#30808080" />
     <LineStyle Name="Spoke" Color="#FF707070" StrokeWidth="2">
       <Dark Color="#FFA0A0A0" />
     </LineStyle>
@@ -50,7 +51,7 @@
     <PointByCoordinates Name="P" Style="RimPoint" X="C.X - sin(C.X)" Y="1 - cos(C.X)">
       <Dependency Name="C" />
     </PointByCoordinates>
-    <Circle Name="Wheel" Style="Tire">
+    <Circle Name="Wheel" Style="Tire" Fill="TireFill" Filled="true">
       <Dependency Name="C" />
       <Dependency Name="P" />
     </Circle>

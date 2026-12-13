@@ -6,42 +6,50 @@
       <Dark Color="#FFE6E6F0" />
     </LineStyle>
     <LineStyle Name="Track" Color="#FFB8B8B8" StrokeWidth="5" />
-    <ShapeStyle Name="Strip1" Color="#FFC2185B" StrokeWidth="1.5">
+    <LineStyle Name="Strip1" Color="#FFC2185B" StrokeWidth="1.5">
+      <Dark Color="#FFFF8FB1" />
+    </LineStyle>
+    <FillStyle Name="Strip1Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#E6FF8FB1" />
           <GradientStop Color="#E6E0457B" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#FFFF8FB1" />
-    </ShapeStyle>
-    <ShapeStyle Name="Strip2" Color="#FFE08A00" StrokeWidth="1.5">
+    </FillStyle>
+    <LineStyle Name="Strip2" Color="#FFE08A00" StrokeWidth="1.5">
+      <Dark Color="#FFFFC24D" />
+    </LineStyle>
+    <FillStyle Name="Strip2Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#E6FFDA85" />
           <GradientStop Color="#E6FF9F1C" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#FFFFC24D" />
-    </ShapeStyle>
-    <ShapeStyle Name="Strip3" Color="#FF2E9E4F" StrokeWidth="1.5">
+    </FillStyle>
+    <LineStyle Name="Strip3" Color="#FF2E9E4F" StrokeWidth="1.5">
+      <Dark Color="#FF6FE08F" />
+    </LineStyle>
+    <FillStyle Name="Strip3Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#E6A8EBB0" />
           <GradientStop Color="#E640B868" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#FF6FE08F" />
-    </ShapeStyle>
-    <ShapeStyle Name="Strip4" Color="#FF2F7BD6" StrokeWidth="1.5">
+    </FillStyle>
+    <LineStyle Name="Strip4" Color="#FF2F7BD6" StrokeWidth="1.5">
+      <Dark Color="#FF6AA5FF" />
+    </LineStyle>
+    <FillStyle Name="Strip4Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#E69FD8FF" />
           <GradientStop Color="#E64A90E8" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#FF6AA5FF" />
-    </ShapeStyle>
+    </FillStyle>
     <TextStyle Name="StripArea" FontSize="15" Color="#FF2B2B3A" FontFamily="Segoe UI">
       <Dark Color="#FFF0F0F0" />
     </TextStyle>
@@ -71,22 +79,22 @@
       <Dependency Name="A" />
     </PointByCoordinates>
     <FunctionGraph Name="f" Style="Curve" Function="2 / x" From="0.2" To="18" />
-    <GraphArea Name="S1" Style="Strip1" From="A" To="A2">
+    <GraphArea Name="S1" Style="Strip1" Fill="Strip1Fill" From="A" To="A2">
       <Dependency Name="f" />
       <Dependency Name="A" />
       <Dependency Name="A2" />
     </GraphArea>
-    <GraphArea Name="S2" Style="Strip2" From="A2" To="A4">
+    <GraphArea Name="S2" Style="Strip2" Fill="Strip2Fill" From="A2" To="A4">
       <Dependency Name="f" />
       <Dependency Name="A2" />
       <Dependency Name="A4" />
     </GraphArea>
-    <GraphArea Name="S3" Style="Strip3" From="A4" To="A8">
+    <GraphArea Name="S3" Style="Strip3" Fill="Strip3Fill" From="A4" To="A8">
       <Dependency Name="f" />
       <Dependency Name="A4" />
       <Dependency Name="A8" />
     </GraphArea>
-    <GraphArea Name="S4" Style="Strip4" From="A8" To="A16">
+    <GraphArea Name="S4" Style="Strip4" Fill="Strip4Fill" From="A8" To="A16">
       <Dependency Name="f" />
       <Dependency Name="A8" />
       <Dependency Name="A16" />

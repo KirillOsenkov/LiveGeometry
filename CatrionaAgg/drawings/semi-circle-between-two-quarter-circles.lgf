@@ -3,15 +3,15 @@
   <Viewport Left="-2.806" Top="3.406" Right="3.806" Bottom="-0.506" />
   <Scene Left="-2.806" Top="3.406" Right="3.806" Bottom="-0.506" />
   <Styles>
-    <ShapeStyle Name="Green" Color="#FF3CD420" StrokeWidth="3.5" IsFilled="false">
+    <LineStyle Name="Green" Color="#FF3CD420" StrokeWidth="3.5">
       <Dark Color="#FFB2F2A6" />
-    </ShapeStyle>
-    <ShapeStyle Name="Yellow" Color="#FFF5E60E" StrokeWidth="3.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Yellow" Color="#FFF5E60E" StrokeWidth="3.5">
       <Dark Color="#FFFAF49E" />
-    </ShapeStyle>
-    <ShapeStyle Name="Purple" Color="#FF6644DE" StrokeWidth="3.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Purple" Color="#FF6644DE" StrokeWidth="3.5">
       <Dark Color="#FFB8A8F0" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="3.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -38,19 +38,19 @@
     <PointByCoordinates Name="T2" Visible="false" X="0.6" Y="1.8" />
     <PointByCoordinates Name="p1" Visible="false" X="-2" Y="2" />
     <PointByCoordinates Name="p2" Visible="false" X="3" Y="3" />
-    <CircleSector Name="a3" Style="Green">
+    <CircleSector Name="a3" Style="Green" Filled="false">
       <Dependency Name="G" />
       <Dependency Name="O" />
       <Dependency Name="p1" />
     </CircleSector>
-    <CircleSector Name="a4" Style="Yellow">
+    <CircleSector Name="a4" Style="Yellow" Filled="false">
       <Dependency Name="Y" />
       <Dependency Name="p2" />
       <Dependency Name="O" />
     </CircleSector>
     <PointByCoordinates Name="p5" Visible="false" X="-1.2" Y="2.4" />
     <PointByCoordinates Name="p6" Visible="false" X="0.8" Y="2.4" />
-    <CircleSegment Name="a7" Style="Purple">
+    <CircleSegment Name="a7" Style="Purple" Filled="false">
       <Dependency Name="C" />
       <Dependency Name="p5" />
       <Dependency Name="p6" />

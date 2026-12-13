@@ -6,8 +6,11 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Green" Color="#FF2F4A40" StrokeWidth="2.5" Fill="#FFACDFBB" Texture="Crayon">
-      <Dark Color="#FFB0E8D3" Texture="None">
+    <LineStyle Name="Green" Color="#FF2F4A40" StrokeWidth="2.5">
+      <Dark Color="#FFB0E8D3" />
+    </LineStyle>
+    <FillStyle Name="GreenFill2" Fill="#FFACDFBB" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF73CA8D" />
@@ -15,7 +18,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Yellow" Color="#FFF0C04C" StrokeWidth="2.5">
       <Dark Color="#FFF7DEA1" />
     </LineStyle>
@@ -49,12 +52,12 @@
     <PointByCoordinates Name="E" Visible="false" X="2 * T.X - T.Y" Y="-T.X">
       <Dependency Name="T" />
     </PointByCoordinates>
-    <CircleSector Name="a5" Style="Green">
+    <CircleSector Name="a5" Style="Green" Fill="GreenFill2">
       <Dependency Name="P" />
       <Dependency Name="T" />
       <Dependency Name="L" />
     </CircleSector>
-    <CircleSector Name="a6" Style="Green">
+    <CircleSector Name="a6" Style="Green" Fill="GreenFill2">
       <Dependency Name="P" />
       <Dependency Name="E" />
       <Dependency Name="S" />

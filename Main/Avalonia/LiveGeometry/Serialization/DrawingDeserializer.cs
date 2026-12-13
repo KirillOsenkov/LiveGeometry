@@ -37,6 +37,9 @@ public partial class DrawingDeserializer
         Check.NotNull(drawing, "drawing");
         Check.NotNull(element, "element");
         drawing.Version = element.ReadDouble("Version");    // Defaults to 0 if Version attribute does not exist.
+
+        // a file from before the outline and the inside of a shape had a style each
+        LegacyShapeStyles.Upgrade(element);
         ReadStyles(drawing, element);
         var figuresNode = element.Element("Figures");
         if (figuresNode == null)

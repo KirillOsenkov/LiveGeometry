@@ -19,25 +19,37 @@
     </TextStyle>
     <LineStyle Name="Guide" />
     <LineStyle Name="Pole" Color="#FF37474F" StrokeWidth="2" />
-    <ShapeStyle Name="Grass" Fill="#FF4CAF50" Color="#FF2E7D32" StrokeWidth="2" />
-    <ShapeStyle Name="FarMountain" Fill="#FFA1887F" Color="#FF5D4037" StrokeWidth="2" />
-    <ShapeStyle Name="Mountain" Fill="#FF8D6E63" Color="#FF5D4037" StrokeWidth="2" />
-    <ShapeStyle Name="Stone" Fill="#FFCFD8DC" Color="#FF37474F" StrokeWidth="2" />
-    <ShapeStyle Name="TowerStone" Fill="#FFB0BEC5" Color="#FF37474F" StrokeWidth="2" />
-    <ShapeStyle Name="Door" Fill="#FF6D4C41" Color="#FF3E2723" StrokeWidth="2" />
-    <ShapeStyle Name="Window" Fill="#FF81D4FA" Color="#FF37474F" StrokeWidth="1.5" />
-    <ShapeStyle Name="Flag" Fill="#FFE53935" Color="#FFB71C1C" StrokeWidth="1.5" />
-    <ShapeStyle Name="Sun" Fill="#FFFFD93B" Color="#FFE0A800" StrokeWidth="2" />
-    <ShapeStyle Name="Cloud" Fill="#FFFFFFFF" Color="#FF90A4AE" StrokeWidth="1.5" />
-    <ShapeStyle Name="Leaves" Fill="#FF66BB6A" Color="#FF2E7D32" StrokeWidth="2" />
-    <ShapeStyle Name="Trunk" Fill="#FF795548" Color="#FF4E342E" StrokeWidth="2" />
+    <LineStyle Name="Grass" Color="#FF2E7D32" StrokeWidth="2" />
+    <FillStyle Name="GrassFill" Fill="#FF4CAF50" />
+    <LineStyle Name="FarMountain" Color="#FF5D4037" StrokeWidth="2" />
+    <FillStyle Name="FarMountainFill" Fill="#FFA1887F" />
+    <LineStyle Name="Mountain" Color="#FF5D4037" StrokeWidth="2" />
+    <FillStyle Name="MountainFill" Fill="#FF8D6E63" />
+    <LineStyle Name="Stone" Color="#FF37474F" StrokeWidth="2" />
+    <FillStyle Name="StoneFill" Fill="#FFCFD8DC" />
+    <LineStyle Name="TowerStone" Color="#FF37474F" StrokeWidth="2" />
+    <FillStyle Name="TowerStoneFill" Fill="#FFB0BEC5" />
+    <LineStyle Name="Door" Color="#FF3E2723" StrokeWidth="2" />
+    <FillStyle Name="DoorFill" Fill="#FF6D4C41" />
+    <LineStyle Name="Window" Color="#FF37474F" StrokeWidth="1.5" />
+    <FillStyle Name="WindowFill" Fill="#FF81D4FA" />
+    <LineStyle Name="Flag" Color="#FFB71C1C" StrokeWidth="1.5" />
+    <FillStyle Name="FlagFill" Fill="#FFE53935" />
+    <LineStyle Name="Sun" Color="#FFE0A800" StrokeWidth="2" />
+    <FillStyle Name="SunFill" Fill="#FFFFD93B" />
+    <LineStyle Name="Cloud" Color="#FF90A4AE" StrokeWidth="1.5" />
+    <FillStyle Name="CloudFill" Fill="#FFFFFFFF" />
+    <LineStyle Name="Leaves" Color="#FF2E7D32" StrokeWidth="2" />
+    <FillStyle Name="LeavesFill" Fill="#FF66BB6A" />
+    <LineStyle Name="Trunk" Color="#FF4E342E" StrokeWidth="2" />
+    <FillStyle Name="TrunkFill" Fill="#FF795548" />
   </Styles>
   <Figures>
     <FreePoint Name="Sun" X="7.2" Y="6.8" />
     <PointByCoordinates Name="SunRim" Visible="false" X="Sun.X + 0.9" Y="Sun.Y">
       <Dependency Name="Sun" />
     </PointByCoordinates>
-    <Circle Name="SunDisc" Style="Sun">
+    <Circle Name="SunDisc" Style="Sun" Fill="SunFill" Filled="true">
       <Dependency Name="Sun" />
       <Dependency Name="SunRim" />
     </Circle>
@@ -57,15 +69,15 @@
     <PointByCoordinates Name="CloudLeftRim" Visible="false" X="Cloud.X - 1.6" Y="Cloud.Y - 0.1">
       <Dependency Name="Cloud" />
     </PointByCoordinates>
-    <Circle Name="CloudRightPuff" Style="Cloud">
+    <Circle Name="CloudRightPuff" Style="Cloud" Fill="CloudFill" Filled="true">
       <Dependency Name="CloudRight" />
       <Dependency Name="CloudRightRim" />
     </Circle>
-    <Circle Name="CloudLeftPuff" Style="Cloud">
+    <Circle Name="CloudLeftPuff" Style="Cloud" Fill="CloudFill" Filled="true">
       <Dependency Name="CloudLeft" />
       <Dependency Name="CloudLeftRim" />
     </Circle>
-    <Circle Name="CloudPuff" Style="Cloud">
+    <Circle Name="CloudPuff" Style="Cloud" Fill="CloudFill" Filled="true">
       <Dependency Name="Cloud" />
       <Dependency Name="CloudRim" />
     </Circle>
@@ -73,12 +85,28 @@
     <PointByCoordinates Name="GroundRight" Visible="false" X="1000" Y="0" />
     <PointByCoordinates Name="GroundFarRight" Visible="false" X="1000" Y="-1000" />
     <PointByCoordinates Name="GroundFarLeft" Visible="false" X="-1000" Y="-1000" />
-    <Polygon Name="Ground" Style="Grass">
+    <Polygon Name="Ground" Fill="GrassFill">
       <Dependency Name="GroundLeft" />
       <Dependency Name="GroundRight" />
       <Dependency Name="GroundFarRight" />
       <Dependency Name="GroundFarLeft" />
     </Polygon>
+    <Segment Name="GroundLeftGroundRight" Style="Grass" Step="GroupWithPrevious">
+      <Dependency Name="GroundLeft" />
+      <Dependency Name="GroundRight" />
+    </Segment>
+    <Segment Name="GroundFarRightGroundRight" Style="Grass" Step="GroupWithPrevious">
+      <Dependency Name="GroundRight" />
+      <Dependency Name="GroundFarRight" />
+    </Segment>
+    <Segment Name="GroundFarLeftGroundFarRight" Style="Grass" Step="GroupWithPrevious">
+      <Dependency Name="GroundFarRight" />
+      <Dependency Name="GroundFarLeft" />
+    </Segment>
+    <Segment Name="GroundFarLeftGroundLeft" Style="Grass" Step="GroupWithPrevious">
+      <Dependency Name="GroundFarLeft" />
+      <Dependency Name="GroundLeft" />
+    </Segment>
     <PointByCoordinates Name="GroundRayStart" Visible="false" X="-100" Y="0" />
     <PointByCoordinates Name="GroundRayDirection" Visible="false" X="-99" Y="0" />
     <Ray Name="GroundRay" Visible="false" Style="Guide">
@@ -104,11 +132,23 @@
     <PointByCoordinates Name="FarRight" Visible="false" X="FarFoot.X + 3.25" Y="0">
       <Dependency Name="FarFoot" />
     </PointByCoordinates>
-    <Polygon Name="FarMountain" Style="FarMountain">
+    <Polygon Name="FarMountain" Fill="FarMountainFill">
       <Dependency Name="FarLeft" />
       <Dependency Name="FarPeak" />
       <Dependency Name="FarRight" />
     </Polygon>
+    <Segment Name="FarLeftFarPeak" Style="FarMountain" Step="GroupWithPrevious">
+      <Dependency Name="FarLeft" />
+      <Dependency Name="FarPeak" />
+    </Segment>
+    <Segment Name="FarPeakFarRight" Style="FarMountain" Step="GroupWithPrevious">
+      <Dependency Name="FarPeak" />
+      <Dependency Name="FarRight" />
+    </Segment>
+    <Segment Name="FarLeftFarRight" Style="FarMountain" Step="GroupWithPrevious">
+      <Dependency Name="FarRight" />
+      <Dependency Name="FarLeft" />
+    </Segment>
     <PointOnFigure Name="MountainFoot" X="-6.25" Y="0" Parameter="93.75">
       <Dependency Name="GroundRay" />
     </PointOnFigure>
@@ -128,11 +168,23 @@
     <PointByCoordinates Name="MountainRight" Visible="false" X="MountainFoot.X + 3.25" Y="0">
       <Dependency Name="MountainFoot" />
     </PointByCoordinates>
-    <Polygon Name="Mountain" Style="Mountain">
+    <Polygon Name="Mountain" Fill="MountainFill">
       <Dependency Name="MountainLeft" />
       <Dependency Name="Peak" />
       <Dependency Name="MountainRight" />
     </Polygon>
+    <Segment Name="MountainLeftPeak" Style="Mountain" Step="GroupWithPrevious">
+      <Dependency Name="MountainLeft" />
+      <Dependency Name="Peak" />
+    </Segment>
+    <Segment Name="MountainRightPeak" Style="Mountain" Step="GroupWithPrevious">
+      <Dependency Name="Peak" />
+      <Dependency Name="MountainRight" />
+    </Segment>
+    <Segment Name="MountainLeftMountainRight" Style="Mountain" Step="GroupWithPrevious">
+      <Dependency Name="MountainRight" />
+      <Dependency Name="MountainLeft" />
+    </Segment>
     <PointByCoordinates Name="L" Visible="false" X="-1" Y="0" />
     <PointByCoordinates Name="RBase" Visible="false" X="1.5" Y="0" />
     <PointByCoordinates Name="RDirection" Visible="false" X="2.5" Y="0" />
@@ -226,7 +278,7 @@
       <Dependency Name="L" />
       <Dependency Name="R" />
     </PointByCoordinates>
-    <Polygon Name="Body" Style="Stone">
+    <Polygon Name="Body" Fill="StoneFill">
       <Dependency Name="L" />
       <Dependency Name="R" />
       <Dependency Name="BodyTopRight" />
@@ -251,6 +303,98 @@
       <Dependency Name="Merlon0C" />
       <Dependency Name="Merlon0D" />
     </Polygon>
+    <Segment Name="LR" Style="Stone" Step="GroupWithPrevious">
+      <Dependency Name="L" />
+      <Dependency Name="R" />
+    </Segment>
+    <Segment Name="BodyTopRightR" Style="Stone" Step="GroupWithPrevious">
+      <Dependency Name="R" />
+      <Dependency Name="BodyTopRight" />
+    </Segment>
+    <Segment Name="BodyTopRightMerlon4A" Style="Stone" Step="GroupWithPrevious">
+      <Dependency Name="BodyTopRight" />
+      <Dependency Name="Merlon4A" />
+    </Segment>
+    <Segment Name="Merlon4AMerlon4B" Style="Stone" Step="GroupWithPrevious">
+      <Dependency Name="Merlon4A" />
+      <Dependency Name="Merlon4B" />
+    </Segment>
+    <Segment Name="Merlon4BMerlon4C" Style="Stone" Step="GroupWithPrevious">
+      <Dependency Name="Merlon4B" />
+      <Dependency Name="Merlon4C" />
+    </Segment>
+    <Segment Name="Merlon4CMerlon4D" Style="Stone" Step="GroupWithPrevious">
+      <Dependency Name="Merlon4C" />
+      <Dependency Name="Merlon4D" />
+    </Segment>
+    <Segment Name="Merlon3AMerlon4D" Style="Stone" Step="GroupWithPrevious">
+      <Dependency Name="Merlon4D" />
+      <Dependency Name="Merlon3A" />
+    </Segment>
+    <Segment Name="Merlon3AMerlon3B" Style="Stone" Step="GroupWithPrevious">
+      <Dependency Name="Merlon3A" />
+      <Dependency Name="Merlon3B" />
+    </Segment>
+    <Segment Name="Merlon3BMerlon3C" Style="Stone" Step="GroupWithPrevious">
+      <Dependency Name="Merlon3B" />
+      <Dependency Name="Merlon3C" />
+    </Segment>
+    <Segment Name="Merlon3CMerlon3D" Style="Stone" Step="GroupWithPrevious">
+      <Dependency Name="Merlon3C" />
+      <Dependency Name="Merlon3D" />
+    </Segment>
+    <Segment Name="Merlon2AMerlon3D" Style="Stone" Step="GroupWithPrevious">
+      <Dependency Name="Merlon3D" />
+      <Dependency Name="Merlon2A" />
+    </Segment>
+    <Segment Name="Merlon2AMerlon2B" Style="Stone" Step="GroupWithPrevious">
+      <Dependency Name="Merlon2A" />
+      <Dependency Name="Merlon2B" />
+    </Segment>
+    <Segment Name="Merlon2BMerlon2C" Style="Stone" Step="GroupWithPrevious">
+      <Dependency Name="Merlon2B" />
+      <Dependency Name="Merlon2C" />
+    </Segment>
+    <Segment Name="Merlon2CMerlon2D" Style="Stone" Step="GroupWithPrevious">
+      <Dependency Name="Merlon2C" />
+      <Dependency Name="Merlon2D" />
+    </Segment>
+    <Segment Name="Merlon1AMerlon2D" Style="Stone" Step="GroupWithPrevious">
+      <Dependency Name="Merlon2D" />
+      <Dependency Name="Merlon1A" />
+    </Segment>
+    <Segment Name="Merlon1AMerlon1B" Style="Stone" Step="GroupWithPrevious">
+      <Dependency Name="Merlon1A" />
+      <Dependency Name="Merlon1B" />
+    </Segment>
+    <Segment Name="Merlon1BMerlon1C" Style="Stone" Step="GroupWithPrevious">
+      <Dependency Name="Merlon1B" />
+      <Dependency Name="Merlon1C" />
+    </Segment>
+    <Segment Name="Merlon1CMerlon1D" Style="Stone" Step="GroupWithPrevious">
+      <Dependency Name="Merlon1C" />
+      <Dependency Name="Merlon1D" />
+    </Segment>
+    <Segment Name="Merlon0AMerlon1D" Style="Stone" Step="GroupWithPrevious">
+      <Dependency Name="Merlon1D" />
+      <Dependency Name="Merlon0A" />
+    </Segment>
+    <Segment Name="Merlon0AMerlon0B" Style="Stone" Step="GroupWithPrevious">
+      <Dependency Name="Merlon0A" />
+      <Dependency Name="Merlon0B" />
+    </Segment>
+    <Segment Name="Merlon0BMerlon0C" Style="Stone" Step="GroupWithPrevious">
+      <Dependency Name="Merlon0B" />
+      <Dependency Name="Merlon0C" />
+    </Segment>
+    <Segment Name="Merlon0CMerlon0D" Style="Stone" Step="GroupWithPrevious">
+      <Dependency Name="Merlon0C" />
+      <Dependency Name="Merlon0D" />
+    </Segment>
+    <Segment Name="LMerlon0D" Style="Stone" Step="GroupWithPrevious">
+      <Dependency Name="Merlon0D" />
+      <Dependency Name="L" />
+    </Segment>
     <PointByCoordinates Name="TBase" Visible="false" X="-1.8" Y="4" />
     <PointByCoordinates Name="TDirection" Visible="false" X="-1.8" Y="5" />
     <Ray Name="TRay" Visible="false" Style="Guide">
@@ -283,7 +427,7 @@
     <PointByCoordinates Name="Tower7" Visible="false" X="-2.6" Y="T.Y + 0.5">
       <Dependency Name="T" />
     </PointByCoordinates>
-    <Polygon Name="Tower" Style="TowerStone">
+    <Polygon Name="Tower" Fill="TowerStoneFill">
       <Dependency Name="TowerFootLeft" />
       <Dependency Name="TowerFootRight" />
       <Dependency Name="Tower1" />
@@ -294,6 +438,42 @@
       <Dependency Name="Tower6" />
       <Dependency Name="Tower7" />
     </Polygon>
+    <Segment Name="TowerFootLeftTowerFootRight" Style="TowerStone" Step="GroupWithPrevious">
+      <Dependency Name="TowerFootLeft" />
+      <Dependency Name="TowerFootRight" />
+    </Segment>
+    <Segment Name="TowerFootRightTower1" Style="TowerStone" Step="GroupWithPrevious">
+      <Dependency Name="TowerFootRight" />
+      <Dependency Name="Tower1" />
+    </Segment>
+    <Segment Name="Tower1Tower2" Style="TowerStone" Step="GroupWithPrevious">
+      <Dependency Name="Tower1" />
+      <Dependency Name="Tower2" />
+    </Segment>
+    <Segment Name="Tower2Tower3" Style="TowerStone" Step="GroupWithPrevious">
+      <Dependency Name="Tower2" />
+      <Dependency Name="Tower3" />
+    </Segment>
+    <Segment Name="Tower3Tower4" Style="TowerStone" Step="GroupWithPrevious">
+      <Dependency Name="Tower3" />
+      <Dependency Name="Tower4" />
+    </Segment>
+    <Segment Name="Tower4Tower5" Style="TowerStone" Step="GroupWithPrevious">
+      <Dependency Name="Tower4" />
+      <Dependency Name="Tower5" />
+    </Segment>
+    <Segment Name="Tower5Tower6" Style="TowerStone" Step="GroupWithPrevious">
+      <Dependency Name="Tower5" />
+      <Dependency Name="Tower6" />
+    </Segment>
+    <Segment Name="Tower6Tower7" Style="TowerStone" Step="GroupWithPrevious">
+      <Dependency Name="Tower6" />
+      <Dependency Name="Tower7" />
+    </Segment>
+    <Segment Name="TowerFootLeftTower7" Style="TowerStone" Step="GroupWithPrevious">
+      <Dependency Name="Tower7" />
+      <Dependency Name="TowerFootLeft" />
+    </Segment>
     <PointByCoordinates Name="PoleTop" Visible="false" X="-1.8" Y="T.Y + 1.7">
       <Dependency Name="T" />
     </PointByCoordinates>
@@ -307,11 +487,23 @@
     <PointByCoordinates Name="FlagBottom" Visible="false" X="-1.8" Y="T.Y + 1.1">
       <Dependency Name="T" />
     </PointByCoordinates>
-    <Polygon Name="Flag" Style="Flag">
+    <Polygon Name="Flag" Fill="FlagFill">
       <Dependency Name="PoleTop" />
       <Dependency Name="FlagTip" />
       <Dependency Name="FlagBottom" />
     </Polygon>
+    <Segment Name="FlagTipPoleTop" Style="Flag" Step="GroupWithPrevious">
+      <Dependency Name="PoleTop" />
+      <Dependency Name="FlagTip" />
+    </Segment>
+    <Segment Name="FlagBottomFlagTip" Style="Flag" Step="GroupWithPrevious">
+      <Dependency Name="FlagTip" />
+      <Dependency Name="FlagBottom" />
+    </Segment>
+    <Segment Name="FlagBottomPoleTop" Style="Flag" Step="GroupWithPrevious">
+      <Dependency Name="FlagBottom" />
+      <Dependency Name="PoleTop" />
+    </Segment>
     <PointByCoordinates Name="DoorLeft" Visible="false" X="(L.X + R.X) / 2 - 0.45" Y="0">
       <Dependency Name="L" />
       <Dependency Name="R" />
@@ -332,13 +524,29 @@
       <Dependency Name="L" />
       <Dependency Name="R" />
     </PointByCoordinates>
-    <Polygon Name="Door" Style="Door">
+    <Polygon Name="Door" Fill="DoorFill">
       <Dependency Name="DoorLeft" />
       <Dependency Name="DoorRight" />
       <Dependency Name="DoorTopRight" />
       <Dependency Name="DoorTopLeft" />
     </Polygon>
-    <Circle Name="Arch" Style="Door">
+    <Segment Name="DoorLeftDoorRight" Style="Door" Step="GroupWithPrevious">
+      <Dependency Name="DoorLeft" />
+      <Dependency Name="DoorRight" />
+    </Segment>
+    <Segment Name="DoorRightDoorTopRight" Style="Door" Step="GroupWithPrevious">
+      <Dependency Name="DoorRight" />
+      <Dependency Name="DoorTopRight" />
+    </Segment>
+    <Segment Name="DoorTopLeftDoorTopRight" Style="Door" Step="GroupWithPrevious">
+      <Dependency Name="DoorTopRight" />
+      <Dependency Name="DoorTopLeft" />
+    </Segment>
+    <Segment Name="DoorLeftDoorTopLeft" Style="Door" Step="GroupWithPrevious">
+      <Dependency Name="DoorTopLeft" />
+      <Dependency Name="DoorLeft" />
+    </Segment>
+    <Circle Name="Arch" Style="Door" Fill="DoorFill" Filled="true">
       <Dependency Name="DoorArch" />
       <Dependency Name="DoorTopRight" />
     </Circle>
@@ -354,12 +562,28 @@
     <PointByCoordinates Name="Window1D" Visible="false" X="L.X + 0.5" Y="2.4">
       <Dependency Name="L" />
     </PointByCoordinates>
-    <Polygon Name="Window1" Style="Window">
+    <Polygon Name="Window1" Fill="WindowFill">
       <Dependency Name="Window1A" />
       <Dependency Name="Window1B" />
       <Dependency Name="Window1C" />
       <Dependency Name="Window1D" />
     </Polygon>
+    <Segment Name="Window1AWindow1B" Style="Window" Step="GroupWithPrevious">
+      <Dependency Name="Window1A" />
+      <Dependency Name="Window1B" />
+    </Segment>
+    <Segment Name="Window1BWindow1C" Style="Window" Step="GroupWithPrevious">
+      <Dependency Name="Window1B" />
+      <Dependency Name="Window1C" />
+    </Segment>
+    <Segment Name="Window1CWindow1D" Style="Window" Step="GroupWithPrevious">
+      <Dependency Name="Window1C" />
+      <Dependency Name="Window1D" />
+    </Segment>
+    <Segment Name="Window1AWindow1D" Style="Window" Step="GroupWithPrevious">
+      <Dependency Name="Window1D" />
+      <Dependency Name="Window1A" />
+    </Segment>
     <PointByCoordinates Name="Window2A" Visible="false" X="R.X - 1.1" Y="1.8">
       <Dependency Name="R" />
     </PointByCoordinates>
@@ -372,12 +596,28 @@
     <PointByCoordinates Name="Window2D" Visible="false" X="R.X - 1.1" Y="2.4">
       <Dependency Name="R" />
     </PointByCoordinates>
-    <Polygon Name="Window2" Style="Window">
+    <Polygon Name="Window2" Fill="WindowFill">
       <Dependency Name="Window2A" />
       <Dependency Name="Window2B" />
       <Dependency Name="Window2C" />
       <Dependency Name="Window2D" />
     </Polygon>
+    <Segment Name="Window2AWindow2B" Style="Window" Step="GroupWithPrevious">
+      <Dependency Name="Window2A" />
+      <Dependency Name="Window2B" />
+    </Segment>
+    <Segment Name="Window2BWindow2C" Style="Window" Step="GroupWithPrevious">
+      <Dependency Name="Window2B" />
+      <Dependency Name="Window2C" />
+    </Segment>
+    <Segment Name="Window2CWindow2D" Style="Window" Step="GroupWithPrevious">
+      <Dependency Name="Window2C" />
+      <Dependency Name="Window2D" />
+    </Segment>
+    <Segment Name="Window2AWindow2D" Style="Window" Step="GroupWithPrevious">
+      <Dependency Name="Window2D" />
+      <Dependency Name="Window2A" />
+    </Segment>
     <PointOnFigure Name="TreeFoot" X="7.599999999999994" Y="0" Parameter="107.6">
       <Dependency Name="GroundRay" />
     </PointOnFigure>
@@ -405,12 +645,28 @@
       <Dependency Name="TreeFoot" />
       <Dependency Name="Tree" />
     </PointByCoordinates>
-    <Polygon Name="Trunk" Style="Trunk">
+    <Polygon Name="Trunk" Fill="TrunkFill">
       <Dependency Name="TrunkLeft" />
       <Dependency Name="TrunkRight" />
       <Dependency Name="TrunkTopRight" />
       <Dependency Name="TrunkTopLeft" />
     </Polygon>
+    <Segment Name="TrunkLeftTrunkRight" Style="Trunk" Step="GroupWithPrevious">
+      <Dependency Name="TrunkLeft" />
+      <Dependency Name="TrunkRight" />
+    </Segment>
+    <Segment Name="TrunkRightTrunkTopRight" Style="Trunk" Step="GroupWithPrevious">
+      <Dependency Name="TrunkRight" />
+      <Dependency Name="TrunkTopRight" />
+    </Segment>
+    <Segment Name="TrunkTopLeftTrunkTopRight" Style="Trunk" Step="GroupWithPrevious">
+      <Dependency Name="TrunkTopRight" />
+      <Dependency Name="TrunkTopLeft" />
+    </Segment>
+    <Segment Name="TrunkLeftTrunkTopLeft" Style="Trunk" Step="GroupWithPrevious">
+      <Dependency Name="TrunkTopLeft" />
+      <Dependency Name="TrunkLeft" />
+    </Segment>
     <PointByCoordinates Name="Crown" Visible="false" X="TreeFoot.X" Y="Tree.Y * 0.72">
       <Dependency Name="TreeFoot" />
       <Dependency Name="Tree" />
@@ -419,7 +675,7 @@
       <Dependency Name="TreeFoot" />
       <Dependency Name="Tree" />
     </PointByCoordinates>
-    <Circle Name="Leaves" Style="Leaves">
+    <Circle Name="Leaves" Style="Leaves" Fill="LeavesFill" Filled="true">
       <Dependency Name="Crown" />
       <Dependency Name="CrownRim" />
     </Circle>

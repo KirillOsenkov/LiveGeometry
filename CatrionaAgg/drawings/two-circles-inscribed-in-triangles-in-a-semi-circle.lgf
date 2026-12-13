@@ -12,12 +12,12 @@
     <LineStyle Name="Blue" Color="#FF6FA8DC" StrokeWidth="3">
       <Dark Color="#FFADCDEB" />
     </LineStyle>
-    <ShapeStyle Name="Red" Color="#FFE06666" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Red" Color="#FFE06666" StrokeWidth="3">
       <Dark Color="#FFEEAAAA" />
-    </ShapeStyle>
-    <ShapeStyle Name="Orange" Color="#FFF6B26B" StrokeWidth="3" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Orange" Color="#FFF6B26B" StrokeWidth="3">
       <Dark Color="#FFF9CD9F" />
-    </ShapeStyle>
+    </LineStyle>
     <TextStyle Name="RedMark" FontSize="44" Color="#FFE06666" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FFEEAAAA" />
     </TextStyle>

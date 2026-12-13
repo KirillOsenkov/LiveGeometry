@@ -14,7 +14,8 @@
     </TextStyle>
     <PointStyle Name="Knob" Size="13" Fill="#FFFFD966" Color="#FFFFFFFF" StrokeWidth="2" />
     <PointStyle Name="LensKnob" Shape="Diamond" Size="14" Fill="#FF7FE8FF" Color="#FFFFFFFF" StrokeWidth="2" />
-    <ShapeStyle Name="Glass" Color="#D0BDF2FF" StrokeWidth="2">
+    <LineStyle Name="Glass" Color="#D0BDF2FF" StrokeWidth="2" />
+    <FillStyle Name="GlassFill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#70D8F6FF" />
@@ -22,10 +23,10 @@
           <GradientStop Color="#5090E0FF" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
+    </FillStyle>
     <PointStyle Name="Sun" Character="☀️" Size="60" Fill="#FFFFFFFF" />
     <PointStyle Name="Fire" Character="🔥" Size="52" Fill="#FFFFFFFF" />
-    <ShapeStyle Name="Wax" Color="#00000000">
+    <FillStyle Name="Wax">
       <Fill>
         <LinearGradientBrush EndPoint="1,0">
           <GradientStop Color="#FFE84A5F" />
@@ -33,9 +34,10 @@
           <GradientStop Color="#FFB02A40" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Wick" Color="#FF2A2020" StrokeWidth="3" />
-    <ShapeStyle Name="Saucer" Fill="#FF8A94A6" Color="#FFC8D0DC" StrokeWidth="1.5" />
+    <LineStyle Name="Saucer" Color="#FFC8D0DC" StrokeWidth="1.5" />
+    <FillStyle Name="SaucerFill" Fill="#FF8A94A6" />
     <LineStyle Name="SunbeamGlow" Color="#38FFE27A" StrokeWidth="8" />
     <LineStyle Name="Sunbeam" Color="#E8FFE27A" StrokeWidth="1.6" />
     <LineStyle Name="WarmGlow" Color="#40FFB347" StrokeWidth="8" />
@@ -86,7 +88,7 @@
       <Dependency Name="RightCenter" />
       <Dependency Name="W" />
     </Circle>
-    <Region Name="Lens" Style="Glass" Operation="Intersection">
+    <Region Name="Lens" Style="Glass" Fill="GlassFill" Outlined="true" Operation="Intersection">
       <Dependency Name="LeftSide" />
       <Dependency Name="RightSide" />
     </Region>
@@ -3101,13 +3103,29 @@
       <Dependency Name="r14heat" />
       <Dependency Name="r15heat" />
     </Number>
-    <Polygon Name="Saucer" Style="Saucer">
+    <Polygon Name="Saucer" Fill="SaucerFill">
       <Dependency Name="SaucerA" />
       <Dependency Name="SaucerB" />
       <Dependency Name="SaucerC" />
       <Dependency Name="SaucerD" />
     </Polygon>
-    <Polygon Name="Wax" Style="Wax">
+    <Segment Name="SaucerASaucerB" Style="Saucer" Step="GroupWithPrevious">
+      <Dependency Name="SaucerA" />
+      <Dependency Name="SaucerB" />
+    </Segment>
+    <Segment Name="SaucerBSaucerC" Style="Saucer" Step="GroupWithPrevious">
+      <Dependency Name="SaucerB" />
+      <Dependency Name="SaucerC" />
+    </Segment>
+    <Segment Name="SaucerCSaucerD" Style="Saucer" Step="GroupWithPrevious">
+      <Dependency Name="SaucerC" />
+      <Dependency Name="SaucerD" />
+    </Segment>
+    <Segment Name="SaucerASaucerD" Style="Saucer" Step="GroupWithPrevious">
+      <Dependency Name="SaucerD" />
+      <Dependency Name="SaucerA" />
+    </Segment>
+    <Polygon Name="Wax" Fill="Wax">
       <Dependency Name="WaxA" />
       <Dependency Name="WaxB" />
       <Dependency Name="WaxC" />

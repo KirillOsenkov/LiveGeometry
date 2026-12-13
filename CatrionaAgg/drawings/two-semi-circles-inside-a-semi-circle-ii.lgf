@@ -3,8 +3,11 @@
   <Viewport Left="-2.85" Top="2.85" Right="2.85" Bottom="-0.85" />
   <Scene Left="-2.85" Top="2.85" Right="2.85" Bottom="-0.85" />
   <Styles>
-    <ShapeStyle Name="Pink" Color="#FFD80204" StrokeWidth="3" Fill="#FFFDCFB9" Texture="Crayon">
-      <Dark Color="#FFFA9E9F" Texture="None">
+    <LineStyle Name="Pink" Color="#FFD80204" StrokeWidth="3">
+      <Dark Color="#FFFA9E9F" />
+    </LineStyle>
+    <FillStyle Name="PinkFill" Fill="#FFFDCFB9" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFDA916E" />
@@ -12,9 +15,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Yellow" Color="#FFF49003" StrokeWidth="3" Fill="#FFFFFF18" Texture="FeltTip">
-      <Dark Color="#FFFAD49E" Texture="None">
+    </FillStyle>
+    <LineStyle Name="Yellow" Color="#FFF49003" StrokeWidth="3">
+      <Dark Color="#FFFAD49E" />
+    </LineStyle>
+    <FillStyle Name="YellowFill" Fill="#FFFFFF18" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFDEDE40" />
@@ -22,10 +28,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="RedArrow" Color="#FFD80204" StrokeWidth="2.5">
       <Dark Color="#FF8A0A0A" />
     </LineStyle>
@@ -50,7 +56,7 @@
     <PointByCoordinates Name="p1" Visible="false" X="-1.5" Y="0" />
     <PointByCoordinates Name="p2" Visible="false" X="-0.5" Y="0" />
     <PointByCoordinates Name="p3" Visible="false" X="-2.5" Y="0" />
-    <CircleSegment Name="a4" Style="Pink">
+    <CircleSegment Name="a4" Style="Pink" Fill="PinkFill">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
@@ -58,7 +64,7 @@
     <PointByCoordinates Name="p5" Visible="false" X="0.5" Y="1.5" />
     <PointByCoordinates Name="p6" Visible="false" X="-1" Y="1.5" />
     <PointByCoordinates Name="p7" Visible="false" X="2" Y="1.5" />
-    <CircleSegment Name="a8" Style="Yellow">
+    <CircleSegment Name="a8" Style="Yellow" Fill="YellowFill">
       <Dependency Name="p5" />
       <Dependency Name="p6" />
       <Dependency Name="p7" />
@@ -66,7 +72,7 @@
     <PointByCoordinates Name="E" Visible="false" X="2.5" Y="0" />
     <PointByCoordinates Name="W" Visible="false" X="-2.5" Y="0" />
     <PointByCoordinates Name="O" Visible="false" X="0" Y="0" />
-    <CircleSegment Name="a9" Style="Frame">
+    <CircleSegment Name="a9" Style="Frame" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="E" />
       <Dependency Name="W" />

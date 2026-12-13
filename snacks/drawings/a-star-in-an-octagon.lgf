@@ -10,12 +10,12 @@
   <Viewport Left="-3" Top="3" Right="3" Bottom="-3" />
   <Scene Left="-3" Top="3" Right="3" Bottom="-3" />
   <Styles>
-    <ShapeStyle Name="Red" Color="#FF000000" StrokeWidth="3" Fill="#FFEF303F">
-      <Dark Color="#FFE8EBF0" Fill="#FFD9333F" />
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF000000" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Red" Color="#FF000000" StrokeWidth="3">
       <Dark Color="#FFE8EBF0" />
-    </ShapeStyle>
+    </LineStyle>
+    <FillStyle Name="RedFill2" Fill="#FFEF303F">
+      <Dark Fill="#FFD9333F" />
+    </FillStyle>
   </Styles>
   <Figures>
     <FreePoint Name="O" Visible="false" Locked="true" X="0" Y="0" />
@@ -140,7 +140,7 @@
       <Dependency Name="d7" />
       <Dependency Name="d5" />
     </IntersectionPoint>
-    <Polygon Name="Octagon" Style="Frame">
+    <Polygon Name="Octagon" Filled="false">
       <Dependency Name="V0" />
       <Dependency Name="V1" />
       <Dependency Name="V2" />
@@ -150,45 +150,141 @@
       <Dependency Name="V6" />
       <Dependency Name="V7" />
     </Polygon>
-    <Polygon Name="P0" Style="Red">
+    <Segment Name="V0V1" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="V0" />
+      <Dependency Name="V1" />
+    </Segment>
+    <Segment Name="V1V2" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="V1" />
+      <Dependency Name="V2" />
+    </Segment>
+    <Segment Name="V2V3" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="V2" />
+      <Dependency Name="V3" />
+    </Segment>
+    <Segment Name="V3V4" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="V3" />
+      <Dependency Name="V4" />
+    </Segment>
+    <Segment Name="V4V5" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="V4" />
+      <Dependency Name="V5" />
+    </Segment>
+    <Segment Name="V5V6" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="V5" />
+      <Dependency Name="V6" />
+    </Segment>
+    <Segment Name="V6V7" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="V6" />
+      <Dependency Name="V7" />
+    </Segment>
+    <Segment Name="V0V7" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="V7" />
+      <Dependency Name="V0" />
+    </Segment>
+    <Polygon Name="P0" Fill="RedFill2">
       <Dependency Name="V0" />
       <Dependency Name="V1" />
       <Dependency Name="T0" />
     </Polygon>
-    <Polygon Name="P1" Style="Red">
+    <Segment Name="T0V1" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="V1" />
+      <Dependency Name="T0" />
+    </Segment>
+    <Segment Name="T0V0" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="T0" />
+      <Dependency Name="V0" />
+    </Segment>
+    <Polygon Name="P1" Fill="RedFill2">
       <Dependency Name="V1" />
       <Dependency Name="V2" />
       <Dependency Name="T1" />
     </Polygon>
-    <Polygon Name="P2" Style="Red">
+    <Segment Name="T1V2" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="V2" />
+      <Dependency Name="T1" />
+    </Segment>
+    <Segment Name="T1V1" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="T1" />
+      <Dependency Name="V1" />
+    </Segment>
+    <Polygon Name="P2" Fill="RedFill2">
       <Dependency Name="V2" />
       <Dependency Name="V3" />
       <Dependency Name="T2" />
     </Polygon>
-    <Polygon Name="P3" Style="Red">
+    <Segment Name="T2V3" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="V3" />
+      <Dependency Name="T2" />
+    </Segment>
+    <Segment Name="T2V2" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="T2" />
+      <Dependency Name="V2" />
+    </Segment>
+    <Polygon Name="P3" Fill="RedFill2">
       <Dependency Name="V3" />
       <Dependency Name="V4" />
       <Dependency Name="T3" />
     </Polygon>
-    <Polygon Name="P4" Style="Red">
+    <Segment Name="T3V4" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="V4" />
+      <Dependency Name="T3" />
+    </Segment>
+    <Segment Name="T3V3" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="T3" />
+      <Dependency Name="V3" />
+    </Segment>
+    <Polygon Name="P4" Fill="RedFill2">
       <Dependency Name="V4" />
       <Dependency Name="V5" />
       <Dependency Name="T4" />
     </Polygon>
-    <Polygon Name="P5" Style="Red">
+    <Segment Name="T4V5" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="V5" />
+      <Dependency Name="T4" />
+    </Segment>
+    <Segment Name="T4V4" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="T4" />
+      <Dependency Name="V4" />
+    </Segment>
+    <Polygon Name="P5" Fill="RedFill2">
       <Dependency Name="V5" />
       <Dependency Name="V6" />
       <Dependency Name="T5" />
     </Polygon>
-    <Polygon Name="P6" Style="Red">
+    <Segment Name="T5V6" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="V6" />
+      <Dependency Name="T5" />
+    </Segment>
+    <Segment Name="T5V5" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="T5" />
+      <Dependency Name="V5" />
+    </Segment>
+    <Polygon Name="P6" Fill="RedFill2">
       <Dependency Name="V6" />
       <Dependency Name="V7" />
       <Dependency Name="T6" />
     </Polygon>
-    <Polygon Name="P7" Style="Red">
+    <Segment Name="T6V7" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="V7" />
+      <Dependency Name="T6" />
+    </Segment>
+    <Segment Name="T6V6" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="T6" />
+      <Dependency Name="V6" />
+    </Segment>
+    <Polygon Name="P7" Fill="RedFill2">
       <Dependency Name="V7" />
       <Dependency Name="V0" />
       <Dependency Name="T7" />
     </Polygon>
+    <Segment Name="V0T7" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="V0" />
+      <Dependency Name="T7" />
+    </Segment>
+    <Segment Name="T7V7" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="T7" />
+      <Dependency Name="V7" />
+    </Segment>
   </Figures>
 </Drawing>

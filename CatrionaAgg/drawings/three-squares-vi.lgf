@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Green" Color="#00000000" StrokeWidth="2.5" Fill="#FFC8EBA8" Texture="Crayon">
+    <FillStyle Name="Green" Fill="#FFC8EBA8" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,8 +15,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Blue" Color="#00000000" StrokeWidth="2.5" Fill="#FFA6E4F5" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Blue" Fill="#FFA6E4F5" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -25,16 +25,16 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="BigSquare" Color="#FF1AB4EC" StrokeWidth="2.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="BigSquare" Color="#FF1AB4EC" StrokeWidth="2.5">
       <Dark Color="#FFA1E0F7" />
-    </ShapeStyle>
-    <ShapeStyle Name="SmallSquare" Color="#FF5CD6F5" StrokeWidth="2.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="SmallSquare" Color="#FF5CD6F5" StrokeWidth="2.5">
       <Dark Color="#FF9FE7F9" />
-    </ShapeStyle>
-    <ShapeStyle Name="GreenSquare" Color="#FF7FCB5A" StrokeWidth="2.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="GreenSquare" Color="#FF7FCB5A" StrokeWidth="2.5">
       <Dark Color="#FFC2E8B0" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -74,7 +74,7 @@
       <Dependency Name="H" />
       <Dependency Name="g" />
     </PointByCoordinates>
-    <Polygon Name="poly8" Style="Green">
+    <Polygon Name="poly8" Fill="Green">
       <Dependency Name="p4" />
       <Dependency Name="p5" />
       <Dependency Name="p6" />
@@ -87,7 +87,7 @@
       <Dependency Name="H" />
     </PointByCoordinates>
     <PointByCoordinates Name="p11" Visible="false" X="0" Y="5" />
-    <Polygon Name="poly12" Style="Blue">
+    <Polygon Name="poly12" Fill="Blue">
       <Dependency Name="p9" />
       <Dependency Name="P" />
       <Dependency Name="H" />
@@ -99,12 +99,28 @@
     <PointByCoordinates Name="p14" Visible="false" X="5" Y="0" />
     <PointByCoordinates Name="p15" Visible="false" X="5" Y="5" />
     <PointByCoordinates Name="p16" Visible="false" X="0" Y="5" />
-    <Polygon Name="poly17" Style="BigSquare">
+    <Polygon Name="poly17" Filled="false">
       <Dependency Name="p13" />
       <Dependency Name="p14" />
       <Dependency Name="p15" />
       <Dependency Name="p16" />
     </Polygon>
+    <Segment Name="p13p14" Style="BigSquare" Step="GroupWithPrevious">
+      <Dependency Name="p13" />
+      <Dependency Name="p14" />
+    </Segment>
+    <Segment Name="p14p15" Style="BigSquare" Step="GroupWithPrevious">
+      <Dependency Name="p14" />
+      <Dependency Name="p15" />
+    </Segment>
+    <Segment Name="p15p16" Style="BigSquare" Step="GroupWithPrevious">
+      <Dependency Name="p15" />
+      <Dependency Name="p16" />
+    </Segment>
+    <Segment Name="p13p16" Style="BigSquare" Step="GroupWithPrevious">
+      <Dependency Name="p16" />
+      <Dependency Name="p13" />
+    </Segment>
     <PointByCoordinates Name="p18" Visible="false" X="H.X" Y="0">
       <Dependency Name="H" />
     </PointByCoordinates>
@@ -115,12 +131,28 @@
     <PointByCoordinates Name="p21" Visible="false" X="H.X" Y="H.Y">
       <Dependency Name="H" />
     </PointByCoordinates>
-    <Polygon Name="poly22" Style="SmallSquare">
+    <Polygon Name="poly22" Filled="false">
       <Dependency Name="p18" />
       <Dependency Name="p19" />
       <Dependency Name="p20" />
       <Dependency Name="p21" />
     </Polygon>
+    <Segment Name="p18p19" Style="SmallSquare" Step="GroupWithPrevious">
+      <Dependency Name="p18" />
+      <Dependency Name="p19" />
+    </Segment>
+    <Segment Name="p19p20" Style="SmallSquare" Step="GroupWithPrevious">
+      <Dependency Name="p19" />
+      <Dependency Name="p20" />
+    </Segment>
+    <Segment Name="p20p21" Style="SmallSquare" Step="GroupWithPrevious">
+      <Dependency Name="p20" />
+      <Dependency Name="p21" />
+    </Segment>
+    <Segment Name="p18p21" Style="SmallSquare" Step="GroupWithPrevious">
+      <Dependency Name="p21" />
+      <Dependency Name="p18" />
+    </Segment>
     <PointByCoordinates Name="p23" Visible="false" X="H.X - g" Y="0">
       <Dependency Name="H" />
       <Dependency Name="g" />
@@ -136,12 +168,28 @@
       <Dependency Name="g" />
       <Dependency Name="P" />
     </PointByCoordinates>
-    <Polygon Name="poly27" Style="GreenSquare">
+    <Polygon Name="poly27" Filled="false">
       <Dependency Name="p23" />
       <Dependency Name="p24" />
       <Dependency Name="p25" />
       <Dependency Name="p26" />
     </Polygon>
+    <Segment Name="p23p24" Style="GreenSquare" Step="GroupWithPrevious">
+      <Dependency Name="p23" />
+      <Dependency Name="p24" />
+    </Segment>
+    <Segment Name="p24p25" Style="GreenSquare" Step="GroupWithPrevious">
+      <Dependency Name="p24" />
+      <Dependency Name="p25" />
+    </Segment>
+    <Segment Name="p25p26" Style="GreenSquare" Step="GroupWithPrevious">
+      <Dependency Name="p25" />
+      <Dependency Name="p26" />
+    </Segment>
+    <Segment Name="p23p26" Style="GreenSquare" Step="GroupWithPrevious">
+      <Dependency Name="p26" />
+      <Dependency Name="p23" />
+    </Segment>
     <Segment Name="s28" Style="Ink">
       <Dependency Name="Q" />
       <Dependency Name="P" />

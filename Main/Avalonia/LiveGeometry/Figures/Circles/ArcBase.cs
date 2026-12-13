@@ -230,14 +230,10 @@ public abstract partial class EllipseArcBase : ShapeBase<Path>, IArc, ILengthPro
     public override IFigure HitTest(Point point)
     {
         // HitTest for the fill.
-        ShapeStyle shapeStyle = Style as ShapeStyle;
-        if (shapeStyle != null)
+        if (CanBeFilled && Filled)
         {
-            if (shapeStyle.IsFilled)
-            {
-                var fillResult = HitTestShape(point);
-                if (fillResult != null) return fillResult;
-            }
+            var fillResult = HitTestShape(point);
+            if (fillResult != null) return fillResult;
         }
 
         // HitTest for the edge

@@ -3,7 +3,7 @@
   <Viewport Left="-0.28" Top="2.28" Right="4.28" Bottom="-1.18" />
   <Scene Left="-0.28" Top="2.28" Right="4.28" Bottom="-1.18" />
   <Styles>
-    <ShapeStyle Name="Yellow" Color="#00000000" StrokeWidth="2.5" Fill="#FFFFF57F" Texture="FeltTip">
+    <FillStyle Name="Yellow" Fill="#FFFFF57F" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,8 +12,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Red" Color="#00000000" StrokeWidth="2.5" Fill="#FFE37485" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="Red" Fill="#FFE37485" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -22,10 +22,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF2F5FC0" StrokeWidth="3" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF2F5FC0" StrokeWidth="3">
       <Dark Color="#FFADC2EB" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Arrow" Color="#FF4F7FCC" StrokeWidth="2.5">
       <Dark Color="#FF1E3C80" />
     </LineStyle>
@@ -47,19 +47,19 @@
     <PointByCoordinates Name="O" Visible="false" X="2" Y="0" />
     <PointByCoordinates Name="Q" Visible="false" X="3" Y="1.7320508076" />
     <PointByCoordinates Name="M" Visible="false" X="1.5" Y="0.8660254038" />
-    <CircleSegment Name="a1" Style="Yellow">
+    <CircleSegment Name="a1" Fill="Yellow" Outlined="false">
       <Dependency Name="M" />
       <Dependency Name="L" />
       <Dependency Name="Q" />
     </CircleSegment>
     <PointByCoordinates Name="p2" Visible="false" X="2.3660254038" Y="1.3660254038" />
     <PointByCoordinates Name="p3" Visible="false" X="0.6339745962" Y="0.3660254038" />
-    <CircleSegment Name="a4" Style="Red">
+    <CircleSegment Name="a4" Fill="Red" Outlined="false">
       <Dependency Name="M" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
     </CircleSegment>
-    <CircleSegment Name="a5" Style="Frame">
+    <CircleSegment Name="a5" Style="Frame" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="B" />
       <Dependency Name="L" />

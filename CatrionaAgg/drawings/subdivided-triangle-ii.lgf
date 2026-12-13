@@ -6,13 +6,16 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Paper" Color="#FF1E1E1E" StrokeWidth="2.5" Fill="#FFFFFFFF">
-      <Dark Color="#FFE6E6E6" Fill="#FF2B2B2B" />
-    </ShapeStyle>
+    <LineStyle Name="Paper" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="PaperFill" Fill="#FFFFFFFF">
+      <Dark Fill="#FF2B2B2B" />
+    </FillStyle>
     <PointStyle Name="Dot" Size="8" Fill="#FF1E1E1E" Color="#FF1E1E1E" StrokeWidth="1">
       <Dark Fill="#FFE6E6E6" Color="#FFE6E6E6" />
     </PointStyle>
-    <ShapeStyle Name="Orange" Color="#00000000" StrokeWidth="2.5" Fill="#FFFE9201" Texture="FeltTip">
+    <FillStyle Name="Orange" Fill="#FFFE9201" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -21,7 +24,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -30,11 +33,23 @@
     <FreePoint Name="A" Style="Handle" X="0" Y="0" />
     <FreePoint Name="T" Style="Handle" X="5.25" Y="4.2" />
     <FreePoint Name="C" Style="Handle" X="9.4" Y="0" />
-    <Polygon Name="poly1" Style="Paper">
+    <Polygon Name="poly1" Fill="PaperFill">
       <Dependency Name="A" />
       <Dependency Name="T" />
       <Dependency Name="C" />
     </Polygon>
+    <Segment Name="AT" Style="Paper" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="T" />
+    </Segment>
+    <Segment Name="CT" Style="Paper" Step="GroupWithPrevious">
+      <Dependency Name="T" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="AC" Style="Paper" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="A" />
+    </Segment>
     <PointByCoordinates Name="p2" Visible="false" X="(A.X + T.X) / 2" Y="(A.Y + T.Y) / 2">
       <Dependency Name="A" />
       <Dependency Name="T" />
@@ -50,7 +65,7 @@
       <Dependency Name="T" />
       <Dependency Name="C" />
     </PointByCoordinates>
-    <Polygon Name="poly3" Style="Orange">
+    <Polygon Name="poly3" Fill="Orange">
       <Dependency Name="A" />
       <Dependency Name="M" />
       <Dependency Name="P1" />

@@ -6,8 +6,11 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Orange" Color="#FF1E1E1E" StrokeWidth="2.5" Fill="#FFFCCE7A" Texture="Crayon">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    <LineStyle Name="Orange" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="OrangeFill2" Fill="#FFFCCE7A" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFEBB34D" />
@@ -15,9 +18,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Yellow" Color="#FF1E1E1E" StrokeWidth="2.5" Fill="#FFFDFD5B" Texture="Crayon">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    </FillStyle>
+    <LineStyle Name="Yellow" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="YellowFill" Fill="#FFFDFD5B" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFE7E749" />
@@ -25,13 +31,16 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Red" Color="#FFE8402A" StrokeWidth="2.5">
       <Dark Color="#FFB0201A" />
     </LineStyle>
-    <ShapeStyle Name="BlueWedge" Color="#FF1414D2" StrokeWidth="1" Fill="#FF1414D2">
-      <Dark Color="#FFA2A2F6" Fill="#FFA2A2F6" />
-    </ShapeStyle>
+    <LineStyle Name="BlueWedge" Color="#FF1414D2" StrokeWidth="1">
+      <Dark Color="#FFA2A2F6" />
+    </LineStyle>
+    <FillStyle Name="BlueWedgeFill" Fill="#FF1414D2">
+      <Dark Fill="#FFA2A2F6" />
+    </FillStyle>
     <LineStyle Name="OrangeLine" Color="#FFF07A12" StrokeWidth="3">
       <Dark Color="#FF9A3A00" />
     </LineStyle>
@@ -79,12 +88,12 @@
       <Dependency Name="dx" />
       <Dependency Name="dy" />
     </PointByCoordinates>
-    <CircleSector Name="a4" Style="Orange">
+    <CircleSector Name="a4" Style="Orange" Fill="OrangeFill2">
       <Dependency Name="Q" />
       <Dependency Name="T" />
       <Dependency Name="A" />
     </CircleSector>
-    <CircleSector Name="a5" Style="Yellow">
+    <CircleSector Name="a5" Style="Yellow" Fill="YellowFill">
       <Dependency Name="M" />
       <Dependency Name="Q" />
       <Dependency Name="T" />
@@ -109,12 +118,12 @@
       <Dependency Name="S" />
       <Dependency Name="Q" />
     </Segment>
-    <AngleArc Name="angle11" Style="BlueWedge" Radius="22">
+    <AngleArc Name="angle11" Style="BlueWedge" Fill="BlueWedgeFill" Filled="true" Radius="22">
       <Dependency Name="P" />
       <Dependency Name="A" />
       <Dependency Name="S" />
     </AngleArc>
-    <AngleArc Name="angle12" Style="BlueWedge" Radius="22">
+    <AngleArc Name="angle12" Style="BlueWedge" Fill="BlueWedgeFill" Filled="true" Radius="22">
       <Dependency Name="T" />
       <Dependency Name="P" />
       <Dependency Name="S" />

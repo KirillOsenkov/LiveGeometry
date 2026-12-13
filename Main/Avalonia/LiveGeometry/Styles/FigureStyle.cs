@@ -307,6 +307,12 @@ public abstract partial class FigureStyle : IFigureStyle, IThemeOverridable, ICo
         return result;
     }
 
+    /// <summary>What the style sets, as it looks under the theme on screen, added to what another style sets (a fill to a line)</summary>
+    public void AddTo(Style existingStyle, IFigure figure)
+    {
+        ((FigureStyle)Resolve()).ApplyToWpfStyle(existingStyle, figure);
+    }
+
     protected virtual void ApplyToWpfStyle(Style existingStyle, IFigure figure)
     {
         if (figure != null)

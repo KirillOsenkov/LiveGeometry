@@ -14,9 +14,13 @@ class LineStyle extends FigureStyle {
         return [["name", "string"], ["color", "color"], ["strokeWidth", "double"], ["dash", "enum"]];
     }
 
-    /** [StyleFor(ILinearFigure)], Slider, BezierPathPiece, PolygonBase (its outline, unfilled) */
+    /** [StyleFor(ILinearFigure)], Slider, BezierPathPiece, Region, GraphArea (the outline of a shape no point can be on); not a polygon, whose outline is its side segments */
     static supportsFigure(figure) {
-        return figure.isLinearFigure === true || figure.isSlider === true || figure.isBezierPathPiece === true || figure instanceof PolygonBase;
+        return figure.isLinearFigure === true
+            || figure.isSlider === true
+            || figure.isBezierPathPiece === true
+            || figure.isRegionFigure === true
+            || figure.isGraphArea === true;
     }
 
     /** The dash lengths in pixels for the width the line is drawn with; null for solid */

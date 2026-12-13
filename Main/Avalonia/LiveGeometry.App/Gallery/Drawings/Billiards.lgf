@@ -2,9 +2,12 @@
 <Drawing Version="1">
   <Viewport Left="-1.5" Top="6" Right="9.5" Bottom="-2.5" />
   <Styles>
-    <ShapeStyle Name="Rail" Fill="#FF6B4423" Color="#FF3E2612" StrokeWidth="2" />
-    <ShapeStyle Name="Felt" Fill="#FF2E8B57" Color="#FF1F5E3A" />
-    <ShapeStyle Name="Pocket" Fill="#FF101010" Color="#FF000000" />
+    <LineStyle Name="Rail" Color="#FF3E2612" StrokeWidth="2" />
+    <FillStyle Name="RailFill" Fill="#FF6B4423" />
+    <LineStyle Name="Felt" Color="#FF1F5E3A" />
+    <FillStyle Name="FeltFill" Fill="#FF2E8B57" />
+    <LineStyle Name="Pocket" Color="#FF000000" />
+    <FillStyle Name="PocketFill" Fill="#FF101010" />
     <PointStyle Name="CueBall" Size="18" Fill="#FFFFFFFF" Color="#FF909090" StrokeWidth="1.5" />
     <PointStyle Name="Ball" Size="16" Fill="#FFFFFFFF" Color="#FF909090" StrokeWidth="1.5" />
     <PointStyle Name="EightBall" Character="🎱" Size="26" Fill="#FFFFFFFF" />
@@ -17,55 +20,87 @@
     <PointByCoordinates Name="RailB" Visible="false" X="8.4" Y="-0.4" />
     <PointByCoordinates Name="RailC" Visible="false" X="8.4" Y="5.4" />
     <PointByCoordinates Name="RailD" Visible="false" X="-0.4" Y="5.4" />
-    <Polygon Name="Rail" Style="Rail">
+    <Polygon Name="Rail" Fill="RailFill">
       <Dependency Name="RailA" />
       <Dependency Name="RailB" />
       <Dependency Name="RailC" />
       <Dependency Name="RailD" />
     </Polygon>
+    <Segment Name="RailARailB" Style="Rail" Step="GroupWithPrevious">
+      <Dependency Name="RailA" />
+      <Dependency Name="RailB" />
+    </Segment>
+    <Segment Name="RailBRailC" Style="Rail" Step="GroupWithPrevious">
+      <Dependency Name="RailB" />
+      <Dependency Name="RailC" />
+    </Segment>
+    <Segment Name="RailCRailD" Style="Rail" Step="GroupWithPrevious">
+      <Dependency Name="RailC" />
+      <Dependency Name="RailD" />
+    </Segment>
+    <Segment Name="RailARailD" Style="Rail" Step="GroupWithPrevious">
+      <Dependency Name="RailD" />
+      <Dependency Name="RailA" />
+    </Segment>
     <PointByCoordinates Name="TableA" Visible="false" X="0" Y="0" />
     <PointByCoordinates Name="TableB" Visible="false" X="8" Y="0" />
     <PointByCoordinates Name="TableC" Visible="false" X="8" Y="5" />
     <PointByCoordinates Name="TableD" Visible="false" X="0" Y="5" />
-    <Polygon Name="Felt" Style="Felt">
+    <Polygon Name="Felt" Fill="FeltFill">
       <Dependency Name="TableA" />
       <Dependency Name="TableB" />
       <Dependency Name="TableC" />
       <Dependency Name="TableD" />
     </Polygon>
+    <Segment Name="TableATableB" Style="Felt" Step="GroupWithPrevious">
+      <Dependency Name="TableA" />
+      <Dependency Name="TableB" />
+    </Segment>
+    <Segment Name="TableBTableC" Style="Felt" Step="GroupWithPrevious">
+      <Dependency Name="TableB" />
+      <Dependency Name="TableC" />
+    </Segment>
+    <Segment Name="TableCTableD" Style="Felt" Step="GroupWithPrevious">
+      <Dependency Name="TableC" />
+      <Dependency Name="TableD" />
+    </Segment>
+    <Segment Name="TableATableD" Style="Felt" Step="GroupWithPrevious">
+      <Dependency Name="TableD" />
+      <Dependency Name="TableA" />
+    </Segment>
     <PointByCoordinates Name="Pocket1" Visible="false" X="0" Y="0" />
     <PointByCoordinates Name="Pocket1Rim" Visible="false" X="0.32" Y="0" />
-    <Circle Name="PocketA" Style="Pocket">
+    <Circle Name="PocketA" Style="Pocket" Fill="PocketFill" Filled="true">
       <Dependency Name="Pocket1" />
       <Dependency Name="Pocket1Rim" />
     </Circle>
     <PointByCoordinates Name="Pocket2" Visible="false" X="8" Y="0" />
     <PointByCoordinates Name="Pocket2Rim" Visible="false" X="8.32" Y="0" />
-    <Circle Name="PocketB" Style="Pocket">
+    <Circle Name="PocketB" Style="Pocket" Fill="PocketFill" Filled="true">
       <Dependency Name="Pocket2" />
       <Dependency Name="Pocket2Rim" />
     </Circle>
     <PointByCoordinates Name="Pocket3" Visible="false" X="8" Y="5" />
     <PointByCoordinates Name="Pocket3Rim" Visible="false" X="8.32" Y="5" />
-    <Circle Name="PocketC" Style="Pocket">
+    <Circle Name="PocketC" Style="Pocket" Fill="PocketFill" Filled="true">
       <Dependency Name="Pocket3" />
       <Dependency Name="Pocket3Rim" />
     </Circle>
     <PointByCoordinates Name="Pocket4" Visible="false" X="0" Y="5" />
     <PointByCoordinates Name="Pocket4Rim" Visible="false" X="0.32" Y="5" />
-    <Circle Name="PocketD" Style="Pocket">
+    <Circle Name="PocketD" Style="Pocket" Fill="PocketFill" Filled="true">
       <Dependency Name="Pocket4" />
       <Dependency Name="Pocket4Rim" />
     </Circle>
     <PointByCoordinates Name="Pocket5" Visible="false" X="4" Y="0" />
     <PointByCoordinates Name="Pocket5Rim" Visible="false" X="4.28" Y="0" />
-    <Circle Name="PocketE" Style="Pocket">
+    <Circle Name="PocketE" Style="Pocket" Fill="PocketFill" Filled="true">
       <Dependency Name="Pocket5" />
       <Dependency Name="Pocket5Rim" />
     </Circle>
     <PointByCoordinates Name="Pocket6" Visible="false" X="4" Y="5" />
     <PointByCoordinates Name="Pocket6Rim" Visible="false" X="4.28" Y="5" />
-    <Circle Name="PocketF" Style="Pocket">
+    <Circle Name="PocketF" Style="Pocket" Fill="PocketFill" Filled="true">
       <Dependency Name="Pocket6" />
       <Dependency Name="Pocket6Rim" />
     </Circle>

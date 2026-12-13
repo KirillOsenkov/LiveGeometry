@@ -8,12 +8,15 @@
   <Viewport Left="-1.1" Top="5.5" Right="5.1" Bottom="-0.6" />
   <Scene Left="-1.1" Top="5.5" Right="5.1" Bottom="-0.6" />
   <Styles>
-    <ShapeStyle Name="Red" Color="#FF000000" StrokeWidth="3" Fill="#FFEF303F">
-      <Dark Color="#FFE8EBF0" Fill="#FFD9333F" />
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF000000" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Red" Color="#FF000000" StrokeWidth="3">
       <Dark Color="#FFE8EBF0" />
-    </ShapeStyle>
+    </LineStyle>
+    <FillStyle Name="RedFill2" Fill="#FFEF303F">
+      <Dark Fill="#FFD9333F" />
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF000000" StrokeWidth="3">
+      <Dark Color="#FFE8EBF0" />
+    </LineStyle>
   </Styles>
   <Figures>
     <FreePoint Name="A" Visible="false" Locked="true" X="0" Y="0" />
@@ -38,15 +41,39 @@
       <Dependency Name="C" />
       <Dependency Name="B" />
     </MidPoint>
-    <Polygon Name="ABC" Style="Frame">
+    <Polygon Name="ABC" Filled="false">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />
     </Polygon>
-    <Polygon Name="AMN" Style="Red">
+    <Segment Name="AB" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BC" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="AC" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="A" />
+    </Segment>
+    <Polygon Name="AMN" Fill="RedFill2">
       <Dependency Name="A" />
       <Dependency Name="M" />
       <Dependency Name="N" />
     </Polygon>
+    <Segment Name="AM" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="M" />
+    </Segment>
+    <Segment Name="MN" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="M" />
+      <Dependency Name="N" />
+    </Segment>
+    <Segment Name="AN" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="N" />
+      <Dependency Name="A" />
+    </Segment>
   </Figures>
 </Drawing>

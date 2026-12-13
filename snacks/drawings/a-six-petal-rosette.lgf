@@ -11,12 +11,15 @@
   <Viewport Left="-2.5" Top="2.5" Right="2.5" Bottom="-2.5" />
   <Scene Left="-2.5" Top="2.5" Right="2.5" Bottom="-2.5" />
   <Styles>
-    <ShapeStyle Name="Blue" Color="#FF0000FF" StrokeWidth="3" Fill="#FFB9B9FF">
-      <Dark Color="#FF9DA3FF" Fill="#FF7F86D6" />
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF000000" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Blue" Color="#FF0000FF" StrokeWidth="3">
+      <Dark Color="#FF9DA3FF" />
+    </LineStyle>
+    <FillStyle Name="BlueFill2" Fill="#FFB9B9FF">
+      <Dark Fill="#FF7F86D6" />
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF000000" StrokeWidth="3">
       <Dark Color="#FFE8EBF0" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <FreePoint Name="O" Visible="false" Locked="true" X="0" Y="0" />
@@ -102,34 +105,50 @@
       <Dependency Name="bottom" />
       <Dependency Name="right" />
     </IntersectionPoint>
-    <Polygon Name="Rectangle" Style="Frame">
+    <Polygon Name="Rectangle" Filled="false">
       <Dependency Name="TL" />
       <Dependency Name="TR" />
       <Dependency Name="BR" />
       <Dependency Name="BL" />
     </Polygon>
+    <Segment Name="TLTR" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="TL" />
+      <Dependency Name="TR" />
+    </Segment>
+    <Segment Name="BRTR" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="TR" />
+      <Dependency Name="BR" />
+    </Segment>
+    <Segment Name="BLBR" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="BR" />
+      <Dependency Name="BL" />
+    </Segment>
+    <Segment Name="BLTL" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="BL" />
+      <Dependency Name="TL" />
+    </Segment>
     <!-- the six petals: the petal at Ci is the overlap of the circles about Ci's two neighbors -->
-    <Region Name="Petal0" Style="Blue" Operation="Intersection">
+    <Region Name="Petal0" Style="Blue" Fill="BlueFill2" Outlined="true" Operation="Intersection">
       <Dependency Name="k5" />
       <Dependency Name="k1" />
     </Region>
-    <Region Name="Petal1" Style="Blue" Operation="Intersection">
+    <Region Name="Petal1" Style="Blue" Fill="BlueFill2" Outlined="true" Operation="Intersection">
       <Dependency Name="k0" />
       <Dependency Name="k2" />
     </Region>
-    <Region Name="Petal2" Style="Blue" Operation="Intersection">
+    <Region Name="Petal2" Style="Blue" Fill="BlueFill2" Outlined="true" Operation="Intersection">
       <Dependency Name="k1" />
       <Dependency Name="k3" />
     </Region>
-    <Region Name="Petal3" Style="Blue" Operation="Intersection">
+    <Region Name="Petal3" Style="Blue" Fill="BlueFill2" Outlined="true" Operation="Intersection">
       <Dependency Name="k2" />
       <Dependency Name="k4" />
     </Region>
-    <Region Name="Petal4" Style="Blue" Operation="Intersection">
+    <Region Name="Petal4" Style="Blue" Fill="BlueFill2" Outlined="true" Operation="Intersection">
       <Dependency Name="k3" />
       <Dependency Name="k5" />
     </Region>
-    <Region Name="Petal5" Style="Blue" Operation="Intersection">
+    <Region Name="Petal5" Style="Blue" Fill="BlueFill2" Outlined="true" Operation="Intersection">
       <Dependency Name="k4" />
       <Dependency Name="k0" />
     </Region>

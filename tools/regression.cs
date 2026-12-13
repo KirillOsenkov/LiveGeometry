@@ -99,6 +99,7 @@ public class Program
             ("A click on an arc or an angle gives the Angle and Bisector tools three points and the sweep", AngleFromClickedFigure),
             ("A sector is filled: new, and made of an arc in its hue", ArcConversionStyles),
             ("The Arc tool's panel makes a sector or a segment of the arc", ArcPanelConverts),
+            ("A line for the outline and a fill for the inside: a polygon's sides, pairs, a disc, a file from before", OutlineAndFill),
             ("A hidden name shows again with Show name", HiddenNameShowsAgain),
             ("Figures without a value don't exist", FiguresWithoutValue),
             ("Length measurements", LengthMeasurements),
@@ -5408,8 +5409,8 @@ public class Program
     }
 
     /// <summary>
-    /// An angle mark on the line style is hit on its arc only; given a filled shape style it
-    /// fills the angle under the arc, which a click inside then takes; undo takes it away
+    /// An angle mark is hit on its arc only; Filled, it fills the angle under the arc,
+    /// which a click inside then takes; undo takes it away
     /// </summary>
     static void FilledAngleMark()
     {
@@ -5425,8 +5426,8 @@ public class Program
         var inside = new Point(arc.Radius * 0.4, arc.Radius * 0.4);
         Require(arc.HitTest(inside) == null, "An unfilled mark took a click inside it.");
 
-        var style = drawing.StyleManager.GetSupportedStyles(arc).OfType<ShapeStyle>().First(s => s.IsFilled);
-        Set(drawing, arc, nameof(FigureBase.Style), style);
+        Require(arc.FillStyle is FillStyle, "A mark has no fill to show.");
+        Set(drawing, arc, nameof(FigureBase.Filled), true);
         Require(arc.HitTest(inside) == arc, "A filled mark did not take a click inside it.");
         Require(
             drawing.Canvas.Children.OfType<Avalonia.Controls.Shapes.Path>().Any(p => p.Fill != null && p.IsVisible && !p.IsHitTestVisible),
@@ -5614,54 +5615,57 @@ public class Program
         Actions.Add(drawing, arc);
         Require(arc.Style?.Name == StyleManager.LineStyleName, "A new arc is on " + arc.Style?.Name);
 
-        // a new sector is the outlined shape, filled; a new circle stays on the line
+        // a new sector is outlined in the line and filled gray; a new circle is the line alone
         var sector = Factory.CreateCircleSector(drawing, new IFigure[] { a, b, c });
         Actions.Add(drawing, sector);
-        Require(sector.Style?.Name == StyleManager.OutlinedShapeStyleName, "A new sector is on " + sector.Style?.Name);
-        Require(sector.Style is ShapeStyle { IsFilled: true }, "A new sector is not filled.");
+        Require(sector.Style?.Name == StyleManager.LineStyleName, "A new sector is on " + sector.Style?.Name);
+        Require(sector.Filled && sector.FillStyle?.Name == "GrayFill", "A new sector is filled with " + sector.FillStyle?.Name);
         var circle = Factory.CreateCircle(drawing, new IFigure[] { a, b });
         Actions.Add(drawing, circle);
         Require(circle.Style?.Name == StyleManager.LineStyleName, "A new circle is on " + circle.Style?.Name);
+        Require(!circle.Filled && circle.FillStyle?.Name == StyleManager.ShapeStyleName, "A new circle is filled, or has no fill to show.");
         Actions.Remove(circle);
         Actions.Remove(sector);
 
-        // the sector made of a default arc is the outlined shape; made an arc again, the line
+        // the sector made of a default arc is on the line too, filled; made an arc again, the line
         var before = drawing.SaveAsText();
         arc.ConvertToSector();
         sector = drawing.Figures.OfType<CircleSector>().Single();
-        Require(sector.Style?.Name == StyleManager.OutlinedShapeStyleName, "The sector of a default arc is on " + sector.Style?.Name);
+        Require(sector.Style?.Name == StyleManager.LineStyleName && sector.Filled, "The sector of a default arc is on " + sector.Style?.Name);
         sector.ConvertToArc();
         arc = drawing.Figures.OfType<CircleArc>().Single();
         Require(arc.Style?.Name == StyleManager.LineStyleName, "The arc of a default sector is on " + arc.Style?.Name);
 
-        // the hue follows: a thick red arc gives the red outline, a gradient blue sector the blue line
+        // the line stays as it is: a thick red arc gives a segment outlined thick and red
         Set(drawing, arc, nameof(FigureBase.Style), drawing.StyleManager["ThickRedLine"]);
         arc.ConvertToCircleSegment();
         var segment = drawing.Figures.OfType<CircleSegment>().Single();
-        Require(segment.Style?.Name == "RedOutline", "The segment of a red arc is on " + segment.Style?.Name);
+        Require(segment.Style?.Name == "ThickRedLine" && segment.Filled, "The segment of a red arc is on " + segment.Style?.Name);
 
-        // from one filled kind to another the style stays
-        Set(drawing, segment, nameof(FigureBase.Style), drawing.StyleManager["GradientBlueOutline"]);
+        // from one filled kind to another the fill stays too, and whether it shows
+        Set(drawing, segment, nameof(FigureBase.FillStyle), drawing.StyleManager["BlueGradient"]);
+        Set(drawing, segment, nameof(FigureBase.Outlined), false);
         segment.ConvertToSector();
         sector = drawing.Figures.OfType<CircleSector>().Single();
-        Require(sector.Style?.Name == "GradientBlueOutline", "The sector of a segment is on " + sector.Style?.Name);
+        Require(sector.Style?.Name == "ThickRedLine", "The sector of a segment is on " + sector.Style?.Name);
+        Require(sector.FillStyle?.Name == "BlueGradient" && !sector.Outlined, "The sector of a segment is filled with " + sector.FillStyle?.Name);
         sector.ConvertToArc();
         arc = drawing.Figures.OfType<CircleArc>().Single();
-        Require(arc.Style?.Name == "BlueLine", "The arc of a blue sector is on " + arc.Style?.Name);
+        Require(arc.Style?.Name == "ThickRedLine", "The arc of a sector is on " + arc.Style?.Name);
 
-        // a style of the user's own stays where its kind fits the new figure, else the default
+        // a line of the user's own stays through both
         var ownLine = new LineStyle() { Name = "mine", Color = Avalonia.Media.Colors.Red };
         drawing.StyleManager.Add(ownLine);
         Set(drawing, arc, nameof(FigureBase.Style), ownLine);
         arc.ConvertToSector();
         sector = drawing.Figures.OfType<CircleSector>().Single();
         Require(sector.Style == ownLine, "The sector of an arc in a style of its own is on " + sector.Style?.Name);
-        var ownShape = new ShapeStyle() { Name = "mine too", Color = Avalonia.Media.Colors.Blue };
-        drawing.StyleManager.Add(ownShape);
-        Set(drawing, sector, nameof(FigureBase.Style), ownShape);
+        var ownFill = new FillStyle() { Name = "mine too", Fill = new Avalonia.Media.SolidColorBrush(Avalonia.Media.Colors.Blue) };
+        drawing.StyleManager.Add(ownFill);
+        Set(drawing, sector, nameof(FigureBase.FillStyle), ownFill);
         sector.ConvertToArc();
         arc = drawing.Figures.OfType<CircleArc>().Single();
-        Require(arc.Style?.Name == StyleManager.LineStyleName, "The arc of a sector in a shape style of its own is on " + arc.Style?.Name);
+        Require(arc.Style == ownLine, "The arc of a sector in a line of its own is on " + arc.Style?.Name);
 
         // and undone, the arc is the first one again, on the line
         while (drawing.ActionManager.CanUndo && drawing.SaveAsText() != before)
@@ -5702,13 +5706,13 @@ public class Program
         Require(shown is ArcPanel sectorPanel && sectorPanel.ToString() == sector.Title, "After the verb the panel shows " + shown);
         verbs = ((ArcPanel)shown).GetMethods().Select(method => method.Name).ToArray();
         Require(verbs.SequenceEqual(new[] { "ConvertToArc", "ConvertToSegment", "OK" }), "The sector panel's buttons: " + string.Join(", ", verbs));
-        Require(sector.Style?.Name == StyleManager.OutlinedShapeStyleName, "The sector is on " + sector.Style?.Name);
+        Require(sector.Style?.Name == StyleManager.LineStyleName && sector.Filled, "The sector is on " + sector.Style?.Name);
         Require(!drawing.IsRecordingTransaction, "The verb left a transaction open.");
         drawing.ActionManager.Undo();
         Require(drawing.SaveAsText() == before, "Undo of the verb did not bring the arc back.");
         drawing.ActionManager.Redo();
         sector = drawing.Figures.OfType<CircleSector>().Single();
-        Require(sector.Style?.Name == StyleManager.OutlinedShapeStyleName, "Redo lost the sector's fill.");
+        Require(sector.Filled && sector.FillStyle?.Name == "GrayFill", "Redo lost the sector's fill.");
 
         // a verb from the figure's own grid ends in the new figure's grid, which takes the
         // selection over; its panel has the verbs to the other two kinds, and a segment whose
@@ -5746,8 +5750,190 @@ public class Program
         ((ArcPanel)shown).ConvertToSegment();
         var segment = drawing.Figures.OfType<EllipseSegment>().Single();
         Require(shown is ArcPanel ellipseSegmentPanel && ellipseSegmentPanel.ToString() == segment.Title, "After the elliptical verb the panel shows " + shown);
-        Require(segment.Style?.Name == StyleManager.OutlinedShapeStyleName, "The elliptical segment is on " + segment.Style?.Name);
+        Require(segment.Style?.Name == StyleManager.LineStyleName && segment.Filled, "The elliptical segment is on " + segment.Style?.Name);
         drawing.Figures.CheckConsistency();
+    }
+
+    /// <summary>
+    /// The outline of a shape is a line style and its inside a fill style (2026-12-13). A
+    /// square is a polygon, a fill, with four segments for an outline: its Outline row
+    /// styles them all, a pair gives them a line and the polygon a fill in one undo step,
+    /// Bring to front takes them along, and it is hit inside whether filled or not. A
+    /// circle has both on itself, with Outlined and Filled. A file from before, which
+    /// said one shape style for both and drew a polygon's stroke, is read as the new one.
+    /// </summary>
+    static void OutlineAndFill()
+    {
+        var drawing = NewDrawing();
+        using var window = new TestWindow(drawing.Canvas);
+        var a = AddPoint(drawing, x: 0, y: 0);
+        var b = AddPoint(drawing, x: 2, y: 0);
+        var c = AddPoint(drawing, x: 2, y: 2);
+        var d = AddPoint(drawing, x: 0, y: 2);
+        IPoint[] corners = [a, b, c, d];
+        var square = Factory.CreatePolygon(drawing, new IFigure[] { a, b, c, d });
+        Actions.Add(drawing, square);
+        var sides = new List<Segment>();
+        for (int i = 0; i < 4; i++)
+        {
+            var side = Factory.CreateSegment(drawing, corners[i], corners[(i + 1) % 4]);
+            Actions.Add(drawing, side);
+            sides.Add(side);
+        }
+
+        Require(square.Style is FillStyle { Name: StyleManager.ShapeStyleName } && square.Filled, "A new polygon is on " + square.Style?.Name);
+        Require(square.Shape.Stroke == null, "A polygon draws a stroke of its own.");
+        Require(PolygonSides.Of(square).Count == 4, "The square has " + PolygonSides.Of(square).Count + " sides.");
+        Require(square.SideStyles != null && square.OutlineStyle?.Name == StyleManager.LineStyleName, "The square's outline is " + square.OutlineStyle?.Name);
+
+        // the Outline row: one line for all the sides, and undo gives each its own back
+        Set(drawing, sides[0], nameof(FigureBase.Style), drawing.StyleManager["BlueLine"]);
+        Require(square.OutlineStyle == null, "Sides in two styles have one for the outline.");
+        Actions.SetProperty(drawing.ActionManager, square.SideStyles, drawing.StyleManager["ThickRedLine"]);
+        Require(sides.All(side => side.Style?.Name == "ThickRedLine"), "The Outline row did not style every side.");
+        drawing.ActionManager.Undo();
+        Require(sides[0].Style?.Name == "BlueLine" && sides[1].Style?.Name == StyleManager.LineStyleName, "Undo of the Outline row.");
+
+        // a pair: the line to the sides, the fill to the polygon, one step
+        var pairs = drawing.StyleManager.GetPairs().ToList();
+        Require(pairs.Count == 16, "The drawing offers " + pairs.Count + " pairs.");
+        var greenGradient = pairs.Single(pair => pair.Line.Name == "GreenLine" && pair.Fill.Name == "GreenGradient");
+        Require(square.StylePairDisplay == null, "A square in the default fill and two lines says a pair.");
+        var pairRow = PropertyDiscoveryStrategy.CreateValueProvider(square, nameof(FigureBase.StylePairDisplay));
+        Set(drawing, square, nameof(FigureBase.Filled), false);
+        Actions.SetProperty(drawing.ActionManager, pairRow, greenGradient);
+        Require(sides.All(side => side.Style?.Name == "GreenLine"), "The pair did not reach the sides.");
+        Require(square.Style?.Name == "GreenGradient" && square.Filled, "The pair's fill: " + square.Style?.Name);
+        Require(greenGradient.Equals(square.StylePairDisplay), "The square does not say the pair it has.");
+        drawing.ActionManager.Undo();
+        Require(sides[0].Style?.Name == "BlueLine" && sides[1].Style?.Name == StyleManager.LineStyleName, "Undo of the pair left the sides.");
+        Require(square.Style?.Name == StyleManager.ShapeStyleName && !square.Filled, "Undo of the pair left the fill.");
+
+        // hit inside, filled or not; a side is hit before it
+        Require(square.HitTest(new Point(1, 1)) == square, "An unfilled polygon lets a click inside through.");
+        Require(drawing.Figures.HitTest(new Point(1, 0)) is Segment, "A click on a side takes " + drawing.Figures.HitTest(new Point(1, 0)));
+        drawing.ActionManager.Undo();
+        Require(square.Filled, "Undo of Filled.");
+
+        // to the front with its sides
+        var cover = Factory.CreateCircle(drawing, new IFigure[] { a, c });
+        Actions.Add(drawing, cover);
+        ZOrders.BringToFront(new IFigure[] { cover });
+        ZOrders.BringToFront(new IFigure[] { square });
+        Require(sides.All(side => side.Z == square.Z) && square.Z > cover.Z, "The sides stayed behind: " + square.Z + ", " + string.Join(" ", sides.Select(side => side.Z)));
+        drawing.ActionManager.Undo();
+        Require(sides.All(side => side.Z == 0) && square.Z == 0, "Undo of Bring to front.");
+
+        // a circle: the line, and a fill picked ticks Filled; a pair shows both; Outlined off is a disc
+        Require(cover.Style is LineStyle && !cover.Filled && cover.Outlined, "A new circle.");
+        var fillRow = PropertyDiscoveryStrategy.CreateValueProvider(cover, nameof(FigureBase.FillStyleDisplay));
+        Require(fillRow is FillStyleValue, "The Fill row is a " + fillRow?.GetType().Name);
+        Actions.SetProperty(drawing.ActionManager, fillRow, drawing.StyleManager["RedFill"]);
+        Require(cover.Filled && cover.FillStyle?.Name == "RedFill" && cover.Shape.Fill != null, "A fill picked does not show.");
+        Require(cover.HitTest(new Point(1, 1)) == cover, "A filled circle is not hit inside.");
+        drawing.ActionManager.Undo();
+        Require(!cover.Filled && cover.FillStyle?.Name == StyleManager.ShapeStyleName && cover.Shape.Fill == null, "Undo of the fill.");
+        drawing.ActionManager.Redo();
+        Set(drawing, cover, nameof(FigureBase.Outlined), false);
+        Require(cover.Shape.Stroke == null && cover.Shape.Fill != null, "A disc is drawn with a stroke, or without its fill.");
+
+        // saved and read back as it is
+        var text = drawing.SaveAsText();
+        Require(text.Contains("Fill=\"RedFill\"") && text.Contains("Outlined=\"false\"") && !text.Contains("ShapeStyle"), "The file: " + text);
+        var loaded = ReadLgf(text);
+        Require(loaded.LoadErrors == null, "Reload: " + loaded.LoadErrors);
+        Require(loaded.SaveAsText() == text, "The drawing with a disc doesn't round trip.");
+        var disc = loaded.Figures.OfType<Circle>().Single();
+        Require(disc.Filled && !disc.Outlined && disc.FillStyle?.Name == "RedFill", "The disc read back.");
+        drawing.Figures.CheckConsistency();
+
+        // a file from before: a shape style with a stroke and a fill on a polygon without
+        // sides and on a circle, a default outlined shape on a triangle with one side drawn
+        var legacy = ReadLgf("""
+            <Drawing Version="1">
+              <Styles>
+                <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2" Fill="#FFDCF47E">
+                  <Dark Color="#FFE6E6E6" Fill="#FF405010" />
+                </ShapeStyle>
+                <ShapeStyle Name="Ring" Color="#FF10C87E" StrokeWidth="2" IsFilled="false" />
+                <ShapeStyle Name="Ink" Color="#00000000" Fill="#FF303030" />
+                <ShapeStyle Name="ThickBlue" Color="#FF0000FF" StrokeWidth="4" Fill="#00FFFFFF" />
+              </Styles>
+              <Figures>
+                <PointByCoordinates Name="p1" Visible="false" X="0" Y="0" />
+                <PointByCoordinates Name="p2" Visible="false" X="3" Y="0" />
+                <PointByCoordinates Name="p3" Visible="false" X="0" Y="3" />
+                <Polygon Name="poly1" Style="Frame">
+                  <Dependency Name="p1" />
+                  <Dependency Name="p2" />
+                  <Dependency Name="p3" />
+                </Polygon>
+                <Segment Name="s1" Style="ThickRedLine">
+                  <Dependency Name="p2" />
+                  <Dependency Name="p1" />
+                </Segment>
+                <Polygon Name="poly2" Style="GradientBlueOutline">
+                  <Dependency Name="p1" />
+                  <Dependency Name="p2" />
+                  <Dependency Name="p3" />
+                </Polygon>
+                <PointByCoordinates Name="p4" Visible="false" X="3" Y="3" />
+                <Polygon Name="poly3" Style="RedOutline">
+                  <Dependency Name="p2" />
+                  <Dependency Name="p4" />
+                  <Dependency Name="p3" />
+                </Polygon>
+                <Polygon Name="poly4" Style="ThickBlue">
+                  <Dependency Name="p2" />
+                  <Dependency Name="p3" />
+                  <Dependency Name="p4" />
+                </Polygon>
+                <Circle Name="c1" Style="Ring">
+                  <Dependency Name="p1" />
+                  <Dependency Name="p2" />
+                </Circle>
+                <Circle Name="c2" Style="Ink">
+                  <Dependency Name="p1" />
+                  <Dependency Name="p3" />
+                </Circle>
+                <Circle Name="c3" Style="RedOutline">
+                  <Dependency Name="p2" />
+                  <Dependency Name="p3" />
+                </Circle>
+                <CircleSector Name="sector1">
+                  <Dependency Name="p1" />
+                  <Dependency Name="p2" />
+                  <Dependency Name="p3" />
+                </CircleSector>
+              </Figures>
+            </Drawing>
+            """);
+        Require(legacy.LoadErrors == null, "A file from before: " + legacy.LoadErrors);
+        var framed = legacy.Figures.OfType<Polygon>().First();
+        Require(framed.Style is FillStyle { Name: "FrameFill" } && framed.Filled, "The framed polygon is filled with " + framed.Style?.Name);
+        var frame = PolygonSides.Of(framed);
+        Require(frame.Count == 3, "The framed polygon has " + frame.Count + " sides.");
+        // p2-p3 is a side of all four polygons: the last, the widest, was drawn over the others
+        Require(frame.Count(side => side.Style is LineStyle { Name: "Frame", StrokeWidth: 2 }) == 1, "One side in the frame's line: " + string.Join(" ", frame.Select(side => side.Style?.Name)));
+        Require(frame.Count(side => side.Style?.Name == "ThickRedLine") == 1, "The wider side drawn before keeps its line.");
+        Require(frame.Count(side => side.Style is LineStyle { Name: "ThickBlue", StrokeWidth: 4 }) == 1, "The side of a later, wider polygon takes its line.");
+        Require(((FigureStyle)frame.First(side => side.Style?.Name == "Frame").Style).Overrides.ContainsKey("Dark"), "The line lost what the shape style said for Dark.");
+        Require(legacy.Figures.OfType<Segment>().Count() == 5, "Polygons on the same points got sides of their own: " + legacy.Figures.OfType<Segment>().Count());
+        var polygons = legacy.Figures.OfType<Polygon>().ToList();
+        Require(polygons[1].Style?.Name == "BlueGradient", "The default outlined shape is filled with " + polygons[1].Style?.Name);
+        Require(PolygonSides.Of(polygons[2]).All(side => side.Style?.Name == "ThickBlue"), "The sides of the third polygon: " + string.Join(" ", PolygonSides.Of(polygons[2]).Select(side => side.Style?.Name)));
+        Require(!polygons[3].Filled, "A polygon with a transparent fill is filled.");
+        var circles = legacy.Figures.OfType<Circle>().ToList();
+        Require(circles[0].Style is LineStyle { Name: "Ring" } && !circles[0].Filled && circles[0].Outlined, "The ring.");
+        Require(!circles[1].Outlined && circles[1].Filled && circles[1].FillStyle?.Name == "Ink", "The disc of before: " + circles[1].FillStyle?.Name);
+        Require(circles[2].Style?.Name == "RedLine" && circles[2].Filled && circles[2].FillStyle?.Name == "RedFill", "The red outline: " + circles[2].Style?.Name + ", " + circles[2].FillStyle?.Name);
+        var oldSector = legacy.Figures.OfType<CircleSector>().Single();
+        Require(oldSector.Filled && oldSector.FillStyle?.Name == "GrayFill" && oldSector.Style?.Name == StyleManager.LineStyleName, "A sector without a style.");
+        var saved = legacy.SaveAsText();
+        Require(!saved.Contains("ShapeStyle") && saved.Contains("<FillStyle Name=\"FrameFill\"") && saved.Contains("<LineStyle Name=\"Frame\""), "Saved: " + saved);
+        var again = ReadLgf(saved);
+        Require(again.LoadErrors == null && again.SaveAsText() == saved, "The file of before, saved, doesn't round trip.");
+        legacy.Figures.CheckConsistency();
     }
 
     static void PastePlainText()
@@ -6897,18 +7083,21 @@ public class Program
         NearTo(xor.Area, between.Area, 1e-4 * between.Area, "xor of the areas under two graphs");
 
         // the file keeps the ends, the second graph and the style below
-        Set(drawing, wave, nameof(GraphArea.BelowStyle), drawing.StyleManager.GetStyle("RedShape"));
-        Require(wave.HasOwnBelowStyle, "The style below was not set.");
+        Set(drawing, wave, nameof(GraphArea.BelowStyle), drawing.StyleManager.GetStyle("RedLine"));
+        Set(drawing, wave, nameof(GraphArea.BelowFillStyle), drawing.StyleManager.GetStyle("RedGradient"));
+        Require(wave.HasOwnBelowStyle && wave.HasOwnBelowFillStyle, "The styles below were not set.");
         var text = drawing.SaveAsText();
         var loaded = ReadLgf(text);
         Require(loaded.LoadErrors == null, "Reload: " + loaded.LoadErrors);
         var loadedCrossing = loaded.Figures.OfType<GraphArea>().Single(area => area.Name == crossing.Name);
         Require(loadedCrossing.Lower != null, "The second graph was not kept.");
         NearTo(loadedCrossing.Integral, crossing.Integral, 1e-12, "the area between two graphs read back");
-        Require(loaded.Figures.OfType<GraphArea>().Single(area => area.Name == wave.Name).BelowStyle.Name == "RedShape", "The style below was not kept.");
+        var loadedWave = loaded.Figures.OfType<GraphArea>().Single(area => area.Name == wave.Name);
+        Require(loadedWave.BelowStyle.Name == "RedLine" && loadedWave.BelowFillStyle.Name == "RedGradient", "The styles below were not kept.");
         Require(loaded.SaveAsText() == text, "The drawing with areas under graphs doesn't round trip.");
         Set(drawing, wave, nameof(GraphArea.BelowStyle), wave.Style);
-        Require(!wave.HasOwnBelowStyle, "The area's own style picked below does not make it follow again.");
+        Set(drawing, wave, nameof(GraphArea.BelowFillStyle), wave.FillStyle);
+        Require(!wave.HasOwnBelowStyle && !wave.HasOwnBelowFillStyle, "The area's own styles picked below do not make it follow again.");
 
         // an end typed, and undone
         Set(drawing, forward, nameof(GraphArea.To), "3");

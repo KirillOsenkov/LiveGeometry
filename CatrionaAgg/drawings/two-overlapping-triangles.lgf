@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Yellow" Color="#00000000" StrokeWidth="2.5" Fill="#FFFEFF5C" Texture="Crayon">
+    <FillStyle Name="Yellow" Fill="#FFFEFF5C" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,8 +15,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Orange" Color="#00000000" StrokeWidth="2.5" Fill="#FFFCA00A" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Orange" Fill="#FFFCA00A" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -25,8 +25,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="LightOrange" Color="#00000000" StrokeWidth="2.5" Fill="#FFFCD857" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="LightOrange" Fill="#FFFCD857" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -35,10 +35,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="3">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -83,28 +83,52 @@
       <Dependency Name="R" />
       <Dependency Name="Q" />
     </Polygon>
-    <Region Name="r6" Style="Yellow" Operation="Difference">
+    <Region Name="r6" Fill="Yellow" Operation="Difference">
       <Dependency Name="poly4" />
       <Dependency Name="poly5" />
     </Region>
-    <Region Name="r7" Style="Orange" Operation="Difference">
+    <Region Name="r7" Fill="Orange" Operation="Difference">
       <Dependency Name="poly5" />
       <Dependency Name="poly4" />
     </Region>
-    <Region Name="r8" Style="LightOrange" Operation="Intersection">
+    <Region Name="r8" Fill="LightOrange" Operation="Intersection">
       <Dependency Name="poly4" />
       <Dependency Name="poly5" />
     </Region>
-    <Polygon Name="poly9" Style="Frame" Z="1">
+    <Polygon Name="poly9" Filled="false" Z="1">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="P" />
     </Polygon>
-    <Polygon Name="poly10" Style="Frame" Z="1">
+    <Segment Name="AB" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BP" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="P" />
+    </Segment>
+    <Segment Name="AP" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="A" />
+    </Segment>
+    <Polygon Name="poly10" Filled="false" Z="1">
       <Dependency Name="M" />
       <Dependency Name="R" />
       <Dependency Name="Q" />
     </Polygon>
+    <Segment Name="MR" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="M" />
+      <Dependency Name="R" />
+    </Segment>
+    <Segment Name="QR" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="R" />
+      <Dependency Name="Q" />
+    </Segment>
+    <Segment Name="MQ" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="Q" />
+      <Dependency Name="M" />
+    </Segment>
     <Segment Name="s11" Style="Ink" Decoration="TwoTicks">
       <Dependency Name="A" />
       <Dependency Name="M" />

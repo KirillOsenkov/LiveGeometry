@@ -3,7 +3,7 @@
   <Viewport Left="-3.5737306696" Top="3.5737306696" Right="5.0737306696" Bottom="-5.7698830923" />
   <Scene Left="-3.5737306696" Top="3.5737306696" Right="5.0737306696" Bottom="-5.7698830923" />
   <Styles>
-    <ShapeStyle Name="Green" Color="#00000000" StrokeWidth="2.5" Fill="#FFF0FEB8" Texture="Crayon">
+    <FillStyle Name="Green" Fill="#FFF0FEB8" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,13 +12,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Circle" Color="#FF129418" StrokeWidth="3.5">
       <Dark Color="#FF3DAA3F" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3.5" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Arrow" Color="#FF108A18" StrokeWidth="2.5">
       <Dark Color="#FFA4F4A9" />
     </LineStyle>
@@ -56,11 +56,11 @@
       <Dependency Name="p5" />
       <Dependency Name="p6" />
     </Polygon>
-    <Region Name="r13" Style="Green" Operation="Difference">
+    <Region Name="r13" Fill="Green" Operation="Difference">
       <Dependency Name="c9" />
       <Dependency Name="poly12" />
     </Region>
-    <Region Name="r14" Style="Green" Operation="Difference">
+    <Region Name="r14" Fill="Green" Operation="Difference">
       <Dependency Name="c11" />
       <Dependency Name="c10" />
       <Dependency Name="poly12" />
@@ -69,7 +69,7 @@
       <Dependency Name="c10" />
       <Dependency Name="poly12" />
     </Region>
-    <Region Name="r16" Style="Green" Operation="Difference">
+    <Region Name="r16" Fill="Green" Operation="Difference">
       <Dependency Name="r15" />
       <Dependency Name="c9" />
     </Region>
@@ -85,7 +85,7 @@
       <Dependency Name="p5" />
       <Dependency Name="p4" />
     </Circle>
-    <Polygon Name="poly20" Style="Frame" Z="1">
+    <Polygon Name="poly20" Filled="false" Z="1">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
@@ -93,6 +93,30 @@
       <Dependency Name="p5" />
       <Dependency Name="p6" />
     </Polygon>
+    <Segment Name="p1p2" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p2p3" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p3p4" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p4p5" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="p5p6" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p1p6" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p1" />
+    </Segment>
     <Number Name="n21" Formula="distance(p1, p2)">
       <Dependency Name="p1" />
       <Dependency Name="p2" />

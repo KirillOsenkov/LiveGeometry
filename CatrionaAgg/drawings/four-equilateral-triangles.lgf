@@ -3,17 +3,20 @@
   <Viewport Left="-2.63" Top="5.8261524227" Right="7.63" Bottom="-0.63" />
   <Scene Left="-2.63" Top="5.8261524227" Right="7.63" Bottom="-0.63" />
   <Styles>
-    <ShapeStyle Name="Brown" Color="#FF775F5F" StrokeWidth="2.5" IsFilled="false">
+    <LineStyle Name="Brown" Color="#FF775F5F" StrokeWidth="2.5">
       <Dark Color="#FFD2C6C6" />
-    </ShapeStyle>
-    <ShapeStyle Name="Purple" Color="#FFBF6FE6" StrokeWidth="2.5">
+    </LineStyle>
+    <LineStyle Name="Purple" Color="#FFBF6FE6" StrokeWidth="2.5">
+      <Dark Color="#FFD8A8F0" />
+    </LineStyle>
+    <FillStyle Name="PurpleFill2">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFFCF4FF" />
           <GradientStop Color="#FFFBF0FF" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#FFD8A8F0">
+      <Dark>
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFB598BF" />
@@ -21,15 +24,18 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Orange" Color="#FFF0A020" StrokeWidth="2.5">
+    </FillStyle>
+    <LineStyle Name="Orange" Color="#FFF0A020" StrokeWidth="2.5">
+      <Dark Color="#FFF9D69F" />
+    </LineStyle>
+    <FillStyle Name="OrangeFill2">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFFEF8EE" />
           <GradientStop Color="#FFFEF5E6" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#FFF9D69F">
+      <Dark>
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFC4B090" />
@@ -37,15 +43,18 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Red" Color="#FFD93838" StrokeWidth="2.5">
+    </FillStyle>
+    <LineStyle Name="Red" Color="#FFD93838" StrokeWidth="2.5">
+      <Dark Color="#FFEFA9A9" />
+    </LineStyle>
+    <FillStyle Name="RedFill2">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFFCF1F1" />
           <GradientStop Color="#FFFBEBEB" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#FFEFA9A9">
+      <Dark>
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFBF9696" />
@@ -53,7 +62,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <PointStyle Name="Dot6" Size="6" Fill="#FF1E1E1E" Color="#FF1E1E1E" StrokeWidth="1">
       <Dark Fill="#FFE6E6E6" Color="#FFE6E6E6" />
     </PointStyle>
@@ -71,26 +80,74 @@
     <PointByCoordinates Name="R" Visible="false" X="2" Y="0" />
     <PointByCoordinates Name="L" Visible="false" X="-2" Y="3.4641016151" />
     <PointByCoordinates Name="K" Visible="false" X="7" Y="1.7320508076" />
-    <Polygon Name="poly1" Style="Brown">
+    <Polygon Name="poly1" Filled="false">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />
     </Polygon>
-    <Polygon Name="poly2" Style="Purple">
+    <Segment Name="AB" Style="Brown" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BC" Style="Brown" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="AC" Style="Brown" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="A" />
+    </Segment>
+    <Polygon Name="poly2" Fill="PurpleFill2">
       <Dependency Name="L" />
       <Dependency Name="P" />
       <Dependency Name="B" />
     </Polygon>
-    <Polygon Name="poly3" Style="Orange">
+    <Segment Name="LP" Style="Purple" Step="GroupWithPrevious">
+      <Dependency Name="L" />
+      <Dependency Name="P" />
+    </Segment>
+    <Segment Name="BP" Style="Purple" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BL" Style="Purple" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="L" />
+    </Segment>
+    <Polygon Name="poly3" Fill="OrangeFill2">
       <Dependency Name="Q" />
       <Dependency Name="K" />
       <Dependency Name="C" />
     </Polygon>
-    <Polygon Name="poly4" Style="Red">
+    <Segment Name="KQ" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="Q" />
+      <Dependency Name="K" />
+    </Segment>
+    <Segment Name="CK" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="K" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="CQ" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="Q" />
+    </Segment>
+    <Polygon Name="poly4" Fill="RedFill2">
       <Dependency Name="P" />
       <Dependency Name="Q" />
       <Dependency Name="R" />
     </Polygon>
+    <Segment Name="PQ" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="Q" />
+    </Segment>
+    <Segment Name="QR" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="Q" />
+      <Dependency Name="R" />
+    </Segment>
+    <Segment Name="PR" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="R" />
+      <Dependency Name="P" />
+    </Segment>
     <PointByCoordinates Name="d5" Style="Dot6" X="A.X" Y="A.Y">
       <Dependency Name="A" />
     </PointByCoordinates>

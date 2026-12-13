@@ -9,8 +9,11 @@
     <PointStyle Name="Dot" Size="8" Fill="#FF1E1E1E" Color="#FF1E1E1E" StrokeWidth="1">
       <Dark Fill="#FFE6E6E6" Color="#FFE6E6E6" />
     </PointStyle>
-    <ShapeStyle Name="Blue" Color="#FF1B2AA0" StrokeWidth="4" Fill="#FF9DD7FC" Texture="FeltTip">
-      <Dark Color="#FFA8B0F0" Texture="None">
+    <LineStyle Name="Blue" Color="#FF1B2AA0" StrokeWidth="4">
+      <Dark Color="#FFA8B0F0" />
+    </LineStyle>
+    <FillStyle Name="BlueFill2" Fill="#FF9DD7FC" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF58B0E8" />
@@ -18,9 +21,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Green" Color="#FF3BAA6A" StrokeWidth="4" Fill="#FFC4F0A0" Texture="FeltTip">
-      <Dark Color="#FFB0E8C8" Texture="None">
+    </FillStyle>
+    <LineStyle Name="Green" Color="#FF3BAA6A" StrokeWidth="4">
+      <Dark Color="#FFB0E8C8" />
+    </LineStyle>
+    <FillStyle Name="GreenFill2" Fill="#FFC4F0A0" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF99DD61" />
@@ -28,7 +34,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Navy" Color="#FF1B2AA0" StrokeWidth="4">
       <Dark Color="#FFA8B0F0" />
     </LineStyle>
@@ -80,16 +86,36 @@
     <PointByCoordinates Name="E" Style="Dot" X="p5.X" Y="p5.Y">
       <Dependency Name="p5" />
     </PointByCoordinates>
-    <Polygon Name="poly6" Style="Blue">
+    <Polygon Name="poly6" Fill="BlueFill2">
       <Dependency Name="L" />
       <Dependency Name="T" />
       <Dependency Name="B" />
     </Polygon>
-    <Polygon Name="poly7" Style="Green">
+    <Segment Name="LT" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="L" />
+      <Dependency Name="T" />
+    </Segment>
+    <Segment Name="BL" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="L" />
+    </Segment>
+    <Polygon Name="poly7" Fill="GreenFill2">
       <Dependency Name="T" />
       <Dependency Name="R" />
       <Dependency Name="G" />
     </Polygon>
+    <Segment Name="RT" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="T" />
+      <Dependency Name="R" />
+    </Segment>
+    <Segment Name="GR" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="R" />
+      <Dependency Name="G" />
+    </Segment>
+    <Segment Name="GT" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="G" />
+      <Dependency Name="T" />
+    </Segment>
     <Segment Name="s8" Style="Navy" Decoration="OneTick">
       <Dependency Name="L" />
       <Dependency Name="D" />

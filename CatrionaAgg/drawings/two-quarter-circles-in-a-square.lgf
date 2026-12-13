@@ -3,7 +3,7 @@
   <Viewport Left="-0.5115" Top="4.3115" Right="4.5115" Bottom="-0.7615" />
   <Scene Left="-0.5115" Top="4.3115" Right="4.5115" Bottom="-0.7615" />
   <Styles>
-    <ShapeStyle Name="Blue" Color="#00000000" StrokeWidth="2.5" Fill="#FF84D2FC" Texture="Crayon">
+    <FillStyle Name="Blue" Fill="#FF84D2FC" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,16 +12,16 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Brown" Color="#FF542004" StrokeWidth="3" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Brown" Color="#FF542004" StrokeWidth="3">
       <Dark Color="#FFFABE9E" />
-    </ShapeStyle>
-    <ShapeStyle Name="BlueArc" Color="#FF5014E8" StrokeWidth="3" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="BlueArc" Color="#FF5014E8" StrokeWidth="3">
       <Dark Color="#FFB9A1F7" />
-    </ShapeStyle>
-    <ShapeStyle Name="Purple" Color="#FF9A0592" StrokeWidth="3" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Purple" Color="#FF9A0592" StrokeWidth="3">
       <Dark Color="#FFFA9EF5" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="K" Visible="false" X="4" Y="0" />
@@ -49,7 +49,7 @@
       <Dependency Name="p7" />
       <Dependency Name="p8" />
     </Polygon>
-    <Region Name="r10" Style="Blue" Operation="Difference">
+    <Region Name="r10" Fill="Blue" Operation="Difference">
       <Dependency Name="a3" />
       <Dependency Name="a4" />
       <Dependency Name="poly9" />
@@ -58,18 +58,34 @@
     <PointByCoordinates Name="p12" Visible="false" X="4" Y="0" />
     <PointByCoordinates Name="p13" Visible="false" X="4" Y="4" />
     <PointByCoordinates Name="p14" Visible="false" X="0" Y="4" />
-    <Polygon Name="poly15" Style="Brown">
+    <Polygon Name="poly15" Filled="false">
       <Dependency Name="p11" />
       <Dependency Name="p12" />
       <Dependency Name="p13" />
       <Dependency Name="p14" />
     </Polygon>
-    <CircleSector Name="a16" Style="BlueArc">
+    <Segment Name="p11p12" Style="Brown" Step="GroupWithPrevious">
+      <Dependency Name="p11" />
+      <Dependency Name="p12" />
+    </Segment>
+    <Segment Name="p12p13" Style="Brown" Step="GroupWithPrevious">
+      <Dependency Name="p12" />
+      <Dependency Name="p13" />
+    </Segment>
+    <Segment Name="p13p14" Style="Brown" Step="GroupWithPrevious">
+      <Dependency Name="p13" />
+      <Dependency Name="p14" />
+    </Segment>
+    <Segment Name="p11p14" Style="Brown" Step="GroupWithPrevious">
+      <Dependency Name="p14" />
+      <Dependency Name="p11" />
+    </Segment>
+    <CircleSector Name="a16" Style="BlueArc" Filled="false">
       <Dependency Name="K" />
       <Dependency Name="p1" />
       <Dependency Name="p2" />
     </CircleSector>
-    <CircleSector Name="a17" Style="Purple">
+    <CircleSector Name="a17" Style="Purple" Filled="false">
       <Dependency Name="C" />
       <Dependency Name="E" />
       <Dependency Name="K" />

@@ -3,7 +3,7 @@
   <Viewport Left="-4.56" Top="4.56" Right="4.56" Bottom="-0.56" />
   <Scene Left="-4.56" Top="4.56" Right="4.56" Bottom="-0.56" />
   <Styles>
-    <ShapeStyle Name="Yellow" Color="#00000000" StrokeWidth="2.5" Fill="#FFFFFE02" Texture="FeltTip">
+    <FillStyle Name="Yellow" Fill="#FFFFFE02" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,10 +12,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Hole" Color="#00000000" StrokeWidth="2.5" Fill="#FFFFFFFF">
+    </FillStyle>
+    <FillStyle Name="Hole" Fill="#FFFFFFFF">
       <Dark Fill="#FF2B2B2B" />
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Cyan" Color="#FF18B4FA" StrokeWidth="3">
       <Dark Color="#FF1C8CD8" />
     </LineStyle>
@@ -39,17 +39,17 @@
     <PointByCoordinates Name="p2" Visible="false" X="-1" Y="0" />
     <PointByCoordinates Name="P" Visible="false" X="-2" Y="3.4641016151" />
     <PointByCoordinates Name="T" Visible="false" X="1" Y="1.7320508076" />
-    <CircleSegment Name="a3" Style="Yellow">
+    <CircleSegment Name="a3" Fill="Yellow" Outlined="false">
       <Dependency Name="O" />
       <Dependency Name="E" />
       <Dependency Name="W" />
     </CircleSegment>
-    <CircleSegment Name="a4" Style="Hole">
+    <CircleSegment Name="a4" Fill="Hole" Outlined="false">
       <Dependency Name="O" />
       <Dependency Name="p1" />
       <Dependency Name="F" />
     </CircleSegment>
-    <CircleSegment Name="a5" Style="Yellow">
+    <CircleSegment Name="a5" Fill="Yellow" Outlined="false">
       <Dependency Name="O" />
       <Dependency Name="G" />
       <Dependency Name="p2" />

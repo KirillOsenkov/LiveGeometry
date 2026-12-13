@@ -10,6 +10,7 @@ public class PasteAction : GeometryAction
         : base(drawing)
     {
         var copied = XElement.Parse(copiedFigures);
+        LegacyShapeStyles.Upgrade(copied);
         var deserializer = new DrawingDeserializer();
         BringStyles(copied, deserializer);
         List<IFigure> list = new List<IFigure>();
@@ -92,7 +93,7 @@ public class PasteAction : GeometryAction
             added.Add(style);
         }
 
-        foreach (var attribute in figures.Descendants().Attributes("Style"))
+        foreach (var attribute in figures.Descendants().Attributes().Where(attribute => attribute.Name == "Style" || attribute.Name == "Fill"))
         {
             if (renamed.TryGetValue(attribute.Value, out var newName))
             {

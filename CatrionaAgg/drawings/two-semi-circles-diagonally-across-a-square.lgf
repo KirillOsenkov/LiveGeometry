@@ -6,8 +6,11 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Green" Color="#FF22D84A" StrokeWidth="3" Fill="#FFB8FB18" Texture="Crayon">
-      <Dark Color="#FFA7F1B7" Texture="None">
+    <LineStyle Name="Green" Color="#FF22D84A" StrokeWidth="3">
+      <Dark Color="#FFA7F1B7" />
+    </LineStyle>
+    <FillStyle Name="GreenFill2" Fill="#FFB8FB18" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFAFDE40" />
@@ -15,10 +18,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF0A0A30" StrokeWidth="3.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF0A0A30" StrokeWidth="3.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Arrow" Color="#FF08E0C8" StrokeWidth="3">
       <Dark Color="#FF3FF0DA" />
     </LineStyle>
@@ -59,7 +62,7 @@
       <Dependency Name="BL" />
       <Dependency Name="P" />
     </PointByCoordinates>
-    <CircleSegment Name="a5" Style="Green">
+    <CircleSegment Name="a5" Style="Green" Fill="GreenFill2">
       <Dependency Name="p4" />
       <Dependency Name="P" />
       <Dependency Name="BL" />
@@ -68,17 +71,33 @@
       <Dependency Name="P" />
       <Dependency Name="TR" />
     </PointByCoordinates>
-    <CircleSegment Name="a7" Style="Green">
+    <CircleSegment Name="a7" Style="Green" Fill="GreenFill2">
       <Dependency Name="p6" />
       <Dependency Name="P" />
       <Dependency Name="TR" />
     </CircleSegment>
-    <Polygon Name="poly8" Style="Frame" Z="1">
+    <Polygon Name="poly8" Filled="false" Z="1">
       <Dependency Name="BL" />
       <Dependency Name="K" />
       <Dependency Name="TR" />
       <Dependency Name="TL" />
     </Polygon>
+    <Segment Name="BLK" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="BL" />
+      <Dependency Name="K" />
+    </Segment>
+    <Segment Name="KTR" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="K" />
+      <Dependency Name="TR" />
+    </Segment>
+    <Segment Name="TLTR" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="TR" />
+      <Dependency Name="TL" />
+    </Segment>
+    <Segment Name="BLTL" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="TL" />
+      <Dependency Name="BL" />
+    </Segment>
     <Number Name="n9" Formula="distance(P, K)">
       <Dependency Name="P" />
       <Dependency Name="K" />

@@ -3,9 +3,9 @@
   <Viewport Left="-2.0060379206" Top="2.0060379206" Right="2.0060379206" Bottom="-2.4560379206" />
   <Scene Left="-2.0060379206" Top="2.0060379206" Right="2.0060379206" Bottom="-2.4560379206" />
   <Styles>
-    <ShapeStyle Name="Rectangle" Color="#FF0A0A44" StrokeWidth="3.5" IsFilled="false">
+    <LineStyle Name="Rectangle" Color="#FF0A0A44" StrokeWidth="3.5">
       <Dark Color="#FFA6A6F2" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Circle" Color="#FFCA0B5B" StrokeWidth="3">
       <Dark Color="#FFFA9EC5" />
     </LineStyle>
@@ -15,9 +15,12 @@
     <LineStyle Name="Yellow" Color="#FFFCEA04" StrokeWidth="4">
       <Dark Color="#FFFAF39E" />
     </LineStyle>
-    <ShapeStyle Name="OrangeWedge" Color="#FFE8700A" StrokeWidth="1" Fill="#FFE8700A">
-      <Dark Color="#FFFAC89E" Fill="#FFFAC89E" />
-    </ShapeStyle>
+    <LineStyle Name="OrangeWedge" Color="#FFE8700A" StrokeWidth="1">
+      <Dark Color="#FFFAC89E" />
+    </LineStyle>
+    <FillStyle Name="OrangeWedgeFill" Fill="#FFE8700A">
+      <Dark Fill="#FFFAC89E" />
+    </FillStyle>
     <LineStyle Name="Arrow" Color="#FF0A0A44" StrokeWidth="3">
       <Dark Color="#FFA6A6F2" />
     </LineStyle>
@@ -36,12 +39,28 @@
     <PointByCoordinates Name="T" Visible="false" X="0" Y="-1.7320508076" />
     <PointByCoordinates Name="p2" Visible="false" X="-1.5" Y="-1.7320508076" />
     <PointByCoordinates Name="p3" Visible="false" X="1.5" Y="-1.7320508076" />
-    <Polygon Name="poly4" Style="Rectangle">
+    <Polygon Name="poly4" Filled="false">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="p3" />
       <Dependency Name="p2" />
     </Polygon>
+    <Segment Name="AB" Style="Rectangle" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="Bp3" Style="Rectangle" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p2p3" Style="Rectangle" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="Ap2" Style="Rectangle" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="A" />
+    </Segment>
     <Circle Name="c5" Style="Circle">
       <Dependency Name="O" />
       <Dependency Name="p1" />
@@ -80,22 +99,22 @@
       <Dependency Name="P" />
       <Dependency Name="B" />
     </Segment>
-    <AngleArc Name="angle14" Style="OrangeWedge" Radius="36">
+    <AngleArc Name="angle14" Style="OrangeWedge" Fill="OrangeWedgeFill" Filled="true" Radius="36">
       <Dependency Name="P" />
       <Dependency Name="A" />
       <Dependency Name="L" />
     </AngleArc>
-    <AngleArc Name="angle15" Style="OrangeWedge" Radius="36">
+    <AngleArc Name="angle15" Style="OrangeWedge" Fill="OrangeWedgeFill" Filled="true" Radius="36">
       <Dependency Name="P" />
       <Dependency Name="L" />
       <Dependency Name="T" />
     </AngleArc>
-    <AngleArc Name="angle16" Style="OrangeWedge" Radius="36">
+    <AngleArc Name="angle16" Style="OrangeWedge" Fill="OrangeWedgeFill" Filled="true" Radius="36">
       <Dependency Name="P" />
       <Dependency Name="T" />
       <Dependency Name="R" />
     </AngleArc>
-    <AngleArc Name="angle17" Style="OrangeWedge" Radius="36">
+    <AngleArc Name="angle17" Style="OrangeWedge" Fill="OrangeWedgeFill" Filled="true" Radius="36">
       <Dependency Name="P" />
       <Dependency Name="R" />
       <Dependency Name="B" />

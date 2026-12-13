@@ -25,6 +25,14 @@ public class BooleanEditor : LabeledValueEditor, IValueEditor
         return CheckBox;
     }
 
+    /// <summary>The box alone: no room kept for a text after it</summary>
+    protected override void ShowWithoutCaption()
+    {
+        base.ShowWithoutCaption();
+        CheckBox.Padding = default;
+        CheckBox.MinWidth = 0;
+    }
+
     // several figures, some of them ticked: the box shows neither
     bool mixed;
 

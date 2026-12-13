@@ -233,38 +233,22 @@ public partial class StyleManager
         };
         lineStyles.Add(coincidentLineStyle);
 
-        // Shapes: outlined with a flat fill, outlined with a gradient, and gradients without
-        // an outline - a polygon's sides are segments of their own (the shape tools draw
-        // them). The fill of a new polygon is among these, yellow and flat, as it always
-        // was, and so is the green next to it.
-        var shapeStyle = new ShapeStyle()
+        // Fills: a flat one and a gradient per hue, and the two that were always there, the
+        // yellow of a new polygon (the theme's) and the classic green. A fill says nothing
+        // of an outline: that is a line style, the figure's own or its side segments'.
+        var shapeStyle = new FillStyle() { Name = ShapeStyleName };
+        shapeStyle.BindToTheme(nameof(FillStyle.Fill), theme => new SolidColorBrush(theme.ShapeFill));
+        var greenShapeStyle = new FillStyle()
         {
-            Name = ShapeStyleName,
-            Color = Colors.Transparent
-        };
-        shapeStyle.BindToTheme(nameof(ShapeStyle.Fill), theme => new SolidColorBrush(theme.ShapeFill));
-        var greenShapeStyle = new ShapeStyle()
-        {
-            Name = "GreenShape",
-            Color = Colors.Transparent,
+            Name = GreenShapeStyleName,
             Fill = new SolidColorBrush(Color.FromArgb(100, 200, 255, 200))
         };
-        greenShapeStyle.SetOverride(AppTheme.Dark.Name, nameof(ShapeStyle.Fill), new SolidColorBrush(Color.FromArgb(100, 128, 200, 128)));
+        greenShapeStyle.SetOverride(AppTheme.Dark.Name, nameof(FillStyle.Fill), new SolidColorBrush(Color.FromArgb(100, 128, 200, 128)));
         var shapeStyles = new List<IFigureStyle>();
-        shapeStyles.AddRange(StyleHue.All.Select(hue => HueShape(
-            OutlineStyleNameOf(hue),
-            hue,
-            outlined: true,
-            gradient: false)));
-        shapeStyles.AddRange(StyleHue.All.Select(hue => HueShape(
-            GradientOutlineStyleNameOf(hue),
-            hue,
-            outlined: true,
-            gradient: true)));
-        shapeStyles.AddRange(StyleHue.All.Select(hue =>
-            hue == StyleHue.Brown ? shapeStyle
-            : hue == StyleHue.Green ? greenShapeStyle
-            : HueShape(ShapeStyleNameOf(hue), hue, outlined: false, gradient: true)));
+        shapeStyles.AddRange(StyleHue.All.Select(hue => HueFill(FillStyleNameOf(hue), hue, gradient: false)));
+        shapeStyles.AddRange(StyleHue.All.Select(hue => HueFill(GradientStyleNameOf(hue), hue, gradient: true)));
+        shapeStyles.Add(shapeStyle);
+        shapeStyles.Add(greenShapeStyle);
 
         // Text: labels and notes. Heading and Explanation: a drawing's caption (a heading in
         // the splash's blue, the explanation in the chrome's text color; see
@@ -387,35 +371,83 @@ public partial class StyleManager
         return "Dashed" + LineStyleNameOf(hue);
     }
 
-    /// <summary>The shape outlined in the hue with a flat fill: OutlinedShape for gray</summary>
-    public static string OutlineStyleNameOf(StyleHue hue)
+    /// <summary>The flat fill of the hue</summary>
+    public static string FillStyleNameOf(StyleHue hue)
     {
-        return hue == StyleHue.Gray ? OutlinedShapeStyleName : hue.Name + "Outline";
+        return hue.Name + "Fill";
     }
 
-    public static string GradientOutlineStyleNameOf(StyleHue hue)
+    /// <summary>The gradient fill of the hue</summary>
+    public static string GradientStyleNameOf(StyleHue hue)
     {
-        return "Gradient" + hue.Name + "Outline";
+        return hue.Name + "Gradient";
     }
 
-    /// <summary>The shape without an outline: the yellow fill of a new polygon in the brown column, the classic green in the green one</summary>
-    public static string ShapeStyleNameOf(StyleHue hue)
-    {
-        return hue == StyleHue.Brown ? ShapeStyleName
-            : hue == StyleHue.Green ? "GreenShape"
-            : hue.Name + "Shape";
-    }
-
-    /// <summary>The hue whose column a default line or shape style of that name is in, or null for any other name</summary>
+    /// <summary>The hue whose column a default line or fill style of that name is in, or null for any other name</summary>
     public static StyleHue HueOfDefault(string styleName)
     {
         return StyleHue.All.FirstOrDefault(hue =>
             styleName == LineStyleNameOf(hue)
             || styleName == ThickLineStyleNameOf(hue)
             || styleName == DashedLineStyleNameOf(hue)
-            || styleName == OutlineStyleNameOf(hue)
-            || styleName == GradientOutlineStyleNameOf(hue)
-            || styleName == ShapeStyleNameOf(hue));
+            || styleName == FillStyleNameOf(hue)
+            || styleName == GradientStyleNameOf(hue));
+    }
+
+    /// <summary>
+    /// What a default shape style of a file from before 2026-12-13 is now: the line of its
+    /// outline (null for one without) and its fill. The outlined shapes had the stroke of
+    /// their hue's thin line - gray's is the default line now - over the flat fill or the
+    /// gradient; a hue's shape without an outline was its gradient. Null for any other name
+    /// (<c>Shape</c> and <c>GreenShape</c> are fills under the same names).
+    /// </summary>
+    public static (string Line, string Fill)? LegacyShapeNames(string styleName)
+    {
+        if (styleName == "OutlinedShape")
+        {
+            return (LineStyleName, FillStyleNameOf(StyleHue.Gray));
+        }
+
+        foreach (var hue in StyleHue.All)
+        {
+            if (styleName == hue.Name + "Outline")
+            {
+                return (LineStyleNameOf(hue), FillStyleNameOf(hue));
+            }
+
+            if (styleName == "Gradient" + hue.Name + "Outline")
+            {
+                return (LineStyleNameOf(hue), GradientStyleNameOf(hue));
+            }
+
+            if (styleName == hue.Name + "Shape" && styleName != GreenShapeStyleName)
+            {
+                return (null, GradientStyleNameOf(hue));
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// The pairs the picker offers in one click, a line with a fill of its hue: every hue
+    /// with its flat fill, then every hue with its gradient, where the drawing has both
+    /// styles. A pair is no style of its own: picking one gives the figure the two.
+    /// </summary>
+    public IEnumerable<StylePair> GetPairs()
+    {
+        foreach (bool gradient in new[] { false, true })
+        {
+            foreach (var hue in StyleHue.All)
+            {
+                var line = GetStyle(LineStyleNameOf(hue)) as LineStyle;
+                var fill = GetStyle(gradient ? GradientStyleNameOf(hue) : FillStyleNameOf(hue)) as FillStyle;
+                if (line != null && fill != null && line.GetType() == typeof(LineStyle))
+                {
+                    yield return new StylePair(line, fill);
+                }
+            }
+        }
     }
 
     static LineStyle HueLine(string name, StyleHue hue, double strokeWidth, LineDash dash)
@@ -481,25 +513,15 @@ public partial class StyleManager
         return style;
     }
 
-    /// <summary>
-    /// A shape filled with the hue's gradient or with its lighter end alone, outlined in
-    /// the hue or not at all
-    /// </summary>
-    static ShapeStyle HueShape(string name, StyleHue hue, bool outlined, bool gradient)
+    /// <summary>The hue's gradient, or its lighter end alone</summary>
+    static FillStyle HueFill(string name, StyleHue hue, bool gradient)
     {
-        var style = new ShapeStyle()
+        var style = new FillStyle()
         {
             Name = name,
-            Color = outlined ? hue.Stroke : Colors.Transparent,
-            StrokeWidth = outlined ? ThinStrokeWidth : 1,
             Fill = gradient ? hue.Fill : hue.SolidFill
         };
-        style.SetOverride(AppTheme.Dark.Name, nameof(ShapeStyle.Fill), gradient ? hue.DarkFill : hue.DarkSolidFill);
-        if (outlined)
-        {
-            style.SetOverride(AppTheme.Dark.Name, nameof(ShapeStyle.Color), hue.DarkStroke);
-        }
-
+        style.SetOverride(AppTheme.Dark.Name, nameof(FillStyle.Fill), gradient ? hue.DarkFill : hue.DarkSolidFill);
         return style;
     }
 
@@ -588,6 +610,22 @@ public partial class StyleManager
         {
             DefaultStyleNames.All => false,
             DefaultStyleNames.Changed => IsUnchangedDefault(style),
+            _ => true
+        };
+    }
+
+    /// <summary>The same for the fill of a figure with an outline of its own (<see cref="GetDefaultFillStyle"/>)</summary>
+    public bool FillGoesWithoutSaying(IFigure figure, IFigureStyle fillStyle)
+    {
+        if (fillStyle != GetDefaultFillStyle(figure.GetType()))
+        {
+            return false;
+        }
+
+        return NamesDefaults switch
+        {
+            DefaultStyleNames.All => false,
+            DefaultStyleNames.Changed => IsUnchangedDefault(fillStyle),
             _ => true
         };
     }
@@ -688,7 +726,7 @@ public partial class StyleManager
     public const string CoincidentLineStyleName = "CoincidentLine";
     public const string HandleStyleName = "Handle";
     public const string ShapeStyleName = "Shape";
-    public const string OutlinedShapeStyleName = "OutlinedShape";
+    public const string GreenShapeStyleName = "GreenShape";
     public const string TextStyleName = "Text";
     public const string HeadingStyleName = "Heading";
     public const string ExplanationStyleName = "Explanation";
@@ -745,100 +783,144 @@ public partial class StyleManager
 
     /// <summary>
     /// The style a new figure of the type gets, but for points and sliders, which go by
-    /// their kind (<see cref="AssignDefaultStyle"/>): the outlined shape for a figure that
-    /// draws its own outline around an inside (<see cref="IsOutlinedShape"/>), else the
-    /// line for a figure a point can be on (a circle, which takes a shape style too), the
-    /// default fill for a shape that is no such figure (a polygon, which takes a line style
-    /// too) - not the first shape style, the picker shows the outlined ones first - else
-    /// either of the two, else the first style that fits
+    /// their kind (<see cref="AssignDefaultStyle"/>): the default line for a figure that
+    /// has an outline of its own (a segment, a circle, a sector), the default fill for a
+    /// polygon, whose outline is its side segments - else the first style that fits
     /// </summary>
     public IFigureStyle GetDefaultStyle(Type figureType)
     {
         var supportedStyles = GetSupportedStyles(figureType).ToList();
-        if (IsOutlinedShape(figureType))
-        {
-            var outlined = supportedStyles.FirstOrDefault(style => style.Name == OutlinedShapeStyleName);
-            if (outlined != null)
-            {
-                return outlined;
-            }
-        }
 
-        // the area under a graph: outlined in green, a gradient inside
+        // the area under a graph: outlined in green, a gradient inside (DefaultFillStyle)
         if (typeof(GraphArea).IsAssignableFrom(figureType))
         {
-            var green = supportedStyles.FirstOrDefault(style => style.Name == GradientOutlineStyleNameOf(StyleHue.Green));
+            var green = supportedStyles.FirstOrDefault(style => style.Name == LineStyleNameOf(StyleHue.Green));
             if (green != null)
             {
                 return green;
             }
         }
 
-        // a region lies over the shapes it is made of, and in the polygon's yellow it was
-        // not to be told from them: the blue fill, as a textbook shades the region asked for
-        if (typeof(Region).IsAssignableFrom(figureType))
-        {
-            var blue = supportedStyles.FirstOrDefault(style => style.Name == "BlueShape");
-            if (blue != null)
-            {
-                return blue;
-            }
-        }
-
-        var preferred = typeof(ILinearFigure).IsAssignableFrom(figureType) ? LineStyleName : ShapeStyleName;
-        return supportedStyles.FirstOrDefault(style => style.Name == preferred)
-            ?? supportedStyles.FirstOrDefault(style => style.Name == LineStyleName || style.Name == ShapeStyleName)
+        return supportedStyles.FirstOrDefault(style => style.Name == LineStyleName)
+            ?? supportedStyles.FirstOrDefault(style => style.Name == ShapeStyleName)
             ?? supportedStyles.FirstOrDefault();
     }
 
     /// <summary>
-    /// Whether a figure of the type is drawn as an outline around a filled inside: an arc
-    /// with an inside, a sector or a circular segment, which the line default left
-    /// unfilled (both a line and a shape, it took the line, which comes first in the
-    /// list). Not a circle, whose default has always been the line, nor a polygon, whose
-    /// outline is its side segments and whose default fill has no stroke.
+    /// The fill a figure with an inside has until another is picked, whether it shows it
+    /// or not (<see cref="FigureLooks.FilledByDefault"/>): the yellow of a polygon, but
+    /// for a sector or a circular segment, gray as its outline is; the area under a graph,
+    /// green; and a region, which lies over the shapes it is made of and in their yellow
+    /// was not to be told from them - blue, as a textbook shades the region asked for.
     /// </summary>
-    public static bool IsOutlinedShape(Type figureType)
+    public IFigureStyle GetDefaultFillStyle(Type figureType)
     {
-        return typeof(EllipseArcBase).IsAssignableFrom(figureType)
-            && typeof(IShapeWithInterior).IsAssignableFrom(figureType);
+        string name = typeof(GraphArea).IsAssignableFrom(figureType) ? GradientStyleNameOf(StyleHue.Green)
+            : typeof(Region).IsAssignableFrom(figureType) ? GradientStyleNameOf(StyleHue.All.First(hue => hue.Name == "Blue"))
+            : typeof(EllipseArcBase).IsAssignableFrom(figureType) && typeof(IShapeWithInterior).IsAssignableFrom(figureType) ? FillStyleNameOf(StyleHue.Gray)
+            : ShapeStyleName;
+        return GetStyle(name) as FillStyle
+            ?? GetStyle(ShapeStyleName) as FillStyle
+            ?? GetStyles<FillStyle>().FirstOrDefault();
     }
 
     /// <summary>
     /// The style a figure converted into another kind takes (an arc into a sector, a sector
-    /// into an arc: <see cref="EllipseArc.Convert"/>). Where the new kind is filled and the
-    /// old was not, or the other way round, a default style is traded for the one of the
-    /// same hue that fits: a red line becomes the red outline with its flat fill, so that
-    /// the sector made of the arc is seen at once, and the outline becomes the line again
-    /// (a gradient or an outline-less fill too: the hue is what is kept). Any other style
-    /// stays while its kind takes the new figure, else the new figure gets its default.
+    /// into an arc: <see cref="EllipseArc.Convert"/>): its line as it is, and where both
+    /// kinds have an inside, the fill too. A line that shows through another
+    /// (<see cref="CoincidentLineStyleName"/>) is no outline for a sector: that gets the
+    /// default line.
     /// </summary>
     public IFigureStyle ConvertStyle(IFigure oldFigure, IFigure newFigure)
     {
+        if (oldFigure is FigureBase { CanBeFilled: true } old && newFigure is FigureBase { CanBeFilled: true } converted)
+        {
+            converted.FillStyle = old.FillStyle;
+            converted.Filled = old.Filled;
+            converted.Outlined = old.Outlined;
+        }
+
         var style = oldFigure.Style;
-        if (style == null)
+        if (style == null || style.Name == CoincidentLineStyleName && newFigure is FigureBase { CanBeFilled: true })
         {
             return AssignDefaultStyle(newFigure);
         }
 
-        var newType = StyledType(newFigure);
-        if (IsOutlinedShape(oldFigure.GetType()) != IsOutlinedShape(newType))
+        return style.GetType().SupportsFigureType(StyledType(newFigure)) ? style : AssignDefaultStyle(newFigure);
+    }
+
+    #region Looks: a stroke and a fill in one
+
+    /// <summary>
+    /// The line style and the fill style that a stroke and a fill in one come to (what a
+    /// reader of another format describes a figure's look with): each found among the
+    /// drawing's styles or added to them. No line for a stroke that draws nothing, no
+    /// fill for one that is not filled or is transparent.
+    /// </summary>
+    public StyleLook LookOf(ShapeStyle shape)
+    {
+        var result = new StyleLook();
+        if (shape.Color.A > 0 && shape.StrokeWidth > 0)
         {
-            // a line that shows through another is gray's line for this: the sector made
-            // of it gets the default outline
-            var hue = style.Name == CoincidentLineStyleName ? StyleHue.Gray : HueOfDefault(style.Name);
-            if (hue != null)
+            result.Line = FindExistingOrAddNew(new LineStyle()
             {
-                var counterpart = GetStyle(IsOutlinedShape(newType) ? OutlineStyleNameOf(hue) : LineStyleNameOf(hue));
-                if (counterpart != null && counterpart.GetType().SupportsFigureType(newType))
-                {
-                    return counterpart;
-                }
-            }
+                Color = shape.Color,
+                StrokeWidth = shape.StrokeWidth,
+                Dash = shape.Dash
+            });
         }
 
-        return style.GetType().SupportsFigureType(newType) ? style : AssignDefaultStyle(newFigure);
+        if (shape.IsFilled && !(shape.Fill is ISolidColorBrush { Color.A: 0 }))
+        {
+            result.Fill = FindExistingOrAddNew(new FillStyle()
+            {
+                Fill = shape.Fill,
+                Texture = shape.Texture
+            });
+        }
+
+        return result;
     }
+
+    /// <summary>
+    /// The figure looks as the stroke and the fill say (<see cref="LookOf"/>). A polygon
+    /// has no outline of its own: the line is returned for its side segments
+    /// (<see cref="PolygonSides.AddMissing"/>), null where there is none to draw.
+    /// </summary>
+    public IFigureStyle AssignLook(IFigure figure, ShapeStyle shape)
+    {
+        var look = LookOf(shape);
+        if (!(figure is FigureBase { CanBeFilled: true } filled))
+        {
+            if (look.Line != null)
+            {
+                figure.Style = look.Line;
+            }
+
+            return null;
+        }
+
+        if (look.Fill != null)
+        {
+            filled.FillStyle = look.Fill;
+        }
+
+        filled.Filled = look.Fill != null;
+        if (filled.StyleIsFill)
+        {
+            return look.Line;
+        }
+
+        if (look.Line != null)
+        {
+            filled.Style = look.Line;
+        }
+
+        filled.Outlined = look.Line != null;
+        return null;
+    }
+
+    #endregion
 
     static string GetDefaultPointStyleName(IFigure point)
     {
@@ -878,20 +960,10 @@ public partial class StyleManager
         return DependentPointStyleName;
     }
 
-    /// <summary>
-    /// A copy of the figure's style, added to the drawing's styles, for the figure to take.
-    /// A figure that can be filled gets a style with a fill even when it has a line style
-    /// now (a circle takes either): the same stroke, and a fill there to switch on.
-    /// </summary>
+    /// <summary>A copy of the figure's style, added to the drawing's styles, for the figure to take</summary>
     public IFigureStyle CreateNewStyle(IFigure figure)
     {
-        var newStyle = figure.Style is LineStyle line
-            && line is not ShapeStyle
-            && typeof(ShapeStyle).SupportsFigureType(figure.GetType())
-            ? ShapeStyle.WithStrokeOf(line)
-            : figure.Style.Clone();
-        Actions.AddItem(figure.Drawing.ActionManager, list, newStyle);
-        return newStyle;
+        return CreateNewStyle(figure.Drawing, figure.Style);
     }
 
     public IFigureStyle CreateNewStyle(Drawing drawing, IFigureStyle style)
@@ -1081,6 +1153,10 @@ public partial class StyleManager
                 if (fig.Style == style)
                 {
                     Actions.SetProperty(Drawing.ActionManager, new PropertyValue("Style",fig), AssignDefaultStyle(fig));
+                }
+                else if (fig is FigureBase { CanBeFilled: true } filled && filled.FillStyle == style)
+                {
+                    Actions.SetProperty(Drawing.ActionManager, new PropertyValue(nameof(FigureBase.FillStyle), fig), GetDefaultFillStyle(fig.GetType()));
                 }
             }
             Actions.RemoveItem(Drawing.ActionManager, list, style);

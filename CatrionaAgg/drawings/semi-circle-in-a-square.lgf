@@ -3,8 +3,11 @@
   <Viewport Left="-0.455" Top="6.455" Right="6.455" Bottom="-0.955" />
   <Scene Left="-0.455" Top="6.455" Right="6.455" Bottom="-0.955" />
   <Styles>
-    <ShapeStyle Name="Pink" Color="#FF1E1E1E" StrokeWidth="4" Fill="#FFFD8E92" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    <LineStyle Name="Pink" Color="#FF1E1E1E" StrokeWidth="4">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="PinkFill" Fill="#FFFD8E92" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFED4F55" />
@@ -12,9 +15,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Blue" Color="#FF1E1E1E" StrokeWidth="4" Fill="#FF6AA0D6" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    </FillStyle>
+    <LineStyle Name="Blue" Color="#FF1E1E1E" StrokeWidth="4">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="BlueFill2" Fill="#FF6AA0D6" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF4695E4" />
@@ -22,7 +28,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="p1" Visible="false" X="3.5147186258" Y="2.4852813742" />
@@ -32,13 +38,29 @@
     <PointByCoordinates Name="p5" Visible="false" X="6" Y="0" />
     <PointByCoordinates Name="p6" Visible="false" X="6" Y="6" />
     <PointByCoordinates Name="p7" Visible="false" X="0" Y="6" />
-    <Polygon Name="poly8" Style="Pink">
+    <Polygon Name="poly8" Fill="PinkFill">
       <Dependency Name="p4" />
       <Dependency Name="p5" />
       <Dependency Name="p6" />
       <Dependency Name="p7" />
     </Polygon>
-    <CircleSegment Name="a9" Style="Blue">
+    <Segment Name="p4p5" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="p5p6" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p6p7" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="p4p7" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p4" />
+    </Segment>
+    <CircleSegment Name="a9" Style="Blue" Fill="BlueFill2">
       <Dependency Name="p1" />
       <Dependency Name="p3" />
       <Dependency Name="p2" />

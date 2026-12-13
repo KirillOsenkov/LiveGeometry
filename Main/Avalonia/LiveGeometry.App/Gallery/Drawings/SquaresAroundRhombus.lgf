@@ -8,12 +8,12 @@
     <LineStyle Name="4" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
     </LineStyle>
-    <ShapeStyle Name="5" Fill="#30FFFF00" Color="#00FFFFFF" />
-    <ShapeStyle Name="10" Fill="#305EFF00" Color="#00FFFFFF" />
-    <ShapeStyle Name="11" Fill="#54D99A9A" Color="#00FFFFFF" />
-    <ShapeStyle Name="12" Fill="#3E00FFEE" Color="#00FFFFFF" />
-    <ShapeStyle Name="13" Fill="#3E0800FF" Color="#00FFFFFF" />
-    <ShapeStyle Name="14" Fill="#35EE00FF" Color="#00FFFFFF" />
+    <FillStyle Name="5" Fill="#30FFFF00" />
+    <FillStyle Name="10" Fill="#305EFF00" />
+    <FillStyle Name="11" Fill="#54D99A9A" />
+    <FillStyle Name="12" Fill="#3E00FFEE" />
+    <FillStyle Name="13" Fill="#3E0800FF" />
+    <FillStyle Name="14" Fill="#35EE00FF" />
   </Styles>
   <Figures>
     <FreePoint Name="A" Style="1" X="-2.1770833333" Y="-1.3645833334" />
@@ -37,7 +37,7 @@
       <Dependency Name="A" />
       <Dependency Name="D" />
     </ReflectedPoint>
-    <Polygon Name="ABEC" Style="10">
+    <Polygon Name="ABEC" Fill="10">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="E" />
@@ -91,7 +91,7 @@
       <Dependency Name="H" />
       <Dependency Name="B" />
     </Segment>
-    <Polygon Name="ABHF" Style="5">
+    <Polygon Name="ABHF" Fill="5">
       <Dependency Name="B" />
       <Dependency Name="A" />
       <Dependency Name="F" />
@@ -133,7 +133,7 @@
       <Dependency Name="K" />
       <Dependency Name="E" />
     </Segment>
-    <Polygon Name="BEKI" Style="12">
+    <Polygon Name="BEKI" Fill="12">
       <Dependency Name="E" />
       <Dependency Name="B" />
       <Dependency Name="I" />
@@ -175,7 +175,7 @@
       <Dependency Name="N" />
       <Dependency Name="C" />
     </Segment>
-    <Polygon Name="CELN" Style="13">
+    <Polygon Name="CELN" Fill="13">
       <Dependency Name="C" />
       <Dependency Name="E" />
       <Dependency Name="L" />
@@ -217,13 +217,13 @@
       <Dependency Name="Q" />
       <Dependency Name="A" />
     </Segment>
-    <Polygon Name="ACOQ" Style="14">
+    <Polygon Name="ACOQ" Fill="14">
       <Dependency Name="A" />
       <Dependency Name="C" />
       <Dependency Name="O" />
       <Dependency Name="Q" />
     </Polygon>
-    <Polygon Name="GJMP" Style="11">
+    <Polygon Name="GJMP" Fill="11">
       <Dependency Name="P" />
       <Dependency Name="G" />
       <Dependency Name="J" />

@@ -11,9 +11,9 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Frame" Color="#FF000000" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF000000" StrokeWidth="3">
       <Dark Color="#FFE8EBF0" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Ink" Color="#FF000000" StrokeWidth="3">
       <Dark Color="#FFE8EBF0" />
     </LineStyle>
@@ -26,8 +26,8 @@
     <PointStyle Name="Anchor" Size="1" Fill="#00000000" Color="#00000000" StrokeWidth="0" />
   </Styles>
   <Figures>
-    <FreePoint Name="A" Style="Anchor" Locked="true" X="-4" Y="0" />
-    <FreePoint Name="D" Style="Anchor" Locked="true" X="4" Y="0" />
+    <FreePoint Name="A" Locked="true" Style="Anchor" X="-4" Y="0" />
+    <FreePoint Name="D" Locked="true" Style="Anchor" X="4" Y="0" />
     <MidPoint Name="M" Visible="false">
       <Dependency Name="A" />
       <Dependency Name="D" />
@@ -61,12 +61,20 @@
       <Dependency Name="B" />
       <Dependency Name="bisector" />
     </ReflectedPoint>
-    <Polygon Name="ABCD" Style="Frame">
+    <Polygon Name="ABCD" Filled="false">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />
       <Dependency Name="D" />
     </Polygon>
+    <Segment Name="AB" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="CD" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="D" />
+    </Segment>
     <Segment Name="BC" Style="Ink" Decoration="OneArrow">
       <Dependency Name="B" />
       <Dependency Name="C" />

@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Pink" Color="#00000000" StrokeWidth="2.5" Fill="#FFFBB2FC" Texture="Crayon">
+    <FillStyle Name="Pink" Fill="#FFFBB2FC" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,10 +15,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="4">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -67,25 +67,57 @@
       <Dependency Name="K" />
       <Dependency Name="b" />
     </PointByCoordinates>
-    <Polygon Name="poly4" Style="Pink">
+    <Polygon Name="poly4" Fill="Pink">
       <Dependency Name="D" />
       <Dependency Name="C" />
       <Dependency Name="B" />
       <Dependency Name="F" />
       <Dependency Name="E" />
     </Polygon>
-    <Polygon Name="poly5" Style="Frame">
+    <Polygon Name="poly5" Filled="false">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />
       <Dependency Name="D" />
     </Polygon>
-    <Polygon Name="poly6" Style="Frame">
+    <Segment Name="AB" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BC" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="CD" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="D" />
+    </Segment>
+    <Segment Name="AD" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="D" />
+      <Dependency Name="A" />
+    </Segment>
+    <Polygon Name="poly6" Filled="false">
       <Dependency Name="K" />
       <Dependency Name="E" />
       <Dependency Name="F" />
       <Dependency Name="B" />
     </Polygon>
+    <Segment Name="EK" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="K" />
+      <Dependency Name="E" />
+    </Segment>
+    <Segment Name="EF" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="E" />
+      <Dependency Name="F" />
+    </Segment>
+    <Segment Name="BF" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="F" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BK" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="K" />
+    </Segment>
     <PointByCoordinates Name="p7" Visible="false" X="-1.7" Y="0" />
     <PointByCoordinates Name="p8" Visible="false" X="K.X + b + 0.4" Y="0">
       <Dependency Name="K" />

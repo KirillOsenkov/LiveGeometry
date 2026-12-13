@@ -103,6 +103,9 @@ public class GeoGebraReader
     // the vertices of the polygon a side belongs to: its name is written outside the polygon
     readonly Dictionary<string, List<IPoint>> polygonOfSide = new Dictionary<string, List<IPoint>>();
 
+    // the polygons the file draws with a stroke, and the line style of it (ApplyStyle)
+    readonly List<(Polygon, IFigureStyle)> polygonOutlines = new List<(Polygon, IFigureStyle)>();
+
     // the view the file was saved in: pixels per unit and where the origin is, for pixel
     // things (a slider on the screen, a text's height)
     double unitLength = Settings.DefaultUnitLength;
@@ -131,6 +134,13 @@ public class GeoGebraReader
         {
             drawing.ActionManager.RecordingTransaction.IsDelayed = false;
             ReadConstruction(construction);
+
+            // a polygon's outline is the segments along its sides: one in the polygon's
+            // line along each side that the construction left without a visible one
+            foreach (var (polygon, line) in polygonOutlines)
+            {
+                PolygonSides.AddMissing(drawing, polygon, line);
+            }
         }
 
         new DrawingUpdater().UpdateIfNecessary(drawing);
@@ -2587,12 +2597,11 @@ public class GeoGebraReader
             if (color != null)
             {
                 var (stroke, width, dash) = ReadStroke(element, color.Value);
-                arc.Style = drawing.StyleManager.FindExistingOrAddNew(new ShapeStyle()
+                arc.Style = drawing.StyleManager.FindExistingOrAddNew(new LineStyle()
                 {
                     Color = stroke,
                     StrokeWidth = width,
-                    Dash = dash,
-                    IsFilled = false
+                    Dash = dash
                 });
             }
 
@@ -2746,6 +2755,18 @@ public class GeoGebraReader
         }
         else
         {
+            return;
+        }
+
+        // a stroke and a fill in one: a line style and a fill style of the figure
+        if (style is ShapeStyle shape && !(style is PointStyle))
+        {
+            var outline = drawing.StyleManager.AssignLook(figure, shape);
+            if (outline != null && figure is Polygon polygon)
+            {
+                polygonOutlines.Add((polygon, outline));
+            }
+
             return;
         }
 

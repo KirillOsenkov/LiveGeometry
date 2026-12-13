@@ -3,8 +3,11 @@
   <Viewport Left="-1.5683118961" Top="5.4683118961" Right="6.0584818398" Bottom="-0.4683118961" />
   <Scene Left="-1.5683118961" Top="5.4683118961" Right="6.0584818398" Bottom="-0.4683118961" />
   <Styles>
-    <ShapeStyle Name="Green" Color="#FF1A7F42" StrokeWidth="2.5" Fill="#FF6DC05C" Texture="Crayon">
-      <Dark Color="#FFAAEEC5" Texture="None">
+    <LineStyle Name="Green" Color="#FF1A7F42" StrokeWidth="2.5">
+      <Dark Color="#FFAAEEC5" />
+    </LineStyle>
+    <FillStyle Name="GreenFill2" Fill="#FF6DC05C" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF5EDB45" />
@@ -12,7 +15,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Teal" Color="#FF14967A" StrokeWidth="2.5">
       <Dark Color="#FFA5F3E2" />
     </LineStyle>
@@ -34,14 +37,14 @@
     <PointByCoordinates Name="p4" Visible="false" X="0" Y="5" />
     <PointByCoordinates Name="p5" Visible="false" X="3.3541019662" Y="5" />
     <PointByCoordinates Name="p6" Visible="false" X="1.1180339887" Y="5" />
-    <CircleSegment Name="a7" Style="Green">
+    <CircleSegment Name="a7" Style="Green" Fill="GreenFill2">
       <Dependency Name="p5" />
       <Dependency Name="p6" />
       <Dependency Name="p3" />
     </CircleSegment>
     <PointByCoordinates Name="p8" Visible="false" X="2.2360679775" Y="0" />
     <PointByCoordinates Name="p9" Visible="false" X="4.472135955" Y="0" />
-    <CircleSegment Name="a10" Style="Green">
+    <CircleSegment Name="a10" Style="Green" Fill="GreenFill2">
       <Dependency Name="p8" />
       <Dependency Name="p9" />
       <Dependency Name="p1" />

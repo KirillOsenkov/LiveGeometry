@@ -3,8 +3,11 @@
   <Viewport Left="-4.56" Top="4.56" Right="4.56" Bottom="-0.76" />
   <Scene Left="-4.56" Top="4.56" Right="4.56" Bottom="-0.76" />
   <Styles>
-    <ShapeStyle Name="Green" Color="#FF1E1E1E" StrokeWidth="2.5" Fill="#FF74D67C" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    <LineStyle Name="Green" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="GreenFill2" Fill="#FF74D67C" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF4CE058" />
@@ -12,13 +15,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Teal" Color="#FF1D7F78" StrokeWidth="2">
       <Dark Color="#FFACECE7" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <TextStyle Name="ShapeMark" FontSize="40" Color="#FF1E1E1E" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FF1E1E1E" />
     </TextStyle>
@@ -32,12 +35,12 @@
     <PointByCoordinates Name="M" Visible="false" X="3.2" Y="1.6" />
     <PointByCoordinates Name="p1" Visible="false" X="1.788854382" Y="0" />
     <PointByCoordinates Name="p2" Visible="false" X="-1.788854382" Y="0" />
-    <CircleSegment Name="a3" Style="Green">
+    <CircleSegment Name="a3" Style="Green" Fill="GreenFill2">
       <Dependency Name="O" />
       <Dependency Name="p1" />
       <Dependency Name="p2" />
     </CircleSegment>
-    <CircleSegment Name="a4" Style="Green">
+    <CircleSegment Name="a4" Style="Green" Fill="GreenFill2">
       <Dependency Name="M" />
       <Dependency Name="C" />
       <Dependency Name="B" />
@@ -46,7 +49,7 @@
       <Dependency Name="A" />
       <Dependency Name="C" />
     </Segment>
-    <CircleSegment Name="a6" Style="Frame">
+    <CircleSegment Name="a6" Style="Frame" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="B" />
       <Dependency Name="A" />

@@ -3,8 +3,11 @@
   <Viewport Left="-0.9415" Top="6.1376524227" Right="14.3915" Bottom="-0.9415" />
   <Scene Left="-0.9415" Top="6.1376524227" Right="14.3915" Bottom="-0.9415" />
   <Styles>
-    <ShapeStyle Name="Green" Color="#FF0E9060" StrokeWidth="3" Fill="#FFCFE6DC" Texture="Crayon">
-      <Dark Color="#FFA2F6D7" Texture="None">
+    <LineStyle Name="Green" Color="#FF0E9060" StrokeWidth="3">
+      <Dark Color="#FFA2F6D7" />
+    </LineStyle>
+    <FillStyle Name="GreenFill2" Fill="#FFCFE6DC" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF8BBDA7" />
@@ -12,9 +15,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Lime" Color="#FF8CDC5A" StrokeWidth="3" Fill="#FFEEF6C4" Texture="Crayon">
-      <Dark Color="#FFC4EDAB" Texture="None">
+    </FillStyle>
+    <LineStyle Name="Lime" Color="#FF8CDC5A" StrokeWidth="3">
+      <Dark Color="#FFC4EDAB" />
+    </LineStyle>
+    <FillStyle Name="LimeFill" Fill="#FFEEF6C4" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFC2CF7A" />
@@ -22,10 +28,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF253B50" StrokeWidth="2.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF253B50" StrokeWidth="2.5">
       <Dark Color="#FFB0CDE8" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="p1" Visible="false" X="0" Y="0" />
@@ -40,21 +46,33 @@
     <PointByCoordinates Name="p10" Visible="false" X="3" Y="1.7320508076" />
     <PointByCoordinates Name="p11" Visible="false" X="10.45" Y="2.5980762114" />
     <PointByCoordinates Name="p12" Visible="false" X="3" Y="0" />
-    <Circle Name="c13" Style="Green">
+    <Circle Name="c13" Style="Green" Fill="GreenFill2" Filled="true">
       <Dependency Name="p10" />
       <Dependency Name="p12" />
     </Circle>
     <PointByCoordinates Name="p14" Visible="false" X="10.45" Y="0" />
-    <Circle Name="c15" Style="Lime">
+    <Circle Name="c15" Style="Lime" Fill="LimeFill" Filled="true">
       <Dependency Name="p11" />
       <Dependency Name="p14" />
     </Circle>
-    <Polygon Name="poly16" Style="Frame" Z="1">
+    <Polygon Name="poly16" Filled="false" Z="1">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
     </Polygon>
-    <Polygon Name="poly17" Style="Frame" Z="1">
+    <Segment Name="p1p2" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p2p3" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p1p3" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p1" />
+    </Segment>
+    <Polygon Name="poly17" Filled="false" Z="1">
       <Dependency Name="p4" />
       <Dependency Name="p5" />
       <Dependency Name="p6" />
@@ -62,5 +80,29 @@
       <Dependency Name="p8" />
       <Dependency Name="p9" />
     </Polygon>
+    <Segment Name="p4p5" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="p5p6" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p6p7" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="p7p8" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p8" />
+    </Segment>
+    <Segment Name="p8p9" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p8" />
+      <Dependency Name="p9" />
+    </Segment>
+    <Segment Name="p4p9" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p9" />
+      <Dependency Name="p4" />
+    </Segment>
   </Figures>
 </Drawing>

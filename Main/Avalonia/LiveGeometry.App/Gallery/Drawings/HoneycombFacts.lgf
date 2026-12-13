@@ -7,33 +7,33 @@
     <PointStyle Name="DependentPoint" Size="8" Fill="#FFFFB634" Color="#FF9C6F20" />
     <PointStyle Name="FreePoint" Fill="#FFFFFF64" Color="#FF9C9C3D" />
     <LineStyle Name="Line" Color="#FF9E7416" />
-    <ShapeStyle Name="GradientBrownOutline" Color="#FFA87B05">
+    <TextStyle Name="Text" FontSize="18" FontFamily="Segoe UI">
+      <Dark Color="#FF000000" />
+    </TextStyle>
+    <FillStyle Name="GradientBrownOutline">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFFDFDF5" />
           <GradientStop Color="#FFF4EBB2" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <TextStyle Name="Text" FontSize="18" FontFamily="Segoe UI">
-      <Dark Color="#FF000000" />
-    </TextStyle>
-    <ShapeStyle Name="1" Color="#FFA87B05">
+    </FillStyle>
+    <FillStyle Name="1">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFFFFAC0" />
           <GradientStop Color="#FFFFB312" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="2" Color="#FFA87B05">
+    </FillStyle>
+    <FillStyle Name="2">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFF2EEBC" />
           <GradientStop Color="#FFD69712" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
+    </FillStyle>
     <PointStyle Name="3" Character="🐝" Size="48" Fill="#FFFFB634" />
     <PointStyle Name="4" Character="🍯" Size="48" Fill="#FFFFB45A" />
   </Styles>
@@ -80,7 +80,7 @@
       <Dependency Name="F" />
       <Dependency Name="A" />
     </Segment>
-    <Polygon Name="ABCDEF" Style="1">
+    <Polygon Name="ABCDEF" Fill="1">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />
@@ -124,7 +124,7 @@
       <Dependency Name="J" />
       <Dependency Name="D" />
     </Segment>
-    <Polygon Name="CDJIHG" Style="2">
+    <Polygon Name="CDJIHG" Fill="2">
       <Dependency Name="D" />
       <Dependency Name="C" />
       <Dependency Name="G" />
@@ -160,7 +160,7 @@
       <Dependency Name="M" />
       <Dependency Name="E" />
     </Segment>
-    <Polygon Name="DEMLKJ" Style="1">
+    <Polygon Name="DEMLKJ" Fill="1">
       <Dependency Name="D" />
       <Dependency Name="J" />
       <Dependency Name="K" />
@@ -196,7 +196,7 @@
       <Dependency Name="P" />
       <Dependency Name="K" />
     </Segment>
-    <Polygon Name="IJKPON" Style="1">
+    <Polygon Name="IJKPON" Fill="1">
       <Dependency Name="J" />
       <Dependency Name="I" />
       <Dependency Name="N" />
@@ -232,7 +232,7 @@
       <Dependency Name="S" />
       <Dependency Name="N" />
     </Segment>
-    <Polygon Name="HINSRQ" Style="1">
+    <Polygon Name="HINSRQ" Fill="1">
       <Dependency Name="I" />
       <Dependency Name="H" />
       <Dependency Name="Q" />
@@ -268,7 +268,7 @@
       <Dependency Name="V" />
       <Dependency Name="Q" />
     </Segment>
-    <Polygon Name="GHQVUT" Style="1">
+    <Polygon Name="GHQVUT" Fill="1">
       <Dependency Name="H" />
       <Dependency Name="G" />
       <Dependency Name="T" />
@@ -296,7 +296,7 @@
       <Dependency Name="X" />
       <Dependency Name="T" />
     </Segment>
-    <Polygon Name="BCGTXW" Style="1">
+    <Polygon Name="BCGTXW" Fill="1">
       <Dependency Name="G" />
       <Dependency Name="C" />
       <Dependency Name="B" />
@@ -332,7 +332,7 @@
       <Dependency Name="A1" />
       <Dependency Name="W" />
     </Segment>
-    <Polygon Name="ABWA1ZY" Style="GradientBrownOutline">
+    <Polygon Name="ABWA1ZY" Fill="GradientBrownOutline">
       <Dependency Name="B" />
       <Dependency Name="A" />
       <Dependency Name="Y" />
@@ -368,7 +368,7 @@
       <Dependency Name="D1" />
       <Dependency Name="Y" />
     </Segment>
-    <Polygon Name="AFB1C1D1Y" Style="GradientBrownOutline">
+    <Polygon Name="AFB1C1D1Y" Fill="GradientBrownOutline">
       <Dependency Name="A" />
       <Dependency Name="F" />
       <Dependency Name="B1" />
@@ -396,7 +396,7 @@
       <Dependency Name="F1" />
       <Dependency Name="B1" />
     </Segment>
-    <Polygon Name="EFB1F1E1M" Style="GradientBrownOutline">
+    <Polygon Name="EFB1F1E1M" Fill="GradientBrownOutline">
       <Dependency Name="F" />
       <Dependency Name="E" />
       <Dependency Name="M" />
@@ -432,7 +432,7 @@
       <Dependency Name="I1" />
       <Dependency Name="E1" />
     </Segment>
-    <Polygon Name="LME1I1H1G1" Style="GradientBrownOutline">
+    <Polygon Name="LME1I1H1G1" Fill="GradientBrownOutline">
       <Dependency Name="M" />
       <Dependency Name="L" />
       <Dependency Name="G1" />
@@ -460,7 +460,7 @@
       <Dependency Name="K1" />
       <Dependency Name="G1" />
     </Segment>
-    <Polygon Name="KLG1K1J1P" Style="GradientBrownOutline">
+    <Polygon Name="KLG1K1J1P" Fill="GradientBrownOutline">
       <Dependency Name="L" />
       <Dependency Name="K" />
       <Dependency Name="P" />
@@ -496,7 +496,7 @@
       <Dependency Name="N1" />
       <Dependency Name="O" />
     </Segment>
-    <Polygon Name="NON1M1L1S" Style="GradientBrownOutline">
+    <Polygon Name="NON1M1L1S" Fill="GradientBrownOutline">
       <Dependency Name="O" />
       <Dependency Name="N" />
       <Dependency Name="S" />
@@ -532,7 +532,7 @@
       <Dependency Name="Q1" />
       <Dependency Name="L1" />
     </Segment>
-    <Polygon Name="RSL1Q1P1O1" Style="GradientBrownOutline">
+    <Polygon Name="RSL1Q1P1O1" Fill="GradientBrownOutline">
       <Dependency Name="S" />
       <Dependency Name="R" />
       <Dependency Name="O1" />
@@ -560,7 +560,7 @@
       <Dependency Name="S1" />
       <Dependency Name="O1" />
     </Segment>
-    <Polygon Name="QRO1S1R1V" Style="GradientBrownOutline">
+    <Polygon Name="QRO1S1R1V" Fill="GradientBrownOutline">
       <Dependency Name="R" />
       <Dependency Name="Q" />
       <Dependency Name="V" />
@@ -596,7 +596,7 @@
       <Dependency Name="V1" />
       <Dependency Name="R1" />
     </Segment>
-    <Polygon Name="UVR1V1U1T1" Style="GradientBrownOutline">
+    <Polygon Name="UVR1V1U1T1" Fill="GradientBrownOutline">
       <Dependency Name="V" />
       <Dependency Name="U" />
       <Dependency Name="T1" />
@@ -624,7 +624,7 @@
       <Dependency Name="X1" />
       <Dependency Name="T1" />
     </Segment>
-    <Polygon Name="TUT1X1W1X" Style="GradientBrownOutline">
+    <Polygon Name="TUT1X1W1X" Fill="GradientBrownOutline">
       <Dependency Name="T" />
       <Dependency Name="X" />
       <Dependency Name="W1" />
@@ -652,7 +652,7 @@
       <Dependency Name="Z1" />
       <Dependency Name="W1" />
     </Segment>
-    <Polygon Name="WXW1Z1Y1A1" Style="GradientBrownOutline">
+    <Polygon Name="WXW1Z1Y1A1" Fill="GradientBrownOutline">
       <Dependency Name="X" />
       <Dependency Name="W" />
       <Dependency Name="A1" />
@@ -680,7 +680,7 @@
       <Dependency Name="B2" />
       <Dependency Name="J1" />
     </Segment>
-    <Polygon Name="OPJ1B2A2N1" Style="GradientBrownOutline">
+    <Polygon Name="OPJ1B2A2N1" Fill="GradientBrownOutline">
       <Dependency Name="P" />
       <Dependency Name="O" />
       <Dependency Name="N1" />

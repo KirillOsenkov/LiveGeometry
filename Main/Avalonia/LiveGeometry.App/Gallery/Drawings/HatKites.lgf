@@ -2,23 +2,26 @@
 <Drawing Version="1">
   <Viewport Left="-6" Top="4" Right="6" Bottom="-4" />
   <Styles>
-    <ShapeStyle Name="Hexagon" Fill="#00FFFFFF" Color="#FF9BA2AC" StrokeWidth="1.5">
+    <LineStyle Name="Hexagon" Color="#FF9BA2AC" StrokeWidth="1.5">
       <Dark Color="#FF6B727C" />
-    </ShapeStyle>
-    <ShapeStyle Name="GridKite" Fill="#00FFFFFF" Color="#FFCDD1D7">
+    </LineStyle>
+    <LineStyle Name="GridKite" Color="#FFCDD1D7">
       <Dark Color="#FF4A4F57" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="TurnCircle" Color="#FFB8BEC6" Dash="Dash">
       <Dark Color="#FF5E6570" />
     </LineStyle>
-    <ShapeStyle Name="Kite1" Color="#C0FFFFFF">
+    <LineStyle Name="Kite1" Color="#C0FFFFFF">
+      <Dark Color="#90FFFFFF" />
+    </LineStyle>
+    <FillStyle Name="Kite1Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFFFA375" />
           <GradientStop Color="#FFFF7448" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#90FFFFFF">
+      <Dark>
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFFFD27A" />
@@ -26,15 +29,18 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Kite2" Color="#C0FFFFFF">
+    </FillStyle>
+    <LineStyle Name="Kite2" Color="#C0FFFFFF">
+      <Dark Color="#90FFFFFF" />
+    </LineStyle>
+    <FillStyle Name="Kite2Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFFFE89A" />
           <GradientStop Color="#FFF5BE3C" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#90FFFFFF">
+      <Dark>
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFFFF2A8" />
@@ -42,15 +48,18 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Kite3" Color="#C0FFFFFF">
+    </FillStyle>
+    <LineStyle Name="Kite3" Color="#C0FFFFFF">
+      <Dark Color="#90FFFFFF" />
+    </LineStyle>
+    <FillStyle Name="Kite3Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFFFB8C0" />
           <GradientStop Color="#FFF07A8C" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#90FFFFFF">
+      <Dark>
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFFFB8D0" />
@@ -58,10 +67,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="HatOutline" Fill="#00FFFFFF" Color="#FF2B3038" StrokeWidth="2.5">
+    </FillStyle>
+    <LineStyle Name="HatOutline" Color="#FF2B3038" StrokeWidth="2.5">
       <Dark Color="#FFF2F2F2" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="G1" Visible="false" X="0" Y="-3.4641" />
@@ -209,691 +218,1723 @@
     <PointByCoordinates Name="G143" Visible="false" X="0" Y="4.3301" />
     <PointByCoordinates Name="G144" Visible="false" X="-0.5" Y="4.3301" />
     <PointByCoordinates Name="G145" Visible="false" X="-0.75" Y="3.8971" />
-    <Polygon Name="GridKite1" Style="GridKite">
+    <Polygon Name="GridKite1" Filled="false">
       <Dependency Name="G1" />
       <Dependency Name="G2" />
       <Dependency Name="G3" />
       <Dependency Name="G4" />
     </Polygon>
-    <Polygon Name="GridKite2" Style="GridKite">
+    <Segment Name="G1G2" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G1" />
+      <Dependency Name="G2" />
+    </Segment>
+    <Segment Name="G2G3" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G2" />
+      <Dependency Name="G3" />
+    </Segment>
+    <Segment Name="G3G4" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G3" />
+      <Dependency Name="G4" />
+    </Segment>
+    <Segment Name="G1G4" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G4" />
+      <Dependency Name="G1" />
+    </Segment>
+    <Polygon Name="GridKite2" Filled="false">
       <Dependency Name="G1" />
       <Dependency Name="G4" />
       <Dependency Name="G5" />
       <Dependency Name="G6" />
     </Polygon>
-    <Polygon Name="GridKite3" Style="GridKite">
+    <Segment Name="G4G5" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G4" />
+      <Dependency Name="G5" />
+    </Segment>
+    <Segment Name="G5G6" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G5" />
+      <Dependency Name="G6" />
+    </Segment>
+    <Segment Name="G1G6" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G6" />
+      <Dependency Name="G1" />
+    </Segment>
+    <Polygon Name="GridKite3" Filled="false">
       <Dependency Name="G1" />
       <Dependency Name="G6" />
       <Dependency Name="G7" />
       <Dependency Name="G8" />
     </Polygon>
-    <Polygon Name="GridKite4" Style="GridKite">
+    <Segment Name="G6G7" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G6" />
+      <Dependency Name="G7" />
+    </Segment>
+    <Segment Name="G7G8" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G7" />
+      <Dependency Name="G8" />
+    </Segment>
+    <Segment Name="G1G8" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G8" />
+      <Dependency Name="G1" />
+    </Segment>
+    <Polygon Name="GridKite4" Filled="false">
       <Dependency Name="G1" />
       <Dependency Name="G8" />
       <Dependency Name="G9" />
       <Dependency Name="G10" />
     </Polygon>
-    <Polygon Name="GridKite5" Style="GridKite">
+    <Segment Name="G8G9" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G8" />
+      <Dependency Name="G9" />
+    </Segment>
+    <Segment Name="G9G10" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G9" />
+      <Dependency Name="G10" />
+    </Segment>
+    <Segment Name="G1G10" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G10" />
+      <Dependency Name="G1" />
+    </Segment>
+    <Polygon Name="GridKite5" Filled="false">
       <Dependency Name="G1" />
       <Dependency Name="G10" />
       <Dependency Name="G11" />
       <Dependency Name="G12" />
     </Polygon>
-    <Polygon Name="GridKite6" Style="GridKite">
+    <Segment Name="G10G11" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G10" />
+      <Dependency Name="G11" />
+    </Segment>
+    <Segment Name="G11G12" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G11" />
+      <Dependency Name="G12" />
+    </Segment>
+    <Segment Name="G1G12" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G12" />
+      <Dependency Name="G1" />
+    </Segment>
+    <Polygon Name="GridKite6" Filled="false">
       <Dependency Name="G1" />
       <Dependency Name="G12" />
       <Dependency Name="G13" />
       <Dependency Name="G2" />
     </Polygon>
-    <Polygon Name="GridKite7" Style="GridKite">
+    <Segment Name="G12G13" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G12" />
+      <Dependency Name="G13" />
+    </Segment>
+    <Segment Name="G2G13" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G13" />
+      <Dependency Name="G2" />
+    </Segment>
+    <Polygon Name="GridKite7" Filled="false">
       <Dependency Name="G14" />
       <Dependency Name="G15" />
       <Dependency Name="G16" />
       <Dependency Name="G17" />
     </Polygon>
-    <Polygon Name="GridKite8" Style="GridKite">
+    <Segment Name="G14G15" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G14" />
+      <Dependency Name="G15" />
+    </Segment>
+    <Segment Name="G15G16" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G15" />
+      <Dependency Name="G16" />
+    </Segment>
+    <Segment Name="G16G17" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G16" />
+      <Dependency Name="G17" />
+    </Segment>
+    <Segment Name="G14G17" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G17" />
+      <Dependency Name="G14" />
+    </Segment>
+    <Polygon Name="GridKite8" Filled="false">
       <Dependency Name="G14" />
       <Dependency Name="G17" />
       <Dependency Name="G18" />
       <Dependency Name="G19" />
     </Polygon>
-    <Polygon Name="GridKite9" Style="GridKite">
+    <Segment Name="G17G18" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G17" />
+      <Dependency Name="G18" />
+    </Segment>
+    <Segment Name="G18G19" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G18" />
+      <Dependency Name="G19" />
+    </Segment>
+    <Segment Name="G14G19" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G19" />
+      <Dependency Name="G14" />
+    </Segment>
+    <Polygon Name="GridKite9" Filled="false">
       <Dependency Name="G14" />
       <Dependency Name="G19" />
       <Dependency Name="G20" />
       <Dependency Name="G21" />
     </Polygon>
-    <Polygon Name="GridKite10" Style="GridKite">
+    <Segment Name="G19G20" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G19" />
+      <Dependency Name="G20" />
+    </Segment>
+    <Segment Name="G20G21" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G20" />
+      <Dependency Name="G21" />
+    </Segment>
+    <Segment Name="G14G21" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G21" />
+      <Dependency Name="G14" />
+    </Segment>
+    <Polygon Name="GridKite10" Filled="false">
       <Dependency Name="G14" />
       <Dependency Name="G21" />
       <Dependency Name="G22" />
       <Dependency Name="G23" />
     </Polygon>
-    <Polygon Name="GridKite11" Style="GridKite">
+    <Segment Name="G21G22" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G21" />
+      <Dependency Name="G22" />
+    </Segment>
+    <Segment Name="G22G23" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G22" />
+      <Dependency Name="G23" />
+    </Segment>
+    <Segment Name="G14G23" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G23" />
+      <Dependency Name="G14" />
+    </Segment>
+    <Polygon Name="GridKite11" Filled="false">
       <Dependency Name="G14" />
       <Dependency Name="G23" />
       <Dependency Name="G7" />
       <Dependency Name="G6" />
     </Polygon>
-    <Polygon Name="GridKite12" Style="GridKite">
+    <Segment Name="G7G23" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G23" />
+      <Dependency Name="G7" />
+    </Segment>
+    <Segment Name="G6G14" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G6" />
+      <Dependency Name="G14" />
+    </Segment>
+    <Polygon Name="GridKite12" Filled="false">
       <Dependency Name="G14" />
       <Dependency Name="G6" />
       <Dependency Name="G5" />
       <Dependency Name="G15" />
     </Polygon>
-    <Polygon Name="GridKite13" Style="GridKite">
+    <Segment Name="G5G15" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G5" />
+      <Dependency Name="G15" />
+    </Segment>
+    <Polygon Name="GridKite13" Filled="false">
       <Dependency Name="G24" />
       <Dependency Name="G25" />
       <Dependency Name="G26" />
       <Dependency Name="G27" />
     </Polygon>
-    <Polygon Name="GridKite14" Style="GridKite">
+    <Segment Name="G24G25" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G24" />
+      <Dependency Name="G25" />
+    </Segment>
+    <Segment Name="G25G26" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G25" />
+      <Dependency Name="G26" />
+    </Segment>
+    <Segment Name="G26G27" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G26" />
+      <Dependency Name="G27" />
+    </Segment>
+    <Segment Name="G24G27" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G27" />
+      <Dependency Name="G24" />
+    </Segment>
+    <Polygon Name="GridKite14" Filled="false">
       <Dependency Name="G24" />
       <Dependency Name="G27" />
       <Dependency Name="G28" />
       <Dependency Name="G29" />
     </Polygon>
-    <Polygon Name="GridKite15" Style="GridKite">
+    <Segment Name="G27G28" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G27" />
+      <Dependency Name="G28" />
+    </Segment>
+    <Segment Name="G28G29" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G28" />
+      <Dependency Name="G29" />
+    </Segment>
+    <Segment Name="G24G29" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G29" />
+      <Dependency Name="G24" />
+    </Segment>
+    <Polygon Name="GridKite15" Filled="false">
       <Dependency Name="G24" />
       <Dependency Name="G29" />
       <Dependency Name="G3" />
       <Dependency Name="G2" />
     </Polygon>
-    <Polygon Name="GridKite16" Style="GridKite">
+    <Segment Name="G3G29" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G29" />
+      <Dependency Name="G3" />
+    </Segment>
+    <Segment Name="G2G24" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G2" />
+      <Dependency Name="G24" />
+    </Segment>
+    <Polygon Name="GridKite16" Filled="false">
       <Dependency Name="G24" />
       <Dependency Name="G2" />
       <Dependency Name="G13" />
       <Dependency Name="G30" />
     </Polygon>
-    <Polygon Name="GridKite17" Style="GridKite">
+    <Segment Name="G13G30" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G13" />
+      <Dependency Name="G30" />
+    </Segment>
+    <Segment Name="G24G30" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G30" />
+      <Dependency Name="G24" />
+    </Segment>
+    <Polygon Name="GridKite17" Filled="false">
       <Dependency Name="G24" />
       <Dependency Name="G30" />
       <Dependency Name="G31" />
       <Dependency Name="G32" />
     </Polygon>
-    <Polygon Name="GridKite18" Style="GridKite">
+    <Segment Name="G30G31" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G30" />
+      <Dependency Name="G31" />
+    </Segment>
+    <Segment Name="G31G32" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G31" />
+      <Dependency Name="G32" />
+    </Segment>
+    <Segment Name="G24G32" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G32" />
+      <Dependency Name="G24" />
+    </Segment>
+    <Polygon Name="GridKite18" Filled="false">
       <Dependency Name="G24" />
       <Dependency Name="G32" />
       <Dependency Name="G33" />
       <Dependency Name="G25" />
     </Polygon>
-    <Polygon Name="GridKite19" Style="GridKite">
+    <Segment Name="G32G33" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G32" />
+      <Dependency Name="G33" />
+    </Segment>
+    <Segment Name="G25G33" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G33" />
+      <Dependency Name="G25" />
+    </Segment>
+    <Polygon Name="GridKite19" Filled="false">
       <Dependency Name="G34" />
       <Dependency Name="G35" />
       <Dependency Name="G36" />
       <Dependency Name="G37" />
     </Polygon>
-    <Polygon Name="GridKite20" Style="GridKite">
+    <Segment Name="G34G35" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G34" />
+      <Dependency Name="G35" />
+    </Segment>
+    <Segment Name="G35G36" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G35" />
+      <Dependency Name="G36" />
+    </Segment>
+    <Segment Name="G36G37" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G36" />
+      <Dependency Name="G37" />
+    </Segment>
+    <Segment Name="G34G37" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G37" />
+      <Dependency Name="G34" />
+    </Segment>
+    <Polygon Name="GridKite20" Filled="false">
       <Dependency Name="G34" />
       <Dependency Name="G37" />
       <Dependency Name="G38" />
       <Dependency Name="G39" />
     </Polygon>
-    <Polygon Name="GridKite21" Style="GridKite">
+    <Segment Name="G37G38" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G37" />
+      <Dependency Name="G38" />
+    </Segment>
+    <Segment Name="G38G39" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G38" />
+      <Dependency Name="G39" />
+    </Segment>
+    <Segment Name="G34G39" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G39" />
+      <Dependency Name="G34" />
+    </Segment>
+    <Polygon Name="GridKite21" Filled="false">
       <Dependency Name="G34" />
       <Dependency Name="G39" />
       <Dependency Name="G40" />
       <Dependency Name="G41" />
     </Polygon>
-    <Polygon Name="GridKite22" Style="GridKite">
+    <Segment Name="G39G40" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G39" />
+      <Dependency Name="G40" />
+    </Segment>
+    <Segment Name="G40G41" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G40" />
+      <Dependency Name="G41" />
+    </Segment>
+    <Segment Name="G34G41" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G41" />
+      <Dependency Name="G34" />
+    </Segment>
+    <Polygon Name="GridKite22" Filled="false">
       <Dependency Name="G34" />
       <Dependency Name="G41" />
       <Dependency Name="G42" />
       <Dependency Name="G43" />
     </Polygon>
-    <Polygon Name="GridKite23" Style="GridKite">
+    <Segment Name="G41G42" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G41" />
+      <Dependency Name="G42" />
+    </Segment>
+    <Segment Name="G42G43" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G42" />
+      <Dependency Name="G43" />
+    </Segment>
+    <Segment Name="G34G43" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G43" />
+      <Dependency Name="G34" />
+    </Segment>
+    <Polygon Name="GridKite23" Filled="false">
       <Dependency Name="G34" />
       <Dependency Name="G43" />
       <Dependency Name="G20" />
       <Dependency Name="G19" />
     </Polygon>
-    <Polygon Name="GridKite24" Style="GridKite">
+    <Segment Name="G20G43" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G43" />
+      <Dependency Name="G20" />
+    </Segment>
+    <Segment Name="G19G34" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G19" />
+      <Dependency Name="G34" />
+    </Segment>
+    <Polygon Name="GridKite24" Filled="false">
       <Dependency Name="G34" />
       <Dependency Name="G19" />
       <Dependency Name="G18" />
       <Dependency Name="G35" />
     </Polygon>
-    <Polygon Name="GridKite25" Style="GridKite">
+    <Segment Name="G18G35" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G18" />
+      <Dependency Name="G35" />
+    </Segment>
+    <Polygon Name="GridKite25" Filled="false">
       <Dependency Name="G44" />
       <Dependency Name="G45" />
       <Dependency Name="G46" />
       <Dependency Name="G47" />
     </Polygon>
-    <Polygon Name="GridKite26" Style="GridKite">
+    <Segment Name="G44G45" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G44" />
+      <Dependency Name="G45" />
+    </Segment>
+    <Segment Name="G45G46" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G45" />
+      <Dependency Name="G46" />
+    </Segment>
+    <Segment Name="G46G47" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G46" />
+      <Dependency Name="G47" />
+    </Segment>
+    <Segment Name="G44G47" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G47" />
+      <Dependency Name="G44" />
+    </Segment>
+    <Polygon Name="GridKite26" Filled="false">
       <Dependency Name="G44" />
       <Dependency Name="G47" />
       <Dependency Name="G48" />
       <Dependency Name="G49" />
     </Polygon>
-    <Polygon Name="GridKite27" Style="GridKite">
+    <Segment Name="G47G48" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G47" />
+      <Dependency Name="G48" />
+    </Segment>
+    <Segment Name="G48G49" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G48" />
+      <Dependency Name="G49" />
+    </Segment>
+    <Segment Name="G44G49" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G49" />
+      <Dependency Name="G44" />
+    </Segment>
+    <Polygon Name="GridKite27" Filled="false">
       <Dependency Name="G44" />
       <Dependency Name="G49" />
       <Dependency Name="G16" />
       <Dependency Name="G15" />
     </Polygon>
-    <Polygon Name="GridKite28" Style="GridKite">
+    <Segment Name="G16G49" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G49" />
+      <Dependency Name="G16" />
+    </Segment>
+    <Segment Name="G15G44" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G15" />
+      <Dependency Name="G44" />
+    </Segment>
+    <Polygon Name="GridKite28" Filled="false">
       <Dependency Name="G44" />
       <Dependency Name="G15" />
       <Dependency Name="G5" />
       <Dependency Name="G4" />
     </Polygon>
-    <Polygon Name="GridKite29" Style="GridKite">
+    <Segment Name="G4G44" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G4" />
+      <Dependency Name="G44" />
+    </Segment>
+    <Polygon Name="GridKite29" Filled="false">
       <Dependency Name="G44" />
       <Dependency Name="G4" />
       <Dependency Name="G3" />
       <Dependency Name="G29" />
     </Polygon>
-    <Polygon Name="GridKite30" Style="GridKite">
+    <Segment Name="G29G44" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G29" />
+      <Dependency Name="G44" />
+    </Segment>
+    <Polygon Name="GridKite30" Filled="false">
       <Dependency Name="G44" />
       <Dependency Name="G29" />
       <Dependency Name="G28" />
       <Dependency Name="G45" />
     </Polygon>
-    <Polygon Name="GridKite31" Style="GridKite">
+    <Segment Name="G28G45" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G28" />
+      <Dependency Name="G45" />
+    </Segment>
+    <Polygon Name="GridKite31" Filled="false">
       <Dependency Name="G50" />
       <Dependency Name="G51" />
       <Dependency Name="G52" />
       <Dependency Name="G53" />
     </Polygon>
-    <Polygon Name="GridKite32" Style="GridKite">
+    <Segment Name="G50G51" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G50" />
+      <Dependency Name="G51" />
+    </Segment>
+    <Segment Name="G51G52" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G51" />
+      <Dependency Name="G52" />
+    </Segment>
+    <Segment Name="G52G53" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G52" />
+      <Dependency Name="G53" />
+    </Segment>
+    <Segment Name="G50G53" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G53" />
+      <Dependency Name="G50" />
+    </Segment>
+    <Polygon Name="GridKite32" Filled="false">
       <Dependency Name="G50" />
       <Dependency Name="G53" />
       <Dependency Name="G54" />
       <Dependency Name="G55" />
     </Polygon>
-    <Polygon Name="GridKite33" Style="GridKite">
+    <Segment Name="G53G54" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G53" />
+      <Dependency Name="G54" />
+    </Segment>
+    <Segment Name="G54G55" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G54" />
+      <Dependency Name="G55" />
+    </Segment>
+    <Segment Name="G50G55" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G55" />
+      <Dependency Name="G50" />
+    </Segment>
+    <Polygon Name="GridKite33" Filled="false">
       <Dependency Name="G50" />
       <Dependency Name="G55" />
       <Dependency Name="G26" />
       <Dependency Name="G25" />
     </Polygon>
-    <Polygon Name="GridKite34" Style="GridKite">
+    <Segment Name="G26G55" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G55" />
+      <Dependency Name="G26" />
+    </Segment>
+    <Segment Name="G25G50" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G25" />
+      <Dependency Name="G50" />
+    </Segment>
+    <Polygon Name="GridKite34" Filled="false">
       <Dependency Name="G50" />
       <Dependency Name="G25" />
       <Dependency Name="G33" />
       <Dependency Name="G56" />
     </Polygon>
-    <Polygon Name="GridKite35" Style="GridKite">
+    <Segment Name="G33G56" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G33" />
+      <Dependency Name="G56" />
+    </Segment>
+    <Segment Name="G50G56" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G56" />
+      <Dependency Name="G50" />
+    </Segment>
+    <Polygon Name="GridKite35" Filled="false">
       <Dependency Name="G50" />
       <Dependency Name="G56" />
       <Dependency Name="G57" />
       <Dependency Name="G58" />
     </Polygon>
-    <Polygon Name="GridKite36" Style="GridKite">
+    <Segment Name="G56G57" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G56" />
+      <Dependency Name="G57" />
+    </Segment>
+    <Segment Name="G57G58" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G57" />
+      <Dependency Name="G58" />
+    </Segment>
+    <Segment Name="G50G58" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G58" />
+      <Dependency Name="G50" />
+    </Segment>
+    <Polygon Name="GridKite36" Filled="false">
       <Dependency Name="G50" />
       <Dependency Name="G58" />
       <Dependency Name="G59" />
       <Dependency Name="G51" />
     </Polygon>
-    <Polygon Name="GridKite37" Style="GridKite">
+    <Segment Name="G58G59" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G58" />
+      <Dependency Name="G59" />
+    </Segment>
+    <Segment Name="G51G59" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G59" />
+      <Dependency Name="G51" />
+    </Segment>
+    <Polygon Name="GridKite37" Filled="false">
       <Dependency Name="G60" />
       <Dependency Name="G61" />
       <Dependency Name="G62" />
       <Dependency Name="G63" />
     </Polygon>
-    <Polygon Name="GridKite38" Style="GridKite">
+    <Segment Name="G60G61" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G60" />
+      <Dependency Name="G61" />
+    </Segment>
+    <Segment Name="G61G62" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G61" />
+      <Dependency Name="G62" />
+    </Segment>
+    <Segment Name="G62G63" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G62" />
+      <Dependency Name="G63" />
+    </Segment>
+    <Segment Name="G60G63" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G63" />
+      <Dependency Name="G60" />
+    </Segment>
+    <Polygon Name="GridKite38" Filled="false">
       <Dependency Name="G60" />
       <Dependency Name="G63" />
       <Dependency Name="G64" />
       <Dependency Name="G65" />
     </Polygon>
-    <Polygon Name="GridKite39" Style="GridKite">
+    <Segment Name="G63G64" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G63" />
+      <Dependency Name="G64" />
+    </Segment>
+    <Segment Name="G64G65" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G64" />
+      <Dependency Name="G65" />
+    </Segment>
+    <Segment Name="G60G65" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G65" />
+      <Dependency Name="G60" />
+    </Segment>
+    <Polygon Name="GridKite39" Filled="false">
       <Dependency Name="G60" />
       <Dependency Name="G65" />
       <Dependency Name="G36" />
       <Dependency Name="G35" />
     </Polygon>
-    <Polygon Name="GridKite40" Style="GridKite">
+    <Segment Name="G36G65" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G65" />
+      <Dependency Name="G36" />
+    </Segment>
+    <Segment Name="G35G60" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G35" />
+      <Dependency Name="G60" />
+    </Segment>
+    <Polygon Name="GridKite40" Filled="false">
       <Dependency Name="G60" />
       <Dependency Name="G35" />
       <Dependency Name="G18" />
       <Dependency Name="G17" />
     </Polygon>
-    <Polygon Name="GridKite41" Style="GridKite">
+    <Segment Name="G17G60" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G17" />
+      <Dependency Name="G60" />
+    </Segment>
+    <Polygon Name="GridKite41" Filled="false">
       <Dependency Name="G60" />
       <Dependency Name="G17" />
       <Dependency Name="G16" />
       <Dependency Name="G49" />
     </Polygon>
-    <Polygon Name="GridKite42" Style="GridKite">
+    <Segment Name="G49G60" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G49" />
+      <Dependency Name="G60" />
+    </Segment>
+    <Polygon Name="GridKite42" Filled="false">
       <Dependency Name="G60" />
       <Dependency Name="G49" />
       <Dependency Name="G48" />
       <Dependency Name="G61" />
     </Polygon>
-    <Polygon Name="GridKite43" Style="GridKite">
+    <Segment Name="G48G61" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G48" />
+      <Dependency Name="G61" />
+    </Segment>
+    <Polygon Name="GridKite43" Filled="false">
       <Dependency Name="G66" />
       <Dependency Name="G67" />
       <Dependency Name="G68" />
       <Dependency Name="G69" />
     </Polygon>
-    <Polygon Name="GridKite44" Style="GridKite">
+    <Segment Name="G66G67" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G66" />
+      <Dependency Name="G67" />
+    </Segment>
+    <Segment Name="G67G68" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G67" />
+      <Dependency Name="G68" />
+    </Segment>
+    <Segment Name="G68G69" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G68" />
+      <Dependency Name="G69" />
+    </Segment>
+    <Segment Name="G66G69" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G69" />
+      <Dependency Name="G66" />
+    </Segment>
+    <Polygon Name="GridKite44" Filled="false">
       <Dependency Name="G66" />
       <Dependency Name="G69" />
       <Dependency Name="G70" />
       <Dependency Name="G71" />
     </Polygon>
-    <Polygon Name="GridKite45" Style="GridKite">
+    <Segment Name="G69G70" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G69" />
+      <Dependency Name="G70" />
+    </Segment>
+    <Segment Name="G70G71" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G70" />
+      <Dependency Name="G71" />
+    </Segment>
+    <Segment Name="G66G71" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G71" />
+      <Dependency Name="G66" />
+    </Segment>
+    <Polygon Name="GridKite45" Filled="false">
       <Dependency Name="G66" />
       <Dependency Name="G71" />
       <Dependency Name="G46" />
       <Dependency Name="G45" />
     </Polygon>
-    <Polygon Name="GridKite46" Style="GridKite">
+    <Segment Name="G46G71" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G71" />
+      <Dependency Name="G46" />
+    </Segment>
+    <Segment Name="G45G66" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G45" />
+      <Dependency Name="G66" />
+    </Segment>
+    <Polygon Name="GridKite46" Filled="false">
       <Dependency Name="G66" />
       <Dependency Name="G45" />
       <Dependency Name="G28" />
       <Dependency Name="G27" />
     </Polygon>
-    <Polygon Name="GridKite47" Style="GridKite">
+    <Segment Name="G27G66" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G27" />
+      <Dependency Name="G66" />
+    </Segment>
+    <Polygon Name="GridKite47" Filled="false">
       <Dependency Name="G66" />
       <Dependency Name="G27" />
       <Dependency Name="G26" />
       <Dependency Name="G55" />
     </Polygon>
-    <Polygon Name="GridKite48" Style="GridKite">
+    <Segment Name="G55G66" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G55" />
+      <Dependency Name="G66" />
+    </Segment>
+    <Polygon Name="GridKite48" Filled="false">
       <Dependency Name="G66" />
       <Dependency Name="G55" />
       <Dependency Name="G54" />
       <Dependency Name="G67" />
     </Polygon>
-    <Polygon Name="GridKite49" Style="GridKite">
+    <Segment Name="G54G67" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G54" />
+      <Dependency Name="G67" />
+    </Segment>
+    <Polygon Name="GridKite49" Filled="false">
       <Dependency Name="G72" />
       <Dependency Name="G73" />
       <Dependency Name="G74" />
       <Dependency Name="G75" />
     </Polygon>
-    <Polygon Name="GridKite50" Style="GridKite">
+    <Segment Name="G72G73" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G72" />
+      <Dependency Name="G73" />
+    </Segment>
+    <Segment Name="G73G74" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G73" />
+      <Dependency Name="G74" />
+    </Segment>
+    <Segment Name="G74G75" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G74" />
+      <Dependency Name="G75" />
+    </Segment>
+    <Segment Name="G72G75" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G75" />
+      <Dependency Name="G72" />
+    </Segment>
+    <Polygon Name="GridKite50" Filled="false">
       <Dependency Name="G72" />
       <Dependency Name="G75" />
       <Dependency Name="G76" />
       <Dependency Name="G77" />
     </Polygon>
-    <Polygon Name="GridKite51" Style="GridKite">
+    <Segment Name="G75G76" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G75" />
+      <Dependency Name="G76" />
+    </Segment>
+    <Segment Name="G76G77" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G76" />
+      <Dependency Name="G77" />
+    </Segment>
+    <Segment Name="G72G77" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G77" />
+      <Dependency Name="G72" />
+    </Segment>
+    <Polygon Name="GridKite51" Filled="false">
       <Dependency Name="G72" />
       <Dependency Name="G77" />
       <Dependency Name="G78" />
       <Dependency Name="G79" />
     </Polygon>
-    <Polygon Name="GridKite52" Style="GridKite">
+    <Segment Name="G77G78" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G77" />
+      <Dependency Name="G78" />
+    </Segment>
+    <Segment Name="G78G79" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G78" />
+      <Dependency Name="G79" />
+    </Segment>
+    <Segment Name="G72G79" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G79" />
+      <Dependency Name="G72" />
+    </Segment>
+    <Polygon Name="GridKite52" Filled="false">
       <Dependency Name="G72" />
       <Dependency Name="G79" />
       <Dependency Name="G38" />
       <Dependency Name="G37" />
     </Polygon>
-    <Polygon Name="GridKite53" Style="GridKite">
+    <Segment Name="G38G79" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G79" />
+      <Dependency Name="G38" />
+    </Segment>
+    <Segment Name="G37G72" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G37" />
+      <Dependency Name="G72" />
+    </Segment>
+    <Polygon Name="GridKite53" Filled="false">
       <Dependency Name="G72" />
       <Dependency Name="G37" />
       <Dependency Name="G36" />
       <Dependency Name="G65" />
     </Polygon>
-    <Polygon Name="GridKite54" Style="GridKite">
+    <Segment Name="G65G72" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G65" />
+      <Dependency Name="G72" />
+    </Segment>
+    <Polygon Name="GridKite54" Filled="false">
       <Dependency Name="G72" />
       <Dependency Name="G65" />
       <Dependency Name="G64" />
       <Dependency Name="G73" />
     </Polygon>
-    <Polygon Name="GridKite55" Style="GridKite">
+    <Segment Name="G64G73" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G64" />
+      <Dependency Name="G73" />
+    </Segment>
+    <Polygon Name="GridKite55" Filled="false">
       <Dependency Name="G80" />
       <Dependency Name="G81" />
       <Dependency Name="G82" />
       <Dependency Name="G83" />
     </Polygon>
-    <Polygon Name="GridKite56" Style="GridKite">
+    <Segment Name="G80G81" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G80" />
+      <Dependency Name="G81" />
+    </Segment>
+    <Segment Name="G81G82" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G81" />
+      <Dependency Name="G82" />
+    </Segment>
+    <Segment Name="G82G83" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G82" />
+      <Dependency Name="G83" />
+    </Segment>
+    <Segment Name="G80G83" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G83" />
+      <Dependency Name="G80" />
+    </Segment>
+    <Polygon Name="GridKite56" Filled="false">
       <Dependency Name="G80" />
       <Dependency Name="G83" />
       <Dependency Name="G84" />
       <Dependency Name="G85" />
     </Polygon>
-    <Polygon Name="GridKite57" Style="GridKite">
+    <Segment Name="G83G84" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G83" />
+      <Dependency Name="G84" />
+    </Segment>
+    <Segment Name="G84G85" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G84" />
+      <Dependency Name="G85" />
+    </Segment>
+    <Segment Name="G80G85" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G85" />
+      <Dependency Name="G80" />
+    </Segment>
+    <Polygon Name="GridKite57" Filled="false">
       <Dependency Name="G80" />
       <Dependency Name="G85" />
       <Dependency Name="G62" />
       <Dependency Name="G61" />
     </Polygon>
-    <Polygon Name="GridKite58" Style="GridKite">
+    <Segment Name="G62G85" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G85" />
+      <Dependency Name="G62" />
+    </Segment>
+    <Segment Name="G61G80" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G61" />
+      <Dependency Name="G80" />
+    </Segment>
+    <Polygon Name="GridKite58" Filled="false">
       <Dependency Name="G80" />
       <Dependency Name="G61" />
       <Dependency Name="G48" />
       <Dependency Name="G47" />
     </Polygon>
-    <Polygon Name="GridKite59" Style="GridKite">
+    <Segment Name="G47G80" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G47" />
+      <Dependency Name="G80" />
+    </Segment>
+    <Polygon Name="GridKite59" Filled="false">
       <Dependency Name="G80" />
       <Dependency Name="G47" />
       <Dependency Name="G46" />
       <Dependency Name="G71" />
     </Polygon>
-    <Polygon Name="GridKite60" Style="GridKite">
+    <Segment Name="G71G80" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G71" />
+      <Dependency Name="G80" />
+    </Segment>
+    <Polygon Name="GridKite60" Filled="false">
       <Dependency Name="G80" />
       <Dependency Name="G71" />
       <Dependency Name="G70" />
       <Dependency Name="G81" />
     </Polygon>
-    <Polygon Name="GridKite61" Style="GridKite">
+    <Segment Name="G70G81" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G70" />
+      <Dependency Name="G81" />
+    </Segment>
+    <Polygon Name="GridKite61" Filled="false">
       <Dependency Name="G86" />
       <Dependency Name="G87" />
       <Dependency Name="G88" />
       <Dependency Name="G89" />
     </Polygon>
-    <Polygon Name="GridKite62" Style="GridKite">
+    <Segment Name="G86G87" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G86" />
+      <Dependency Name="G87" />
+    </Segment>
+    <Segment Name="G87G88" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G87" />
+      <Dependency Name="G88" />
+    </Segment>
+    <Segment Name="G88G89" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G88" />
+      <Dependency Name="G89" />
+    </Segment>
+    <Segment Name="G86G89" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G89" />
+      <Dependency Name="G86" />
+    </Segment>
+    <Polygon Name="GridKite62" Filled="false">
       <Dependency Name="G86" />
       <Dependency Name="G89" />
       <Dependency Name="G90" />
       <Dependency Name="G91" />
     </Polygon>
-    <Polygon Name="GridKite63" Style="GridKite">
+    <Segment Name="G89G90" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G89" />
+      <Dependency Name="G90" />
+    </Segment>
+    <Segment Name="G90G91" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G90" />
+      <Dependency Name="G91" />
+    </Segment>
+    <Segment Name="G86G91" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G91" />
+      <Dependency Name="G86" />
+    </Segment>
+    <Polygon Name="GridKite63" Filled="false">
       <Dependency Name="G86" />
       <Dependency Name="G91" />
       <Dependency Name="G68" />
       <Dependency Name="G67" />
     </Polygon>
-    <Polygon Name="GridKite64" Style="GridKite">
+    <Segment Name="G68G91" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G91" />
+      <Dependency Name="G68" />
+    </Segment>
+    <Segment Name="G67G86" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G67" />
+      <Dependency Name="G86" />
+    </Segment>
+    <Polygon Name="GridKite64" Filled="false">
       <Dependency Name="G86" />
       <Dependency Name="G67" />
       <Dependency Name="G54" />
       <Dependency Name="G53" />
     </Polygon>
-    <Polygon Name="GridKite65" Style="GridKite">
+    <Segment Name="G53G86" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G53" />
+      <Dependency Name="G86" />
+    </Segment>
+    <Polygon Name="GridKite65" Filled="false">
       <Dependency Name="G86" />
       <Dependency Name="G53" />
       <Dependency Name="G52" />
       <Dependency Name="G92" />
     </Polygon>
-    <Polygon Name="GridKite66" Style="GridKite">
+    <Segment Name="G52G92" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G52" />
+      <Dependency Name="G92" />
+    </Segment>
+    <Segment Name="G86G92" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G92" />
+      <Dependency Name="G86" />
+    </Segment>
+    <Polygon Name="GridKite66" Filled="false">
       <Dependency Name="G86" />
       <Dependency Name="G92" />
       <Dependency Name="G93" />
       <Dependency Name="G87" />
     </Polygon>
-    <Polygon Name="GridKite67" Style="GridKite">
+    <Segment Name="G92G93" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G92" />
+      <Dependency Name="G93" />
+    </Segment>
+    <Segment Name="G87G93" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G93" />
+      <Dependency Name="G87" />
+    </Segment>
+    <Polygon Name="GridKite67" Filled="false">
       <Dependency Name="G94" />
       <Dependency Name="G95" />
       <Dependency Name="G96" />
       <Dependency Name="G97" />
     </Polygon>
-    <Polygon Name="GridKite68" Style="GridKite">
+    <Segment Name="G94G95" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G94" />
+      <Dependency Name="G95" />
+    </Segment>
+    <Segment Name="G95G96" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G95" />
+      <Dependency Name="G96" />
+    </Segment>
+    <Segment Name="G96G97" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G96" />
+      <Dependency Name="G97" />
+    </Segment>
+    <Segment Name="G94G97" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G97" />
+      <Dependency Name="G94" />
+    </Segment>
+    <Polygon Name="GridKite68" Filled="false">
       <Dependency Name="G94" />
       <Dependency Name="G97" />
       <Dependency Name="G98" />
       <Dependency Name="G99" />
     </Polygon>
-    <Polygon Name="GridKite69" Style="GridKite">
+    <Segment Name="G97G98" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G97" />
+      <Dependency Name="G98" />
+    </Segment>
+    <Segment Name="G98G99" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G98" />
+      <Dependency Name="G99" />
+    </Segment>
+    <Segment Name="G94G99" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G99" />
+      <Dependency Name="G94" />
+    </Segment>
+    <Polygon Name="GridKite69" Filled="false">
       <Dependency Name="G94" />
       <Dependency Name="G99" />
       <Dependency Name="G74" />
       <Dependency Name="G73" />
     </Polygon>
-    <Polygon Name="GridKite70" Style="GridKite">
+    <Segment Name="G74G99" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G99" />
+      <Dependency Name="G74" />
+    </Segment>
+    <Segment Name="G73G94" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G73" />
+      <Dependency Name="G94" />
+    </Segment>
+    <Polygon Name="GridKite70" Filled="false">
       <Dependency Name="G94" />
       <Dependency Name="G73" />
       <Dependency Name="G64" />
       <Dependency Name="G63" />
     </Polygon>
-    <Polygon Name="GridKite71" Style="GridKite">
+    <Segment Name="G63G94" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G63" />
+      <Dependency Name="G94" />
+    </Segment>
+    <Polygon Name="GridKite71" Filled="false">
       <Dependency Name="G94" />
       <Dependency Name="G63" />
       <Dependency Name="G62" />
       <Dependency Name="G85" />
     </Polygon>
-    <Polygon Name="GridKite72" Style="GridKite">
+    <Segment Name="G85G94" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G85" />
+      <Dependency Name="G94" />
+    </Segment>
+    <Polygon Name="GridKite72" Filled="false">
       <Dependency Name="G94" />
       <Dependency Name="G85" />
       <Dependency Name="G84" />
       <Dependency Name="G95" />
     </Polygon>
-    <Polygon Name="GridKite73" Style="GridKite">
+    <Segment Name="G84G95" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G84" />
+      <Dependency Name="G95" />
+    </Segment>
+    <Polygon Name="GridKite73" Filled="false">
       <Dependency Name="G100" />
       <Dependency Name="G101" />
       <Dependency Name="G102" />
       <Dependency Name="G103" />
     </Polygon>
-    <Polygon Name="GridKite74" Style="GridKite">
+    <Segment Name="G100G101" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G100" />
+      <Dependency Name="G101" />
+    </Segment>
+    <Segment Name="G101G102" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G101" />
+      <Dependency Name="G102" />
+    </Segment>
+    <Segment Name="G102G103" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G102" />
+      <Dependency Name="G103" />
+    </Segment>
+    <Segment Name="G100G103" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G103" />
+      <Dependency Name="G100" />
+    </Segment>
+    <Polygon Name="GridKite74" Filled="false">
       <Dependency Name="G100" />
       <Dependency Name="G103" />
       <Dependency Name="G104" />
       <Dependency Name="G105" />
     </Polygon>
-    <Polygon Name="GridKite75" Style="GridKite">
+    <Segment Name="G103G104" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G103" />
+      <Dependency Name="G104" />
+    </Segment>
+    <Segment Name="G104G105" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G104" />
+      <Dependency Name="G105" />
+    </Segment>
+    <Segment Name="G100G105" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G105" />
+      <Dependency Name="G100" />
+    </Segment>
+    <Polygon Name="GridKite75" Filled="false">
       <Dependency Name="G100" />
       <Dependency Name="G105" />
       <Dependency Name="G82" />
       <Dependency Name="G81" />
     </Polygon>
-    <Polygon Name="GridKite76" Style="GridKite">
+    <Segment Name="G82G105" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G105" />
+      <Dependency Name="G82" />
+    </Segment>
+    <Segment Name="G81G100" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G81" />
+      <Dependency Name="G100" />
+    </Segment>
+    <Polygon Name="GridKite76" Filled="false">
       <Dependency Name="G100" />
       <Dependency Name="G81" />
       <Dependency Name="G70" />
       <Dependency Name="G69" />
     </Polygon>
-    <Polygon Name="GridKite77" Style="GridKite">
+    <Segment Name="G69G100" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G69" />
+      <Dependency Name="G100" />
+    </Segment>
+    <Polygon Name="GridKite77" Filled="false">
       <Dependency Name="G100" />
       <Dependency Name="G69" />
       <Dependency Name="G68" />
       <Dependency Name="G91" />
     </Polygon>
-    <Polygon Name="GridKite78" Style="GridKite">
+    <Segment Name="G91G100" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G91" />
+      <Dependency Name="G100" />
+    </Segment>
+    <Polygon Name="GridKite78" Filled="false">
       <Dependency Name="G100" />
       <Dependency Name="G91" />
       <Dependency Name="G90" />
       <Dependency Name="G101" />
     </Polygon>
-    <Polygon Name="GridKite79" Style="GridKite">
+    <Segment Name="G90G101" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G90" />
+      <Dependency Name="G101" />
+    </Segment>
+    <Polygon Name="GridKite79" Filled="false">
       <Dependency Name="G106" />
       <Dependency Name="G107" />
       <Dependency Name="G108" />
       <Dependency Name="G109" />
     </Polygon>
-    <Polygon Name="GridKite80" Style="GridKite">
+    <Segment Name="G106G107" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G106" />
+      <Dependency Name="G107" />
+    </Segment>
+    <Segment Name="G107G108" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G107" />
+      <Dependency Name="G108" />
+    </Segment>
+    <Segment Name="G108G109" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G108" />
+      <Dependency Name="G109" />
+    </Segment>
+    <Segment Name="G106G109" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G109" />
+      <Dependency Name="G106" />
+    </Segment>
+    <Polygon Name="GridKite80" Filled="false">
       <Dependency Name="G106" />
       <Dependency Name="G109" />
       <Dependency Name="G110" />
       <Dependency Name="G111" />
     </Polygon>
-    <Polygon Name="GridKite81" Style="GridKite">
+    <Segment Name="G109G110" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G109" />
+      <Dependency Name="G110" />
+    </Segment>
+    <Segment Name="G110G111" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G110" />
+      <Dependency Name="G111" />
+    </Segment>
+    <Segment Name="G106G111" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G111" />
+      <Dependency Name="G106" />
+    </Segment>
+    <Polygon Name="GridKite81" Filled="false">
       <Dependency Name="G106" />
       <Dependency Name="G111" />
       <Dependency Name="G112" />
       <Dependency Name="G113" />
     </Polygon>
-    <Polygon Name="GridKite82" Style="GridKite">
+    <Segment Name="G111G112" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G111" />
+      <Dependency Name="G112" />
+    </Segment>
+    <Segment Name="G112G113" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G112" />
+      <Dependency Name="G113" />
+    </Segment>
+    <Segment Name="G106G113" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G113" />
+      <Dependency Name="G106" />
+    </Segment>
+    <Polygon Name="GridKite82" Filled="false">
       <Dependency Name="G106" />
       <Dependency Name="G113" />
       <Dependency Name="G76" />
       <Dependency Name="G75" />
     </Polygon>
-    <Polygon Name="GridKite83" Style="GridKite">
+    <Segment Name="G76G113" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G113" />
+      <Dependency Name="G76" />
+    </Segment>
+    <Segment Name="G75G106" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G75" />
+      <Dependency Name="G106" />
+    </Segment>
+    <Polygon Name="GridKite83" Filled="false">
       <Dependency Name="G106" />
       <Dependency Name="G75" />
       <Dependency Name="G74" />
       <Dependency Name="G99" />
     </Polygon>
-    <Polygon Name="GridKite84" Style="GridKite">
+    <Segment Name="G99G106" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G99" />
+      <Dependency Name="G106" />
+    </Segment>
+    <Polygon Name="GridKite84" Filled="false">
       <Dependency Name="G106" />
       <Dependency Name="G99" />
       <Dependency Name="G98" />
       <Dependency Name="G107" />
     </Polygon>
-    <Polygon Name="GridKite85" Style="GridKite">
+    <Segment Name="G98G107" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G98" />
+      <Dependency Name="G107" />
+    </Segment>
+    <Polygon Name="GridKite85" Filled="false">
       <Dependency Name="G114" />
       <Dependency Name="G115" />
       <Dependency Name="G116" />
       <Dependency Name="G117" />
     </Polygon>
-    <Polygon Name="GridKite86" Style="GridKite">
+    <Segment Name="G114G115" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G114" />
+      <Dependency Name="G115" />
+    </Segment>
+    <Segment Name="G115G116" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G115" />
+      <Dependency Name="G116" />
+    </Segment>
+    <Segment Name="G116G117" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G116" />
+      <Dependency Name="G117" />
+    </Segment>
+    <Segment Name="G114G117" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G117" />
+      <Dependency Name="G114" />
+    </Segment>
+    <Polygon Name="GridKite86" Filled="false">
       <Dependency Name="G114" />
       <Dependency Name="G117" />
       <Dependency Name="G118" />
       <Dependency Name="G119" />
     </Polygon>
-    <Polygon Name="GridKite87" Style="GridKite">
+    <Segment Name="G117G118" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G117" />
+      <Dependency Name="G118" />
+    </Segment>
+    <Segment Name="G118G119" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G118" />
+      <Dependency Name="G119" />
+    </Segment>
+    <Segment Name="G114G119" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G119" />
+      <Dependency Name="G114" />
+    </Segment>
+    <Polygon Name="GridKite87" Filled="false">
       <Dependency Name="G114" />
       <Dependency Name="G119" />
       <Dependency Name="G96" />
       <Dependency Name="G95" />
     </Polygon>
-    <Polygon Name="GridKite88" Style="GridKite">
+    <Segment Name="G96G119" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G119" />
+      <Dependency Name="G96" />
+    </Segment>
+    <Segment Name="G95G114" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G95" />
+      <Dependency Name="G114" />
+    </Segment>
+    <Polygon Name="GridKite88" Filled="false">
       <Dependency Name="G114" />
       <Dependency Name="G95" />
       <Dependency Name="G84" />
       <Dependency Name="G83" />
     </Polygon>
-    <Polygon Name="GridKite89" Style="GridKite">
+    <Segment Name="G83G114" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G83" />
+      <Dependency Name="G114" />
+    </Segment>
+    <Polygon Name="GridKite89" Filled="false">
       <Dependency Name="G114" />
       <Dependency Name="G83" />
       <Dependency Name="G82" />
       <Dependency Name="G105" />
     </Polygon>
-    <Polygon Name="GridKite90" Style="GridKite">
+    <Segment Name="G105G114" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G105" />
+      <Dependency Name="G114" />
+    </Segment>
+    <Polygon Name="GridKite90" Filled="false">
       <Dependency Name="G114" />
       <Dependency Name="G105" />
       <Dependency Name="G104" />
       <Dependency Name="G115" />
     </Polygon>
-    <Polygon Name="GridKite91" Style="GridKite">
+    <Segment Name="G104G115" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G104" />
+      <Dependency Name="G115" />
+    </Segment>
+    <Polygon Name="GridKite91" Filled="false">
       <Dependency Name="G120" />
       <Dependency Name="G121" />
       <Dependency Name="G122" />
       <Dependency Name="G123" />
     </Polygon>
-    <Polygon Name="GridKite92" Style="GridKite">
+    <Segment Name="G120G121" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G120" />
+      <Dependency Name="G121" />
+    </Segment>
+    <Segment Name="G121G122" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G121" />
+      <Dependency Name="G122" />
+    </Segment>
+    <Segment Name="G122G123" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G122" />
+      <Dependency Name="G123" />
+    </Segment>
+    <Segment Name="G120G123" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G123" />
+      <Dependency Name="G120" />
+    </Segment>
+    <Polygon Name="GridKite92" Filled="false">
       <Dependency Name="G120" />
       <Dependency Name="G123" />
       <Dependency Name="G124" />
       <Dependency Name="G125" />
     </Polygon>
-    <Polygon Name="GridKite93" Style="GridKite">
+    <Segment Name="G123G124" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G123" />
+      <Dependency Name="G124" />
+    </Segment>
+    <Segment Name="G124G125" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G124" />
+      <Dependency Name="G125" />
+    </Segment>
+    <Segment Name="G120G125" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G125" />
+      <Dependency Name="G120" />
+    </Segment>
+    <Polygon Name="GridKite93" Filled="false">
       <Dependency Name="G120" />
       <Dependency Name="G125" />
       <Dependency Name="G102" />
       <Dependency Name="G101" />
     </Polygon>
-    <Polygon Name="GridKite94" Style="GridKite">
+    <Segment Name="G102G125" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G125" />
+      <Dependency Name="G102" />
+    </Segment>
+    <Segment Name="G101G120" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G101" />
+      <Dependency Name="G120" />
+    </Segment>
+    <Polygon Name="GridKite94" Filled="false">
       <Dependency Name="G120" />
       <Dependency Name="G101" />
       <Dependency Name="G90" />
       <Dependency Name="G89" />
     </Polygon>
-    <Polygon Name="GridKite95" Style="GridKite">
+    <Segment Name="G89G120" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G89" />
+      <Dependency Name="G120" />
+    </Segment>
+    <Polygon Name="GridKite95" Filled="false">
       <Dependency Name="G120" />
       <Dependency Name="G89" />
       <Dependency Name="G88" />
       <Dependency Name="G126" />
     </Polygon>
-    <Polygon Name="GridKite96" Style="GridKite">
+    <Segment Name="G88G126" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G88" />
+      <Dependency Name="G126" />
+    </Segment>
+    <Segment Name="G120G126" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G126" />
+      <Dependency Name="G120" />
+    </Segment>
+    <Polygon Name="GridKite96" Filled="false">
       <Dependency Name="G120" />
       <Dependency Name="G126" />
       <Dependency Name="G127" />
       <Dependency Name="G121" />
     </Polygon>
-    <Polygon Name="GridKite97" Style="GridKite">
+    <Segment Name="G126G127" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G126" />
+      <Dependency Name="G127" />
+    </Segment>
+    <Segment Name="G121G127" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G127" />
+      <Dependency Name="G121" />
+    </Segment>
+    <Polygon Name="GridKite97" Filled="false">
       <Dependency Name="G128" />
       <Dependency Name="G129" />
       <Dependency Name="G130" />
       <Dependency Name="G131" />
     </Polygon>
-    <Polygon Name="GridKite98" Style="GridKite">
+    <Segment Name="G128G129" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G128" />
+      <Dependency Name="G129" />
+    </Segment>
+    <Segment Name="G129G130" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G129" />
+      <Dependency Name="G130" />
+    </Segment>
+    <Segment Name="G130G131" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G130" />
+      <Dependency Name="G131" />
+    </Segment>
+    <Segment Name="G128G131" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G131" />
+      <Dependency Name="G128" />
+    </Segment>
+    <Polygon Name="GridKite98" Filled="false">
       <Dependency Name="G128" />
       <Dependency Name="G131" />
       <Dependency Name="G132" />
       <Dependency Name="G133" />
     </Polygon>
-    <Polygon Name="GridKite99" Style="GridKite">
+    <Segment Name="G131G132" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G131" />
+      <Dependency Name="G132" />
+    </Segment>
+    <Segment Name="G132G133" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G132" />
+      <Dependency Name="G133" />
+    </Segment>
+    <Segment Name="G128G133" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G133" />
+      <Dependency Name="G128" />
+    </Segment>
+    <Polygon Name="GridKite99" Filled="false">
       <Dependency Name="G128" />
       <Dependency Name="G133" />
       <Dependency Name="G108" />
       <Dependency Name="G107" />
     </Polygon>
-    <Polygon Name="GridKite100" Style="GridKite">
+    <Segment Name="G108G133" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G133" />
+      <Dependency Name="G108" />
+    </Segment>
+    <Segment Name="G107G128" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G107" />
+      <Dependency Name="G128" />
+    </Segment>
+    <Polygon Name="GridKite100" Filled="false">
       <Dependency Name="G128" />
       <Dependency Name="G107" />
       <Dependency Name="G98" />
       <Dependency Name="G97" />
     </Polygon>
-    <Polygon Name="GridKite101" Style="GridKite">
+    <Segment Name="G97G128" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G97" />
+      <Dependency Name="G128" />
+    </Segment>
+    <Polygon Name="GridKite101" Filled="false">
       <Dependency Name="G128" />
       <Dependency Name="G97" />
       <Dependency Name="G96" />
       <Dependency Name="G119" />
     </Polygon>
-    <Polygon Name="GridKite102" Style="GridKite">
+    <Segment Name="G119G128" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G119" />
+      <Dependency Name="G128" />
+    </Segment>
+    <Polygon Name="GridKite102" Filled="false">
       <Dependency Name="G128" />
       <Dependency Name="G119" />
       <Dependency Name="G118" />
       <Dependency Name="G129" />
     </Polygon>
-    <Polygon Name="GridKite103" Style="GridKite">
+    <Segment Name="G118G129" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G118" />
+      <Dependency Name="G129" />
+    </Segment>
+    <Polygon Name="GridKite103" Filled="false">
       <Dependency Name="G134" />
       <Dependency Name="G135" />
       <Dependency Name="G136" />
       <Dependency Name="G137" />
     </Polygon>
-    <Polygon Name="GridKite104" Style="GridKite">
+    <Segment Name="G134G135" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G134" />
+      <Dependency Name="G135" />
+    </Segment>
+    <Segment Name="G135G136" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G135" />
+      <Dependency Name="G136" />
+    </Segment>
+    <Segment Name="G136G137" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G136" />
+      <Dependency Name="G137" />
+    </Segment>
+    <Segment Name="G134G137" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G137" />
+      <Dependency Name="G134" />
+    </Segment>
+    <Polygon Name="GridKite104" Filled="false">
       <Dependency Name="G134" />
       <Dependency Name="G137" />
       <Dependency Name="G138" />
       <Dependency Name="G139" />
     </Polygon>
-    <Polygon Name="GridKite105" Style="GridKite">
+    <Segment Name="G137G138" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G137" />
+      <Dependency Name="G138" />
+    </Segment>
+    <Segment Name="G138G139" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G138" />
+      <Dependency Name="G139" />
+    </Segment>
+    <Segment Name="G134G139" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G139" />
+      <Dependency Name="G134" />
+    </Segment>
+    <Polygon Name="GridKite105" Filled="false">
       <Dependency Name="G134" />
       <Dependency Name="G139" />
       <Dependency Name="G116" />
       <Dependency Name="G115" />
     </Polygon>
-    <Polygon Name="GridKite106" Style="GridKite">
+    <Segment Name="G116G139" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G139" />
+      <Dependency Name="G116" />
+    </Segment>
+    <Segment Name="G115G134" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G115" />
+      <Dependency Name="G134" />
+    </Segment>
+    <Polygon Name="GridKite106" Filled="false">
       <Dependency Name="G134" />
       <Dependency Name="G115" />
       <Dependency Name="G104" />
       <Dependency Name="G103" />
     </Polygon>
-    <Polygon Name="GridKite107" Style="GridKite">
+    <Segment Name="G103G134" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G103" />
+      <Dependency Name="G134" />
+    </Segment>
+    <Polygon Name="GridKite107" Filled="false">
       <Dependency Name="G134" />
       <Dependency Name="G103" />
       <Dependency Name="G102" />
       <Dependency Name="G125" />
     </Polygon>
-    <Polygon Name="GridKite108" Style="GridKite">
+    <Segment Name="G125G134" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G125" />
+      <Dependency Name="G134" />
+    </Segment>
+    <Polygon Name="GridKite108" Filled="false">
       <Dependency Name="G134" />
       <Dependency Name="G125" />
       <Dependency Name="G124" />
       <Dependency Name="G135" />
     </Polygon>
-    <Polygon Name="GridKite109" Style="GridKite">
+    <Segment Name="G124G135" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G124" />
+      <Dependency Name="G135" />
+    </Segment>
+    <Polygon Name="GridKite109" Filled="false">
       <Dependency Name="G140" />
       <Dependency Name="G141" />
       <Dependency Name="G142" />
       <Dependency Name="G143" />
     </Polygon>
-    <Polygon Name="GridKite110" Style="GridKite">
+    <Segment Name="G140G141" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G140" />
+      <Dependency Name="G141" />
+    </Segment>
+    <Segment Name="G141G142" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G141" />
+      <Dependency Name="G142" />
+    </Segment>
+    <Segment Name="G142G143" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G142" />
+      <Dependency Name="G143" />
+    </Segment>
+    <Segment Name="G140G143" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G143" />
+      <Dependency Name="G140" />
+    </Segment>
+    <Polygon Name="GridKite110" Filled="false">
       <Dependency Name="G140" />
       <Dependency Name="G143" />
       <Dependency Name="G144" />
       <Dependency Name="G145" />
     </Polygon>
-    <Polygon Name="GridKite111" Style="GridKite">
+    <Segment Name="G143G144" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G143" />
+      <Dependency Name="G144" />
+    </Segment>
+    <Segment Name="G144G145" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G144" />
+      <Dependency Name="G145" />
+    </Segment>
+    <Segment Name="G140G145" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G145" />
+      <Dependency Name="G140" />
+    </Segment>
+    <Polygon Name="GridKite111" Filled="false">
       <Dependency Name="G140" />
       <Dependency Name="G145" />
       <Dependency Name="G130" />
       <Dependency Name="G129" />
     </Polygon>
-    <Polygon Name="GridKite112" Style="GridKite">
+    <Segment Name="G130G145" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G145" />
+      <Dependency Name="G130" />
+    </Segment>
+    <Segment Name="G129G140" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G129" />
+      <Dependency Name="G140" />
+    </Segment>
+    <Polygon Name="GridKite112" Filled="false">
       <Dependency Name="G140" />
       <Dependency Name="G129" />
       <Dependency Name="G118" />
       <Dependency Name="G117" />
     </Polygon>
-    <Polygon Name="GridKite113" Style="GridKite">
+    <Segment Name="G117G140" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G117" />
+      <Dependency Name="G140" />
+    </Segment>
+    <Polygon Name="GridKite113" Filled="false">
       <Dependency Name="G140" />
       <Dependency Name="G117" />
       <Dependency Name="G116" />
       <Dependency Name="G139" />
     </Polygon>
-    <Polygon Name="GridKite114" Style="GridKite">
+    <Segment Name="G139G140" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G139" />
+      <Dependency Name="G140" />
+    </Segment>
+    <Polygon Name="GridKite114" Filled="false">
       <Dependency Name="G140" />
       <Dependency Name="G139" />
       <Dependency Name="G138" />
       <Dependency Name="G141" />
     </Polygon>
-    <Polygon Name="Hexagon1" Style="Hexagon">
+    <Segment Name="G138G141" Style="GridKite" Step="GroupWithPrevious">
+      <Dependency Name="G138" />
+      <Dependency Name="G141" />
+    </Segment>
+    <Polygon Name="Hexagon1" Filled="false">
       <Dependency Name="G13" />
       <Dependency Name="G3" />
       <Dependency Name="G5" />
@@ -901,7 +1942,31 @@
       <Dependency Name="G9" />
       <Dependency Name="G11" />
     </Polygon>
-    <Polygon Name="Hexagon2" Style="Hexagon">
+    <Segment Name="G3G13" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G13" />
+      <Dependency Name="G3" />
+    </Segment>
+    <Segment Name="G3G5" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G3" />
+      <Dependency Name="G5" />
+    </Segment>
+    <Segment Name="G5G7" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G5" />
+      <Dependency Name="G7" />
+    </Segment>
+    <Segment Name="G7G9" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G7" />
+      <Dependency Name="G9" />
+    </Segment>
+    <Segment Name="G9G11" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G9" />
+      <Dependency Name="G11" />
+    </Segment>
+    <Segment Name="G11G13" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G11" />
+      <Dependency Name="G13" />
+    </Segment>
+    <Polygon Name="Hexagon2" Filled="false">
       <Dependency Name="G5" />
       <Dependency Name="G16" />
       <Dependency Name="G18" />
@@ -909,7 +1974,27 @@
       <Dependency Name="G22" />
       <Dependency Name="G7" />
     </Polygon>
-    <Polygon Name="Hexagon3" Style="Hexagon">
+    <Segment Name="G5G16" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G5" />
+      <Dependency Name="G16" />
+    </Segment>
+    <Segment Name="G16G18" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G16" />
+      <Dependency Name="G18" />
+    </Segment>
+    <Segment Name="G18G20" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G18" />
+      <Dependency Name="G20" />
+    </Segment>
+    <Segment Name="G20G22" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G20" />
+      <Dependency Name="G22" />
+    </Segment>
+    <Segment Name="G7G22" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G22" />
+      <Dependency Name="G7" />
+    </Segment>
+    <Polygon Name="Hexagon3" Filled="false">
       <Dependency Name="G33" />
       <Dependency Name="G26" />
       <Dependency Name="G28" />
@@ -917,7 +2002,27 @@
       <Dependency Name="G13" />
       <Dependency Name="G31" />
     </Polygon>
-    <Polygon Name="Hexagon4" Style="Hexagon">
+    <Segment Name="G26G33" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G33" />
+      <Dependency Name="G26" />
+    </Segment>
+    <Segment Name="G26G28" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G26" />
+      <Dependency Name="G28" />
+    </Segment>
+    <Segment Name="G3G28" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G28" />
+      <Dependency Name="G3" />
+    </Segment>
+    <Segment Name="G13G31" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G13" />
+      <Dependency Name="G31" />
+    </Segment>
+    <Segment Name="G31G33" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G31" />
+      <Dependency Name="G33" />
+    </Segment>
+    <Polygon Name="Hexagon4" Filled="false">
       <Dependency Name="G18" />
       <Dependency Name="G36" />
       <Dependency Name="G38" />
@@ -925,7 +2030,27 @@
       <Dependency Name="G42" />
       <Dependency Name="G20" />
     </Polygon>
-    <Polygon Name="Hexagon5" Style="Hexagon">
+    <Segment Name="G18G36" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G18" />
+      <Dependency Name="G36" />
+    </Segment>
+    <Segment Name="G36G38" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G36" />
+      <Dependency Name="G38" />
+    </Segment>
+    <Segment Name="G38G40" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G38" />
+      <Dependency Name="G40" />
+    </Segment>
+    <Segment Name="G40G42" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G40" />
+      <Dependency Name="G42" />
+    </Segment>
+    <Segment Name="G20G42" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G42" />
+      <Dependency Name="G20" />
+    </Segment>
+    <Polygon Name="Hexagon5" Filled="false">
       <Dependency Name="G28" />
       <Dependency Name="G46" />
       <Dependency Name="G48" />
@@ -933,7 +2058,19 @@
       <Dependency Name="G5" />
       <Dependency Name="G3" />
     </Polygon>
-    <Polygon Name="Hexagon6" Style="Hexagon">
+    <Segment Name="G28G46" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G28" />
+      <Dependency Name="G46" />
+    </Segment>
+    <Segment Name="G46G48" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G46" />
+      <Dependency Name="G48" />
+    </Segment>
+    <Segment Name="G16G48" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G48" />
+      <Dependency Name="G16" />
+    </Segment>
+    <Polygon Name="Hexagon6" Filled="false">
       <Dependency Name="G59" />
       <Dependency Name="G52" />
       <Dependency Name="G54" />
@@ -941,7 +2078,27 @@
       <Dependency Name="G33" />
       <Dependency Name="G57" />
     </Polygon>
-    <Polygon Name="Hexagon7" Style="Hexagon">
+    <Segment Name="G52G59" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G59" />
+      <Dependency Name="G52" />
+    </Segment>
+    <Segment Name="G52G54" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G52" />
+      <Dependency Name="G54" />
+    </Segment>
+    <Segment Name="G26G54" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G54" />
+      <Dependency Name="G26" />
+    </Segment>
+    <Segment Name="G33G57" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G33" />
+      <Dependency Name="G57" />
+    </Segment>
+    <Segment Name="G57G59" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G57" />
+      <Dependency Name="G59" />
+    </Segment>
+    <Polygon Name="Hexagon7" Filled="false">
       <Dependency Name="G48" />
       <Dependency Name="G62" />
       <Dependency Name="G64" />
@@ -949,7 +2106,19 @@
       <Dependency Name="G18" />
       <Dependency Name="G16" />
     </Polygon>
-    <Polygon Name="Hexagon8" Style="Hexagon">
+    <Segment Name="G48G62" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G48" />
+      <Dependency Name="G62" />
+    </Segment>
+    <Segment Name="G62G64" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G62" />
+      <Dependency Name="G64" />
+    </Segment>
+    <Segment Name="G36G64" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G64" />
+      <Dependency Name="G36" />
+    </Segment>
+    <Polygon Name="Hexagon8" Filled="false">
       <Dependency Name="G54" />
       <Dependency Name="G68" />
       <Dependency Name="G70" />
@@ -957,7 +2126,19 @@
       <Dependency Name="G28" />
       <Dependency Name="G26" />
     </Polygon>
-    <Polygon Name="Hexagon9" Style="Hexagon">
+    <Segment Name="G54G68" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G54" />
+      <Dependency Name="G68" />
+    </Segment>
+    <Segment Name="G68G70" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G68" />
+      <Dependency Name="G70" />
+    </Segment>
+    <Segment Name="G46G70" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G70" />
+      <Dependency Name="G46" />
+    </Segment>
+    <Polygon Name="Hexagon9" Filled="false">
       <Dependency Name="G64" />
       <Dependency Name="G74" />
       <Dependency Name="G76" />
@@ -965,7 +2146,23 @@
       <Dependency Name="G38" />
       <Dependency Name="G36" />
     </Polygon>
-    <Polygon Name="Hexagon10" Style="Hexagon">
+    <Segment Name="G64G74" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G64" />
+      <Dependency Name="G74" />
+    </Segment>
+    <Segment Name="G74G76" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G74" />
+      <Dependency Name="G76" />
+    </Segment>
+    <Segment Name="G76G78" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G76" />
+      <Dependency Name="G78" />
+    </Segment>
+    <Segment Name="G38G78" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G78" />
+      <Dependency Name="G38" />
+    </Segment>
+    <Polygon Name="Hexagon10" Filled="false">
       <Dependency Name="G70" />
       <Dependency Name="G82" />
       <Dependency Name="G84" />
@@ -973,7 +2170,19 @@
       <Dependency Name="G48" />
       <Dependency Name="G46" />
     </Polygon>
-    <Polygon Name="Hexagon11" Style="Hexagon">
+    <Segment Name="G70G82" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G70" />
+      <Dependency Name="G82" />
+    </Segment>
+    <Segment Name="G82G84" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G82" />
+      <Dependency Name="G84" />
+    </Segment>
+    <Segment Name="G62G84" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G84" />
+      <Dependency Name="G62" />
+    </Segment>
+    <Polygon Name="Hexagon11" Filled="false">
       <Dependency Name="G93" />
       <Dependency Name="G88" />
       <Dependency Name="G90" />
@@ -981,7 +2190,23 @@
       <Dependency Name="G54" />
       <Dependency Name="G52" />
     </Polygon>
-    <Polygon Name="Hexagon12" Style="Hexagon">
+    <Segment Name="G88G93" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G93" />
+      <Dependency Name="G88" />
+    </Segment>
+    <Segment Name="G88G90" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G88" />
+      <Dependency Name="G90" />
+    </Segment>
+    <Segment Name="G68G90" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G90" />
+      <Dependency Name="G68" />
+    </Segment>
+    <Segment Name="G52G93" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G52" />
+      <Dependency Name="G93" />
+    </Segment>
+    <Polygon Name="Hexagon12" Filled="false">
       <Dependency Name="G84" />
       <Dependency Name="G96" />
       <Dependency Name="G98" />
@@ -989,7 +2214,19 @@
       <Dependency Name="G64" />
       <Dependency Name="G62" />
     </Polygon>
-    <Polygon Name="Hexagon13" Style="Hexagon">
+    <Segment Name="G84G96" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G84" />
+      <Dependency Name="G96" />
+    </Segment>
+    <Segment Name="G96G98" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G96" />
+      <Dependency Name="G98" />
+    </Segment>
+    <Segment Name="G74G98" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G98" />
+      <Dependency Name="G74" />
+    </Segment>
+    <Polygon Name="Hexagon13" Filled="false">
       <Dependency Name="G90" />
       <Dependency Name="G102" />
       <Dependency Name="G104" />
@@ -997,7 +2234,19 @@
       <Dependency Name="G70" />
       <Dependency Name="G68" />
     </Polygon>
-    <Polygon Name="Hexagon14" Style="Hexagon">
+    <Segment Name="G90G102" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G90" />
+      <Dependency Name="G102" />
+    </Segment>
+    <Segment Name="G102G104" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G102" />
+      <Dependency Name="G104" />
+    </Segment>
+    <Segment Name="G82G104" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G104" />
+      <Dependency Name="G82" />
+    </Segment>
+    <Polygon Name="Hexagon14" Filled="false">
       <Dependency Name="G98" />
       <Dependency Name="G108" />
       <Dependency Name="G110" />
@@ -1005,7 +2254,23 @@
       <Dependency Name="G76" />
       <Dependency Name="G74" />
     </Polygon>
-    <Polygon Name="Hexagon15" Style="Hexagon">
+    <Segment Name="G98G108" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G98" />
+      <Dependency Name="G108" />
+    </Segment>
+    <Segment Name="G108G110" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G108" />
+      <Dependency Name="G110" />
+    </Segment>
+    <Segment Name="G110G112" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G110" />
+      <Dependency Name="G112" />
+    </Segment>
+    <Segment Name="G76G112" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G112" />
+      <Dependency Name="G76" />
+    </Segment>
+    <Polygon Name="Hexagon15" Filled="false">
       <Dependency Name="G104" />
       <Dependency Name="G116" />
       <Dependency Name="G118" />
@@ -1013,7 +2278,19 @@
       <Dependency Name="G84" />
       <Dependency Name="G82" />
     </Polygon>
-    <Polygon Name="Hexagon16" Style="Hexagon">
+    <Segment Name="G104G116" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G104" />
+      <Dependency Name="G116" />
+    </Segment>
+    <Segment Name="G116G118" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G116" />
+      <Dependency Name="G118" />
+    </Segment>
+    <Segment Name="G96G118" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G118" />
+      <Dependency Name="G96" />
+    </Segment>
+    <Polygon Name="Hexagon16" Filled="false">
       <Dependency Name="G127" />
       <Dependency Name="G122" />
       <Dependency Name="G124" />
@@ -1021,7 +2298,23 @@
       <Dependency Name="G90" />
       <Dependency Name="G88" />
     </Polygon>
-    <Polygon Name="Hexagon17" Style="Hexagon">
+    <Segment Name="G122G127" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G127" />
+      <Dependency Name="G122" />
+    </Segment>
+    <Segment Name="G122G124" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G122" />
+      <Dependency Name="G124" />
+    </Segment>
+    <Segment Name="G102G124" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G124" />
+      <Dependency Name="G102" />
+    </Segment>
+    <Segment Name="G88G127" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G88" />
+      <Dependency Name="G127" />
+    </Segment>
+    <Polygon Name="Hexagon17" Filled="false">
       <Dependency Name="G118" />
       <Dependency Name="G130" />
       <Dependency Name="G132" />
@@ -1029,7 +2322,19 @@
       <Dependency Name="G98" />
       <Dependency Name="G96" />
     </Polygon>
-    <Polygon Name="Hexagon18" Style="Hexagon">
+    <Segment Name="G118G130" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G118" />
+      <Dependency Name="G130" />
+    </Segment>
+    <Segment Name="G130G132" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G130" />
+      <Dependency Name="G132" />
+    </Segment>
+    <Segment Name="G108G132" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G132" />
+      <Dependency Name="G108" />
+    </Segment>
+    <Polygon Name="Hexagon18" Filled="false">
       <Dependency Name="G124" />
       <Dependency Name="G136" />
       <Dependency Name="G138" />
@@ -1037,7 +2342,19 @@
       <Dependency Name="G104" />
       <Dependency Name="G102" />
     </Polygon>
-    <Polygon Name="Hexagon19" Style="Hexagon">
+    <Segment Name="G124G136" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G124" />
+      <Dependency Name="G136" />
+    </Segment>
+    <Segment Name="G136G138" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G136" />
+      <Dependency Name="G138" />
+    </Segment>
+    <Segment Name="G116G138" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G138" />
+      <Dependency Name="G116" />
+    </Segment>
+    <Polygon Name="Hexagon19" Filled="false">
       <Dependency Name="G138" />
       <Dependency Name="G142" />
       <Dependency Name="G144" />
@@ -1045,6 +2362,18 @@
       <Dependency Name="G118" />
       <Dependency Name="G116" />
     </Polygon>
+    <Segment Name="G138G142" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G138" />
+      <Dependency Name="G142" />
+    </Segment>
+    <Segment Name="G142G144" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G142" />
+      <Dependency Name="G144" />
+    </Segment>
+    <Segment Name="G130G144" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="G144" />
+      <Dependency Name="G130" />
+    </Segment>
     <FreePoint Name="H" Visible="false" X="0" Y="0" />
     <PointByCoordinates Name="Z" Visible="false" X="1.5 * round(H.X / 1.5)" Y="sqrt(3) / 2 * round(H.X / 1.5) + sqrt(3) * round((H.Y - sqrt(3) / 2 * round(H.X / 1.5)) / sqrt(3))">
       <Dependency Name="H" />
@@ -1127,55 +2456,147 @@
       <Dependency Name="Z" />
       <Dependency Name="Q" />
     </PointByCoordinates>
-    <Polygon Name="HatKite1" Style="Kite1">
+    <Polygon Name="HatKite1" Fill="Kite1Fill">
       <Dependency Name="K1" />
       <Dependency Name="K2" />
       <Dependency Name="K3" />
       <Dependency Name="K4" />
     </Polygon>
-    <Polygon Name="HatKite2" Style="Kite1">
+    <Segment Name="K1K2" Style="Kite1" Step="GroupWithPrevious">
+      <Dependency Name="K1" />
+      <Dependency Name="K2" />
+    </Segment>
+    <Segment Name="K2K3" Style="Kite3" Step="GroupWithPrevious">
+      <Dependency Name="K2" />
+      <Dependency Name="K3" />
+    </Segment>
+    <Segment Name="K3K4" Style="HatOutline" Step="GroupWithPrevious">
+      <Dependency Name="K3" />
+      <Dependency Name="K4" />
+    </Segment>
+    <Segment Name="K1K4" Style="HatOutline" Step="GroupWithPrevious">
+      <Dependency Name="K4" />
+      <Dependency Name="K1" />
+    </Segment>
+    <Polygon Name="HatKite2" Fill="Kite1Fill">
       <Dependency Name="K1" />
       <Dependency Name="K5" />
       <Dependency Name="K6" />
       <Dependency Name="K7" />
     </Polygon>
-    <Polygon Name="HatKite3" Style="Kite1">
+    <Segment Name="K1K5" Style="HatOutline" Step="GroupWithPrevious">
+      <Dependency Name="K1" />
+      <Dependency Name="K5" />
+    </Segment>
+    <Segment Name="K5K6" Style="HatOutline" Step="GroupWithPrevious">
+      <Dependency Name="K5" />
+      <Dependency Name="K6" />
+    </Segment>
+    <Segment Name="K6K7" Style="Kite1" Step="GroupWithPrevious">
+      <Dependency Name="K6" />
+      <Dependency Name="K7" />
+    </Segment>
+    <Segment Name="K1K7" Style="Kite1" Step="GroupWithPrevious">
+      <Dependency Name="K7" />
+      <Dependency Name="K1" />
+    </Segment>
+    <Polygon Name="HatKite3" Fill="Kite1Fill">
       <Dependency Name="K1" />
       <Dependency Name="K7" />
       <Dependency Name="K8" />
       <Dependency Name="K9" />
     </Polygon>
-    <Polygon Name="HatKite4" Style="Kite1">
+    <Segment Name="K7K8" Style="Kite1" Step="GroupWithPrevious">
+      <Dependency Name="K7" />
+      <Dependency Name="K8" />
+    </Segment>
+    <Segment Name="K8K9" Style="HatOutline" Step="GroupWithPrevious">
+      <Dependency Name="K8" />
+      <Dependency Name="K9" />
+    </Segment>
+    <Segment Name="K1K9" Style="Kite1" Step="GroupWithPrevious">
+      <Dependency Name="K9" />
+      <Dependency Name="K1" />
+    </Segment>
+    <Polygon Name="HatKite4" Fill="Kite1Fill">
       <Dependency Name="K1" />
       <Dependency Name="K9" />
       <Dependency Name="K10" />
       <Dependency Name="K2" />
     </Polygon>
-    <Polygon Name="HatKite5" Style="Kite2">
+    <Segment Name="K9K10" Style="Kite2" Step="GroupWithPrevious">
+      <Dependency Name="K9" />
+      <Dependency Name="K10" />
+    </Segment>
+    <Segment Name="K2K10" Style="Kite3" Step="GroupWithPrevious">
+      <Dependency Name="K10" />
+      <Dependency Name="K2" />
+    </Segment>
+    <Polygon Name="HatKite5" Fill="Kite2Fill">
       <Dependency Name="K11" />
       <Dependency Name="K12" />
       <Dependency Name="K13" />
       <Dependency Name="K14" />
     </Polygon>
-    <Polygon Name="HatKite6" Style="Kite2">
+    <Segment Name="K11K12" Style="HatOutline" Step="GroupWithPrevious">
+      <Dependency Name="K11" />
+      <Dependency Name="K12" />
+    </Segment>
+    <Segment Name="K12K13" Style="HatOutline" Step="GroupWithPrevious">
+      <Dependency Name="K12" />
+      <Dependency Name="K13" />
+    </Segment>
+    <Segment Name="K13K14" Style="HatOutline" Step="GroupWithPrevious">
+      <Dependency Name="K13" />
+      <Dependency Name="K14" />
+    </Segment>
+    <Segment Name="K11K14" Style="Kite2" Step="GroupWithPrevious">
+      <Dependency Name="K14" />
+      <Dependency Name="K11" />
+    </Segment>
+    <Polygon Name="HatKite6" Fill="Kite2Fill">
       <Dependency Name="K11" />
       <Dependency Name="K14" />
       <Dependency Name="K10" />
       <Dependency Name="K9" />
     </Polygon>
-    <Polygon Name="HatKite7" Style="Kite3">
+    <Segment Name="K10K14" Style="Kite3" Step="GroupWithPrevious">
+      <Dependency Name="K14" />
+      <Dependency Name="K10" />
+    </Segment>
+    <Segment Name="K9K11" Style="HatOutline" Step="GroupWithPrevious">
+      <Dependency Name="K9" />
+      <Dependency Name="K11" />
+    </Segment>
+    <Polygon Name="HatKite7" Fill="Kite3Fill">
       <Dependency Name="K15" />
       <Dependency Name="K16" />
       <Dependency Name="K3" />
       <Dependency Name="K2" />
     </Polygon>
-    <Polygon Name="HatKite8" Style="Kite3">
+    <Segment Name="K15K16" Style="HatOutline" Step="GroupWithPrevious">
+      <Dependency Name="K15" />
+      <Dependency Name="K16" />
+    </Segment>
+    <Segment Name="K3K16" Style="HatOutline" Step="GroupWithPrevious">
+      <Dependency Name="K16" />
+      <Dependency Name="K3" />
+    </Segment>
+    <Segment Name="K2K15" Style="Kite3" Step="GroupWithPrevious">
+      <Dependency Name="K2" />
+      <Dependency Name="K15" />
+    </Segment>
+    <Polygon Name="HatKite8" Fill="Kite3Fill">
       <Dependency Name="K15" />
       <Dependency Name="K2" />
       <Dependency Name="K10" />
       <Dependency Name="K14" />
     </Polygon>
-    <Polygon Name="Hat" Style="HatOutline">
+    <Segment Name="K14K15" Style="HatOutline" Step="GroupWithPrevious">
+      <Dependency Name="K14" />
+      <Dependency Name="K15" />
+    </Segment>
+    <Polygon Name="Hat" Filled="false">
       <Dependency Name="K1" />
       <Dependency Name="K5" />
       <Dependency Name="K6" />
@@ -1190,6 +2611,10 @@
       <Dependency Name="K3" />
       <Dependency Name="K4" />
     </Polygon>
+    <Segment Name="K6K8" Style="HatOutline" Step="GroupWithPrevious">
+      <Dependency Name="K6" />
+      <Dependency Name="K8" />
+    </Segment>
     <Label Name="Title" Style="Heading" Text="Eight Kites Make a Hat" Pin="TopRight" OffsetX="16" OffsetY="16" WrapWidth="400" Backdrop="true" />
     <Label Name="Description" Style="Explanation" Text="Cut every hexagon of a grid into six kites, from its center to the middle of each side. Each kite has angles of 60°, 90°, 120° and 90°. The hat is eight of these kites stuck together: four from one hexagon and two from each of two others, a color for each. So whenever copies of the hat cover the plane, they lie on such a grid, kite on kite.\n\nDrag the hat around: it jumps from hexagon to hexagon. Drag the green point to turn it." Pin="TopRight" OffsetX="16" OffsetY="64" WrapWidth="400" Backdrop="true" />
   </Figures>

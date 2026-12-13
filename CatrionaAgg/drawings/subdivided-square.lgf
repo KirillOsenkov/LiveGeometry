@@ -3,7 +3,7 @@
   <Viewport Left="-0.28" Top="4.28" Right="4.28" Bottom="-0.28" />
   <Scene Left="-0.28" Top="4.28" Right="4.28" Bottom="-0.28" />
   <Styles>
-    <ShapeStyle Name="Yellow" Color="#00000000" StrokeWidth="2.5" Fill="#FFFEF202" Texture="FeltTip">
+    <FillStyle Name="Yellow" Fill="#FFFEF202" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,13 +12,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Red" Color="#FFCC0835" StrokeWidth="7">
       <Dark Color="#FFF0405F" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FFCC0835" StrokeWidth="7" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FFCC0835" StrokeWidth="7">
       <Dark Color="#FFF0405F" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="BL" Visible="false" X="0" Y="0" />
@@ -36,40 +36,40 @@
     <PointByCoordinates Name="p5" Visible="false" X="1.3333333333" Y="1.3333333333" />
     <PointByCoordinates Name="p6" Visible="false" X="2.6666666667" Y="2.6666666667" />
     <PointByCoordinates Name="p7" Visible="false" X="2.6666666667" Y="1.3333333333" />
-    <Polygon Name="poly8" Style="Yellow">
+    <Polygon Name="poly8" Fill="Yellow">
       <Dependency Name="TL" />
       <Dependency Name="BL" />
       <Dependency Name="p1" />
     </Polygon>
-    <Polygon Name="poly9" Style="Yellow">
+    <Polygon Name="poly9" Fill="Yellow">
       <Dependency Name="Tm" />
       <Dependency Name="TR" />
       <Dependency Name="p6" />
       <Dependency Name="p2" />
     </Polygon>
-    <Polygon Name="poly10" Style="Yellow">
+    <Polygon Name="poly10" Fill="Yellow">
       <Dependency Name="Bm" />
       <Dependency Name="BR" />
       <Dependency Name="p7" />
       <Dependency Name="p3" />
     </Polygon>
-    <Polygon Name="poly11" Style="Yellow">
+    <Polygon Name="poly11" Fill="Yellow">
       <Dependency Name="TL" />
       <Dependency Name="p2" />
       <Dependency Name="p4" />
     </Polygon>
-    <Polygon Name="poly12" Style="Yellow">
+    <Polygon Name="poly12" Fill="Yellow">
       <Dependency Name="BL" />
       <Dependency Name="p3" />
       <Dependency Name="p5" />
     </Polygon>
-    <Polygon Name="poly13" Style="Yellow">
+    <Polygon Name="poly13" Fill="Yellow">
       <Dependency Name="p4" />
       <Dependency Name="Ct" />
       <Dependency Name="p5" />
       <Dependency Name="p1" />
     </Polygon>
-    <Polygon Name="poly14" Style="Yellow">
+    <Polygon Name="poly14" Fill="Yellow">
       <Dependency Name="Rm" />
       <Dependency Name="p6" />
       <Dependency Name="Ct" />
@@ -99,11 +99,27 @@
       <Dependency Name="BL" />
       <Dependency Name="Tm" />
     </Segment>
-    <Polygon Name="poly21" Style="Frame" Z="1">
+    <Polygon Name="poly21" Filled="false" Z="1">
       <Dependency Name="BL" />
       <Dependency Name="BR" />
       <Dependency Name="TR" />
       <Dependency Name="TL" />
     </Polygon>
+    <Segment Name="BLBR" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="BL" />
+      <Dependency Name="BR" />
+    </Segment>
+    <Segment Name="BRTR" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="BR" />
+      <Dependency Name="TR" />
+    </Segment>
+    <Segment Name="TLTR" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="TR" />
+      <Dependency Name="TL" />
+    </Segment>
+    <Segment Name="BLTL" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="TL" />
+      <Dependency Name="BL" />
+    </Segment>
   </Figures>
 </Drawing>

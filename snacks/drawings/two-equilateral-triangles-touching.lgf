@@ -17,12 +17,18 @@
     <LineStyle Name="Ink" Color="#FF000000" StrokeWidth="3">
       <Dark Color="#FFE8EBF0" />
     </LineStyle>
-    <ShapeStyle Name="Grey" Color="#FF000000" StrokeWidth="3" Fill="#FFC8C8C8">
-      <Dark Color="#FFE8EBF0" Fill="#FF6B7280" />
-    </ShapeStyle>
-    <ShapeStyle Name="RedMark" Color="#FFEF303F" StrokeWidth="3" Fill="#FFEF303F">
-      <Dark Color="#FFD9333F" Fill="#FFD9333F" />
-    </ShapeStyle>
+    <LineStyle Name="Grey" Color="#FF000000" StrokeWidth="3">
+      <Dark Color="#FFE8EBF0" />
+    </LineStyle>
+    <FillStyle Name="GreyFill" Fill="#FFC8C8C8">
+      <Dark Fill="#FF6B7280" />
+    </FillStyle>
+    <LineStyle Name="RedMark" Color="#FFEF303F" StrokeWidth="3">
+      <Dark Color="#FFD9333F" />
+    </LineStyle>
+    <FillStyle Name="RedMarkFill" Fill="#FFEF303F">
+      <Dark Fill="#FFD9333F" />
+    </FillStyle>
   </Styles>
   <Figures>
     <FreePoint Name="A" Visible="false" Locked="true" X="0" Y="0" />
@@ -70,16 +76,40 @@
       <Dependency Name="cOB" />
       <Dependency Name="cB" />
     </IntersectionPoint>
-    <Polygon Name="AOP" Style="Grey">
+    <Polygon Name="AOP" Fill="GreyFill">
       <Dependency Name="A" />
       <Dependency Name="O" />
       <Dependency Name="P" />
     </Polygon>
-    <Polygon Name="OBQ" Style="Grey">
+    <Segment Name="AO" Style="Grey" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="O" />
+    </Segment>
+    <Segment Name="OP" Style="Grey" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="P" />
+    </Segment>
+    <Segment Name="AP" Style="Grey" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="A" />
+    </Segment>
+    <Polygon Name="OBQ" Fill="GreyFill">
       <Dependency Name="O" />
       <Dependency Name="B" />
       <Dependency Name="Q" />
     </Polygon>
+    <Segment Name="BO" Style="Grey" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BQ" Style="Grey" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="Q" />
+    </Segment>
+    <Segment Name="OQ" Style="Grey" Step="GroupWithPrevious">
+      <Dependency Name="Q" />
+      <Dependency Name="O" />
+    </Segment>
     <Segment Name="AQ" Style="Ink">
       <Dependency Name="A" />
       <Dependency Name="Q" />
@@ -92,7 +122,7 @@
       <Dependency Name="AQ" />
       <Dependency Name="BP" />
     </IntersectionPoint>
-    <AngleArc Name="asked" Style="RedMark" Radius="40">
+    <AngleArc Name="asked" Style="RedMark" Fill="RedMarkFill" Filled="true" Radius="40">
       <Dependency Name="X" />
       <Dependency Name="P" />
       <Dependency Name="Q" />

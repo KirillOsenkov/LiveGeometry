@@ -13,15 +13,18 @@
     <PointStyle Name="Vanish" Size="13" Fill="#FFF28C28" Color="#FF7A4000" StrokeWidth="1.5" />
     <PointStyle Name="Corner" Size="11" Fill="#FFFFE066" Color="#FF806000" StrokeWidth="1.5" />
     <PointStyle Name="Depth" Size="11" Fill="#FF7CE38B" Color="#FF2E6B36" StrokeWidth="1.5" />
-    <ShapeStyle Name="Left" Fill="#FF8FB4E8" Color="#FF2B4A7A" StrokeWidth="2">
+    <LineStyle Name="Left" Color="#FF2B4A7A" StrokeWidth="2" />
+    <FillStyle Name="LeftFill" Fill="#FF8FB4E8">
       <Dark Fill="#FF4A6FA5" />
-    </ShapeStyle>
-    <ShapeStyle Name="Right" Fill="#FF5E8BD0" Color="#FF2B4A7A" StrokeWidth="2">
+    </FillStyle>
+    <LineStyle Name="Right" Color="#FF2B4A7A" StrokeWidth="2" />
+    <FillStyle Name="RightFill" Fill="#FF5E8BD0">
       <Dark Fill="#FF2F5589" />
-    </ShapeStyle>
-    <ShapeStyle Name="Top" Fill="#FFC6DBF5" Color="#FF2B4A7A" StrokeWidth="2">
+    </FillStyle>
+    <LineStyle Name="Top" Color="#FF2B4A7A" StrokeWidth="2" />
+    <FillStyle Name="TopFill" Fill="#FFC6DBF5">
       <Dark Fill="#FF7FA3D6" />
-    </ShapeStyle>
+    </FillStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="HorizonL" Visible="false" X="-40" Y="3" />
@@ -107,24 +110,60 @@
       <Dependency Name="T1V2" />
       <Dependency Name="V1T2" />
     </IntersectionPoint>
-    <Polygon Name="LeftFace" Style="Left">
+    <Polygon Name="LeftFace" Fill="LeftFill">
       <Dependency Name="A" />
       <Dependency Name="B1" />
       <Dependency Name="T1" />
       <Dependency Name="T" />
     </Polygon>
-    <Polygon Name="RightFace" Style="Right">
+    <Segment Name="AB1" Style="Left" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B1" />
+    </Segment>
+    <Segment Name="B1T1" Style="Left" Step="GroupWithPrevious">
+      <Dependency Name="B1" />
+      <Dependency Name="T1" />
+    </Segment>
+    <Segment Name="TT1" Style="Top" Step="GroupWithPrevious">
+      <Dependency Name="T1" />
+      <Dependency Name="T" />
+    </Segment>
+    <Segment Name="AT" Style="Right" Step="GroupWithPrevious">
+      <Dependency Name="T" />
+      <Dependency Name="A" />
+    </Segment>
+    <Polygon Name="RightFace" Fill="RightFill">
       <Dependency Name="A" />
       <Dependency Name="B2" />
       <Dependency Name="T2" />
       <Dependency Name="T" />
     </Polygon>
-    <Polygon Name="TopFace" Style="Top">
+    <Segment Name="AB2" Style="Right" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B2" />
+    </Segment>
+    <Segment Name="B2T2" Style="Right" Step="GroupWithPrevious">
+      <Dependency Name="B2" />
+      <Dependency Name="T2" />
+    </Segment>
+    <Segment Name="TT2" Style="Top" Step="GroupWithPrevious">
+      <Dependency Name="T2" />
+      <Dependency Name="T" />
+    </Segment>
+    <Polygon Name="TopFace" Fill="TopFill">
       <Dependency Name="T" />
       <Dependency Name="T1" />
       <Dependency Name="CT" />
       <Dependency Name="T2" />
     </Polygon>
+    <Segment Name="CTT1" Style="Top" Step="GroupWithPrevious">
+      <Dependency Name="T1" />
+      <Dependency Name="CT" />
+    </Segment>
+    <Segment Name="CTT2" Style="Top" Step="GroupWithPrevious">
+      <Dependency Name="CT" />
+      <Dependency Name="T2" />
+    </Segment>
     <Segment Name="BackLeft" Style="Hidden">
       <Dependency Name="B1" />
       <Dependency Name="C" />

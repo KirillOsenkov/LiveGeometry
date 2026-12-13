@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="LightBlue" Color="#00000000" StrokeWidth="2.5" Fill="#FF97D6FD" Texture="FeltTip">
+    <FillStyle Name="LightBlue" Fill="#FF97D6FD" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,9 +15,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Blue" Color="#FF1E1E1E" StrokeWidth="2.5" Fill="#FF2994EB" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    </FillStyle>
+    <LineStyle Name="Blue" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="BlueFill2" Fill="#FF2994EB" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF4097DE" />
@@ -25,10 +28,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Hexagon" Color="#FF275895" StrokeWidth="2.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Hexagon" Color="#FF275895" StrokeWidth="2.5">
       <Dark Color="#FFAEC9EA" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Green" Color="#FF1F846D" StrokeWidth="2.5">
       <Dark Color="#FFACECDD" />
     </LineStyle>
@@ -70,7 +73,7 @@
       <Dependency Name="B" />
       <Dependency Name="TL" />
     </PointByCoordinates>
-    <Polygon Name="poly9" Style="LightBlue">
+    <Polygon Name="poly9" Fill="LightBlue">
       <Dependency Name="TL" />
       <Dependency Name="TR" />
       <Dependency Name="Rv" />
@@ -78,19 +81,47 @@
       <Dependency Name="BL" />
       <Dependency Name="p2" />
     </Polygon>
-    <Polygon Name="poly10" Style="Blue">
+    <Polygon Name="poly10" Fill="BlueFill2">
       <Dependency Name="TL" />
       <Dependency Name="p7" />
       <Dependency Name="Mr" />
       <Dependency Name="p6" />
     </Polygon>
-    <Polygon Name="poly11" Style="Blue">
+    <Segment Name="TLp7" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="TL" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="Mrp7" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="Mr" />
+    </Segment>
+    <Segment Name="Mrp6" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="Mr" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="TLp6" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="TL" />
+    </Segment>
+    <Polygon Name="poly11" Fill="BlueFill2">
       <Dependency Name="p6" />
       <Dependency Name="Mr" />
       <Dependency Name="p8" />
       <Dependency Name="B" />
     </Polygon>
-    <Polygon Name="poly12" Style="Hexagon">
+    <Segment Name="Mrp8" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="Mr" />
+      <Dependency Name="p8" />
+    </Segment>
+    <Segment Name="Bp8" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p8" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="Bp6" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Polygon Name="poly12" Filled="false">
       <Dependency Name="TL" />
       <Dependency Name="TR" />
       <Dependency Name="Rv" />
@@ -98,6 +129,30 @@
       <Dependency Name="BL" />
       <Dependency Name="p2" />
     </Polygon>
+    <Segment Name="TLTR" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="TL" />
+      <Dependency Name="TR" />
+    </Segment>
+    <Segment Name="RvTR" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="TR" />
+      <Dependency Name="Rv" />
+    </Segment>
+    <Segment Name="Rvp1" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="Rv" />
+      <Dependency Name="p1" />
+    </Segment>
+    <Segment Name="BLp1" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="BL" />
+    </Segment>
+    <Segment Name="BLp2" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="BL" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="TLp2" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="TL" />
+    </Segment>
     <PointByCoordinates Name="p13" Visible="false" X="(BL.X + 6.5053823869)" Y="(BL.Y + 6.5053823869)">
       <Dependency Name="BL" />
     </PointByCoordinates>

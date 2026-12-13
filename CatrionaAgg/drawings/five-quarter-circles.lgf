@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Purple" Color="#00000000" StrokeWidth="2.5" Fill="#FFAD8BDF" Texture="FeltTip">
+    <FillStyle Name="Purple" Fill="#FFAD8BDF" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,8 +15,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Pink" Color="#00000000" StrokeWidth="2.5" Fill="#FFFEB8CF" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="Pink" Fill="#FFFEB8CF" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -25,7 +25,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="3">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -140,17 +140,17 @@
       <Dependency Name="p24" />
       <Dependency Name="p25" />
     </Polygon>
-    <Region Name="r27" Style="Purple" Operation="Difference">
+    <Region Name="r27" Fill="Purple" Operation="Difference">
       <Dependency Name="a16" />
       <Dependency Name="a15" />
       <Dependency Name="poly22" />
     </Region>
-    <Region Name="r28" Style="Pink" Operation="Difference">
+    <Region Name="r28" Fill="Pink" Operation="Difference">
       <Dependency Name="a17" />
       <Dependency Name="a16" />
       <Dependency Name="poly26" />
     </Region>
-    <Region Name="r29" Style="Purple" Operation="Difference">
+    <Region Name="r29" Fill="Purple" Operation="Difference">
       <Dependency Name="a18" />
       <Dependency Name="a17" />
     </Region>

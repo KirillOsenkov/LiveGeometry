@@ -3,8 +3,11 @@
   <Viewport Left="-5.7" Top="5.7" Right="5.7" Bottom="-5.7" />
   <Scene Left="-5.7" Top="5.7" Right="5.7" Bottom="-5.7" />
   <Styles>
-    <ShapeStyle Name="Yellow" Color="#FF1E1E1E" StrokeWidth="3" Fill="#FFFEFE1D" Texture="Crayon">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    <LineStyle Name="Yellow" Color="#FF1E1E1E" StrokeWidth="3">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="YellowFill" Fill="#FFFEFE1D" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFDFDF41" />
@@ -12,10 +15,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Paper" Color="#FF1E1E1E" StrokeWidth="3" Fill="#FFFFFFFF">
-      <Dark Color="#FFE6E6E6" Fill="#FF2B2B2B" />
-    </ShapeStyle>
+    </FillStyle>
+    <LineStyle Name="Paper" Color="#FF1E1E1E" StrokeWidth="3">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="PaperFill" Fill="#FFFFFFFF">
+      <Dark Fill="#FF2B2B2B" />
+    </FillStyle>
     <LineStyle Name="Green" Color="#FF20A000" StrokeWidth="2.5">
       <Dark Color="#FF0E5C00" />
     </LineStyle>
@@ -30,14 +36,14 @@
   <Figures>
     <PointByCoordinates Name="O" Visible="false" X="0" Y="0" />
     <PointByCoordinates Name="p1" Visible="false" X="5" Y="0" />
-    <Circle Name="c2" Style="Yellow">
+    <Circle Name="c2" Style="Yellow" Fill="YellowFill" Filled="true">
       <Dependency Name="O" />
       <Dependency Name="p1" />
     </Circle>
     <PointByCoordinates Name="M" Visible="false" X="0" Y="4" />
     <PointByCoordinates Name="p3" Visible="false" X="-3" Y="4" />
     <PointByCoordinates Name="p4" Visible="false" X="3" Y="4" />
-    <CircleSegment Name="a5" Style="Paper">
+    <CircleSegment Name="a5" Style="Paper" Fill="PaperFill">
       <Dependency Name="M" />
       <Dependency Name="p3" />
       <Dependency Name="p4" />

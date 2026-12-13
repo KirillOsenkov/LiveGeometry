@@ -3,7 +3,7 @@
   <Viewport Left="-5.7" Top="7.4082039325" Right="5.7" Bottom="-1.5" />
   <Scene Left="-5.7" Top="7.4082039325" Right="5.7" Bottom="-1.5" />
   <Styles>
-    <ShapeStyle Name="Blue" Color="#00000000" StrokeWidth="2.5" Fill="#FFD8F3FE" Texture="Crayon">
+    <FillStyle Name="Blue" Fill="#FFD8F3FE" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,13 +12,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Semicircle" Color="#FF4A8EEA" StrokeWidth="2.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Semicircle" Color="#FF4A8EEA" StrokeWidth="2.5">
       <Dark Color="#FFA4C6F4" />
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Arrow" Color="#FF4A8EEA" StrokeWidth="2.5">
       <Dark Color="#FFA4C6F4" />
     </LineStyle>
@@ -37,35 +37,63 @@
     <PointByCoordinates Name="M" Visible="false" X="0" Y="2.2360679775" />
     <PointByCoordinates Name="C" Visible="false" X="2.2360679775" Y="4.472135955" />
     <PointByCoordinates Name="T" Visible="false" X="0" Y="6.7082039325" />
-    <Polygon Name="poly1" Style="Blue">
+    <Polygon Name="poly1" Fill="Blue">
       <Dependency Name="P0" />
       <Dependency Name="M" />
       <Dependency Name="B" />
       <Dependency Name="A" />
     </Polygon>
-    <Polygon Name="poly2" Style="Blue">
+    <Polygon Name="poly2" Fill="Blue">
       <Dependency Name="M" />
       <Dependency Name="C" />
       <Dependency Name="T" />
       <Dependency Name="B" />
     </Polygon>
-    <CircleSegment Name="a3" Style="Semicircle">
+    <CircleSegment Name="a3" Style="Semicircle" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="E" />
       <Dependency Name="W" />
     </CircleSegment>
-    <Polygon Name="poly4" Style="Frame" Z="1">
+    <Polygon Name="poly4" Filled="false" Z="1">
       <Dependency Name="P0" />
       <Dependency Name="M" />
       <Dependency Name="B" />
       <Dependency Name="A" />
     </Polygon>
-    <Polygon Name="poly5" Style="Frame" Z="1">
+    <Segment Name="MP0" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="P0" />
+      <Dependency Name="M" />
+    </Segment>
+    <Segment Name="BM" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="M" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="AB" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="A" />
+    </Segment>
+    <Segment Name="AP0" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="P0" />
+    </Segment>
+    <Polygon Name="poly5" Filled="false" Z="1">
       <Dependency Name="M" />
       <Dependency Name="C" />
       <Dependency Name="T" />
       <Dependency Name="B" />
     </Polygon>
+    <Segment Name="CM" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="M" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="CT" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="T" />
+    </Segment>
+    <Segment Name="BT" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="T" />
+      <Dependency Name="B" />
+    </Segment>
     <Number Name="n6" Formula="distance(W, E)">
       <Dependency Name="W" />
       <Dependency Name="E" />

@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Pink" Color="#00000000" StrokeWidth="2.5" Fill="#FFFDBCD4" Texture="FeltTip">
+    <FillStyle Name="Pink" Fill="#FFFDBCD4" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,8 +15,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Purple" Color="#00000000" StrokeWidth="2.5" Fill="#FF8565C3" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="Purple" Fill="#FF8565C3" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -25,19 +25,19 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="LightBlue" Color="#FF7FC8F2" StrokeWidth="2.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="LightBlue" Color="#FF7FC8F2" StrokeWidth="2.5">
       <Dark Color="#FFA2D7F6" />
-    </ShapeStyle>
-    <ShapeStyle Name="Navy" Color="#FF262DAE" StrokeWidth="2.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Navy" Color="#FF262DAE" StrokeWidth="2.5">
       <Dark Color="#FFABAFED" />
-    </ShapeStyle>
-    <ShapeStyle Name="Magenta" Color="#FFE8509F" StrokeWidth="2.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Magenta" Color="#FFE8509F" StrokeWidth="2.5">
       <Dark Color="#FFF3A5CE" />
-    </ShapeStyle>
-    <ShapeStyle Name="DarkPurple" Color="#FF3A1470" StrokeWidth="3" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="DarkPurple" Color="#FF3A1470" StrokeWidth="3">
       <Dark Color="#FFC6A8F0" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="O" Visible="false" X="0" Y="0" />
@@ -89,7 +89,7 @@
       <Dependency Name="p7" />
       <Dependency Name="p6" />
     </Polygon>
-    <Region Name="r15" Style="Pink" Operation="Difference">
+    <Region Name="r15" Fill="Pink" Operation="Difference">
       <Dependency Name="poly13" />
       <Dependency Name="poly14" />
     </Region>
@@ -105,35 +105,99 @@
       <Dependency Name="p11" />
       <Dependency Name="p12" />
     </Polygon>
-    <Region Name="r18" Style="Purple" Operation="Difference">
+    <Region Name="r18" Fill="Purple" Operation="Difference">
       <Dependency Name="poly14" />
       <Dependency Name="poly13" />
       <Dependency Name="poly16" />
       <Dependency Name="poly17" />
     </Region>
-    <Polygon Name="poly19" Style="LightBlue">
+    <Polygon Name="poly19" Filled="false">
       <Dependency Name="K" />
       <Dependency Name="p10" />
       <Dependency Name="p11" />
       <Dependency Name="p12" />
     </Polygon>
-    <Polygon Name="poly20" Style="Navy">
+    <Segment Name="Kp10" Style="LightBlue" Step="GroupWithPrevious">
+      <Dependency Name="K" />
+      <Dependency Name="p10" />
+    </Segment>
+    <Segment Name="p10p11" Style="LightBlue" Step="GroupWithPrevious">
+      <Dependency Name="p10" />
+      <Dependency Name="p11" />
+    </Segment>
+    <Segment Name="p11p12" Style="LightBlue" Step="GroupWithPrevious">
+      <Dependency Name="p11" />
+      <Dependency Name="p12" />
+    </Segment>
+    <Segment Name="Kp12" Style="LightBlue" Step="GroupWithPrevious">
+      <Dependency Name="p12" />
+      <Dependency Name="K" />
+    </Segment>
+    <Polygon Name="poly20" Filled="false">
       <Dependency Name="p8" />
       <Dependency Name="P" />
       <Dependency Name="K" />
       <Dependency Name="p9" />
     </Polygon>
-    <Polygon Name="poly21" Style="Magenta">
+    <Segment Name="Pp8" Style="Navy" Step="GroupWithPrevious">
+      <Dependency Name="p8" />
+      <Dependency Name="P" />
+    </Segment>
+    <Segment Name="KP" Style="Navy" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="K" />
+    </Segment>
+    <Segment Name="Kp9" Style="Navy" Step="GroupWithPrevious">
+      <Dependency Name="K" />
+      <Dependency Name="p9" />
+    </Segment>
+    <Segment Name="p8p9" Style="Navy" Step="GroupWithPrevious">
+      <Dependency Name="p9" />
+      <Dependency Name="p8" />
+    </Segment>
+    <Polygon Name="poly21" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="K" />
       <Dependency Name="p1" />
       <Dependency Name="p2" />
     </Polygon>
-    <Polygon Name="poly22" Style="DarkPurple">
+    <Segment Name="KO" Style="Magenta" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="K" />
+    </Segment>
+    <Segment Name="Kp1" Style="Magenta" Step="GroupWithPrevious">
+      <Dependency Name="K" />
+      <Dependency Name="p1" />
+    </Segment>
+    <Segment Name="p1p2" Style="Magenta" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="Op2" Style="Magenta" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="O" />
+    </Segment>
+    <Polygon Name="poly22" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="P" />
       <Dependency Name="p7" />
       <Dependency Name="p6" />
     </Polygon>
+    <Segment Name="OP" Style="DarkPurple" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="P" />
+    </Segment>
+    <Segment Name="Pp7" Style="DarkPurple" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="p6p7" Style="DarkPurple" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="Op6" Style="DarkPurple" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="O" />
+    </Segment>
   </Figures>
 </Drawing>

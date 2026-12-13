@@ -6,8 +6,11 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Blue" Color="#FF0201BD" StrokeWidth="3.5" Fill="#FF7E83E1" Texture="Crayon">
-      <Dark Color="#FF9F9EFA" Texture="None">
+    <LineStyle Name="Blue" Color="#FF0201BD" StrokeWidth="3.5">
+      <Dark Color="#FF9F9EFA" />
+    </LineStyle>
+    <FillStyle Name="BlueFill2" Fill="#FF7E83E1" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF4E56E3" />
@@ -15,9 +18,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Lavender" Color="#FF0201BD" StrokeWidth="3.5" Fill="#FFD2DAF4" Texture="Crayon">
-      <Dark Color="#FF9F9EFA" Texture="None">
+    </FillStyle>
+    <LineStyle Name="Lavender" Color="#FF0201BD" StrokeWidth="3.5">
+      <Dark Color="#FF9F9EFA" />
+    </LineStyle>
+    <FillStyle Name="LavenderFill" Fill="#FFD2DAF4" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF8695C6" />
@@ -25,7 +31,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Arrow" Color="#FF1E1E1E" StrokeWidth="3">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -122,7 +128,7 @@
       <Dependency Name="p11" />
       <Dependency Name="b" />
     </PointByCoordinates>
-    <Polygon Name="poly18" Style="Blue">
+    <Polygon Name="poly18" Fill="BlueFill2">
       <Dependency Name="p5" />
       <Dependency Name="p6" />
       <Dependency Name="p7" />
@@ -130,7 +136,31 @@
       <Dependency Name="p9" />
       <Dependency Name="p10" />
     </Polygon>
-    <Polygon Name="poly19" Style="Lavender">
+    <Segment Name="p5p6" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p6p7" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="p7p8" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p8" />
+    </Segment>
+    <Segment Name="p8p9" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p8" />
+      <Dependency Name="p9" />
+    </Segment>
+    <Segment Name="p9p10" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p9" />
+      <Dependency Name="p10" />
+    </Segment>
+    <Segment Name="p5p10" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p10" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Polygon Name="poly19" Fill="LavenderFill">
       <Dependency Name="p12" />
       <Dependency Name="p13" />
       <Dependency Name="p14" />
@@ -138,6 +168,30 @@
       <Dependency Name="p16" />
       <Dependency Name="p17" />
     </Polygon>
+    <Segment Name="p12p13" Style="Lavender" Step="GroupWithPrevious">
+      <Dependency Name="p12" />
+      <Dependency Name="p13" />
+    </Segment>
+    <Segment Name="p13p14" Style="Lavender" Step="GroupWithPrevious">
+      <Dependency Name="p13" />
+      <Dependency Name="p14" />
+    </Segment>
+    <Segment Name="p14p15" Style="Lavender" Step="GroupWithPrevious">
+      <Dependency Name="p14" />
+      <Dependency Name="p15" />
+    </Segment>
+    <Segment Name="p15p16" Style="Lavender" Step="GroupWithPrevious">
+      <Dependency Name="p15" />
+      <Dependency Name="p16" />
+    </Segment>
+    <Segment Name="p16p17" Style="Lavender" Step="GroupWithPrevious">
+      <Dependency Name="p16" />
+      <Dependency Name="p17" />
+    </Segment>
+    <Segment Name="p12p17" Style="Lavender" Step="GroupWithPrevious">
+      <Dependency Name="p17" />
+      <Dependency Name="p12" />
+    </Segment>
     <PointByCoordinates Name="p20" Visible="false" X="(S.X + T.X) / 2" Y="(S.Y + T.Y) / 2">
       <Dependency Name="S" />
       <Dependency Name="T" />

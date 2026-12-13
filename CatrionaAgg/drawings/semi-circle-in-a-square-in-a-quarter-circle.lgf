@@ -3,8 +3,11 @@
   <Viewport Left="-0.3130495168" Top="4.7851854718" Right="4.7851854718" Bottom="-0.3130495168" />
   <Scene Left="-0.3130495168" Top="4.7851854718" Right="4.7851854718" Bottom="-0.3130495168" />
   <Styles>
-    <ShapeStyle Name="Blue" Color="#FF1040E0" StrokeWidth="3" Fill="#FF0AC2FA" Texture="Crayon">
-      <Dark Color="#FFA0B4F8" Texture="None">
+    <LineStyle Name="Blue" Color="#FF1040E0" StrokeWidth="3">
+      <Dark Color="#FFA0B4F8" />
+    </LineStyle>
+    <FillStyle Name="BlueFill2" Fill="#FF0AC2FA" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF3EB7DC" />
@@ -12,9 +15,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Orange" Color="#FFD0102A" StrokeWidth="3" Fill="#FFFCAD66" Texture="Crayon">
-      <Dark Color="#FFF8A0AC" Texture="None">
+    </FillStyle>
+    <LineStyle Name="Orange" Color="#FFD0102A" StrokeWidth="3">
+      <Dark Color="#FFF8A0AC" />
+    </LineStyle>
+    <FillStyle Name="OrangeFill2" Fill="#FFFCAD66" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFE8954A" />
@@ -22,10 +28,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <PointStyle Name="Dot13" Size="13" Fill="#FF1E1E1E" Color="#FF1E1E1E" StrokeWidth="1">
       <Dark Fill="#FFE6E6E6" Color="#FFE6E6E6" />
     </PointStyle>
@@ -45,22 +51,38 @@
     <PointByCoordinates Name="p4" Visible="false" X="4" Y="4" />
     <PointByCoordinates Name="p5" Visible="false" X="0" Y="4" />
     <PointByCoordinates Name="p6" Visible="false" X="2" Y="0" />
-    <CircleSector Name="a7" Style="Blue">
+    <CircleSector Name="a7" Style="Blue" Fill="BlueFill2">
       <Dependency Name="O" />
       <Dependency Name="p1" />
       <Dependency Name="p2" />
     </CircleSector>
-    <CircleSegment Name="a8" Style="Orange">
+    <CircleSegment Name="a8" Style="Orange" Fill="OrangeFill2">
       <Dependency Name="p6" />
       <Dependency Name="p3" />
       <Dependency Name="O" />
     </CircleSegment>
-    <Polygon Name="poly9" Style="Frame" Z="1">
+    <Polygon Name="poly9" Filled="false" Z="1">
       <Dependency Name="O" />
       <Dependency Name="p3" />
       <Dependency Name="p4" />
       <Dependency Name="p5" />
     </Polygon>
+    <Segment Name="Op3" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p3p4" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p4p5" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="Op5" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="O" />
+    </Segment>
     <PointByCoordinates Name="d10" Style="Dot13" X="2" Y="4" />
     <PointByCoordinates Name="d11" Style="Dot13" X="4" Y="2" />
     <Segment Name="s12" Style="Ink" Decoration="TwoTicks">

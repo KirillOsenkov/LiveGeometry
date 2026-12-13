@@ -12,9 +12,9 @@
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="3.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
-    <ShapeStyle Name="Circle" Color="#FF0E7BAD" StrokeWidth="4" IsFilled="false">
+    <LineStyle Name="Circle" Color="#FF0E7BAD" StrokeWidth="4">
       <Dark Color="#FFA1DCF7" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Red" Color="#FFF0703F" StrokeWidth="3">
       <Dark Color="#FFF8B9A0" />
     </LineStyle>

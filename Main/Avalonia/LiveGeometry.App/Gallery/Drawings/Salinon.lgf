@@ -6,9 +6,12 @@
     <LineStyle Name="Base" Color="#FF3B4250" StrokeWidth="2">
       <Dark Color="#FFD8DCE4" />
     </LineStyle>
-    <ShapeStyle Name="Salt" Fill="#D0F5C98A" Color="#FFB7791F" StrokeWidth="1.5">
-      <Dark Fill="#D0A06A1E" Color="#FFE8B45A" />
-    </ShapeStyle>
+    <LineStyle Name="Salt" Color="#FFB7791F" StrokeWidth="1.5">
+      <Dark Color="#FFE8B45A" />
+    </LineStyle>
+    <FillStyle Name="SaltFill" Fill="#D0F5C98A">
+      <Dark Fill="#D0A06A1E" />
+    </FillStyle>
     <LineStyle Name="Twin" Color="#FF2F7BD6" StrokeWidth="2">
       <Dark Color="#FF62AEFF" />
     </LineStyle>
@@ -67,7 +70,7 @@
       <Dependency Name="Left" />
       <Dependency Name="Right" />
     </Region>
-    <Region Name="Salinon" Style="Salt" Operation="Union">
+    <Region Name="Salinon" Style="Salt" Fill="SaltFill" Outlined="true" Operation="Union">
       <Dependency Name="Cut" />
       <Dependency Name="Middle" />
     </Region>

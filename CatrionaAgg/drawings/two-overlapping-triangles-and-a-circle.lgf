@@ -6,9 +6,12 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="RedWedge" Color="#FFFC3569" StrokeWidth="1" Fill="#FFFC3569">
-      <Dark Color="#FFFA9EB6" Fill="#FFFA9EB6" />
-    </ShapeStyle>
+    <LineStyle Name="RedWedge" Color="#FFFC3569" StrokeWidth="1">
+      <Dark Color="#FFFA9EB6" />
+    </LineStyle>
+    <FillStyle Name="RedWedgeFill" Fill="#FFFC3569">
+      <Dark Fill="#FFFA9EB6" />
+    </FillStyle>
     <LineStyle Name="Green" Color="#FF3EDD72" StrokeWidth="3.5">
       <Dark Color="#FFA8F0C0" />
     </LineStyle>
@@ -128,7 +131,7 @@
       <Dependency Name="A" />
       <Dependency Name="n14" />
     </PointByCoordinates>
-    <CircleSector Name="a17" Style="RedWedge">
+    <CircleSector Name="a17" Style="RedWedge" Fill="RedWedgeFill">
       <Dependency Name="T1" />
       <Dependency Name="p15" />
       <Dependency Name="p16" />
@@ -151,7 +154,7 @@
       <Dependency Name="T2" />
       <Dependency Name="n19" />
     </PointByCoordinates>
-    <CircleSector Name="a22" Style="RedWedge">
+    <CircleSector Name="a22" Style="RedWedge" Fill="RedWedgeFill">
       <Dependency Name="P" />
       <Dependency Name="p20" />
       <Dependency Name="p21" />
@@ -174,7 +177,7 @@
       <Dependency Name="F" />
       <Dependency Name="n24" />
     </PointByCoordinates>
-    <CircleSector Name="a27" Style="RedWedge">
+    <CircleSector Name="a27" Style="RedWedge" Fill="RedWedgeFill">
       <Dependency Name="T2" />
       <Dependency Name="p25" />
       <Dependency Name="p26" />

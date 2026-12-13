@@ -6,9 +6,9 @@
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="4">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Blue" Color="#FF1E0CA0" StrokeWidth="3.5">
       <Dark Color="#FFABA0F8" />
     </LineStyle>
@@ -47,12 +47,28 @@
     </PointByCoordinates>
     <PointByCoordinates Name="V1" Visible="false" X="46" Y="0" />
     <PointByCoordinates Name="V2" Visible="false" X="54" Y="0" />
-    <Polygon Name="poly3" Style="Frame">
+    <Polygon Name="poly3" Filled="false">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="T2" />
       <Dependency Name="T" />
     </Polygon>
+    <Segment Name="p1p2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="T2p2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="T2" />
+    </Segment>
+    <Segment Name="TT2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="T2" />
+      <Dependency Name="T" />
+    </Segment>
+    <Segment Name="Tp1" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="T" />
+      <Dependency Name="p1" />
+    </Segment>
     <Segment Name="s4" Style="Ink">
       <Dependency Name="T" />
       <Dependency Name="B" />

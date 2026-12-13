@@ -6,12 +6,18 @@
     <LineStyle Name="Crust" Color="#FFB7791F" StrokeWidth="3">
       <Dark Color="#FFE8B45A" />
     </LineStyle>
-    <ShapeStyle Name="Cheese" Fill="#E0FFD88C" Color="#FFC29A1E" StrokeWidth="1.5">
-      <Dark Fill="#E0A6610E" Color="#FFFFB84D" />
-    </ShapeStyle>
-    <ShapeStyle Name="Pepperoni" Fill="#E0F0A090" Color="#FFC0442A" StrokeWidth="1.5">
-      <Dark Fill="#E08A3020" Color="#FFFF8A70" />
-    </ShapeStyle>
+    <LineStyle Name="Cheese" Color="#FFC29A1E" StrokeWidth="1.5">
+      <Dark Color="#FFFFB84D" />
+    </LineStyle>
+    <FillStyle Name="CheeseFill" Fill="#E0FFD88C">
+      <Dark Fill="#E0A6610E" />
+    </FillStyle>
+    <LineStyle Name="Pepperoni" Color="#FFC0442A" StrokeWidth="1.5">
+      <Dark Color="#FFFF8A70" />
+    </LineStyle>
+    <FillStyle Name="PepperoniFill" Fill="#E0F0A090">
+      <Dark Fill="#E08A3020" />
+    </FillStyle>
     <PointStyle Name="Pivot" Fill="#FF3B4250" Color="#FFFFFFFF">
       <Dark Fill="#FFD8DCE4" Color="#FF202020" />
     </PointStyle>
@@ -109,35 +115,35 @@
       <Dependency Name="W7" />
       <Dependency Name="W0" />
     </Polygon>
-    <Region Name="S0" Style="Cheese" Operation="Intersection">
+    <Region Name="S0" Style="Cheese" Fill="CheeseFill" Outlined="true" Operation="Intersection">
       <Dependency Name="Pizza" />
       <Dependency Name="Wedge0" />
     </Region>
-    <Region Name="S1" Style="Pepperoni" Operation="Intersection">
+    <Region Name="S1" Style="Pepperoni" Fill="PepperoniFill" Outlined="true" Operation="Intersection">
       <Dependency Name="Pizza" />
       <Dependency Name="Wedge1" />
     </Region>
-    <Region Name="S2" Style="Cheese" Operation="Intersection">
+    <Region Name="S2" Style="Cheese" Fill="CheeseFill" Outlined="true" Operation="Intersection">
       <Dependency Name="Pizza" />
       <Dependency Name="Wedge2" />
     </Region>
-    <Region Name="S3" Style="Pepperoni" Operation="Intersection">
+    <Region Name="S3" Style="Pepperoni" Fill="PepperoniFill" Outlined="true" Operation="Intersection">
       <Dependency Name="Pizza" />
       <Dependency Name="Wedge3" />
     </Region>
-    <Region Name="S4" Style="Cheese" Operation="Intersection">
+    <Region Name="S4" Style="Cheese" Fill="CheeseFill" Outlined="true" Operation="Intersection">
       <Dependency Name="Pizza" />
       <Dependency Name="Wedge4" />
     </Region>
-    <Region Name="S5" Style="Pepperoni" Operation="Intersection">
+    <Region Name="S5" Style="Pepperoni" Fill="PepperoniFill" Outlined="true" Operation="Intersection">
       <Dependency Name="Pizza" />
       <Dependency Name="Wedge5" />
     </Region>
-    <Region Name="S6" Style="Cheese" Operation="Intersection">
+    <Region Name="S6" Style="Cheese" Fill="CheeseFill" Outlined="true" Operation="Intersection">
       <Dependency Name="Pizza" />
       <Dependency Name="Wedge6" />
     </Region>
-    <Region Name="S7" Style="Pepperoni" Operation="Intersection">
+    <Region Name="S7" Style="Pepperoni" Fill="PepperoniFill" Outlined="true" Operation="Intersection">
       <Dependency Name="Pizza" />
       <Dependency Name="Wedge7" />
     </Region>

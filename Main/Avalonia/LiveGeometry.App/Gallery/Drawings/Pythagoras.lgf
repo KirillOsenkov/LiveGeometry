@@ -11,16 +11,12 @@
     <LineStyle Name="11" Color="#FF000000" StrokeWidth="2">
       <Dark Color="#FFD1D1D1" />
     </LineStyle>
-    <ShapeStyle Name="13" Fill="#00FFFFFF" Color="#FF000000">
+    <LineStyle Name="13" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
+    </LineStyle>
     <PointStyle Name="14" Size="8" Fill="#FFFFFFFF" Color="#FF0000FF" StrokeWidth="0.7" />
-    <ShapeStyle Name="19" Fill="#80EA8895" Color="#FF000000">
-      <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
-    <ShapeStyle Name="20" Fill="#806A79FF" Color="#FF000000">
-      <Dark Color="#FFD1D1D1" />
-    </ShapeStyle>
+    <FillStyle Name="19" Fill="#80EA8895" />
+    <FillStyle Name="20" Fill="#806A79FF" />
   </Styles>
   <Figures>
     <FreePoint Name="A" X="1.9698789422" Y="-2.5737724046" />
@@ -209,19 +205,19 @@
       <Dependency Name="S" />
       <Dependency Name="C" />
     </AreaMeasurement>
-    <Polygon Name="ABMO" Style="19">
+    <Polygon Name="ABMO" Fill="19">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="M" />
       <Dependency Name="O" />
     </Polygon>
-    <Polygon Name="BCUW" Style="20">
+    <Polygon Name="BCUW" Fill="20">
       <Dependency Name="C" />
       <Dependency Name="B" />
       <Dependency Name="W" />
       <Dependency Name="U" />
     </Polygon>
-    <Polygon Name="ACSP" Style="20">
+    <Polygon Name="ACSP" Fill="20">
       <Dependency Name="A" />
       <Dependency Name="P" />
       <Dependency Name="S" />

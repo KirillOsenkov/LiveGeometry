@@ -3,12 +3,12 @@
   <Viewport Left="-0.28" Top="2.0120508076" Right="4.28" Bottom="-0.28" />
   <Scene Left="-0.28" Top="2.0120508076" Right="4.28" Bottom="-0.28" />
   <Styles>
-    <ShapeStyle Name="Yellow" Color="#FFFAEA20" StrokeWidth="3.5" IsFilled="false">
+    <LineStyle Name="Yellow" Color="#FFFAEA20" StrokeWidth="3.5">
       <Dark Color="#FFFAF39E" />
-    </ShapeStyle>
-    <ShapeStyle Name="Cyan" Color="#FF22DCEA" StrokeWidth="3.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Cyan" Color="#FF22DCEA" StrokeWidth="3.5">
       <Dark Color="#FFA2F0F6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Blue" Color="#FF0820EC" StrokeWidth="3.5">
       <Dark Color="#FF9EA8FA" />
     </LineStyle>
@@ -29,17 +29,41 @@
     <PointByCoordinates Name="p3" Visible="false" X="1" Y="1.7320508076" />
     <PointByCoordinates Name="p4" Visible="false" X="4" Y="0" />
     <PointByCoordinates Name="p5" Visible="false" X="3" Y="1.7320508076" />
-    <Polygon Name="poly6" Style="Yellow">
+    <Polygon Name="poly6" Filled="false">
       <Dependency Name="p2" />
       <Dependency Name="p4" />
       <Dependency Name="p5" />
       <Dependency Name="p3" />
     </Polygon>
-    <Polygon Name="poly7" Style="Cyan">
+    <Segment Name="p2p4" Style="Yellow" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p4p5" Style="Yellow" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="p3p5" Style="Yellow" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p2p3" Style="Cyan" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Polygon Name="poly7" Filled="false">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
     </Polygon>
+    <Segment Name="p1p2" Style="Cyan" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p1p3" Style="Cyan" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p1" />
+    </Segment>
     <PointByCoordinates Name="p8" Visible="false" X="1" Y="0.5773502692" />
     <PointByCoordinates Name="p9" Visible="false" X="1" Y="0" />
     <Circle Name="c10" Style="Blue">

@@ -15,8 +15,10 @@
     <LineStyle Name="PonzoBar" Color="#FFE0362B" StrokeWidth="6">
       <Dark Color="#FFFF6B5E" />
     </LineStyle>
-    <ShapeStyle Name="Middle" Fill="#FFF28C28" Color="#FFF28C28" />
-    <ShapeStyle Name="Around" Fill="#FF5E8BD0" Color="#FF5E8BD0" />
+    <LineStyle Name="Middle" Color="#FFF28C28" />
+    <FillStyle Name="MiddleFill" Fill="#FFF28C28" />
+    <LineStyle Name="Around" Color="#FF5E8BD0" />
+    <FillStyle Name="AroundFill" Fill="#FF5E8BD0" />
     <LineStyle Name="Guide" Color="#FF2E9E5B" StrokeWidth="1.25" Dash="Dash">
       <Dark Color="#FF5FD48A" />
     </LineStyle>
@@ -99,43 +101,43 @@
     </LengthMeasurement>
     <PointByCoordinates Name="EbbA" Visible="false" X="-6.3" Y="-2" />
     <PointByCoordinates Name="EbbARim" Visible="false" X="-5.7" Y="-2" />
-    <Circle Name="EbbMiddle1" Style="Middle">
+    <Circle Name="EbbMiddle1" Style="Middle" Fill="MiddleFill" Filled="true">
       <Dependency Name="EbbA" />
       <Dependency Name="EbbARim" />
     </Circle>
     <PointByCoordinates Name="EbbA1" Visible="false" X="-6.3" Y="-0.2" />
     <PointByCoordinates Name="EbbA1Rim" Visible="false" X="-5.2" Y="-0.2" />
-    <Circle Name="EbbBig1" Style="Around">
+    <Circle Name="EbbBig1" Style="Around" Fill="AroundFill" Filled="true">
       <Dependency Name="EbbA1" />
       <Dependency Name="EbbA1Rim" />
     </Circle>
     <PointByCoordinates Name="EbbA2" Visible="false" X="-4.741025" Y="-1.1" />
     <PointByCoordinates Name="EbbA2Rim" Visible="false" X="-3.641025" Y="-1.1" />
-    <Circle Name="EbbBig2" Style="Around">
+    <Circle Name="EbbBig2" Style="Around" Fill="AroundFill" Filled="true">
       <Dependency Name="EbbA2" />
       <Dependency Name="EbbA2Rim" />
     </Circle>
     <PointByCoordinates Name="EbbA3" Visible="false" X="-4.741025" Y="-2.9" />
     <PointByCoordinates Name="EbbA3Rim" Visible="false" X="-3.641025" Y="-2.9" />
-    <Circle Name="EbbBig3" Style="Around">
+    <Circle Name="EbbBig3" Style="Around" Fill="AroundFill" Filled="true">
       <Dependency Name="EbbA3" />
       <Dependency Name="EbbA3Rim" />
     </Circle>
     <PointByCoordinates Name="EbbA4" Visible="false" X="-6.3" Y="-3.8" />
     <PointByCoordinates Name="EbbA4Rim" Visible="false" X="-5.2" Y="-3.8" />
-    <Circle Name="EbbBig4" Style="Around">
+    <Circle Name="EbbBig4" Style="Around" Fill="AroundFill" Filled="true">
       <Dependency Name="EbbA4" />
       <Dependency Name="EbbA4Rim" />
     </Circle>
     <PointByCoordinates Name="EbbA5" Visible="false" X="-7.858975" Y="-2.9" />
     <PointByCoordinates Name="EbbA5Rim" Visible="false" X="-6.758975" Y="-2.9" />
-    <Circle Name="EbbBig5" Style="Around">
+    <Circle Name="EbbBig5" Style="Around" Fill="AroundFill" Filled="true">
       <Dependency Name="EbbA5" />
       <Dependency Name="EbbA5Rim" />
     </Circle>
     <PointByCoordinates Name="EbbA6" Visible="false" X="-7.858975" Y="-1.1" />
     <PointByCoordinates Name="EbbA6Rim" Visible="false" X="-6.758975" Y="-1.1" />
-    <Circle Name="EbbBig6" Style="Around">
+    <Circle Name="EbbBig6" Style="Around" Fill="AroundFill" Filled="true">
       <Dependency Name="EbbA6" />
       <Dependency Name="EbbA6Rim" />
     </Circle>
@@ -149,55 +151,55 @@
     <PointOnFigure Name="EbbBRim" Style="Handle" X="-0.9" Y="-2" Parameter="0.5">
       <Dependency Name="EbbRail" />
     </PointOnFigure>
-    <Circle Name="EbbMiddle2" Style="Middle">
+    <Circle Name="EbbMiddle2" Style="Middle" Fill="MiddleFill" Filled="true">
       <Dependency Name="EbbB" />
       <Dependency Name="EbbBRim" />
     </Circle>
     <PointByCoordinates Name="EbbB1" Visible="false" X="-1.5" Y="-1" />
     <PointByCoordinates Name="EbbB1Rim" Visible="false" X="-1.25" Y="-1" />
-    <Circle Name="EbbSmall1" Style="Around">
+    <Circle Name="EbbSmall1" Style="Around" Fill="AroundFill" Filled="true">
       <Dependency Name="EbbB1" />
       <Dependency Name="EbbB1Rim" />
     </Circle>
     <PointByCoordinates Name="EbbB2" Visible="false" X="-0.792893" Y="-1.292893" />
     <PointByCoordinates Name="EbbB2Rim" Visible="false" X="-0.542893" Y="-1.292893" />
-    <Circle Name="EbbSmall2" Style="Around">
+    <Circle Name="EbbSmall2" Style="Around" Fill="AroundFill" Filled="true">
       <Dependency Name="EbbB2" />
       <Dependency Name="EbbB2Rim" />
     </Circle>
     <PointByCoordinates Name="EbbB3" Visible="false" X="-0.5" Y="-2" />
     <PointByCoordinates Name="EbbB3Rim" Visible="false" X="-0.25" Y="-2" />
-    <Circle Name="EbbSmall3" Style="Around">
+    <Circle Name="EbbSmall3" Style="Around" Fill="AroundFill" Filled="true">
       <Dependency Name="EbbB3" />
       <Dependency Name="EbbB3Rim" />
     </Circle>
     <PointByCoordinates Name="EbbB4" Visible="false" X="-0.792893" Y="-2.707107" />
     <PointByCoordinates Name="EbbB4Rim" Visible="false" X="-0.542893" Y="-2.707107" />
-    <Circle Name="EbbSmall4" Style="Around">
+    <Circle Name="EbbSmall4" Style="Around" Fill="AroundFill" Filled="true">
       <Dependency Name="EbbB4" />
       <Dependency Name="EbbB4Rim" />
     </Circle>
     <PointByCoordinates Name="EbbB5" Visible="false" X="-1.5" Y="-3" />
     <PointByCoordinates Name="EbbB5Rim" Visible="false" X="-1.25" Y="-3" />
-    <Circle Name="EbbSmall5" Style="Around">
+    <Circle Name="EbbSmall5" Style="Around" Fill="AroundFill" Filled="true">
       <Dependency Name="EbbB5" />
       <Dependency Name="EbbB5Rim" />
     </Circle>
     <PointByCoordinates Name="EbbB6" Visible="false" X="-2.207107" Y="-2.707107" />
     <PointByCoordinates Name="EbbB6Rim" Visible="false" X="-1.957107" Y="-2.707107" />
-    <Circle Name="EbbSmall6" Style="Around">
+    <Circle Name="EbbSmall6" Style="Around" Fill="AroundFill" Filled="true">
       <Dependency Name="EbbB6" />
       <Dependency Name="EbbB6Rim" />
     </Circle>
     <PointByCoordinates Name="EbbB7" Visible="false" X="-2.5" Y="-2" />
     <PointByCoordinates Name="EbbB7Rim" Visible="false" X="-2.25" Y="-2" />
-    <Circle Name="EbbSmall7" Style="Around">
+    <Circle Name="EbbSmall7" Style="Around" Fill="AroundFill" Filled="true">
       <Dependency Name="EbbB7" />
       <Dependency Name="EbbB7Rim" />
     </Circle>
     <PointByCoordinates Name="EbbB8" Visible="false" X="-2.207107" Y="-1.292893" />
     <PointByCoordinates Name="EbbB8Rim" Visible="false" X="-1.957107" Y="-1.292893" />
-    <Circle Name="EbbSmall8" Style="Around">
+    <Circle Name="EbbSmall8" Style="Around" Fill="AroundFill" Filled="true">
       <Dependency Name="EbbB8" />
       <Dependency Name="EbbB8Rim" />
     </Circle>

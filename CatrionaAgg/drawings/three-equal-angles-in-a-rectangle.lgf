@@ -3,7 +3,7 @@
   <Viewport Left="-0.3637306696" Top="3.3637306696" Right="5.5598830923" Bottom="-0.3637306696" />
   <Scene Left="-0.3637306696" Top="3.3637306696" Right="5.5598830923" Bottom="-0.3637306696" />
   <Styles>
-    <ShapeStyle Name="Red" Color="#00000000" StrokeWidth="2.5" Fill="#FFE386A6" Texture="Crayon">
+    <FillStyle Name="Red" Fill="#FFE386A6" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,13 +12,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="RedLine" Color="#FFCE0204" StrokeWidth="4">
       <Dark Color="#FFFA9E9F" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FFCE0204" StrokeWidth="4" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FFCE0204" StrokeWidth="4">
       <Dark Color="#FFFA9E9F" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Mark" Color="#FFCE0204" StrokeWidth="3">
       <Dark Color="#FFFA9E9F" />
     </LineStyle>
@@ -29,7 +29,7 @@
     <PointByCoordinates Name="P" Visible="false" X="3.4641016151" Y="0" />
     <PointByCoordinates Name="p1" Visible="false" X="0" Y="3" />
     <PointByCoordinates Name="p2" Visible="false" X="5.1961524227" Y="0" />
-    <Polygon Name="poly3" Style="Red">
+    <Polygon Name="poly3" Fill="Red">
       <Dependency Name="O" />
       <Dependency Name="P" />
       <Dependency Name="V" />
@@ -42,12 +42,28 @@
       <Dependency Name="P" />
       <Dependency Name="V" />
     </Segment>
-    <Polygon Name="poly6" Style="Frame">
+    <Polygon Name="poly6" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="p2" />
       <Dependency Name="V" />
       <Dependency Name="p1" />
     </Polygon>
+    <Segment Name="Op2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="Vp2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="V" />
+    </Segment>
+    <Segment Name="Vp1" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="V" />
+      <Dependency Name="p1" />
+    </Segment>
+    <Segment Name="Op1" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="O" />
+    </Segment>
     <Number Name="n7" Formula="distance(V, p1)">
       <Dependency Name="V" />
       <Dependency Name="p1" />

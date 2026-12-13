@@ -2,14 +2,17 @@
 <Drawing Version="1">
   <Viewport Left="-6" Top="4" Right="6" Bottom="-4" />
   <Styles>
-    <ShapeStyle Name="HatMain" Color="#FF3A3F47" StrokeWidth="1.5">
+    <LineStyle Name="HatMain" Color="#FF3A3F47" StrokeWidth="1.5">
+      <Dark Color="#FF101215" />
+    </LineStyle>
+    <FillStyle Name="HatMainFill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFFFA375" />
           <GradientStop Color="#FFFF7448" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#FF101215">
+      <Dark>
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFFFD27A" />
@@ -17,15 +20,18 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="HatFlipped" Color="#FF3A3F47" StrokeWidth="1.5">
+    </FillStyle>
+    <LineStyle Name="HatFlipped" Color="#FF3A3F47" StrokeWidth="1.5">
+      <Dark Color="#FF101215" />
+    </LineStyle>
+    <FillStyle Name="HatFlippedFill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FF9B7EE8" />
           <GradientStop Color="#FF5B3BB0" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#FF101215">
+      <Dark>
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFD6B4FF" />
@@ -33,15 +39,18 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Hat1" Color="#FF3A3F47" StrokeWidth="1.5">
+    </FillStyle>
+    <LineStyle Name="Hat1" Color="#FF3A3F47" StrokeWidth="1.5">
+      <Dark Color="#FF101215" />
+    </LineStyle>
+    <FillStyle Name="Hat1Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFD3EBFC" />
           <GradientStop Color="#FFA6D0F2" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#FF101215">
+      <Dark>
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF36C0FA" />
@@ -49,15 +58,18 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Hat2" Color="#FF3A3F47" StrokeWidth="1.5">
+    </FillStyle>
+    <LineStyle Name="Hat2" Color="#FF3A3F47" StrokeWidth="1.5">
+      <Dark Color="#FF101215" />
+    </LineStyle>
+    <FillStyle Name="Hat2Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFDDF3D6" />
           <GradientStop Color="#FFB2DFA9" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#FF101215">
+      <Dark>
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF8FDFFF" />
@@ -65,15 +77,18 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Hat3" Color="#FF3A3F47" StrokeWidth="1.5">
+    </FillStyle>
+    <LineStyle Name="Hat3" Color="#FF3A3F47" StrokeWidth="1.5">
+      <Dark Color="#FF101215" />
+    </LineStyle>
+    <FillStyle Name="Hat3Fill">
       <Fill>
         <LinearGradientBrush>
           <GradientStop Color="#FFFFF2C8" />
           <GradientStop Color="#FFF5D98A" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-      <Dark Color="#FF101215">
+      <Dark>
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF3FE0C0" />
@@ -81,7 +96,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="KiteLine" Color="#B0FFFFFF">
       <Dark Color="#80FFFFFF" />
     </LineStyle>
@@ -933,7 +948,7 @@
       <Dependency Name="B" />
       <Dependency Name="C" />
     </PointByCoordinates>
-    <Polygon Name="Hat2" Style="Hat2">
+    <Polygon Name="Hat2" Fill="Hat2Fill">
       <Dependency Name="P4_0" />
       <Dependency Name="P2_1" />
       <Dependency Name="B" />
@@ -948,7 +963,59 @@
       <Dependency Name="P6_0" />
       <Dependency Name="P5_1" />
     </Polygon>
-    <Polygon Name="Hat3" Style="Hat1">
+    <Segment Name="P4_0P2_1" Style="HatMain" Step="GroupWithPrevious">
+      <Dependency Name="P4_0" />
+      <Dependency Name="P2_1" />
+    </Segment>
+    <Segment Name="BP2_1" Style="HatMain" Step="GroupWithPrevious">
+      <Dependency Name="P2_1" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BP4_m2" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="P4_m2" />
+    </Segment>
+    <Segment Name="P4_m2P5_m2" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P4_m2" />
+      <Dependency Name="P5_m2" />
+    </Segment>
+    <Segment Name="P5_m2P6_m4" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P5_m2" />
+      <Dependency Name="P6_m4" />
+    </Segment>
+    <Segment Name="P6_m4P8_m5" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P6_m4" />
+      <Dependency Name="P8_m5" />
+    </Segment>
+    <Segment Name="P8_m4P8_m5" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P8_m5" />
+      <Dependency Name="P8_m4" />
+    </Segment>
+    <Segment Name="P7_m3P8_m4" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P8_m4" />
+      <Dependency Name="P7_m3" />
+    </Segment>
+    <Segment Name="P8_m2P7_m3" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P7_m3" />
+      <Dependency Name="P8_m2" />
+    </Segment>
+    <Segment Name="P7_0P8_m2" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P8_m2" />
+      <Dependency Name="P7_0" />
+    </Segment>
+    <Segment Name="P6_0P7_0" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P7_0" />
+      <Dependency Name="P6_0" />
+    </Segment>
+    <Segment Name="P6_0P5_1" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P6_0" />
+      <Dependency Name="P5_1" />
+    </Segment>
+    <Segment Name="P4_0P5_1" Style="HatMain" Step="GroupWithPrevious">
+      <Dependency Name="P5_1" />
+      <Dependency Name="P4_0" />
+    </Segment>
+    <Polygon Name="Hat3" Fill="Hat1Fill">
       <Dependency Name="Pm4_4" />
       <Dependency Name="Pm6_5" />
       <Dependency Name="Pm6_4" />
@@ -963,7 +1030,59 @@
       <Dependency Name="Pm2_4" />
       <Dependency Name="Pm3_5" />
     </Polygon>
-    <Polygon Name="Hat4" Style="Hat3">
+    <Segment Name="Pm4_4Pm6_5" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="Pm4_4" />
+      <Dependency Name="Pm6_5" />
+    </Segment>
+    <Segment Name="Pm6_4Pm6_5" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="Pm6_5" />
+      <Dependency Name="Pm6_4" />
+    </Segment>
+    <Segment Name="Pm4_2Pm6_4" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="Pm6_4" />
+      <Dependency Name="Pm4_2" />
+    </Segment>
+    <Segment Name="Pm3_2Pm4_2" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="Pm4_2" />
+      <Dependency Name="Pm3_2" />
+    </Segment>
+    <Segment Name="Pm2_0Pm3_2" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="Pm3_2" />
+      <Dependency Name="Pm2_0" />
+    </Segment>
+    <Segment Name="Pm2_0P0_m1" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="Pm2_0" />
+      <Dependency Name="P0_m1" />
+    </Segment>
+    <Segment Name="AP0_m1" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P0_m1" />
+      <Dependency Name="A" />
+    </Segment>
+    <Segment Name="APm1_1" Style="HatMain" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="Pm1_1" />
+    </Segment>
+    <Segment Name="CPm1_1" Style="HatMain" Step="GroupWithPrevious">
+      <Dependency Name="Pm1_1" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="CPm1_4" Style="HatMain" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="Pm1_4" />
+    </Segment>
+    <Segment Name="Pm1_4Pm2_4" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="Pm1_4" />
+      <Dependency Name="Pm2_4" />
+    </Segment>
+    <Segment Name="Pm2_4Pm3_5" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="Pm2_4" />
+      <Dependency Name="Pm3_5" />
+    </Segment>
+    <Segment Name="Pm4_4Pm3_5" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="Pm3_5" />
+      <Dependency Name="Pm4_4" />
+    </Segment>
+    <Polygon Name="Hat4" Fill="Hat3Fill">
       <Dependency Name="P2_4" />
       <Dependency Name="P3_2" />
       <Dependency Name="P4_2" />
@@ -978,7 +1097,59 @@
       <Dependency Name="P0_6" />
       <Dependency Name="P0_5" />
     </Polygon>
-    <Polygon Name="Hat5" Style="Hat1">
+    <Segment Name="P3_2P2_4" Style="HatMain" Step="GroupWithPrevious">
+      <Dependency Name="P2_4" />
+      <Dependency Name="P3_2" />
+    </Segment>
+    <Segment Name="P3_2P4_2" Style="HatMain" Step="GroupWithPrevious">
+      <Dependency Name="P3_2" />
+      <Dependency Name="P4_2" />
+    </Segment>
+    <Segment Name="P4_2P4_4" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P4_2" />
+      <Dependency Name="P4_4" />
+    </Segment>
+    <Segment Name="P4_4P3_5" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P4_4" />
+      <Dependency Name="P3_5" />
+    </Segment>
+    <Segment Name="P3_5P4_6" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P3_5" />
+      <Dependency Name="P4_6" />
+    </Segment>
+    <Segment Name="P4_6P3_8" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P4_6" />
+      <Dependency Name="P3_8" />
+    </Segment>
+    <Segment Name="P2_8P3_8" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P3_8" />
+      <Dependency Name="P2_8" />
+    </Segment>
+    <Segment Name="P2_7P2_8" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P2_8" />
+      <Dependency Name="P2_7" />
+    </Segment>
+    <Segment Name="P2_7P0_8" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P2_7" />
+      <Dependency Name="P0_8" />
+    </Segment>
+    <Segment Name="Pm1_7P0_8" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P0_8" />
+      <Dependency Name="Pm1_7" />
+    </Segment>
+    <Segment Name="P0_6Pm1_7" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="Pm1_7" />
+      <Dependency Name="P0_6" />
+    </Segment>
+    <Segment Name="P0_5P0_6" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P0_6" />
+      <Dependency Name="P0_5" />
+    </Segment>
+    <Segment Name="P2_4P0_5" Style="HatMain" Step="GroupWithPrevious">
+      <Dependency Name="P0_5" />
+      <Dependency Name="P2_4" />
+    </Segment>
+    <Polygon Name="Hat5" Fill="Hat1Fill">
       <Dependency Name="Pm2_6" />
       <Dependency Name="Pm1_4" />
       <Dependency Name="P0_4" />
@@ -993,7 +1164,51 @@
       <Dependency Name="Pm4_8" />
       <Dependency Name="Pm4_7" />
     </Polygon>
-    <Polygon Name="Hat6" Style="Hat3">
+    <Segment Name="Pm1_4Pm2_6" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="Pm2_6" />
+      <Dependency Name="Pm1_4" />
+    </Segment>
+    <Segment Name="P0_4Pm1_4" Style="HatMain" Step="GroupWithPrevious">
+      <Dependency Name="Pm1_4" />
+      <Dependency Name="P0_4" />
+    </Segment>
+    <Segment Name="P0_4P0_6" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P0_4" />
+      <Dependency Name="P0_6" />
+    </Segment>
+    <Segment Name="P0_8Pm1_10" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P0_8" />
+      <Dependency Name="Pm1_10" />
+    </Segment>
+    <Segment Name="Pm1_10Pm2_10" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="Pm1_10" />
+      <Dependency Name="Pm2_10" />
+    </Segment>
+    <Segment Name="Pm2_9Pm2_10" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="Pm2_10" />
+      <Dependency Name="Pm2_9" />
+    </Segment>
+    <Segment Name="Pm2_9Pm4_10" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="Pm2_9" />
+      <Dependency Name="Pm4_10" />
+    </Segment>
+    <Segment Name="Pm5_9Pm4_10" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="Pm4_10" />
+      <Dependency Name="Pm5_9" />
+    </Segment>
+    <Segment Name="Pm4_8Pm5_9" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="Pm5_9" />
+      <Dependency Name="Pm4_8" />
+    </Segment>
+    <Segment Name="Pm4_7Pm4_8" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="Pm4_8" />
+      <Dependency Name="Pm4_7" />
+    </Segment>
+    <Segment Name="Pm2_6Pm4_7" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="Pm4_7" />
+      <Dependency Name="Pm2_6" />
+    </Segment>
+    <Polygon Name="Hat6" Fill="Hat3Fill">
       <Dependency Name="P2_m2" />
       <Dependency Name="P3_m1" />
       <Dependency Name="B" />
@@ -1008,7 +1223,51 @@
       <Dependency Name="P2_m4" />
       <Dependency Name="P3_m4" />
     </Polygon>
-    <Polygon Name="Hat7" Style="HatFlipped">
+    <Segment Name="P3_m1P2_m2" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P2_m2" />
+      <Dependency Name="P3_m1" />
+    </Segment>
+    <Segment Name="BP3_m1" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P3_m1" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="AB" Style="HatMain" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="A" />
+    </Segment>
+    <Segment Name="Pm2_0Pm3_m1" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="Pm2_0" />
+      <Dependency Name="Pm3_m1" />
+    </Segment>
+    <Segment Name="Pm3_m1Pm2_m2" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="Pm3_m1" />
+      <Dependency Name="Pm2_m2" />
+    </Segment>
+    <Segment Name="Pm1_m2Pm2_m2" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="Pm2_m2" />
+      <Dependency Name="Pm1_m2" />
+    </Segment>
+    <Segment Name="Pm1_m2P0_m4" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="Pm1_m2" />
+      <Dependency Name="P0_m4" />
+    </Segment>
+    <Segment Name="P0_m4P2_m5" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P0_m4" />
+      <Dependency Name="P2_m5" />
+    </Segment>
+    <Segment Name="P2_m4P2_m5" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P2_m5" />
+      <Dependency Name="P2_m4" />
+    </Segment>
+    <Segment Name="P2_m4P3_m4" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P2_m4" />
+      <Dependency Name="P3_m4" />
+    </Segment>
+    <Segment Name="P2_m2P3_m4" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P3_m4" />
+      <Dependency Name="P2_m2" />
+    </Segment>
+    <Polygon Name="Hat7" Fill="HatFlippedFill">
       <Dependency Name="Pm6_8" />
       <Dependency Name="Pm7_10" />
       <Dependency Name="Pm6_10" />
@@ -1023,7 +1282,31 @@
       <Dependency Name="Pm6_6" />
       <Dependency Name="Pm7_7" />
     </Polygon>
-    <Polygon Name="Hat8" Style="Hat1">
+    <Segment Name="Pm6_8Pm7_10" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="Pm6_8" />
+      <Dependency Name="Pm7_10" />
+    </Segment>
+    <Segment Name="Pm6_10Pm7_10" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="Pm7_10" />
+      <Dependency Name="Pm6_10" />
+    </Segment>
+    <Segment Name="Pm4_8Pm6_10" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="Pm6_10" />
+      <Dependency Name="Pm4_8" />
+    </Segment>
+    <Segment Name="Pm6_5Pm6_6" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="Pm6_5" />
+      <Dependency Name="Pm6_6" />
+    </Segment>
+    <Segment Name="Pm6_6Pm7_7" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="Pm6_6" />
+      <Dependency Name="Pm7_7" />
+    </Segment>
+    <Segment Name="Pm7_7Pm6_8" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="Pm7_7" />
+      <Dependency Name="Pm6_8" />
+    </Segment>
+    <Polygon Name="Hat8" Fill="Hat1Fill">
       <Dependency Name="P6_2" />
       <Dependency Name="P4_3" />
       <Dependency Name="P4_2" />
@@ -1038,7 +1321,51 @@
       <Dependency Name="P8_2" />
       <Dependency Name="P7_3" />
     </Polygon>
-    <Polygon Name="Hat9" Style="HatFlipped">
+    <Segment Name="P6_2P4_3" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P6_2" />
+      <Dependency Name="P4_3" />
+    </Segment>
+    <Segment Name="P4_2P4_3" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P4_3" />
+      <Dependency Name="P4_2" />
+    </Segment>
+    <Segment Name="P6_0P4_2" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P4_2" />
+      <Dependency Name="P6_0" />
+    </Segment>
+    <Segment Name="P8_m2P10_m3" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P8_m2" />
+      <Dependency Name="P10_m3" />
+    </Segment>
+    <Segment Name="P10_m2P10_m3" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P10_m3" />
+      <Dependency Name="P10_m2" />
+    </Segment>
+    <Segment Name="P9_m1P10_m2" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P10_m2" />
+      <Dependency Name="P9_m1" />
+    </Segment>
+    <Segment Name="P10_0P9_m1" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P9_m1" />
+      <Dependency Name="P10_0" />
+    </Segment>
+    <Segment Name="P10_0P9_2" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P10_0" />
+      <Dependency Name="P9_2" />
+    </Segment>
+    <Segment Name="P8_2P9_2" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P9_2" />
+      <Dependency Name="P8_2" />
+    </Segment>
+    <Segment Name="P8_2P7_3" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P8_2" />
+      <Dependency Name="P7_3" />
+    </Segment>
+    <Segment Name="P6_2P7_3" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P7_3" />
+      <Dependency Name="P6_2" />
+    </Segment>
+    <Polygon Name="Hat9" Fill="HatFlippedFill">
       <Dependency Name="P6_m4" />
       <Dependency Name="P8_m5" />
       <Dependency Name="P8_m6" />
@@ -1053,7 +1380,31 @@
       <Dependency Name="P4_m2" />
       <Dependency Name="P5_m2" />
     </Polygon>
-    <Polygon Name="Hat10" Style="HatFlipped">
+    <Segment Name="P8_m5P8_m6" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P8_m5" />
+      <Dependency Name="P8_m6" />
+    </Segment>
+    <Segment Name="P6_m6P8_m6" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P8_m6" />
+      <Dependency Name="P6_m6" />
+    </Segment>
+    <Segment Name="P5_m5P6_m6" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P6_m6" />
+      <Dependency Name="P5_m5" />
+    </Segment>
+    <Segment Name="P5_m5P4_m6" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P5_m5" />
+      <Dependency Name="P4_m6" />
+    </Segment>
+    <Segment Name="P2_m5P4_m6" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P4_m6" />
+      <Dependency Name="P2_m5" />
+    </Segment>
+    <Segment Name="P3_m1P4_m2" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P3_m1" />
+      <Dependency Name="P4_m2" />
+    </Segment>
+    <Polygon Name="Hat10" Fill="HatFlippedFill">
       <Dependency Name="P4_6" />
       <Dependency Name="P3_8" />
       <Dependency Name="P4_8" />
@@ -1068,7 +1419,31 @@
       <Dependency Name="P4_4" />
       <Dependency Name="P3_5" />
     </Polygon>
-    <Polygon Name="Hat11" Style="Hat2">
+    <Segment Name="P3_8P4_8" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P3_8" />
+      <Dependency Name="P4_8" />
+    </Segment>
+    <Segment Name="P6_6P4_8" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P4_8" />
+      <Dependency Name="P6_6" />
+    </Segment>
+    <Segment Name="P6_5P6_6" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P6_6" />
+      <Dependency Name="P6_5" />
+    </Segment>
+    <Segment Name="P8_4P6_5" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P6_5" />
+      <Dependency Name="P8_4" />
+    </Segment>
+    <Segment Name="P9_2P8_4" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P8_4" />
+      <Dependency Name="P9_2" />
+    </Segment>
+    <Segment Name="P4_3P4_4" Style="HatFlipped" Step="GroupWithPrevious">
+      <Dependency Name="P4_3" />
+      <Dependency Name="P4_4" />
+    </Segment>
+    <Polygon Name="Hat11" Fill="Hat2Fill">
       <Dependency Name="Pm4_m2" />
       <Dependency Name="Pm3_m4" />
       <Dependency Name="Pm2_m4" />
@@ -1083,7 +1458,43 @@
       <Dependency Name="Pm6_0" />
       <Dependency Name="Pm6_m1" />
     </Polygon>
-    <Polygon Name="Hat12" Style="Hat2">
+    <Segment Name="Pm4_m2Pm3_m4" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="Pm4_m2" />
+      <Dependency Name="Pm3_m4" />
+    </Segment>
+    <Segment Name="Pm2_m4Pm3_m4" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="Pm3_m4" />
+      <Dependency Name="Pm2_m4" />
+    </Segment>
+    <Segment Name="Pm2_m2Pm2_m4" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="Pm2_m4" />
+      <Dependency Name="Pm2_m2" />
+    </Segment>
+    <Segment Name="Pm4_1Pm4_2" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="Pm4_2" />
+      <Dependency Name="Pm4_1" />
+    </Segment>
+    <Segment Name="Pm4_1Pm6_2" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="Pm4_1" />
+      <Dependency Name="Pm6_2" />
+    </Segment>
+    <Segment Name="Pm7_1Pm6_2" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="Pm6_2" />
+      <Dependency Name="Pm7_1" />
+    </Segment>
+    <Segment Name="Pm6_0Pm7_1" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="Pm7_1" />
+      <Dependency Name="Pm6_0" />
+    </Segment>
+    <Segment Name="Pm6_0Pm6_m1" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="Pm6_0" />
+      <Dependency Name="Pm6_m1" />
+    </Segment>
+    <Segment Name="Pm6_m1Pm4_m2" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="Pm6_m1" />
+      <Dependency Name="Pm4_m2" />
+    </Segment>
+    <Polygon Name="Hat12" Fill="Hat2Fill">
       <Dependency Name="P2_10" />
       <Dependency Name="P3_11" />
       <Dependency Name="P2_12" />
@@ -1098,7 +1509,39 @@
       <Dependency Name="P2_8" />
       <Dependency Name="P3_8" />
     </Polygon>
-    <Polygon Name="Hat13" Style="Hat3">
+    <Segment Name="P2_10P3_11" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P2_10" />
+      <Dependency Name="P3_11" />
+    </Segment>
+    <Segment Name="P3_11P2_12" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P3_11" />
+      <Dependency Name="P2_12" />
+    </Segment>
+    <Segment Name="P0_12P2_12" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P2_12" />
+      <Dependency Name="P0_12" />
+    </Segment>
+    <Segment Name="P0_11P0_12" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P0_12" />
+      <Dependency Name="P0_11" />
+    </Segment>
+    <Segment Name="P0_11Pm2_12" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P0_11" />
+      <Dependency Name="Pm2_12" />
+    </Segment>
+    <Segment Name="Pm3_11Pm2_12" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="Pm2_12" />
+      <Dependency Name="Pm3_11" />
+    </Segment>
+    <Segment Name="Pm2_10Pm3_11" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="Pm3_11" />
+      <Dependency Name="Pm2_10" />
+    </Segment>
+    <Segment Name="P3_8P2_10" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P3_8" />
+      <Dependency Name="P2_10" />
+    </Segment>
+    <Polygon Name="Hat13" Fill="Hat3Fill">
       <Dependency Name="P10_m6" />
       <Dependency Name="P11_m8" />
       <Dependency Name="P12_m8" />
@@ -1113,7 +1556,39 @@
       <Dependency Name="P8_m4" />
       <Dependency Name="P8_m5" />
     </Polygon>
-    <Polygon Name="Hat14" Style="Hat3">
+    <Segment Name="P10_m6P11_m8" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P10_m6" />
+      <Dependency Name="P11_m8" />
+    </Segment>
+    <Segment Name="P11_m8P12_m8" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P11_m8" />
+      <Dependency Name="P12_m8" />
+    </Segment>
+    <Segment Name="P12_m6P12_m8" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P12_m8" />
+      <Dependency Name="P12_m6" />
+    </Segment>
+    <Segment Name="P11_m5P12_m6" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P12_m6" />
+      <Dependency Name="P11_m5" />
+    </Segment>
+    <Segment Name="P12_m4P11_m5" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P11_m5" />
+      <Dependency Name="P12_m4" />
+    </Segment>
+    <Segment Name="P11_m2P12_m4" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P12_m4" />
+      <Dependency Name="P11_m2" />
+    </Segment>
+    <Segment Name="P10_m2P11_m2" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P11_m2" />
+      <Dependency Name="P10_m2" />
+    </Segment>
+    <Segment Name="P8_m5P10_m6" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P8_m5" />
+      <Dependency Name="P10_m6" />
+    </Segment>
+    <Polygon Name="Hat14" Fill="Hat3Fill">
       <Dependency Name="Pm6_2" />
       <Dependency Name="Pm4_1" />
       <Dependency Name="Pm4_2" />
@@ -1128,7 +1603,43 @@
       <Dependency Name="Pm8_2" />
       <Dependency Name="Pm7_1" />
     </Polygon>
-    <Polygon Name="Hat15" Style="Hat1">
+    <Segment Name="Pm6_4Pm7_4" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="Pm6_4" />
+      <Dependency Name="Pm7_4" />
+    </Segment>
+    <Segment Name="Pm7_4Pm8_6" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="Pm7_4" />
+      <Dependency Name="Pm8_6" />
+    </Segment>
+    <Segment Name="Pm8_6Pm10_7" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="Pm8_6" />
+      <Dependency Name="Pm10_7" />
+    </Segment>
+    <Segment Name="Pm10_6Pm10_7" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="Pm10_7" />
+      <Dependency Name="Pm10_6" />
+    </Segment>
+    <Segment Name="Pm9_5Pm10_6" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="Pm10_6" />
+      <Dependency Name="Pm9_5" />
+    </Segment>
+    <Segment Name="Pm10_4Pm9_5" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="Pm9_5" />
+      <Dependency Name="Pm10_4" />
+    </Segment>
+    <Segment Name="Pm9_2Pm10_4" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="Pm10_4" />
+      <Dependency Name="Pm9_2" />
+    </Segment>
+    <Segment Name="Pm8_2Pm9_2" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="Pm9_2" />
+      <Dependency Name="Pm8_2" />
+    </Segment>
+    <Segment Name="Pm7_1Pm8_2" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="Pm8_2" />
+      <Dependency Name="Pm7_1" />
+    </Segment>
+    <Polygon Name="Hat15" Fill="Hat1Fill">
       <Dependency Name="P0_m4" />
       <Dependency Name="Pm1_m2" />
       <Dependency Name="Pm2_m2" />
@@ -1143,7 +1654,43 @@
       <Dependency Name="P2_m6" />
       <Dependency Name="P2_m5" />
     </Polygon>
-    <Polygon Name="Hat16" Style="Hat3">
+    <Segment Name="Pm2_m4Pm1_m5" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="Pm2_m4" />
+      <Dependency Name="Pm1_m5" />
+    </Segment>
+    <Segment Name="Pm1_m5Pm2_m6" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="Pm1_m5" />
+      <Dependency Name="Pm2_m6" />
+    </Segment>
+    <Segment Name="Pm2_m6Pm1_m8" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="Pm2_m6" />
+      <Dependency Name="Pm1_m8" />
+    </Segment>
+    <Segment Name="P0_m8Pm1_m8" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="Pm1_m8" />
+      <Dependency Name="P0_m8" />
+    </Segment>
+    <Segment Name="P0_m7P0_m8" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P0_m8" />
+      <Dependency Name="P0_m7" />
+    </Segment>
+    <Segment Name="P0_m7P2_m8" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P0_m7" />
+      <Dependency Name="P2_m8" />
+    </Segment>
+    <Segment Name="P3_m7P2_m8" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P2_m8" />
+      <Dependency Name="P3_m7" />
+    </Segment>
+    <Segment Name="P2_m6P3_m7" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P3_m7" />
+      <Dependency Name="P2_m6" />
+    </Segment>
+    <Segment Name="P2_m5P2_m6" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P2_m6" />
+      <Dependency Name="P2_m5" />
+    </Segment>
+    <Polygon Name="Hat16" Fill="Hat3Fill">
       <Dependency Name="Pm4_10" />
       <Dependency Name="Pm2_9" />
       <Dependency Name="Pm2_10" />
@@ -1158,7 +1705,43 @@
       <Dependency Name="Pm6_10" />
       <Dependency Name="Pm5_9" />
     </Polygon>
-    <Polygon Name="Hat17" Style="Hat3">
+    <Segment Name="Pm2_10Pm4_12" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="Pm2_10" />
+      <Dependency Name="Pm4_12" />
+    </Segment>
+    <Segment Name="Pm4_12Pm5_12" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="Pm4_12" />
+      <Dependency Name="Pm5_12" />
+    </Segment>
+    <Segment Name="Pm5_12Pm6_14" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="Pm5_12" />
+      <Dependency Name="Pm6_14" />
+    </Segment>
+    <Segment Name="Pm6_14Pm8_15" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="Pm6_14" />
+      <Dependency Name="Pm8_15" />
+    </Segment>
+    <Segment Name="Pm8_14Pm8_15" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="Pm8_15" />
+      <Dependency Name="Pm8_14" />
+    </Segment>
+    <Segment Name="Pm7_13Pm8_14" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="Pm8_14" />
+      <Dependency Name="Pm7_13" />
+    </Segment>
+    <Segment Name="Pm8_12Pm7_13" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="Pm7_13" />
+      <Dependency Name="Pm8_12" />
+    </Segment>
+    <Segment Name="Pm7_10Pm8_12" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="Pm8_12" />
+      <Dependency Name="Pm7_10" />
+    </Segment>
+    <Segment Name="Pm5_9Pm6_10" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="Pm6_10" />
+      <Dependency Name="Pm5_9" />
+    </Segment>
+    <Polygon Name="Hat17" Fill="Hat3Fill">
       <Dependency Name="P4_m6" />
       <Dependency Name="P2_m5" />
       <Dependency Name="P2_m6" />
@@ -1173,7 +1756,43 @@
       <Dependency Name="P6_m6" />
       <Dependency Name="P5_m5" />
     </Polygon>
-    <Polygon Name="Hat18" Style="Hat2">
+    <Segment Name="P2_m6P4_m8" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P2_m6" />
+      <Dependency Name="P4_m8" />
+    </Segment>
+    <Segment Name="P4_m8P5_m8" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P4_m8" />
+      <Dependency Name="P5_m8" />
+    </Segment>
+    <Segment Name="P5_m8P6_m10" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P5_m8" />
+      <Dependency Name="P6_m10" />
+    </Segment>
+    <Segment Name="P6_m10P8_m11" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P6_m10" />
+      <Dependency Name="P8_m11" />
+    </Segment>
+    <Segment Name="P8_m10P8_m11" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P8_m11" />
+      <Dependency Name="P8_m10" />
+    </Segment>
+    <Segment Name="P7_m9P8_m10" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P8_m10" />
+      <Dependency Name="P7_m9" />
+    </Segment>
+    <Segment Name="P8_m8P7_m9" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P7_m9" />
+      <Dependency Name="P8_m8" />
+    </Segment>
+    <Segment Name="P7_m6P8_m8" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P8_m8" />
+      <Dependency Name="P7_m6" />
+    </Segment>
+    <Segment Name="P6_m6P7_m6" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P7_m6" />
+      <Dependency Name="P6_m6" />
+    </Segment>
+    <Polygon Name="Hat18" Fill="Hat2Fill">
       <Dependency Name="Pm8_6" />
       <Dependency Name="Pm7_4" />
       <Dependency Name="Pm6_4" />
@@ -1188,7 +1807,35 @@
       <Dependency Name="Pm10_8" />
       <Dependency Name="Pm10_7" />
     </Polygon>
-    <Polygon Name="Hat19" Style="Hat1">
+    <Segment Name="Pm6_4Pm6_6" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="Pm6_4" />
+      <Dependency Name="Pm6_6" />
+    </Segment>
+    <Segment Name="Pm7_10Pm8_10" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="Pm7_10" />
+      <Dependency Name="Pm8_10" />
+    </Segment>
+    <Segment Name="Pm8_9Pm8_10" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="Pm8_10" />
+      <Dependency Name="Pm8_9" />
+    </Segment>
+    <Segment Name="Pm8_9Pm10_10" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="Pm8_9" />
+      <Dependency Name="Pm10_10" />
+    </Segment>
+    <Segment Name="Pm11_9Pm10_10" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="Pm10_10" />
+      <Dependency Name="Pm11_9" />
+    </Segment>
+    <Segment Name="Pm10_8Pm11_9" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="Pm11_9" />
+      <Dependency Name="Pm10_8" />
+    </Segment>
+    <Segment Name="Pm10_7Pm10_8" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="Pm10_8" />
+      <Dependency Name="Pm10_7" />
+    </Segment>
+    <Polygon Name="Hat19" Fill="Hat1Fill">
       <Dependency Name="P8_4" />
       <Dependency Name="P9_2" />
       <Dependency Name="P10_2" />
@@ -1203,7 +1850,47 @@
       <Dependency Name="P6_6" />
       <Dependency Name="P6_5" />
     </Polygon>
-    <Polygon Name="Hat20" Style="Hat2">
+    <Segment Name="P10_2P9_2" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P9_2" />
+      <Dependency Name="P10_2" />
+    </Segment>
+    <Segment Name="P10_2P10_4" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P10_2" />
+      <Dependency Name="P10_4" />
+    </Segment>
+    <Segment Name="P10_4P9_5" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P10_4" />
+      <Dependency Name="P9_5" />
+    </Segment>
+    <Segment Name="P9_5P10_6" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P9_5" />
+      <Dependency Name="P10_6" />
+    </Segment>
+    <Segment Name="P10_6P9_8" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P10_6" />
+      <Dependency Name="P9_8" />
+    </Segment>
+    <Segment Name="P8_8P9_8" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P9_8" />
+      <Dependency Name="P8_8" />
+    </Segment>
+    <Segment Name="P8_7P8_8" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P8_8" />
+      <Dependency Name="P8_7" />
+    </Segment>
+    <Segment Name="P8_7P6_8" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P8_7" />
+      <Dependency Name="P6_8" />
+    </Segment>
+    <Segment Name="P5_7P6_8" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P6_8" />
+      <Dependency Name="P5_7" />
+    </Segment>
+    <Segment Name="P6_6P5_7" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P5_7" />
+      <Dependency Name="P6_6" />
+    </Segment>
+    <Polygon Name="Hat20" Fill="Hat2Fill">
       <Dependency Name="P10_0" />
       <Dependency Name="P9_m1" />
       <Dependency Name="P10_m2" />
@@ -1218,7 +1905,43 @@
       <Dependency Name="P10_2" />
       <Dependency Name="P9_2" />
     </Polygon>
-    <Polygon Name="Hat21" Style="Hat2">
+    <Segment Name="P10_m2P12_m2" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P10_m2" />
+      <Dependency Name="P12_m2" />
+    </Segment>
+    <Segment Name="P12_m1P12_m2" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P12_m2" />
+      <Dependency Name="P12_m1" />
+    </Segment>
+    <Segment Name="P12_m1P14_m2" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P12_m1" />
+      <Dependency Name="P14_m2" />
+    </Segment>
+    <Segment Name="P15_m1P14_m2" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P14_m2" />
+      <Dependency Name="P15_m1" />
+    </Segment>
+    <Segment Name="P14_0P15_m1" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P15_m1" />
+      <Dependency Name="P14_0" />
+    </Segment>
+    <Segment Name="P13_0P14_0" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P14_0" />
+      <Dependency Name="P13_0" />
+    </Segment>
+    <Segment Name="P13_0P12_2" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P13_0" />
+      <Dependency Name="P12_2" />
+    </Segment>
+    <Segment Name="P12_2P10_3" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P12_2" />
+      <Dependency Name="P10_3" />
+    </Segment>
+    <Segment Name="P10_2P10_3" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P10_3" />
+      <Dependency Name="P10_2" />
+    </Segment>
+    <Polygon Name="Hat21" Fill="Hat2Fill">
       <Dependency Name="P8_m8" />
       <Dependency Name="P7_m9" />
       <Dependency Name="P8_m10" />
@@ -1233,7 +1956,31 @@
       <Dependency Name="P8_m6" />
       <Dependency Name="P7_m6" />
     </Polygon>
-    <Polygon Name="Hat22" Style="Hat3">
+    <Segment Name="P10_m10P8_m10" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P8_m10" />
+      <Dependency Name="P10_m10" />
+    </Segment>
+    <Segment Name="P10_m9P10_m10" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P10_m10" />
+      <Dependency Name="P10_m9" />
+    </Segment>
+    <Segment Name="P10_m9P12_m10" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P10_m9" />
+      <Dependency Name="P12_m10" />
+    </Segment>
+    <Segment Name="P13_m9P12_m10" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P12_m10" />
+      <Dependency Name="P13_m9" />
+    </Segment>
+    <Segment Name="P12_m8P13_m9" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P13_m9" />
+      <Dependency Name="P12_m8" />
+    </Segment>
+    <Segment Name="P7_m6P8_m6" Style="Hat2" Step="GroupWithPrevious">
+      <Dependency Name="P8_m6" />
+      <Dependency Name="P7_m6" />
+    </Segment>
+    <Polygon Name="Hat22" Fill="Hat3Fill">
       <Dependency Name="P6_8" />
       <Dependency Name="P8_7" />
       <Dependency Name="P8_8" />
@@ -1248,7 +1995,31 @@
       <Dependency Name="P4_8" />
       <Dependency Name="P5_7" />
     </Polygon>
-    <Polygon Name="Hat23" Style="Hat1">
+    <Segment Name="P8_8P6_10" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P8_8" />
+      <Dependency Name="P6_10" />
+    </Segment>
+    <Segment Name="P5_10P6_10" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P6_10" />
+      <Dependency Name="P5_10" />
+    </Segment>
+    <Segment Name="P5_10P4_12" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P5_10" />
+      <Dependency Name="P4_12" />
+    </Segment>
+    <Segment Name="P4_12P2_13" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P4_12" />
+      <Dependency Name="P2_13" />
+    </Segment>
+    <Segment Name="P2_12P2_13" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P2_13" />
+      <Dependency Name="P2_12" />
+    </Segment>
+    <Segment Name="P5_7P4_8" Style="Hat3" Step="GroupWithPrevious">
+      <Dependency Name="P4_8" />
+      <Dependency Name="P5_7" />
+    </Segment>
+    <Polygon Name="Hat23" Fill="Hat1Fill">
       <Dependency Name="Pm2_12" />
       <Dependency Name="P0_11" />
       <Dependency Name="P0_12" />
@@ -1263,7 +2034,39 @@
       <Dependency Name="Pm4_12" />
       <Dependency Name="Pm3_11" />
     </Polygon>
-    <Polygon Name="Hat" Style="HatMain">
+    <Segment Name="P0_12Pm2_14" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="P0_12" />
+      <Dependency Name="Pm2_14" />
+    </Segment>
+    <Segment Name="Pm2_14Pm3_14" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="Pm2_14" />
+      <Dependency Name="Pm3_14" />
+    </Segment>
+    <Segment Name="Pm3_14Pm4_16" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="Pm3_14" />
+      <Dependency Name="Pm4_16" />
+    </Segment>
+    <Segment Name="Pm4_16Pm6_17" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="Pm4_16" />
+      <Dependency Name="Pm6_17" />
+    </Segment>
+    <Segment Name="Pm6_16Pm6_17" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="Pm6_17" />
+      <Dependency Name="Pm6_16" />
+    </Segment>
+    <Segment Name="Pm5_15Pm6_16" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="Pm6_16" />
+      <Dependency Name="Pm5_15" />
+    </Segment>
+    <Segment Name="Pm6_14Pm5_15" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="Pm5_15" />
+      <Dependency Name="Pm6_14" />
+    </Segment>
+    <Segment Name="Pm3_11Pm4_12" Style="Hat1" Step="GroupWithPrevious">
+      <Dependency Name="Pm4_12" />
+      <Dependency Name="Pm3_11" />
+    </Segment>
+    <Polygon Name="Hat" Fill="HatMainFill">
       <Dependency Name="C" />
       <Dependency Name="Pm1_1" />
       <Dependency Name="A" />
@@ -1278,6 +2081,14 @@
       <Dependency Name="P0_4" />
       <Dependency Name="Pm1_4" />
     </Polygon>
+    <Segment Name="P5_1P4_2" Style="HatMain" Step="GroupWithPrevious">
+      <Dependency Name="P5_1" />
+      <Dependency Name="P4_2" />
+    </Segment>
+    <Segment Name="P0_4P0_5" Style="HatMain" Step="GroupWithPrevious">
+      <Dependency Name="P0_5" />
+      <Dependency Name="P0_4" />
+    </Segment>
     <Segment Name="Kite1" Style="KiteLine">
       <Dependency Name="C" />
       <Dependency Name="P1_3" />

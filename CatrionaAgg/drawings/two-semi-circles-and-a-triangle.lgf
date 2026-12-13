@@ -3,7 +3,7 @@
   <Viewport Left="-0.8149613392" Top="8.3149613392" Right="12.4572661846" Bottom="-0.8149613392" />
   <Scene Left="-0.8149613392" Top="8.3149613392" Right="12.4572661846" Bottom="-0.8149613392" />
   <Styles>
-    <ShapeStyle Name="Teal" Color="#00000000" StrokeWidth="2.5" Fill="#FF74E8CA" Texture="Crayon">
+    <FillStyle Name="Teal" Fill="#FF74E8CA" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,12 +12,15 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="TealLine" Color="#FF0B9796" StrokeWidth="3">
       <Dark Color="#FFA0F8F7" />
     </LineStyle>
-    <ShapeStyle Name="Dot" Color="#FF1E1E1E" StrokeWidth="1" Fill="#FF1E1E1E" Texture="Crayon">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    <LineStyle Name="Dot" Color="#FF1E1E1E" StrokeWidth="1">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="DotFill" Fill="#FF1E1E1E" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF7D6969" />
@@ -25,10 +28,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Triangle" Color="#FF1E1E1E" StrokeWidth="4.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Triangle" Color="#FF1E1E1E" StrokeWidth="4.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="TealArrow" Color="#FF0B9796" StrokeWidth="3">
       <Dark Color="#FFA0F8F7" />
     </LineStyle>
@@ -54,7 +57,7 @@
       <Dependency Name="B" />
       <Dependency Name="P1" />
     </CircleSegment>
-    <Region Name="r3" Style="Teal" Operation="Union">
+    <Region Name="r3" Fill="Teal" Operation="Union">
       <Dependency Name="a1" />
       <Dependency Name="a2" />
     </Region>
@@ -69,20 +72,32 @@
       <Dependency Name="P1" />
     </CircleArc>
     <PointByCoordinates Name="p6" Visible="false" X="5.3961524227" Y="3" />
-    <Circle Name="c7" Style="Dot">
+    <Circle Name="c7" Style="Dot" Fill="DotFill" Filled="true">
       <Dependency Name="P1" />
       <Dependency Name="p6" />
     </Circle>
     <PointByCoordinates Name="p8" Visible="false" X="7.9942286341" Y="4.5" />
-    <Circle Name="c9" Style="Dot">
+    <Circle Name="c9" Style="Dot" Fill="DotFill" Filled="true">
       <Dependency Name="P2" />
       <Dependency Name="p8" />
     </Circle>
-    <Polygon Name="poly10" Style="Triangle" Z="1">
+    <Polygon Name="poly10" Filled="false" Z="1">
       <Dependency Name="A" />
       <Dependency Name="C" />
       <Dependency Name="B" />
     </Polygon>
+    <Segment Name="AC" Style="Triangle" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="BC" Style="Triangle" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="AB" Style="Triangle" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="A" />
+    </Segment>
     <Number Name="n11" Formula="distance(B, C)">
       <Dependency Name="B" />
       <Dependency Name="C" />

@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Blue" Color="#00000000" StrokeWidth="2.5" Fill="#FF95F8FC" Texture="Crayon">
+    <FillStyle Name="Blue" Fill="#FF95F8FC" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,13 +15,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Navy" Color="#FF000863" StrokeWidth="3">
       <Dark Color="#FF9EA6FA" />
     </LineStyle>
-    <ShapeStyle Name="Red" Color="#FFD40404" StrokeWidth="3.5" IsFilled="false">
+    <LineStyle Name="Red" Color="#FFD40404" StrokeWidth="3.5">
       <Dark Color="#FFFA9E9E" />
-    </ShapeStyle>
+    </LineStyle>
     <PointStyle Name="Dot" Size="8" Fill="#FF1E1E1E" Color="#FF1E1E1E" StrokeWidth="1">
       <Dark Fill="#FFE6E6E6" Color="#FFE6E6E6" />
     </PointStyle>
@@ -60,7 +60,7 @@
       <Dependency Name="P2" />
       <Dependency Name="P3" />
     </PointByCoordinates>
-    <Polygon Name="poly7" Style="Blue">
+    <Polygon Name="poly7" Fill="Blue">
       <Dependency Name="P1" />
       <Dependency Name="P2" />
       <Dependency Name="P3" />
@@ -92,11 +92,23 @@
       <Dependency Name="P3" />
       <Dependency Name="C" />
     </Segment>
-    <Polygon Name="poly14" Style="Red" Z="1">
+    <Polygon Name="poly14" Filled="false" Z="1">
       <Dependency Name="A" />
       <Dependency Name="C" />
       <Dependency Name="B" />
     </Polygon>
+    <Segment Name="AC" Style="Red" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="BC" Style="Red" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="AB" Style="Red" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="A" />
+    </Segment>
     <PointByCoordinates Name="Ad" Style="Dot" X="A.X" Y="A.Y">
       <Dependency Name="A" />
     </PointByCoordinates>

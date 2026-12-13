@@ -16,6 +16,14 @@ else - no ribbon, grid, list or gallery, no undo, no selection.
   `src/host/` (`Player`, `PlayerCanvas`, the `LiveGeometry` global). Left out on purpose:
   tools, undo, selection, snapping and joining, Convert verbs, layout changes of a Bezier
   path (anchors in or out, holes cut), transformations' images, Hyperlink, user tools.
+- **Outline and fill** (2026-12-13; "A line for the outline, a fill for the inside" in
+  `docs/styles.md`): `FigureBase` has `fillStyle`, `filled` and `outlined` as the C# has,
+  `ShapeBase.stroke` and `fill` answer by them, a polygon draws its inside alone, and
+  `FigureLooks` says of a figure or of a class's prototype what its kind has (the
+  interface getters answer on a prototype too). A file from before is brought up to date
+  as XML before it is read (`serialization/legacyShapeStyles.js`, the twin of
+  `LegacyShapeStyles.cs`), so the player at `/player/1/` reads both forms and an embed
+  pasted before the change plays as it did.
 - **JavaScript conventions**: an interface is a getter that answers true (`isPoint`,
   `isLine`, `isLinearFigure`, `isCircle`, `isLengthProvider`, `isAngleProvider`,
   `isNumber`, `isMovable`, `isMovableParts`, `isFigurePart`, `isBezierPathPiece`...), and

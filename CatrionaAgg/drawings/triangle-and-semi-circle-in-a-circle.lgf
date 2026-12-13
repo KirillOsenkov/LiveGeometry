@@ -3,7 +3,7 @@
   <Viewport Left="-4.56" Top="4.56" Right="4.56" Bottom="-4.56" />
   <Scene Left="-4.56" Top="4.56" Right="4.56" Bottom="-4.56" />
   <Styles>
-    <ShapeStyle Name="Orange" Color="#00000000" StrokeWidth="2.5" Fill="#FFFBA42A" Texture="FeltTip">
+    <FillStyle Name="Orange" Fill="#FFFBA42A" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,10 +12,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Blue" Color="#FF14C4DC" StrokeWidth="3.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Blue" Color="#FF14C4DC" StrokeWidth="3.5">
       <Dark Color="#FFA2ECF6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Red" Color="#FFF03C0A" StrokeWidth="3.5">
       <Dark Color="#FFFAB29E" />
     </LineStyle>
@@ -39,11 +39,11 @@
       <Dependency Name="Br" />
       <Dependency Name="Bl" />
     </CircleSector>
-    <Region Name="r3" Style="Orange" Operation="Difference">
+    <Region Name="r3" Fill="Orange" Operation="Difference">
       <Dependency Name="poly1" />
       <Dependency Name="a2" />
     </Region>
-    <Region Name="r4" Style="Orange" Operation="Difference">
+    <Region Name="r4" Fill="Orange" Operation="Difference">
       <Dependency Name="a2" />
       <Dependency Name="poly1" />
     </Region>

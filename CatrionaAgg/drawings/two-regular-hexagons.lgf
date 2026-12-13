@@ -3,7 +3,7 @@
   <Viewport Left="-4.9709455829" Top="6.6210303792" Right="7.5844539098" Bottom="-4.235047198" />
   <Scene Left="-4.9709455829" Top="6.6210303792" Right="7.5844539098" Bottom="-4.235047198" />
   <Styles>
-    <ShapeStyle Name="Pink" Color="#00000000" StrokeWidth="2.5" Fill="#FFFDC5F5" Texture="Crayon">
+    <FillStyle Name="Pink" Fill="#FFFDC5F5" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,8 +12,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Cyan" Color="#00000000" StrokeWidth="2.5" Fill="#FF40E8FC" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Cyan" Fill="#FF40E8FC" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -22,8 +22,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Purple" Color="#00000000" StrokeWidth="2.5" Fill="#FFC6B4F9" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Purple" Fill="#FFC6B4F9" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -32,13 +32,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Red" Color="#FFC8061A" StrokeWidth="3.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Red" Color="#FFC8061A" StrokeWidth="3.5">
       <Dark Color="#FFFA9EA8" />
-    </ShapeStyle>
-    <ShapeStyle Name="Blue" Color="#FF0606D2" StrokeWidth="3.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Blue" Color="#FF0606D2" StrokeWidth="3.5">
       <Dark Color="#FF9E9EFA" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Arrow" Color="#FF0606D2" StrokeWidth="3">
       <Dark Color="#FF101070" />
     </LineStyle>
@@ -66,7 +66,7 @@
     <PointByCoordinates Name="p10" Visible="false" X="2.1270166538" Y="5.7001695926" />
     <PointByCoordinates Name="p11" Visible="false" X="5.0635083269" Y="5.0861527738" />
     <PointByCoordinates Name="p12" Visible="false" X="6" Y="2.2360679775" />
-    <Polygon Name="poly13" Style="Pink">
+    <Polygon Name="poly13" Fill="Pink">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
@@ -74,7 +74,7 @@
       <Dependency Name="p5" />
       <Dependency Name="p6" />
     </Polygon>
-    <Polygon Name="poly14" Style="Cyan">
+    <Polygon Name="poly14" Fill="Cyan">
       <Dependency Name="p7" />
       <Dependency Name="p8" />
       <Dependency Name="p9" />
@@ -82,11 +82,11 @@
       <Dependency Name="p11" />
       <Dependency Name="p12" />
     </Polygon>
-    <Region Name="r15" Style="Purple" Operation="Intersection">
+    <Region Name="r15" Fill="Purple" Operation="Intersection">
       <Dependency Name="poly13" />
       <Dependency Name="poly14" />
     </Region>
-    <Polygon Name="poly16" Style="Red">
+    <Polygon Name="poly16" Filled="false">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
@@ -94,7 +94,31 @@
       <Dependency Name="p5" />
       <Dependency Name="p6" />
     </Polygon>
-    <Polygon Name="poly17" Style="Blue">
+    <Segment Name="p1p2" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p2p3" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p3p4" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p4p5" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="p5p6" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p1p6" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p1" />
+    </Segment>
+    <Polygon Name="poly17" Filled="false">
       <Dependency Name="p7" />
       <Dependency Name="p8" />
       <Dependency Name="p9" />
@@ -102,6 +126,30 @@
       <Dependency Name="p11" />
       <Dependency Name="p12" />
     </Polygon>
+    <Segment Name="p7p8" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p8" />
+    </Segment>
+    <Segment Name="p8p9" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p8" />
+      <Dependency Name="p9" />
+    </Segment>
+    <Segment Name="p9p10" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p9" />
+      <Dependency Name="p10" />
+    </Segment>
+    <Segment Name="p10p11" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p10" />
+      <Dependency Name="p11" />
+    </Segment>
+    <Segment Name="p11p12" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p11" />
+      <Dependency Name="p12" />
+    </Segment>
+    <Segment Name="p7p12" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p12" />
+      <Dependency Name="p7" />
+    </Segment>
     <PointByCoordinates Name="p18" Visible="false" X="(p8.X + p2.X) / 2" Y="(p8.Y + p2.Y) / 2">
       <Dependency Name="p8" />
       <Dependency Name="p2" />

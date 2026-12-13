@@ -3,7 +3,7 @@
   <Viewport Left="-0.3115" Top="4.3115" Right="4.3115" Bottom="-0.7615" />
   <Scene Left="-0.3115" Top="4.3115" Right="4.3115" Bottom="-0.7615" />
   <Styles>
-    <ShapeStyle Name="Pink" Color="#00000000" StrokeWidth="2.5" Fill="#FFFEB4D6" Texture="FeltTip">
+    <FillStyle Name="Pink" Fill="#FFFEB4D6" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,7 +12,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Magenta" Color="#FFB22FA8" StrokeWidth="3">
       <Dark Color="#FFEAAEE5" />
     </LineStyle>
@@ -46,7 +46,7 @@
       <Dependency Name="p2" />
       <Dependency Name="p3" />
     </CircleSector>
-    <Region Name="r8" Style="Pink" Operation="Union">
+    <Region Name="r8" Fill="Pink" Operation="Union">
       <Dependency Name="a6" />
       <Dependency Name="a7" />
     </Region>

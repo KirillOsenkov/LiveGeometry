@@ -3,7 +3,7 @@
   <Viewport Left="-4.6129484522" Top="5.0052532977" Right="4.6129484522" Bottom="-4.9770500674" />
   <Scene Left="-4.6129484522" Top="5.0052532977" Right="4.6129484522" Bottom="-4.9770500674" />
   <Styles>
-    <ShapeStyle Name="Green" Color="#00000000" StrokeWidth="2.5" Fill="#FF02E8C0" Texture="FeltTip">
+    <FillStyle Name="Green" Fill="#FF02E8C0" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,13 +12,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
-    <ShapeStyle Name="Blue" Color="#FF1020D0" StrokeWidth="3" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Blue" Color="#FF1020D0" StrokeWidth="3">
       <Dark Color="#FFA0A8F8" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Arrow" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -37,13 +37,13 @@
     <PointByCoordinates Name="p7" Visible="false" X="-3.4641016151" Y="0.9282032303" />
     <PointByCoordinates Name="Cr" Visible="false" X="3.4641016151" Y="0.9282032303" />
     <PointByCoordinates Name="C" Visible="false" X="0" Y="0.9282032303" />
-    <Polygon Name="poly8" Style="Green">
+    <Polygon Name="poly8" Fill="Green">
       <Dependency Name="p7" />
       <Dependency Name="Cr" />
       <Dependency Name="p3" />
       <Dependency Name="p2" />
     </Polygon>
-    <Polygon Name="poly9" Style="Frame">
+    <Polygon Name="poly9" Filled="false">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
@@ -51,7 +51,31 @@
       <Dependency Name="p5" />
       <Dependency Name="p6" />
     </Polygon>
-    <CircleSegment Name="a10" Style="Blue">
+    <Segment Name="p1p2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p2p3" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p3p4" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p4p5" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="p5p6" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p1p6" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p1" />
+    </Segment>
+    <CircleSegment Name="a10" Style="Blue" Filled="false">
       <Dependency Name="C" />
       <Dependency Name="Cr" />
       <Dependency Name="p7" />

@@ -6,8 +6,11 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Red" Color="#FF1E1E1E" StrokeWidth="2.5" Fill="#FFE87A83" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    <LineStyle Name="Red" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="RedFill2" Fill="#FFE87A83" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFE84A57" />
@@ -15,9 +18,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Pink" Color="#FF1E1E1E" StrokeWidth="2.5" Fill="#FFFEC4C2" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    </FillStyle>
+    <LineStyle Name="Pink" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="PinkFill" Fill="#FFFEC4C2" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFD77774" />
@@ -25,9 +31,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Purple" Color="#FF1E1E1E" StrokeWidth="2.5" Fill="#FFB397CB" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    </FillStyle>
+    <LineStyle Name="Purple" Color="#FF1E1E1E" StrokeWidth="2.5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="PurpleFill2" Fill="#FFB397CB" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF9D6DC5" />
@@ -35,7 +44,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Indigo" Color="#FF4B2795" StrokeWidth="2.5">
       <Dark Color="#FFC2AEEA" />
     </LineStyle>
@@ -61,21 +70,53 @@
     <PointByCoordinates Name="B" Visible="false" X="-E.X" Y="E.Y">
       <Dependency Name="E" />
     </PointByCoordinates>
-    <Polygon Name="poly4" Style="Red">
+    <Polygon Name="poly4" Fill="RedFill2">
       <Dependency Name="A" />
       <Dependency Name="C" />
       <Dependency Name="B" />
     </Polygon>
-    <Polygon Name="poly5" Style="Pink">
+    <Segment Name="AC" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="BC" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="AB" Style="Red" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="A" />
+    </Segment>
+    <Polygon Name="poly5" Fill="PinkFill">
       <Dependency Name="D" />
       <Dependency Name="C" />
       <Dependency Name="E" />
     </Polygon>
-    <Polygon Name="poly6" Style="Purple">
+    <Segment Name="CD" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="D" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="CE" Style="Purple" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="E" />
+    </Segment>
+    <Segment Name="DE" Style="Pink" Step="GroupWithPrevious">
+      <Dependency Name="E" />
+      <Dependency Name="D" />
+    </Segment>
+    <Polygon Name="poly6" Fill="PurpleFill2">
       <Dependency Name="C" />
       <Dependency Name="F" />
       <Dependency Name="E" />
     </Polygon>
+    <Segment Name="CF" Style="Purple" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="F" />
+    </Segment>
+    <Segment Name="EF" Style="Purple" Step="GroupWithPrevious">
+      <Dependency Name="F" />
+      <Dependency Name="E" />
+    </Segment>
     <Segment Name="s7" Style="Indigo">
       <Dependency Name="D" />
       <Dependency Name="F" />

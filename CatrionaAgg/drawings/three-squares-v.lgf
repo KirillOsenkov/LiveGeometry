@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Blue" Color="#00000000" StrokeWidth="2.5" Fill="#FF629DFE" Texture="FeltTip">
+    <FillStyle Name="Blue" Fill="#FF629DFE" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,8 +15,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Purple" Color="#00000000" StrokeWidth="2.5" Fill="#FFD4ABF6" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="Purple" Fill="#FFD4ABF6" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -25,8 +25,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Overlap" Color="#00000000" StrokeWidth="2.5" Fill="#FF6982F7" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="Overlap" Fill="#FF6982F7" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -35,10 +35,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="3.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -87,34 +87,66 @@
       <Dependency Name="M" />
       <Dependency Name="C" />
     </PointByCoordinates>
-    <Polygon Name="poly4" Style="Blue">
+    <Polygon Name="poly4" Fill="Blue">
       <Dependency Name="O" />
       <Dependency Name="C" />
       <Dependency Name="E" />
       <Dependency Name="D" />
     </Polygon>
-    <Polygon Name="poly5" Style="Purple">
+    <Polygon Name="poly5" Fill="Purple">
       <Dependency Name="C" />
       <Dependency Name="R" />
       <Dependency Name="T" />
       <Dependency Name="A" />
     </Polygon>
-    <Region Name="r6" Style="Overlap" Operation="Intersection">
+    <Region Name="r6" Fill="Overlap" Operation="Intersection">
       <Dependency Name="poly4" />
       <Dependency Name="poly5" />
     </Region>
-    <Polygon Name="poly7" Style="Frame" Z="1">
+    <Polygon Name="poly7" Filled="false" Z="1">
       <Dependency Name="O" />
       <Dependency Name="C" />
       <Dependency Name="E" />
       <Dependency Name="D" />
     </Polygon>
-    <Polygon Name="poly8" Style="Frame" Z="1">
+    <Segment Name="CO" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="CE" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="E" />
+    </Segment>
+    <Segment Name="DE" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="E" />
+      <Dependency Name="D" />
+    </Segment>
+    <Segment Name="DO" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="D" />
+      <Dependency Name="O" />
+    </Segment>
+    <Polygon Name="poly8" Filled="false" Z="1">
       <Dependency Name="C" />
       <Dependency Name="R" />
       <Dependency Name="T" />
       <Dependency Name="A" />
     </Polygon>
+    <Segment Name="CR" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="R" />
+    </Segment>
+    <Segment Name="RT" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="R" />
+      <Dependency Name="T" />
+    </Segment>
+    <Segment Name="AT" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="T" />
+      <Dependency Name="A" />
+    </Segment>
+    <Segment Name="AC" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="C" />
+    </Segment>
     <Segment Name="s9" Style="Ink">
       <Dependency Name="M" />
       <Dependency Name="N" />

@@ -3,7 +3,7 @@
   <Viewport Left="-2.28" Top="2.0120508076" Right="2.28" Bottom="-2.0120508076" />
   <Scene Left="-2.28" Top="2.0120508076" Right="2.28" Bottom="-2.0120508076" />
   <Styles>
-    <ShapeStyle Name="Orange" Color="#00000000" StrokeWidth="2.5" Fill="#FFFCBF7D" Texture="Crayon">
+    <FillStyle Name="Orange" Fill="#FFFCBF7D" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,13 +12,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="OrangeLine" Color="#FFEE8A4A" StrokeWidth="2.5">
       <Dark Color="#FFF6C3A2" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF2E2E4A" StrokeWidth="2.5" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF2E2E4A" StrokeWidth="2.5">
       <Dark Color="#FFB0B0E8" />
-    </ShapeStyle>
+    </LineStyle>
     <TextStyle Name="OrangeMark" FontSize="24" Color="#FFE8743A" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FFF4BFA4" />
     </TextStyle>
@@ -34,17 +34,17 @@
     <PointByCoordinates Name="X" Visible="false" X="-0.2" Y="1.7320508076" />
     <PointByCoordinates Name="Y" Visible="false" X="0" Y="1.1547005384" />
     <PointByCoordinates Name="Z" Visible="false" X="0.4" Y="0" />
-    <Polygon Name="poly7" Style="Orange">
+    <Polygon Name="poly7" Fill="Orange">
       <Dependency Name="X" />
       <Dependency Name="p3" />
       <Dependency Name="Y" />
     </Polygon>
-    <Polygon Name="poly8" Style="Orange">
+    <Polygon Name="poly8" Fill="Orange">
       <Dependency Name="p1" />
       <Dependency Name="Y" />
       <Dependency Name="Z" />
     </Polygon>
-    <Polygon Name="poly9" Style="Orange">
+    <Polygon Name="poly9" Fill="Orange">
       <Dependency Name="Z" />
       <Dependency Name="p4" />
       <Dependency Name="p5" />
@@ -61,7 +61,7 @@
       <Dependency Name="X" />
       <Dependency Name="p5" />
     </Segment>
-    <Polygon Name="poly13" Style="Frame">
+    <Polygon Name="poly13" Filled="false">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
@@ -69,6 +69,30 @@
       <Dependency Name="p5" />
       <Dependency Name="p6" />
     </Polygon>
+    <Segment Name="p1p2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p2p3" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p3p4" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p4p5" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="p5p6" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p1p6" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p1" />
+    </Segment>
     <PointByCoordinates Name="at14" Style="Anchor" X="-0.32" Y="1.38" />
     <AttachedLabel Name="t15" Style="OrangeMark" Z="1" OffsetX="-11.06" OffsetY="-19.55" Text="1">
       <Dependency Name="at14" />

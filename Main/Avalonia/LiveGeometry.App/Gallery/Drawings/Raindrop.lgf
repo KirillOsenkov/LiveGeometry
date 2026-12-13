@@ -12,7 +12,8 @@
     <TextStyle Name="Explanation" FontSize="16" Color="#FFE8E0FF" FontFamily="Segoe UI">
       <Dark Color="#FFE8E0FF" />
     </TextStyle>
-    <ShapeStyle Name="Drop" Color="#C0A8E4FF" StrokeWidth="2">
+    <LineStyle Name="Drop" Color="#C0A8E4FF" StrokeWidth="2" />
+    <FillStyle Name="DropFill">
       <Fill>
         <LinearGradientBrush StartPoint="0.2,0.1" EndPoint="0.8,1">
           <GradientStop Color="#55C8EEFF" />
@@ -20,8 +21,8 @@
           <GradientStop Color="#40306AC8" Offset="1" />
         </LinearGradientBrush>
       </Fill>
-    </ShapeStyle>
-    <ShapeStyle Name="Shine" Fill="#60FFFFFF" Color="#00000000" />
+    </FillStyle>
+    <FillStyle Name="Shine" Fill="#60FFFFFF" />
     <PointStyle Name="Sun" Character="☀️" Size="56" Fill="#FFFFFFFF" />
     <LineStyle Name="Back" Color="#70FFFFFF" StrokeWidth="1.5" Dash="Dash" />
     <LineStyle Name="AngleMark" Color="#FFFF8A8A" StrokeWidth="1.5" />
@@ -75,7 +76,7 @@
   <Figures>
     <PointByCoordinates Name="C" Visible="false" X="0" Y="0" />
     <PointByCoordinates Name="Rim" Visible="false" X="3.6" Y="0" />
-    <Circle Name="Drop" Style="Drop">
+    <Circle Name="Drop" Style="Drop" Fill="DropFill" Filled="true">
       <Dependency Name="C" />
       <Dependency Name="Rim" />
     </Circle>
@@ -88,7 +89,7 @@
     <PointByCoordinates Name="ShineC" Visible="false" X="C.X - 1.2" Y="C.Y + 2.85">
       <Dependency Name="C" />
     </PointByCoordinates>
-    <Ellipse Name="Shine" Style="Shine">
+    <Ellipse Name="Shine" Fill="Shine" Outlined="false" Filled="true">
       <Dependency Name="ShineB" />
       <Dependency Name="ShineC" />
       <Dependency Name="ShineA" />

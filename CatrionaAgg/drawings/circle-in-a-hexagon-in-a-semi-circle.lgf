@@ -3,14 +3,17 @@
   <Viewport Left="-4.56" Top="4.56" Right="4.56" Bottom="-0.56" />
   <Scene Left="-4.56" Top="4.56" Right="4.56" Bottom="-0.56" />
   <Styles>
-    <ShapeStyle Name="Orange" Color="#FFF8843F" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Orange" Color="#FFF8843F" StrokeWidth="3">
       <Dark Color="#FFFAC09E" />
-    </ShapeStyle>
-    <ShapeStyle Name="Purple" Color="#FF5E0E98" StrokeWidth="3" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Purple" Color="#FF5E0E98" StrokeWidth="3">
       <Dark Color="#FFD3A2F6" />
-    </ShapeStyle>
-    <ShapeStyle Name="Red" Color="#FF4A1020" StrokeWidth="3.5" Fill="#FFEB2050" Texture="FeltTip">
-      <Dark Color="#FFEDABBD" Texture="None">
+    </LineStyle>
+    <LineStyle Name="Red" Color="#FF4A1020" StrokeWidth="3.5">
+      <Dark Color="#FFEDABBD" />
+    </LineStyle>
+    <FillStyle Name="RedFill2" Fill="#FFEB2050" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFDD3F64" />
@@ -18,7 +21,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="O" Visible="false" X="0" Y="0" />
@@ -28,7 +31,7 @@
     <PointByCoordinates Name="p4" Visible="false" X="(-2.2188007849 + 2 * 2.2188007849)" Y="1.9215378457" />
     <PointByCoordinates Name="p5" Visible="false" X="(-2.2188007849 + 1.5 * 2.2188007849)" Y="(1.9215378457 - 0.8660254037844386 * 2.2188007849)" />
     <PointByCoordinates Name="p6" Visible="false" X="(-2.2188007849 + 0.5 * 2.2188007849)" Y="(1.9215378457 - 0.8660254037844386 * 2.2188007849)" />
-    <Polygon Name="poly7" Style="Orange">
+    <Polygon Name="poly7" Filled="false">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
@@ -36,16 +39,40 @@
       <Dependency Name="p5" />
       <Dependency Name="p6" />
     </Polygon>
+    <Segment Name="p1p2" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p2p3" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p3p4" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p4p5" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="p5p6" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p1p6" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p1" />
+    </Segment>
     <PointByCoordinates Name="p8" Visible="false" X="4" Y="0" />
     <PointByCoordinates Name="p9" Visible="false" X="-4" Y="0" />
-    <CircleSegment Name="a10" Style="Purple">
+    <CircleSegment Name="a10" Style="Purple" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="p8" />
       <Dependency Name="p9" />
     </CircleSegment>
     <PointByCoordinates Name="C" Visible="false" X="0" Y="1.9215378457" />
     <PointByCoordinates Name="p11" Visible="false" X="1.9215378457" Y="1.9215378457" />
-    <Circle Name="c12" Style="Red">
+    <Circle Name="c12" Style="Red" Fill="RedFill2" Filled="true">
       <Dependency Name="C" />
       <Dependency Name="p11" />
     </Circle>

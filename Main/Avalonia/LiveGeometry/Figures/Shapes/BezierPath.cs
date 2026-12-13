@@ -1039,11 +1039,12 @@ public class BezierPath : CompositeFigure, IFigureParts, ILinearFigure, IPerimet
         }
     }
 
-    /// <summary>Whether the inside is filled: an open path as if a straight line closed it</summary>
+    /// <summary>Whether the inside is filled: an open path as if a straight line closed it (the box beside "Fill", the path's style row)</summary>
     [PropertyGridVisible]
     [ContextMenu]
     [PropertyGridName("Filled")]
-    public bool Filled
+    [PropertyGridBesideCaption(nameof(StyleDisplay))]
+    public override bool Filled
     {
         get => filled;
         set
@@ -1363,9 +1364,18 @@ public class BezierPath : CompositeFigure, IFigureParts, ILinearFigure, IPerimet
         get => base.StyleDisplay; set => base.StyleDisplay = value;
     }
 
-    /// <summary>All the sides at once; one of them by itself is selected with a click on it</summary>
+    /// <summary>A file says the path's style as every figure's fill is said</summary>
+    protected override string StyleAttributeName => "Fill";
+
+    /// <summary>The path's own Filled, which a file says when it is on</summary>
+    public override bool HasFilledRow()
+    {
+        return true;
+    }
+
+    /// <summary>All the sides at once, the path's outline; one of them by itself is selected with a click on it</summary>
     [PropertyGridVisible]
-    public PartStylesValue SideStyles => pieces.Count > 0 ? new PartStylesValue(nameof(SideStyles), "Sides", pieces) : null;
+    public PartStylesValue SideStyles => pieces.Count > 0 ? new PartStylesValue(nameof(SideStyles), "Outline", pieces) : null;
 
     /// <summary>All the handles at once (they are not selected by themselves)</summary>
     [PropertyGridVisible]

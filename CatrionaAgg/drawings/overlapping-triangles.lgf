@@ -3,7 +3,7 @@
   <Viewport Left="-0.35" Top="3.35" Right="5.35" Bottom="-0.35" />
   <Scene Left="-0.35" Top="3.35" Right="5.35" Bottom="-0.35" />
   <Styles>
-    <ShapeStyle Name="Lime" Color="#00000000" StrokeWidth="2.5" Fill="#FFB4F23E" Texture="FeltTip">
+    <FillStyle Name="Lime" Fill="#FFB4F23E" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,13 +12,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Green" Color="#FF04A446" StrokeWidth="5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Green" Color="#FF04A446" StrokeWidth="5">
       <Dark Color="#FF9EFAC4" />
-    </ShapeStyle>
-    <ShapeStyle Name="Blue" Color="#FF0550DC" StrokeWidth="5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Blue" Color="#FF0550DC" StrokeWidth="5">
       <Dark Color="#FF9EBEFA" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="O" Visible="false" X="0" Y="0" />
@@ -27,20 +27,44 @@
     <PointByCoordinates Name="F" Visible="false" X="5" Y="0" />
     <PointByCoordinates Name="G" Visible="false" X="3.2" Y="2.4" />
     <PointByCoordinates Name="p1" Visible="false" X="2" Y="1.5" />
-    <Polygon Name="poly2" Style="Lime">
+    <Polygon Name="poly2" Fill="Lime">
       <Dependency Name="O" />
       <Dependency Name="E" />
       <Dependency Name="p1" />
     </Polygon>
-    <Polygon Name="poly3" Style="Green">
+    <Polygon Name="poly3" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="F" />
       <Dependency Name="G" />
     </Polygon>
-    <Polygon Name="poly4" Style="Blue">
+    <Segment Name="FO" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="F" />
+    </Segment>
+    <Segment Name="FG" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="F" />
+      <Dependency Name="G" />
+    </Segment>
+    <Segment Name="GO" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="G" />
+      <Dependency Name="O" />
+    </Segment>
+    <Polygon Name="poly4" Filled="false">
       <Dependency Name="O" />
       <Dependency Name="E" />
       <Dependency Name="T" />
     </Polygon>
+    <Segment Name="EO" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="O" />
+      <Dependency Name="E" />
+    </Segment>
+    <Segment Name="ET" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="E" />
+      <Dependency Name="T" />
+    </Segment>
+    <Segment Name="OT" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="T" />
+      <Dependency Name="O" />
+    </Segment>
   </Figures>
 </Drawing>

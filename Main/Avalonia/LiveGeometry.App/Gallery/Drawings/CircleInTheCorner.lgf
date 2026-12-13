@@ -2,12 +2,18 @@
 <Drawing Version="1">
   <Viewport Left="-7" Top="8" Right="14" Bottom="-8" />
   <Styles>
-    <ShapeStyle Name="GivenCircle" Fill="#208854D0" Color="#FF8854D0" StrokeWidth="2.5">
-      <Dark Fill="#25B48CFF" Color="#FFB48CFF" />
-    </ShapeStyle>
-    <ShapeStyle Name="AnswerCircle" Fill="#302E9E4F" Color="#FF2E9E4F" StrokeWidth="3">
-      <Dark Fill="#304CD27A" Color="#FF4CD27A" />
-    </ShapeStyle>
+    <LineStyle Name="GivenCircle" Color="#FF8854D0" StrokeWidth="2.5">
+      <Dark Color="#FFB48CFF" />
+    </LineStyle>
+    <FillStyle Name="GivenCircleFill" Fill="#208854D0">
+      <Dark Fill="#25B48CFF" />
+    </FillStyle>
+    <LineStyle Name="AnswerCircle" Color="#FF2E9E4F" StrokeWidth="3">
+      <Dark Color="#FF4CD27A" />
+    </LineStyle>
+    <FillStyle Name="AnswerCircleFill" Fill="#302E9E4F">
+      <Dark Fill="#304CD27A" />
+    </FillStyle>
     <LineStyle Name="CompassCircle" Color="#FF8854D0" StrokeWidth="2.5" Dash="Dash">
       <Dark Color="#FFB48CFF" />
     </LineStyle>
@@ -32,7 +38,7 @@
       <Dependency Name="V" />
       <Dependency Name="B" />
     </Ray>
-    <Circle Name="Given" Style="GivenCircle" Step="GroupWithNext">
+    <Circle Name="Given" Style="GivenCircle" Fill="GivenCircleFill" Filled="true" Step="GroupWithNext">
       <Dependency Name="O" />
       <Dependency Name="S" />
     </Circle>
@@ -135,7 +141,7 @@
     <AttachedLabel Name="SmallRadius" OffsetX="-10.443883435612406" OffsetY="-28.83974682122141" Text="r">
       <Dependency Name="KX" />
     </AttachedLabel>
-    <Circle Name="Answer" Style="AnswerCircle" Description="The green circle around X through K is the answer: it touches both sides of the angle and the purple circle.">
+    <Circle Name="Answer" Style="AnswerCircle" Fill="AnswerCircleFill" Filled="true" Description="The green circle around X through K is the answer: it touches both sides of the angle and the purple circle.">
       <Dependency Name="X" />
       <Dependency Name="K" />
     </Circle>

@@ -3,7 +3,7 @@
   <Viewport Left="-2.28" Top="2.0120508076" Right="2.28" Bottom="-2.0120508076" />
   <Scene Left="-2.28" Top="2.0120508076" Right="2.28" Bottom="-2.0120508076" />
   <Styles>
-    <ShapeStyle Name="DarkGreen" Color="#00000000" StrokeWidth="2.5" Fill="#FF5DC270" Texture="FeltTip">
+    <FillStyle Name="DarkGreen" Fill="#FF5DC270" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,8 +12,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="LightGreen" Color="#00000000" StrokeWidth="2.5" Fill="#FFC0F142" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="LightGreen" Fill="#FFC0F142" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -22,8 +22,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Yellow" Color="#00000000" StrokeWidth="2.5" Fill="#FFFEFC05" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="Yellow" Fill="#FFFEFC05" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -32,13 +32,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="4">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <TextStyle Name="ShapeMark" FontSize="40" Color="#FF1E1E1E" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FF1E1E1E" />
     </TextStyle>
@@ -52,19 +52,19 @@
     <PointByCoordinates Name="p5" Visible="false" X="(-2 + 1.5 * 2)" Y="-0.8660254037844386 * 2" />
     <PointByCoordinates Name="p6" Visible="false" X="(-2 + 0.5 * 2)" Y="-0.8660254037844386 * 2" />
     <PointByCoordinates Name="P" Visible="false" X="-0.5" Y="-1.7320508076" />
-    <Polygon Name="poly7" Style="DarkGreen">
+    <Polygon Name="poly7" Fill="DarkGreen">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="P" />
       <Dependency Name="p6" />
     </Polygon>
-    <Polygon Name="poly8" Style="LightGreen">
+    <Polygon Name="poly8" Fill="LightGreen">
       <Dependency Name="p2" />
       <Dependency Name="p3" />
       <Dependency Name="p4" />
       <Dependency Name="P" />
     </Polygon>
-    <Polygon Name="poly9" Style="Yellow">
+    <Polygon Name="poly9" Fill="Yellow">
       <Dependency Name="P" />
       <Dependency Name="p5" />
       <Dependency Name="p4" />
@@ -77,7 +77,7 @@
       <Dependency Name="P" />
       <Dependency Name="p4" />
     </Segment>
-    <Polygon Name="poly12" Style="Frame">
+    <Polygon Name="poly12" Filled="false">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
@@ -85,6 +85,30 @@
       <Dependency Name="p5" />
       <Dependency Name="p6" />
     </Polygon>
+    <Segment Name="p1p2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p2p3" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p3p4" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p4p5" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="p5p6" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p1p6" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p1" />
+    </Segment>
     <PointByCoordinates Name="at13" Style="Anchor" X="-1.15" Y="-0.2" />
     <AttachedLabel Name="t14" Style="ShapeMark" Z="1" OffsetX="-11.06" OffsetY="-19.55" Text="2">
       <Dependency Name="at13" />

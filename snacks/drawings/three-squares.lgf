@@ -11,15 +11,18 @@
   <Viewport Left="-5.2" Top="5.2" Right="5.2" Bottom="-5.2" />
   <Scene Left="-5.2" Top="5.2" Right="5.2" Bottom="-5.2" />
   <Styles>
-    <ShapeStyle Name="Frame" Color="#FF000000" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF000000" StrokeWidth="3">
       <Dark Color="#FFE8EBF0" />
-    </ShapeStyle>
-    <ShapeStyle Name="RedFrame" Color="#FFEF303F" StrokeWidth="3" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="RedFrame" Color="#FFEF303F" StrokeWidth="3">
       <Dark Color="#FFF0616C" />
-    </ShapeStyle>
-    <ShapeStyle Name="Grey" Color="#FF000000" StrokeWidth="3" Fill="#FFC8C8C8">
-      <Dark Color="#FFE8EBF0" Fill="#FF6B7280" />
-    </ShapeStyle>
+    </LineStyle>
+    <LineStyle Name="Grey" Color="#FF000000" StrokeWidth="3">
+      <Dark Color="#FFE8EBF0" />
+    </LineStyle>
+    <FillStyle Name="GreyFill" Fill="#FFC8C8C8">
+      <Dark Fill="#FF6B7280" />
+    </FillStyle>
     <LineStyle Name="Ink" Color="#FF000000" StrokeWidth="3">
       <Dark Color="#FFE8EBF0" />
     </LineStyle>
@@ -56,12 +59,24 @@
       <Dependency Name="atP1" />
       <Dependency Name="cP1" />
     </IntersectionPoint>
-    <Polygon Name="Shaded" Style="Grey">
+    <Polygon Name="Shaded" Fill="GreyFill">
       <Dependency Name="P1" />
       <Dependency Name="V" />
       <Dependency Name="Q3" />
       <Dependency Name="Q4" />
     </Polygon>
+    <Segment Name="VQ3" Style="Grey" Step="GroupWithPrevious">
+      <Dependency Name="V" />
+      <Dependency Name="Q3" />
+    </Segment>
+    <Segment Name="Q3Q4" Style="Grey" Step="GroupWithPrevious">
+      <Dependency Name="Q3" />
+      <Dependency Name="Q4" />
+    </Segment>
+    <Segment Name="P1Q4" Style="Grey" Step="GroupWithPrevious">
+      <Dependency Name="Q4" />
+      <Dependency Name="P1" />
+    </Segment>
     <!-- the white square on VP3, where P3 is Q4 reflected through V, to the left of the way from V to P3 -->
     <ReflectedPoint Name="P3" Visible="false">
       <Dependency Name="Q4" />
@@ -95,12 +110,28 @@
       <Dependency Name="whiteAtP3" />
       <Dependency Name="cP3" />
     </IntersectionPoint>
-    <Polygon Name="White" Style="Frame">
+    <Polygon Name="White" Filled="false">
       <Dependency Name="V" />
       <Dependency Name="P3" />
       <Dependency Name="W2" />
       <Dependency Name="W1" />
     </Polygon>
+    <Segment Name="VP32" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="V" />
+      <Dependency Name="P3" />
+    </Segment>
+    <Segment Name="W2P3" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="P3" />
+      <Dependency Name="W2" />
+    </Segment>
+    <Segment Name="W1W2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="W2" />
+      <Dependency Name="W1" />
+    </Segment>
+    <Segment Name="VW1" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="W1" />
+      <Dependency Name="V" />
+    </Segment>
     <!-- the parallelogram P1 V P3 P4 and its three equal segments -->
     <MidPoint Name="Mid" Visible="false">
       <Dependency Name="P1" />
@@ -155,11 +186,27 @@
       <Dependency Name="redAtP3" />
       <Dependency Name="cP3red" />
     </IntersectionPoint>
-    <Polygon Name="Red" Style="RedFrame">
+    <Polygon Name="Red" Filled="false">
       <Dependency Name="P1" />
       <Dependency Name="P3" />
       <Dependency Name="R2" />
       <Dependency Name="R1" />
     </Polygon>
+    <Segment Name="P1P32" Style="RedFrame" Step="GroupWithPrevious">
+      <Dependency Name="P1" />
+      <Dependency Name="P3" />
+    </Segment>
+    <Segment Name="R2P3" Style="RedFrame" Step="GroupWithPrevious">
+      <Dependency Name="P3" />
+      <Dependency Name="R2" />
+    </Segment>
+    <Segment Name="R1R2" Style="RedFrame" Step="GroupWithPrevious">
+      <Dependency Name="R2" />
+      <Dependency Name="R1" />
+    </Segment>
+    <Segment Name="P1R1" Style="RedFrame" Step="GroupWithPrevious">
+      <Dependency Name="R1" />
+      <Dependency Name="P1" />
+    </Segment>
   </Figures>
 </Drawing>

@@ -159,10 +159,17 @@ public static class ZOrders
         }
     }
 
-    /// <summary>The figures of the drawing among these the verbs apply to, each once</summary>
+    /// <summary>
+    /// The figures of the drawing among these the verbs apply to, each once. A polygon
+    /// takes the segments along its sides with it, its outline: left where they were, its
+    /// fill brought to front was drawn over half their width.
+    /// </summary>
     static IFigure[] MovableAmong(IEnumerable<IFigure> figures)
     {
-        return FigureParts.Wholes(figures)
+        var wholes = FigureParts.Wholes(figures).ToList();
+        return wholes
+            .Concat(wholes.SelectMany(whole => PolygonSides.Of(whole).Cast<IFigure>()))
+            .Distinct()
             .Where(f => f.Drawing != null && IsMovable(f.Layer) && f.Drawing.Figures.Contains(f))
             .ToArray();
     }

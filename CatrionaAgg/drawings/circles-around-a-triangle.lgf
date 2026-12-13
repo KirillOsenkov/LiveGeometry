@@ -3,7 +3,7 @@
   <Viewport Left="-0.92" Top="4.42" Right="5.92" Bottom="-2.42" />
   <Scene Left="-0.92" Top="4.42" Right="5.92" Bottom="-2.42" />
   <Styles>
-    <ShapeStyle Name="Blue" Color="#00000000" StrokeWidth="2.5" Fill="#FF98D4F0" Texture="Crayon">
+    <FillStyle Name="Blue" Fill="#FF98D4F0" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,19 +12,19 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="YellowGreen" Color="#FF9CC23A" StrokeWidth="3" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="YellowGreen" Color="#FF9CC23A" StrokeWidth="3">
       <Dark Color="#FFD8E8B0" />
-    </ShapeStyle>
-    <ShapeStyle Name="Green" Color="#FF3EB42C" StrokeWidth="3" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Green" Color="#FF3EB42C" StrokeWidth="3">
       <Dark Color="#FFB5EBAD" />
-    </ShapeStyle>
-    <ShapeStyle Name="BlueRim" Color="#FF1C8AE0" StrokeWidth="3" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="BlueRim" Color="#FF1C8AE0" StrokeWidth="3">
       <Dark Color="#FFA4D1F4" />
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="4">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="A" Visible="false" X="0" Y="0" />
@@ -50,25 +50,25 @@
       <Dependency Name="B" />
       <Dependency Name="C" />
     </Polygon>
-    <Region Name="r5" Style="Blue" Operation="Difference">
+    <Region Name="r5" Fill="Blue" Operation="Difference">
       <Dependency Name="c1" />
       <Dependency Name="c2" />
       <Dependency Name="c3" />
       <Dependency Name="poly4" />
     </Region>
-    <Region Name="r6" Style="Blue" Operation="Difference">
+    <Region Name="r6" Fill="Blue" Operation="Difference">
       <Dependency Name="c2" />
       <Dependency Name="c1" />
     </Region>
-    <Region Name="r7" Style="Blue" Operation="Difference">
+    <Region Name="r7" Fill="Blue" Operation="Difference">
       <Dependency Name="c3" />
       <Dependency Name="c1" />
     </Region>
-    <Region Name="r8" Style="Blue" Operation="Difference">
+    <Region Name="r8" Fill="Blue" Operation="Difference">
       <Dependency Name="poly4" />
       <Dependency Name="c3" />
     </Region>
-    <Region Name="r9" Style="Blue" Operation="Difference">
+    <Region Name="r9" Fill="Blue" Operation="Difference">
       <Dependency Name="poly4" />
       <Dependency Name="c2" />
     </Region>
@@ -84,10 +84,22 @@
       <Dependency Name="Ms" />
       <Dependency Name="B" />
     </Circle>
-    <Polygon Name="poly13" Style="Frame" Z="1">
+    <Polygon Name="poly13" Filled="false" Z="1">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />
     </Polygon>
+    <Segment Name="AB" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BC" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="AC" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="A" />
+    </Segment>
   </Figures>
 </Drawing>

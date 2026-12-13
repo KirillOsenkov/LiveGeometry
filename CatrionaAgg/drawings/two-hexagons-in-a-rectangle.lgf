@@ -3,8 +3,11 @@
   <Viewport Left="-0.372319486" Top="1.6883934989" Right="5.6911692855" Bottom="-3.0044675119" />
   <Scene Left="-0.372319486" Top="1.6883934989" Right="5.6911692855" Bottom="-3.0044675119" />
   <Styles>
-    <ShapeStyle Name="Orange" Color="#FFE01450" StrokeWidth="3" Fill="#FFFFBD75" Texture="Crayon">
-      <Dark Color="#FFF7A1BA" Texture="None">
+    <LineStyle Name="Orange" Color="#FFE01450" StrokeWidth="3">
+      <Dark Color="#FFF7A1BA" />
+    </LineStyle>
+    <FillStyle Name="OrangeFill2" Fill="#FFFFBD75" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFEB9F4C" />
@@ -12,10 +15,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Hexagon" Color="#FF0B0B45" StrokeWidth="4" Fill="#FFFFFFFF">
-      <Dark Color="#FFA7A7F1" Fill="#FF2B2B2B" />
-    </ShapeStyle>
+    </FillStyle>
+    <LineStyle Name="Hexagon" Color="#FF0B0B45" StrokeWidth="4">
+      <Dark Color="#FFA7A7F1" />
+    </LineStyle>
+    <FillStyle Name="HexagonFill" Fill="#FFFFFFFF">
+      <Dark Fill="#FF2B2B2B" />
+    </FillStyle>
     <TextStyle Name="RedMark" FontSize="36" Color="#FFC8102A" FontFamily="Segoe UI" Bold="true">
       <Dark Color="#FFF7A1AD" />
     </TextStyle>
@@ -26,12 +32,28 @@
     <PointByCoordinates Name="p2" Visible="false" X="5.3188497996" Y="-2.6321480259" />
     <PointByCoordinates Name="p3" Visible="false" X="5.3188497996" Y="1.316074013" />
     <PointByCoordinates Name="p4" Visible="false" X="0" Y="1.316074013" />
-    <Polygon Name="poly5" Style="Orange">
+    <Polygon Name="poly5" Fill="OrangeFill2">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
       <Dependency Name="p4" />
     </Polygon>
+    <Segment Name="p1p2" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p2p3" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p3p4" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p1p4" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p1" />
+    </Segment>
     <PointByCoordinates Name="p6" Visible="false" X="0" Y="0" />
     <PointByCoordinates Name="p7" Visible="false" X="0.5 * 1.5196713713" Y="0.8660254037844386 * 1.5196713713" />
     <PointByCoordinates Name="p8" Visible="false" X="1.5 * 1.5196713713" Y="0.8660254037844386 * 1.5196713713" />
@@ -44,7 +66,7 @@
     <PointByCoordinates Name="p15" Visible="false" X="(2.279507057 + 2 * 1.5196713713)" Y="-1.316074013" />
     <PointByCoordinates Name="p16" Visible="false" X="(2.279507057 + 1.5 * 1.5196713713)" Y="(-1.316074013 - 0.8660254037844386 * 1.5196713713)" />
     <PointByCoordinates Name="p17" Visible="false" X="(2.279507057 + 0.5 * 1.5196713713)" Y="(-1.316074013 - 0.8660254037844386 * 1.5196713713)" />
-    <Polygon Name="poly18" Style="Hexagon">
+    <Polygon Name="poly18" Fill="HexagonFill">
       <Dependency Name="p6" />
       <Dependency Name="p7" />
       <Dependency Name="p8" />
@@ -52,7 +74,31 @@
       <Dependency Name="p10" />
       <Dependency Name="p11" />
     </Polygon>
-    <Polygon Name="poly19" Style="Hexagon">
+    <Segment Name="p6p7" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="p7p8" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p8" />
+    </Segment>
+    <Segment Name="p8p9" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="p8" />
+      <Dependency Name="p9" />
+    </Segment>
+    <Segment Name="p9p10" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="p9" />
+      <Dependency Name="p10" />
+    </Segment>
+    <Segment Name="p10p11" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="p10" />
+      <Dependency Name="p11" />
+    </Segment>
+    <Segment Name="p6p11" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="p11" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Polygon Name="poly19" Fill="HexagonFill">
       <Dependency Name="p12" />
       <Dependency Name="p13" />
       <Dependency Name="p14" />
@@ -60,6 +106,30 @@
       <Dependency Name="p16" />
       <Dependency Name="p17" />
     </Polygon>
+    <Segment Name="p12p13" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="p12" />
+      <Dependency Name="p13" />
+    </Segment>
+    <Segment Name="p13p14" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="p13" />
+      <Dependency Name="p14" />
+    </Segment>
+    <Segment Name="p14p15" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="p14" />
+      <Dependency Name="p15" />
+    </Segment>
+    <Segment Name="p15p16" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="p15" />
+      <Dependency Name="p16" />
+    </Segment>
+    <Segment Name="p16p17" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="p16" />
+      <Dependency Name="p17" />
+    </Segment>
+    <Segment Name="p12p17" Style="Hexagon" Step="GroupWithPrevious">
+      <Dependency Name="p17" />
+      <Dependency Name="p12" />
+    </Segment>
     <PointByCoordinates Name="at20" Style="Anchor" X="1.5196713713" Y="0" />
     <AttachedLabel Name="t21" Style="RedMark" Z="1" OffsetX="-14.16" OffsetY="-26.3" Text="6">
       <Dependency Name="at20" />

@@ -8,9 +8,9 @@
     <LineStyle Name="4" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
     </LineStyle>
-    <ShapeStyle Name="5" Fill="#1FFFFF00" Color="#00FFFFFF" />
+    <FillStyle Name="5" Fill="#1FFFFF00" />
     <TextStyle Name="8" FontSize="12" FontFamily="Segoe UI" />
-    <ShapeStyle Name="9" Fill="#1F00FF00" Color="#00FFFFFF" />
+    <FillStyle Name="9" Fill="#1F00FF00" />
   </Styles>
   <Figures>
     <FreePoint Name="A" Style="1" X="-3.5104166667" Y="-2.6354166667" />
@@ -33,7 +33,7 @@
       <Dependency Name="D" />
       <Dependency Name="A" />
     </Segment>
-    <Polygon Name="ABCD" Style="5">
+    <Polygon Name="ABCD" Fill="5">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />
@@ -55,7 +55,7 @@
       <Dependency Name="D" />
       <Dependency Name="A" />
     </MidPoint>
-    <Polygon Name="EFHG" Style="9">
+    <Polygon Name="EFHG" Fill="9">
       <Dependency Name="F" />
       <Dependency Name="E" />
       <Dependency Name="G" />

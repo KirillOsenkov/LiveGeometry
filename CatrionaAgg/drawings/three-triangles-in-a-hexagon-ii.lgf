@@ -11,7 +11,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Blue" Color="#00000000" StrokeWidth="2.5" Fill="#FFA5DFF4" Texture="Crayon">
+    <FillStyle Name="Blue" Fill="#FFA5DFF4" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -20,13 +20,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="BlueLine" Color="#FF0000FD" StrokeWidth="4">
       <Dark Color="#FFA6ABF2" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <FreePoint Name="A" Visible="false" X="-1" Y="-1.7320508076" />
@@ -54,22 +54,22 @@
     <PointOnFigure Name="P" Style="Handle" X="0.32" Y="-1.7320508076" Parameter="0.66">
       <Dependency Name="AB" />
     </PointOnFigure>
-    <Polygon Name="PDE" Style="Blue">
+    <Polygon Name="PDE" Fill="Blue">
       <Dependency Name="P" />
       <Dependency Name="D" />
       <Dependency Name="E" />
     </Polygon>
-    <Polygon Name="PFA" Style="Blue">
+    <Polygon Name="PFA" Fill="Blue">
       <Dependency Name="P" />
       <Dependency Name="F" />
       <Dependency Name="A" />
     </Polygon>
-    <Polygon Name="PBC" Style="Blue">
+    <Polygon Name="PBC" Fill="Blue">
       <Dependency Name="P" />
       <Dependency Name="B" />
       <Dependency Name="C" />
     </Polygon>
-    <Polygon Name="ABCDEF" Style="Frame">
+    <Polygon Name="ABCDEF" Filled="false">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />
@@ -77,6 +77,30 @@
       <Dependency Name="E" />
       <Dependency Name="F" />
     </Polygon>
+    <Segment Name="AB2" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BC" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="CD" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="D" />
+    </Segment>
+    <Segment Name="DE" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="D" />
+      <Dependency Name="E" />
+    </Segment>
+    <Segment Name="EF" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="E" />
+      <Dependency Name="F" />
+    </Segment>
+    <Segment Name="AF" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="F" />
+      <Dependency Name="A" />
+    </Segment>
     <Segment Name="PC" Style="BlueLine">
       <Dependency Name="P" />
       <Dependency Name="C" />

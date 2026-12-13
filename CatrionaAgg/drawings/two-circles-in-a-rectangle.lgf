@@ -6,15 +6,15 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Cyan" Color="#FF04D8E8" StrokeWidth="3.5" IsFilled="false">
+    <LineStyle Name="Cyan" Color="#FF04D8E8" StrokeWidth="3.5">
       <Dark Color="#FF9EF3FA" />
-    </ShapeStyle>
-    <ShapeStyle Name="Yellow" Color="#FFF7EE10" StrokeWidth="3.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Yellow" Color="#FFF7EE10" StrokeWidth="3.5">
       <Dark Color="#FFFAF69E" />
-    </ShapeStyle>
-    <ShapeStyle Name="Blue" Color="#FF2A4FD0" StrokeWidth="3.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Blue" Color="#FF2A4FD0" StrokeWidth="3.5">
       <Dark Color="#FFAAB9EE" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="3.5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -63,12 +63,28 @@
       <Dependency Name="Bc" />
     </PointByCoordinates>
     <PointByCoordinates Name="p9" Visible="false" X="0" Y="6" />
-    <Polygon Name="poly10" Style="Blue">
+    <Polygon Name="poly10" Filled="false">
       <Dependency Name="p6" />
       <Dependency Name="p7" />
       <Dependency Name="p8" />
       <Dependency Name="p9" />
     </Polygon>
+    <Segment Name="p6p7" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="p7p8" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p8" />
+    </Segment>
+    <Segment Name="p8p9" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p8" />
+      <Dependency Name="p9" />
+    </Segment>
+    <Segment Name="p6p9" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p9" />
+      <Dependency Name="p6" />
+    </Segment>
     <Segment Name="s11" Style="Ink">
       <Dependency Name="T" />
       <Dependency Name="L" />

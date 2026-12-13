@@ -3,7 +3,7 @@
   <Viewport Left="-2.0120508076" Top="2.28" Right="2.0120508076" Bottom="-2.28" />
   <Scene Left="-2.0120508076" Top="2.28" Right="2.0120508076" Bottom="-2.28" />
   <Styles>
-    <ShapeStyle Name="Blue" Color="#00000000" StrokeWidth="2.5" Fill="#FF40A1FD" Texture="FeltTip">
+    <FillStyle Name="Blue" Fill="#FF40A1FD" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,8 +12,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Yellow" Color="#00000000" StrokeWidth="2.5" Fill="#FFFFFF64" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="Yellow" Fill="#FFFFFF64" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -22,8 +22,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Red" Color="#00000000" StrokeWidth="2.5" Fill="#FFEA596D" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="Red" Fill="#FFEA596D" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -32,8 +32,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Green" Color="#00000000" StrokeWidth="2.5" Fill="#FF74C057" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="Green" Fill="#FF74C057" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -42,7 +42,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="3">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
@@ -80,25 +80,25 @@
     </PointByCoordinates>
     <PointByCoordinates Name="Xt" Visible="false" X="0" Y="1" />
     <PointByCoordinates Name="Xb" Visible="false" X="0" Y="-1" />
-    <Polygon Name="poly7" Style="Blue">
+    <Polygon Name="poly7" Fill="Blue">
       <Dependency Name="C1" />
       <Dependency Name="p1" />
       <Dependency Name="Xt" />
       <Dependency Name="p2" />
     </Polygon>
-    <Polygon Name="poly8" Style="Yellow">
+    <Polygon Name="poly8" Fill="Yellow">
       <Dependency Name="p6" />
       <Dependency Name="C5" />
       <Dependency Name="p5" />
       <Dependency Name="Xt" />
     </Polygon>
-    <Polygon Name="poly9" Style="Red">
+    <Polygon Name="poly9" Fill="Red">
       <Dependency Name="p2" />
       <Dependency Name="Xb" />
       <Dependency Name="p3" />
       <Dependency Name="C2" />
     </Polygon>
-    <Polygon Name="poly10" Style="Green">
+    <Polygon Name="poly10" Fill="Green">
       <Dependency Name="Xb" />
       <Dependency Name="p5" />
       <Dependency Name="C4" />

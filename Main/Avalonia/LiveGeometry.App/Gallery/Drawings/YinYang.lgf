@@ -5,12 +5,12 @@
     <LineStyle Name="Rim" Color="#FF2B2F38" StrokeWidth="1.5">
       <Dark Color="#FFD8DCE4" />
     </LineStyle>
-    <ShapeStyle Name="Yin" Fill="#FF2B2F38" Color="#00000000">
+    <FillStyle Name="Yin" Fill="#FF2B2F38">
       <Dark Fill="#FF0E1014" />
-    </ShapeStyle>
-    <ShapeStyle Name="Yang" Fill="#FFF7F8FA" Color="#00000000">
+    </FillStyle>
+    <FillStyle Name="Yang" Fill="#FFF7F8FA">
       <Dark Fill="#FFD8DCE4" />
-    </ShapeStyle>
+    </FillStyle>
     <PointStyle Name="Pivot" Size="9" Fill="#FFFFE066" Color="#FF806000" StrokeWidth="1.5" />
   </Styles>
   <Figures>
@@ -72,11 +72,11 @@
       <Dependency Name="CU" />
       <Dependency Name="EyeL" />
     </Region>
-    <Region Name="Yin" Style="Yin" Operation="Difference">
+    <Region Name="Yin" Fill="Yin" Operation="Difference">
       <Dependency Name="YinFull" />
       <Dependency Name="EyeU" />
     </Region>
-    <Region Name="Yang" Style="Yang" Operation="Difference">
+    <Region Name="Yang" Fill="Yang" Operation="Difference">
       <Dependency Name="Big" />
       <Dependency Name="Yin" />
     </Region>

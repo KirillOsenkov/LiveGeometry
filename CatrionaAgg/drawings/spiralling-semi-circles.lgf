@@ -3,7 +3,7 @@
   <Viewport Left="-18.52" Top="2.52" Right="18.52" Bottom="-38.52" />
   <Scene Left="-18.52" Top="2.52" Right="18.52" Bottom="-38.52" />
   <Styles>
-    <ShapeStyle Name="Red" Color="#00000000" StrokeWidth="2.5" Fill="#FFFA1505" Texture="FeltTip">
+    <FillStyle Name="Red" Fill="#FFFA1505" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -12,8 +12,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Orange" Color="#00000000" StrokeWidth="2.5" Fill="#FFFDA204" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="Orange" Fill="#FFFDA204" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -22,7 +22,7 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Blue" Color="#FF1E28B4" StrokeWidth="3.5">
       <Dark Color="#FF6B7BFF" />
     </LineStyle>
@@ -160,7 +160,7 @@
       <Dependency Name="a9" />
       <Dependency Name="a12" />
     </Region>
-    <Region Name="r31" Style="Red" Operation="Union">
+    <Region Name="r31" Fill="Red" Operation="Union">
       <Dependency Name="r28" />
       <Dependency Name="r29" />
       <Dependency Name="r30" />
@@ -183,7 +183,7 @@
       <Dependency Name="a12" />
       <Dependency Name="a15" />
     </Region>
-    <Region Name="r36" Style="Orange" Operation="Union">
+    <Region Name="r36" Fill="Orange" Operation="Union">
       <Dependency Name="r32" />
       <Dependency Name="r33" />
       <Dependency Name="r34" />

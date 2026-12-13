@@ -209,7 +209,7 @@ public abstract partial class FigureBase :
     }
 
     /// <summary>In the order points get their names: A to Z, then A1 to Z1</summary>
-    static int ComparePointNames(string first, string second)
+    public static int ComparePointNames(string first, string second)
     {
         var (firstLetters, firstNumber) = SplitNumber(first);
         var (secondLetters, secondNumber) = SplitNumber(second);
@@ -783,6 +783,7 @@ public abstract partial class FigureBase :
     [PropertyGridGroup("Style")]
     [PropertyGridSection(PropertyGridSection.Style)]
     [PropertyGridCustomValueProvider(typeof(StylePropertyValueProvider))]
+    [PropertyGridCondition(nameof(HasStyleRow))]
     public virtual IFigureStyle StyleDisplay
     {
         get => Style; set => Style = value;
@@ -887,8 +888,9 @@ public abstract partial class FigureBase :
         // without one gets it on loading (EnsureStyleAssigned)
         if (Style != null && Drawing != null && !Drawing.StyleManager.GoesWithoutSaying(this, Style))
         {
-            writer.WriteAttributeString("Style", Style.Name);
+            writer.WriteAttributeString(StyleAttributeName, Style.Name);
         }
+        WriteFill(writer);
         if (Flipped)
         {
             writer.WriteAttributeBool("Flipped", true);
@@ -918,7 +920,7 @@ public abstract partial class FigureBase :
         Auxiliary = element.ReadBool("Auxiliary", false);
         IsHitTestVisible = element.ReadBool("IsHitTestVisible", true);
         Z = element.ReadInt("Z", 0);
-        var styleAttribute = element.Attribute("Style");
+        var styleAttribute = element.Attribute(StyleAttributeName);
         if (styleAttribute != null
             && Drawing != null
             && Drawing.StyleManager != null)
@@ -929,6 +931,7 @@ public abstract partial class FigureBase :
                 this.Style = style;
             }
         }
+        ReadFill(element);
         Flipped = element.ReadBool("Flipped", false);
         StepRole = Enum.TryParse(element.ReadString("Step"), ignoreCase: true, out StepRole role) ? role : StepRole.Regular;
         var description = element.ReadString("Description");
@@ -1116,6 +1119,10 @@ public abstract partial class FigureBase :
             }
 
             ApplyStyle();
+            if (CanBeFilled)
+            {
+                RaiseLookChanged();
+            }
         }
     }
 
@@ -1124,17 +1131,24 @@ public abstract partial class FigureBase :
     [PropertyGridGroup("Style")]
     [PropertyGridSection(PropertyGridSection.Style)]
     [PropertyGridIcon(PropertyGridIcon.Pencil)]
+    [PropertyGridCondition(nameof(HasStyleRow))]
     public void EditStyleButton()
     {
+        EditStyle(Style);
+    }
+
+    /// <summary>The style's own page in the place of the figure's, with an OK that brings the figure's back</summary>
+    void EditStyle(IFigureStyle edited)
+    {
         var drawingHost = Canvas.Parent as DrawingHost;
-        if (drawingHost != null && Style != null)
+        if (drawingHost != null && edited != null)
         {
             if (PropertyGrid != null)
             {
-                Style.CurrentEditInfo.ActionManager = this.Drawing.ActionManager;
-                Style.CurrentEditInfo.ParentObject = this;
-                Style.CurrentEditInfo.PropertyGrid = PropertyGrid;
-                PropertyGrid.Show(this.Style, this.Drawing.ActionManager);
+                edited.CurrentEditInfo.ActionManager = this.Drawing.ActionManager;
+                edited.CurrentEditInfo.ParentObject = this;
+                edited.CurrentEditInfo.PropertyGrid = PropertyGrid;
+                PropertyGrid.Show(edited, this.Drawing.ActionManager);
             }
         }
     }
@@ -1144,6 +1158,7 @@ public abstract partial class FigureBase :
     [PropertyGridGroup("Style")]
     [PropertyGridSection(PropertyGridSection.Style)]
     [PropertyGridIcon(PropertyGridIcon.Plus)]
+    [PropertyGridCondition(nameof(HasStyleRow))]
     public void CreateNewStyle()
     {
         if (Style == null)
@@ -1162,6 +1177,319 @@ public abstract partial class FigureBase :
 
         EditStyleButton();
     }
+
+    #region Fill and outline
+
+    // A figure with an inside (2026-12-13) has a fill style for it and says whether it
+    // shows it (Filled). Its outline is a line style: its own Style where it draws the
+    // outline itself (a circle, a sector, a region), and then it says whether it draws
+    // it (Outlined); the segments along its sides for a polygon, whose own Style is its
+    // fill (StyleIsFill) - as a Bezier path's is, with its sides for an outline.
+
+    bool? canBeFilled;
+    bool? styleIsFill;
+
+    /// <summary>Whether the figure has an inside to fill (<see cref="FigureLooks.CanBeFilled"/>)</summary>
+    public bool CanBeFilled => canBeFilled ??= FigureLooks.CanBeFilled(GetType());
+
+    /// <summary>Whether the figure's own style is its fill and its outline is its side segments: a polygon</summary>
+    public bool StyleIsFill => styleIsFill ??= CanBeFilled && FigureLooks.StyleIsFill(GetType());
+
+    /// <summary>The attribute of a file that names the figure's own style: Fill where that is what it is</summary>
+    protected virtual string StyleAttributeName => StyleIsFill ? "Fill" : "Style";
+
+    /// <summary>Whether the page shows the Style row with its buttons: not for a polygon, whose style is its Fill row</summary>
+    public bool HasStyleRow()
+    {
+        return !StyleIsFill;
+    }
+
+    /// <summary>Whether the page shows the Fill rows and the pairs</summary>
+    public bool HasFillRows()
+    {
+        return CanBeFilled;
+    }
+
+    /// <summary>Whether the page shows Outlined: the figure has an inside and draws its outline itself</summary>
+    public bool HasOutlinedRow()
+    {
+        return CanBeFilled && !StyleIsFill;
+    }
+
+    /// <summary>Whether the page shows Filled (a Bezier path has its own)</summary>
+    public virtual bool HasFilledRow()
+    {
+        return CanBeFilled;
+    }
+
+    IFigureStyle fillStyle;
+
+    /// <summary>
+    /// What the inside is filled with while <see cref="Filled"/>: a second style beside
+    /// the line of the outline, or the figure's own style (<see cref="StyleIsFill"/>)
+    /// </summary>
+    public IFigureStyle FillStyle
+    {
+        get => StyleIsFill ? Style : fillStyle;
+        set
+        {
+            if (StyleIsFill)
+            {
+                Style = value;
+                return;
+            }
+
+            if (fillStyle == value)
+            {
+                return;
+            }
+
+            if (fillStyle != null)
+            {
+                fillStyle.PropertyChanged -= style_PropertyChanged;
+            }
+
+            fillStyle = value;
+            if (fillStyle != null)
+            {
+                fillStyle.PropertyChanged += style_PropertyChanged;
+            }
+
+            if (Selected)
+            {
+                SelectionHalo.HideWhileStyleEdited();
+            }
+
+            ApplyStyle();
+            RaiseLookChanged();
+        }
+    }
+
+    /// <summary>
+    /// The rows that say the figure's look read it again: a pick in one changes what the
+    /// others show (a pair is a line and a fill, a fill picked ticks Filled)
+    /// </summary>
+    public void RaiseLookChanged()
+    {
+        RaisePropertyChanged(nameof(StyleDisplay));
+        RaisePropertyChanged(nameof(Outlined));
+        RaisePropertyChanged(nameof(FillStyleDisplay));
+        RaisePropertyChanged(nameof(Filled));
+        RaisePropertyChanged(nameof(StylePairDisplay));
+        RaisePropertyChanged(nameof(Polygon.SideStyles));
+    }
+
+    /// <summary>The Fill row: a fill picked for a figure that shows none ticks Filled too (<see cref="FillStyleValue"/>)</summary>
+    [PropertyGridVisible]
+    [PropertyGridName("Fill")]
+    [PropertyGridGroup("Fill")]
+    [PropertyGridSection(PropertyGridSection.Style, 30)]
+    [PropertyGridCustomValueProvider(typeof(FillStyleValue))]
+    [PropertyGridCondition(nameof(HasFillRows))]
+    public IFigureStyle FillStyleDisplay
+    {
+        get => FillStyle;
+        set
+        {
+            FillStyle = value;
+            if (value != null)
+            {
+                Filled = true;
+            }
+        }
+    }
+
+    bool? filled;
+
+    /// <summary>Whether the inside is filled, in the <see cref="FillStyle"/>; a file says it only where a figure of the kind isn't so by itself</summary>
+    [PropertyGridVisible]
+    [PropertyGridName("Filled")]
+    [PropertyGridGroup("Fill")]
+    [PropertyGridSection(PropertyGridSection.Style, 40)]
+    [PropertyGridCondition(nameof(HasFilledRow))]
+    [PropertyGridBesideCaption(nameof(FillStyleDisplay))]
+    public virtual bool Filled
+    {
+        get => filled ?? FigureLooks.FilledByDefault(GetType());
+        set
+        {
+            if (Filled == value)
+            {
+                return;
+            }
+
+            filled = value;
+            ApplyStyle();
+            RaiseLookChanged();
+        }
+    }
+
+    bool? outlined;
+
+    /// <summary>Whether the figure draws its outline, in its line style: a disc is a circle that doesn't</summary>
+    [PropertyGridVisible]
+    [PropertyGridName("Outlined")]
+    [PropertyGridGroup("Style")]
+    [PropertyGridSection(PropertyGridSection.Style, 20)]
+    [PropertyGridCondition(nameof(HasOutlinedRow))]
+    [PropertyGridBesideCaption(nameof(StyleDisplay))]
+    public bool Outlined
+    {
+        get => outlined ?? FigureLooks.OutlinedByDefault(GetType());
+        set
+        {
+            if (Outlined == value)
+            {
+                return;
+            }
+
+            outlined = value;
+            ApplyStyle();
+            RaiseLookChanged();
+        }
+    }
+
+    [PropertyGridVisible]
+    [PropertyGridName("Edit this fill")]
+    [PropertyGridGroup("Fill")]
+    [PropertyGridSection(PropertyGridSection.Style, 50)]
+    [PropertyGridIcon(PropertyGridIcon.Pencil)]
+    [PropertyGridCondition(nameof(HasFillRows))]
+    public void EditFillStyleButton()
+    {
+        EditStyle(FillStyle);
+    }
+
+    [PropertyGridVisible]
+    [PropertyGridName("Create new fill")]
+    [PropertyGridGroup("Fill")]
+    [PropertyGridSection(PropertyGridSection.Style, 60)]
+    [PropertyGridIcon(PropertyGridIcon.Plus)]
+    [PropertyGridCondition(nameof(HasFillRows))]
+    public void CreateNewFillStyle()
+    {
+        if (FillStyle == null)
+        {
+            return;
+        }
+
+        // the new style, the figure taking it and showing it: one undo step
+        using (Transaction.Create(Drawing.ActionManager, delayed: false))
+        {
+            Drawing.ActionManager.SetProperty(
+                this,
+                nameof(FillStyle),
+                Drawing.StyleManager.CreateNewStyle(Drawing, FillStyle));
+            if (!Filled)
+            {
+                Drawing.ActionManager.SetProperty(this, nameof(Filled), true);
+            }
+        }
+
+        EditFillStyleButton();
+    }
+
+    /// <summary>
+    /// The line of the figure's outline: its own style where it draws the outline itself,
+    /// the style its side segments share for a polygon (null while they differ or none
+    /// is drawn)
+    /// </summary>
+    public virtual IFigureStyle OutlineStyle => StyleIsFill ? null : Style;
+
+    /// <summary>Gives the outline the line style, each change recorded</summary>
+    public virtual void SetOutlineStyle(IFigureStyle line)
+    {
+        if (StyleIsFill)
+        {
+            return;
+        }
+
+        Drawing.ActionManager.SetProperty(this, nameof(Style), line);
+        Drawing.ActionManager.SetProperty(this, nameof(Outlined), true);
+    }
+
+    /// <summary>
+    /// A line and a fill of one hue in one click (<see cref="StyleManager.GetPairs"/>): the
+    /// pair the figure has right now, if it has one. Picking one gives the outline the
+    /// line and the inside the fill, shown both (<see cref="StylePairValue"/>).
+    /// </summary>
+    [PropertyGridVisible]
+    [PropertyGridName("Line and fill")]
+    [PropertyGridSection(PropertyGridSection.Style, -10)]
+    [PropertyGridCustomValueProvider(typeof(StylePairValue))]
+    [PropertyGridCondition(nameof(HasFillRows))]
+    public StylePair StylePairDisplay
+    {
+        get
+        {
+            if (!CanBeFilled || !Filled || Drawing == null || !(StyleIsFill || Outlined))
+            {
+                return null;
+            }
+
+            var line = OutlineStyle;
+            var fill = FillStyle;
+            return Drawing.StyleManager.GetPairs().FirstOrDefault(pair => pair.Line == line && pair.Fill == fill);
+        }
+    }
+
+    void WriteFill(XmlWriter writer)
+    {
+        if (!CanBeFilled || Drawing == null)
+        {
+            return;
+        }
+
+        if (!StyleIsFill)
+        {
+            if (fillStyle != null && !Drawing.StyleManager.FillGoesWithoutSaying(this, fillStyle))
+            {
+                writer.WriteAttributeString("Fill", fillStyle.Name);
+            }
+
+            if (Outlined != FigureLooks.OutlinedByDefault(GetType()))
+            {
+                writer.WriteAttributeBool("Outlined", Outlined);
+            }
+        }
+
+        if (HasFilledRow() && Filled != FigureLooks.FilledByDefault(GetType()))
+        {
+            writer.WriteAttributeBool("Filled", Filled);
+        }
+    }
+
+    void ReadFill(XElement element)
+    {
+        if (!CanBeFilled)
+        {
+            return;
+        }
+
+        if (!StyleIsFill)
+        {
+            var fillName = element.ReadString("Fill");
+            if (fillName != null && Drawing?.StyleManager?[fillName] is FillStyle fill)
+            {
+                FillStyle = fill;
+            }
+
+            outlined = element.ReadBool("Outlined", FigureLooks.OutlinedByDefault(GetType()));
+        }
+
+        if (HasFilledRow())
+        {
+            filled = element.ReadBool("Filled", FigureLooks.FilledByDefault(GetType()));
+        }
+
+        // the style was applied as it was read, before these were known
+        if (Style != null)
+        {
+            ApplyStyle();
+        }
+    }
+
+    #endregion
 
     void style_PropertyChanged(object sender, PropertyChangedEventArgs e)
     {
@@ -1185,6 +1513,13 @@ public abstract partial class FigureBase :
         if (Style == null && Drawing != null)
         {
             Style = Drawing.StyleManager.AssignDefaultStyle(this);
+        }
+
+        // the fill of its kind too, for a figure with an outline of its own: there to be
+        // shown when Filled is ticked
+        if (fillStyle == null && Drawing != null && CanBeFilled && !StyleIsFill)
+        {
+            FillStyle = Drawing.StyleManager.GetDefaultFillStyle(GetType());
         }
     }
 

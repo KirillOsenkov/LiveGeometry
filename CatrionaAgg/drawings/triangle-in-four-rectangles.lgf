@@ -6,21 +6,21 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Cyan" Color="#FF3CB8C4" StrokeWidth="3.5" IsFilled="false">
+    <LineStyle Name="Cyan" Color="#FF3CB8C4" StrokeWidth="3.5">
       <Dark Color="#FFB0E3E8" />
-    </ShapeStyle>
-    <ShapeStyle Name="Yellow" Color="#FFF8DA10" StrokeWidth="3.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Yellow" Color="#FFF8DA10" StrokeWidth="3.5">
       <Dark Color="#FFFAEE9E" />
-    </ShapeStyle>
-    <ShapeStyle Name="Green" Color="#FFB4DC40" StrokeWidth="3.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Green" Color="#FFB4DC40" StrokeWidth="3.5">
       <Dark Color="#FFDDEFA9" />
-    </ShapeStyle>
-    <ShapeStyle Name="Blue" Color="#FF3E90C0" StrokeWidth="3.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Blue" Color="#FF3E90C0" StrokeWidth="3.5">
       <Dark Color="#FFB0D3E8" />
-    </ShapeStyle>
-    <ShapeStyle Name="Triangle" Color="#FF5A5030" StrokeWidth="3.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Triangle" Color="#FF5A5030" StrokeWidth="3.5">
       <Dark Color="#FFC8C4BC" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="p1" Visible="false" X="-9.6" Y="0" />
@@ -61,12 +61,28 @@
       <Dependency Name="w" />
       <Dependency Name="h" />
     </PointByCoordinates>
-    <Polygon Name="poly8" Style="Cyan">
+    <Polygon Name="poly8" Filled="false">
       <Dependency Name="p4" />
       <Dependency Name="p5" />
       <Dependency Name="p6" />
       <Dependency Name="p7" />
     </Polygon>
+    <Segment Name="p4p5" Style="Cyan" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="p5p6" Style="Cyan" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p6p7" Style="Cyan" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p7" />
+    </Segment>
+    <Segment Name="p4p7" Style="Cyan" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p4" />
+    </Segment>
     <PointByCoordinates Name="p9" Visible="false" X="L.X" Y="L.Y">
       <Dependency Name="L" />
     </PointByCoordinates>
@@ -81,12 +97,28 @@
       <Dependency Name="L" />
       <Dependency Name="w" />
     </PointByCoordinates>
-    <Polygon Name="poly13" Style="Yellow">
+    <Polygon Name="poly13" Filled="false">
       <Dependency Name="p9" />
       <Dependency Name="p10" />
       <Dependency Name="p11" />
       <Dependency Name="p12" />
     </Polygon>
+    <Segment Name="p9p10" Style="Yellow" Step="GroupWithPrevious">
+      <Dependency Name="p9" />
+      <Dependency Name="p10" />
+    </Segment>
+    <Segment Name="p10p11" Style="Yellow" Step="GroupWithPrevious">
+      <Dependency Name="p10" />
+      <Dependency Name="p11" />
+    </Segment>
+    <Segment Name="p11p12" Style="Yellow" Step="GroupWithPrevious">
+      <Dependency Name="p11" />
+      <Dependency Name="p12" />
+    </Segment>
+    <Segment Name="p9p12" Style="Yellow" Step="GroupWithPrevious">
+      <Dependency Name="p12" />
+      <Dependency Name="p9" />
+    </Segment>
     <PointByCoordinates Name="p14" Visible="false" X="(Q.X - 2 * w / 3)" Y="Q.Y">
       <Dependency Name="Q" />
       <Dependency Name="w" />
@@ -101,12 +133,28 @@
       <Dependency Name="Q" />
       <Dependency Name="w" />
     </PointByCoordinates>
-    <Polygon Name="poly18" Style="Green">
+    <Polygon Name="poly18" Filled="false">
       <Dependency Name="p14" />
       <Dependency Name="p15" />
       <Dependency Name="p16" />
       <Dependency Name="p17" />
     </Polygon>
+    <Segment Name="p14p15" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="p14" />
+      <Dependency Name="p15" />
+    </Segment>
+    <Segment Name="p15p16" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="p15" />
+      <Dependency Name="p16" />
+    </Segment>
+    <Segment Name="p16p17" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="p16" />
+      <Dependency Name="p17" />
+    </Segment>
+    <Segment Name="p14p17" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="p17" />
+      <Dependency Name="p14" />
+    </Segment>
     <PointByCoordinates Name="p19" Visible="false" X="P.X" Y="P.Y">
       <Dependency Name="P" />
     </PointByCoordinates>
@@ -121,16 +169,44 @@
       <Dependency Name="P" />
       <Dependency Name="Q" />
     </PointByCoordinates>
-    <Polygon Name="poly23" Style="Blue">
+    <Polygon Name="poly23" Filled="false">
       <Dependency Name="p19" />
       <Dependency Name="p20" />
       <Dependency Name="p21" />
       <Dependency Name="p22" />
     </Polygon>
-    <Polygon Name="poly24" Style="Triangle">
+    <Segment Name="p19p20" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p19" />
+      <Dependency Name="p20" />
+    </Segment>
+    <Segment Name="p20p21" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p20" />
+      <Dependency Name="p21" />
+    </Segment>
+    <Segment Name="p21p22" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p21" />
+      <Dependency Name="p22" />
+    </Segment>
+    <Segment Name="p19p22" Style="Blue" Step="GroupWithPrevious">
+      <Dependency Name="p22" />
+      <Dependency Name="p19" />
+    </Segment>
+    <Polygon Name="poly24" Filled="false">
       <Dependency Name="TL" />
       <Dependency Name="P" />
       <Dependency Name="Q" />
     </Polygon>
+    <Segment Name="PTL" Style="Triangle" Step="GroupWithPrevious">
+      <Dependency Name="TL" />
+      <Dependency Name="P" />
+    </Segment>
+    <Segment Name="PQ" Style="Triangle" Step="GroupWithPrevious">
+      <Dependency Name="P" />
+      <Dependency Name="Q" />
+    </Segment>
+    <Segment Name="QTL" Style="Triangle" Step="GroupWithPrevious">
+      <Dependency Name="Q" />
+      <Dependency Name="TL" />
+    </Segment>
   </Figures>
 </Drawing>

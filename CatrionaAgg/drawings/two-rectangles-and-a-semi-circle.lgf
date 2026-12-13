@@ -3,8 +3,11 @@
   <Viewport Left="-3.7274043635" Top="5.3085431935" Right="5.4760876615" Bottom="-0.5651267033" />
   <Scene Left="-3.7274043635" Top="5.3085431935" Right="5.4760876615" Bottom="-0.5651267033" />
   <Styles>
-    <ShapeStyle Name="Green" Color="#FF9BD72A" StrokeWidth="3" Fill="#FFDAFC96" Texture="Crayon">
-      <Dark Color="#FFD7EFA9" Texture="None">
+    <LineStyle Name="Green" Color="#FF9BD72A" StrokeWidth="3">
+      <Dark Color="#FFD7EFA9" />
+    </LineStyle>
+    <FillStyle Name="GreenFill2" Fill="#FFDAFC96" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFB9EC53" />
@@ -12,13 +15,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Blue" Color="#FF1A3CA8" StrokeWidth="3">
       <Dark Color="#FF6B7BFF" />
     </LineStyle>
-    <ShapeStyle Name="Red" Color="#FFE8483C" StrokeWidth="3" IsFilled="false">
+    <LineStyle Name="Red" Color="#FFE8483C" StrokeWidth="3">
       <Dark Color="#FFFF5A4F" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="RedArrow" Color="#FFE8483C" StrokeWidth="2.5">
       <Dark Color="#FFF4A9A4" />
     </LineStyle>
@@ -38,12 +41,28 @@
     <PointByCoordinates Name="p8" Visible="false" X="3.1622776602" Y="0" />
     <PointByCoordinates Name="p9" Visible="false" X="3.1622776602" Y="3.1622776602" />
     <PointByCoordinates Name="p10" Visible="false" X="-2.5298221281" Y="3.1622776602" />
-    <Polygon Name="poly11" Style="Green">
+    <Polygon Name="poly11" Fill="GreenFill2">
       <Dependency Name="p7" />
       <Dependency Name="p8" />
       <Dependency Name="p9" />
       <Dependency Name="p10" />
     </Polygon>
+    <Segment Name="p7p8" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="p7" />
+      <Dependency Name="p8" />
+    </Segment>
+    <Segment Name="p8p9" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="p8" />
+      <Dependency Name="p9" />
+    </Segment>
+    <Segment Name="p9p10" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="p9" />
+      <Dependency Name="p10" />
+    </Segment>
+    <Segment Name="p7p10" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="p10" />
+      <Dependency Name="p7" />
+    </Segment>
     <CircleArc Name="a12" Style="Blue">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
@@ -53,12 +72,28 @@
       <Dependency Name="p3" />
       <Dependency Name="p2" />
     </Segment>
-    <Polygon Name="poly14" Style="Red" Z="1">
+    <Polygon Name="poly14" Filled="false" Z="1">
       <Dependency Name="p4" />
       <Dependency Name="p2" />
       <Dependency Name="p5" />
       <Dependency Name="p6" />
     </Polygon>
+    <Segment Name="p2p4" Style="Red" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p2p5" Style="Red" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="p5p6" Style="Red" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p4p6" Style="Red" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p4" />
+    </Segment>
     <Number Name="n15" Formula="distance(p5, p2)">
       <Dependency Name="p5" />
       <Dependency Name="p2" />

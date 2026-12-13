@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Green" Color="#00000000" StrokeWidth="2.5" Fill="#FF03D80A" Texture="Crayon">
+    <FillStyle Name="Green" Fill="#FF03D80A" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,13 +15,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Arc" Color="#FF9EF020" StrokeWidth="2.5">
       <Dark Color="#FFD5F99F" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF07DB86" StrokeWidth="3.5" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF07DB86" StrokeWidth="3.5">
       <Dark Color="#FF9EFAD5" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Navy" Color="#FF0905EA" StrokeWidth="3.5">
       <Dark Color="#FFA09EFA" />
     </LineStyle>
@@ -83,7 +83,7 @@
       <Dependency Name="n7" />
       <Dependency Name="Q" />
     </PointByCoordinates>
-    <Polygon Name="poly8" Style="Green">
+    <Polygon Name="poly8" Fill="Green">
       <Dependency Name="C" />
       <Dependency Name="P" />
       <Dependency Name="Q" />
@@ -93,11 +93,23 @@
       <Dependency Name="p1" />
       <Dependency Name="p2" />
     </CircleArc>
-    <Polygon Name="poly10" Style="Frame" Z="1">
+    <Polygon Name="poly10" Filled="false" Z="1">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />
     </Polygon>
+    <Segment Name="AB" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="BC" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="AC" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="A" />
+    </Segment>
     <Segment Name="s11" Style="Navy">
       <Dependency Name="P" />
       <Dependency Name="Q" />

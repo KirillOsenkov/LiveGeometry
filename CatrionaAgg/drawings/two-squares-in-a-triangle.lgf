@@ -3,8 +3,11 @@
   <Viewport Left="-0.35" Top="2.75" Right="5.35" Bottom="-0.35" />
   <Scene Left="-0.35" Top="2.75" Right="5.35" Bottom="-0.35" />
   <Styles>
-    <ShapeStyle Name="Orange" Color="#FF1E1E1E" StrokeWidth="5" Fill="#FFE87C02" Texture="FeltTip">
-      <Dark Color="#FFE6E6E6" Texture="None">
+    <LineStyle Name="Orange" Color="#FF1E1E1E" StrokeWidth="5">
+      <Dark Color="#FFE6E6E6" />
+    </LineStyle>
+    <FillStyle Name="OrangeFill2" Fill="#FFE87C02" Texture="FeltTip">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFD98E3A" />
@@ -12,13 +15,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="5" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="p1" Visible="false" X="0" Y="0" />
@@ -27,12 +30,28 @@
     <PointByCoordinates Name="p4" Visible="false" X="1.2" Y="1.6" />
     <PointByCoordinates Name="p5" Visible="false" X="2" Y="1" />
     <PointByCoordinates Name="p6" Visible="false" X="2.6" Y="1.8" />
-    <Polygon Name="poly7" Style="Orange">
+    <Polygon Name="poly7" Fill="OrangeFill2">
       <Dependency Name="p3" />
       <Dependency Name="p4" />
       <Dependency Name="p5" />
       <Dependency Name="p6" />
     </Polygon>
+    <Segment Name="p3p4" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Segment Name="p4p5" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="p5p6" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p3p6" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p3" />
+    </Segment>
     <PointByCoordinates Name="p8" Visible="false" X="1.03" Y="0" />
     <PointByCoordinates Name="p9" Visible="false" X="1.97" Y="0" />
     <Segment Name="track10" Visible="false">
@@ -51,16 +70,44 @@
     <PointByCoordinates Name="p13" Visible="false" X="L.X" Y="1">
       <Dependency Name="L" />
     </PointByCoordinates>
-    <Polygon Name="poly14" Style="Orange">
+    <Polygon Name="poly14" Fill="OrangeFill2">
       <Dependency Name="L" />
       <Dependency Name="p11" />
       <Dependency Name="p12" />
       <Dependency Name="p13" />
     </Polygon>
-    <Polygon Name="poly15" Style="Frame" Z="1">
+    <Segment Name="Lp11" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="L" />
+      <Dependency Name="p11" />
+    </Segment>
+    <Segment Name="p11p12" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p11" />
+      <Dependency Name="p12" />
+    </Segment>
+    <Segment Name="p12p13" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p12" />
+      <Dependency Name="p13" />
+    </Segment>
+    <Segment Name="Lp13" Style="Orange" Step="GroupWithPrevious">
+      <Dependency Name="p13" />
+      <Dependency Name="L" />
+    </Segment>
+    <Polygon Name="poly15" Filled="false" Z="1">
       <Dependency Name="p1" />
       <Dependency Name="p2" />
       <Dependency Name="p3" />
     </Polygon>
+    <Segment Name="p1p2" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p1" />
+      <Dependency Name="p2" />
+    </Segment>
+    <Segment Name="p2p3" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p2" />
+      <Dependency Name="p3" />
+    </Segment>
+    <Segment Name="p1p3" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="p3" />
+      <Dependency Name="p1" />
+    </Segment>
   </Figures>
 </Drawing>

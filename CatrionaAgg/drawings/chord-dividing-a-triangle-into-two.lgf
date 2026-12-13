@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Blue" Color="#00000000" StrokeWidth="2.5" Fill="#FF76CBE2" Texture="Crayon">
+    <FillStyle Name="Blue" Fill="#FF76CBE2" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,8 +15,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Green" Color="#00000000" StrokeWidth="2.5" Fill="#FFD6EB68" Texture="Crayon">
+    </FillStyle>
+    <FillStyle Name="Green" Fill="#FFD6EB68" Texture="Crayon">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -25,13 +25,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Circle" Color="#FF1AA8C0" StrokeWidth="3" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Circle" Color="#FF1AA8C0" StrokeWidth="3">
       <Dark Color="#FFA5E8F3" />
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3.5" IsFilled="false">
+    </LineStyle>
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="3.5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Arrow" Color="#FF1A4FB0" StrokeWidth="2.5">
       <Dark Color="#FF14286E" />
     </LineStyle>
@@ -65,13 +65,13 @@
       <Dependency Name="ab" />
       <Dependency Name="A" />
     </PointByCoordinates>
-    <Polygon Name="poly4" Style="Blue">
+    <Polygon Name="poly4" Fill="Blue">
       <Dependency Name="A" />
       <Dependency Name="C" />
       <Dependency Name="Q" />
       <Dependency Name="P" />
     </Polygon>
-    <Polygon Name="poly5" Style="Green">
+    <Polygon Name="poly5" Fill="Green">
       <Dependency Name="Q" />
       <Dependency Name="B" />
       <Dependency Name="P" />
@@ -84,11 +84,23 @@
       <Dependency Name="p6" />
       <Dependency Name="A" />
     </Circle>
-    <Polygon Name="poly8" Style="Frame" Z="1">
+    <Polygon Name="poly8" Filled="false" Z="1">
       <Dependency Name="A" />
       <Dependency Name="C" />
       <Dependency Name="B" />
     </Polygon>
+    <Segment Name="AC" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="BC" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="B" />
+    </Segment>
+    <Segment Name="AB" Style="Frame" Z="1" Step="GroupWithPrevious">
+      <Dependency Name="B" />
+      <Dependency Name="A" />
+    </Segment>
     <PointByCoordinates Name="p9" Visible="false" X="(P.X + Q.X) / 2" Y="(P.Y + Q.Y) / 2">
       <Dependency Name="P" />
       <Dependency Name="Q" />

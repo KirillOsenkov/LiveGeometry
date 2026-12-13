@@ -6,8 +6,11 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Green" Color="#FF079565" StrokeWidth="2.5" Fill="#FFA2DDA9" Texture="Crayon">
-      <Dark Color="#FF9EFADB" Texture="None">
+    <LineStyle Name="Green" Color="#FF079565" StrokeWidth="2.5">
+      <Dark Color="#FF9EFADB" />
+    </LineStyle>
+    <FillStyle Name="GreenFill2" Fill="#FFA2DDA9" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FF6CCD78" />
@@ -15,9 +18,12 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Light" Color="#FF72BC10" StrokeWidth="2.5" Fill="#FFEAFCA8" Texture="Crayon">
-      <Dark Color="#FFD2F7A1" Texture="None">
+    </FillStyle>
+    <LineStyle Name="Light" Color="#FF72BC10" StrokeWidth="2.5">
+      <Dark Color="#FFD2F7A1" />
+    </LineStyle>
+    <FillStyle Name="LightFill" Fill="#FFEAFCA8" Texture="Crayon">
+      <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
             <GradientStop Color="#FFC7E261" />
@@ -25,10 +31,10 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Frame" Color="#FF079565" StrokeWidth="2.5" IsFilled="false">
+    </FillStyle>
+    <LineStyle Name="Frame" Color="#FF079565" StrokeWidth="2.5">
       <Dark Color="#FF9EFADB" />
-    </ShapeStyle>
+    </LineStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Color="#FF1E1E1E" />
     </LineStyle>
@@ -78,16 +84,28 @@
     <PointByCoordinates Name="p4" Visible="false" X="0" Y="6" />
     <PointByCoordinates Name="p5" Visible="false" X="0" Y="0" />
     <PointByCoordinates Name="p6" Visible="false" X="6" Y="0" />
-    <Polygon Name="poly7" Style="Green">
+    <Polygon Name="poly7" Fill="GreenFill2">
       <Dependency Name="p4" />
       <Dependency Name="p5" />
       <Dependency Name="p6" />
     </Polygon>
-    <Circle Name="c8" Style="Light">
+    <Segment Name="p4p5" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="p4" />
+      <Dependency Name="p5" />
+    </Segment>
+    <Segment Name="p5p6" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="p5" />
+      <Dependency Name="p6" />
+    </Segment>
+    <Segment Name="p4p6" Style="Green" Step="GroupWithPrevious">
+      <Dependency Name="p6" />
+      <Dependency Name="p4" />
+    </Segment>
+    <Circle Name="c8" Style="Light" Fill="LightFill" Filled="true">
       <Dependency Name="C1" />
       <Dependency Name="T1" />
     </Circle>
-    <Circle Name="c9" Style="Light">
+    <Circle Name="c9" Style="Light" Fill="LightFill" Filled="true">
       <Dependency Name="C2" />
       <Dependency Name="T2" />
     </Circle>
@@ -95,12 +113,28 @@
     <PointByCoordinates Name="p11" Visible="false" X="6" Y="0" />
     <PointByCoordinates Name="p12" Visible="false" X="6" Y="6" />
     <PointByCoordinates Name="p13" Visible="false" X="0" Y="6" />
-    <Polygon Name="poly14" Style="Frame">
+    <Polygon Name="poly14" Filled="false">
       <Dependency Name="p10" />
       <Dependency Name="p11" />
       <Dependency Name="p12" />
       <Dependency Name="p13" />
     </Polygon>
+    <Segment Name="p10p11" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p10" />
+      <Dependency Name="p11" />
+    </Segment>
+    <Segment Name="p11p12" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p11" />
+      <Dependency Name="p12" />
+    </Segment>
+    <Segment Name="p12p13" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p12" />
+      <Dependency Name="p13" />
+    </Segment>
+    <Segment Name="p10p13" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="p13" />
+      <Dependency Name="p10" />
+    </Segment>
     <Segment Name="s15" Style="Ink">
       <Dependency Name="T1" />
       <Dependency Name="K" />

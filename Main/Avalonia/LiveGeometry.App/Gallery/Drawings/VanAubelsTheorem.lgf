@@ -8,11 +8,11 @@
     <LineStyle Name="4" Color="#FF000000">
       <Dark Color="#FFD1D1D1" />
     </LineStyle>
-    <ShapeStyle Name="5" Fill="#3AFFFF00" Color="#00FFFFFF" />
-    <ShapeStyle Name="10" Fill="#9B00FFE5" Color="#00FFFFFF" />
-    <ShapeStyle Name="11" Fill="#AC5695FF" Color="#00FFFFFF" />
-    <ShapeStyle Name="12" Fill="#7CD493FF" Color="#00FFFFFF" />
-    <ShapeStyle Name="13" Fill="#AFBBFF00" Color="#00FFFFFF" />
+    <FillStyle Name="5" Fill="#3AFFFF00" />
+    <FillStyle Name="10" Fill="#9B00FFE5" />
+    <FillStyle Name="11" Fill="#AC5695FF" />
+    <FillStyle Name="12" Fill="#7CD493FF" />
+    <FillStyle Name="13" Fill="#AFBBFF00" />
     <LineStyle Name="14" Color="#93034CFF" StrokeWidth="5" />
     <LineStyle Name="15" Color="#FF9828E3" StrokeWidth="5" />
   </Styles>
@@ -73,7 +73,7 @@
       <Dependency Name="G" />
       <Dependency Name="C" />
     </Segment>
-    <Polygon Name="BCGE" Style="11">
+    <Polygon Name="BCGE" Fill="11">
       <Dependency Name="C" />
       <Dependency Name="B" />
       <Dependency Name="E" />
@@ -115,7 +115,7 @@
       <Dependency Name="J" />
       <Dependency Name="B" />
     </Segment>
-    <Polygon Name="ABJH" Style="13">
+    <Polygon Name="ABJH" Fill="13">
       <Dependency Name="B" />
       <Dependency Name="A" />
       <Dependency Name="H" />
@@ -157,7 +157,7 @@
       <Dependency Name="M" />
       <Dependency Name="A" />
     </Segment>
-    <Polygon Name="ADKM" Style="10">
+    <Polygon Name="ADKM" Fill="10">
       <Dependency Name="A" />
       <Dependency Name="D" />
       <Dependency Name="K" />
@@ -199,7 +199,7 @@
       <Dependency Name="P" />
       <Dependency Name="D" />
     </Segment>
-    <Polygon Name="CDPN" Style="12">
+    <Polygon Name="CDPN" Fill="12">
       <Dependency Name="D" />
       <Dependency Name="C" />
       <Dependency Name="N" />
@@ -213,7 +213,7 @@
       <Dependency Name="I" />
       <Dependency Name="O" />
     </Segment>
-    <Polygon Name="ABCD" Style="5">
+    <Polygon Name="ABCD" Fill="5">
       <Dependency Name="A" />
       <Dependency Name="B" />
       <Dependency Name="C" />

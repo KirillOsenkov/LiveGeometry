@@ -6,7 +6,7 @@
     <PointStyle Name="Handle" Size="15" Fill="#FFFFFFFF" Color="#FF1E1E1E" StrokeWidth="2.5">
       <Dark Fill="#FF1E2228" Color="#FFF2F2F2" />
     </PointStyle>
-    <ShapeStyle Name="Blue" Color="#00000000" StrokeWidth="2.5" Fill="#FF2AEFEA" Texture="FeltTip">
+    <FillStyle Name="Blue" Fill="#FF2AEFEA" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -15,8 +15,8 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
-    <ShapeStyle Name="Purple" Color="#00000000" StrokeWidth="2.5" Fill="#FF9418B8" Texture="FeltTip">
+    </FillStyle>
+    <FillStyle Name="Purple" Fill="#FF9418B8" Texture="FeltTip">
       <Dark Texture="None">
         <Fill>
           <LinearGradientBrush>
@@ -25,13 +25,13 @@
           </LinearGradientBrush>
         </Fill>
       </Dark>
-    </ShapeStyle>
+    </FillStyle>
     <LineStyle Name="Ink" Color="#FF1E1E1E" StrokeWidth="5">
       <Dark Color="#FFE6E6E6" />
     </LineStyle>
-    <ShapeStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="5" IsFilled="false">
+    <LineStyle Name="Frame" Color="#FF1E1E1E" StrokeWidth="5">
       <Dark Color="#FFE6E6E6" />
-    </ShapeStyle>
+    </LineStyle>
   </Styles>
   <Figures>
     <PointByCoordinates Name="A" Visible="false" X="0" Y="0" />
@@ -63,17 +63,17 @@
       <Dependency Name="n6" />
       <Dependency Name="E" />
     </PointByCoordinates>
-    <Polygon Name="poly7" Style="Blue">
+    <Polygon Name="poly7" Fill="Blue">
       <Dependency Name="A" />
       <Dependency Name="X" />
       <Dependency Name="C" />
     </Polygon>
-    <Polygon Name="poly8" Style="Blue">
+    <Polygon Name="poly8" Fill="Blue">
       <Dependency Name="Bt" />
       <Dependency Name="E" />
       <Dependency Name="X" />
     </Polygon>
-    <Polygon Name="poly9" Style="Purple">
+    <Polygon Name="poly9" Fill="Purple">
       <Dependency Name="A" />
       <Dependency Name="Bt" />
       <Dependency Name="X" />
@@ -86,11 +86,27 @@
       <Dependency Name="Bt" />
       <Dependency Name="C" />
     </Segment>
-    <Polygon Name="poly12" Style="Frame">
+    <Polygon Name="poly12" Filled="false">
       <Dependency Name="A" />
       <Dependency Name="Bt" />
       <Dependency Name="E" />
       <Dependency Name="C" />
     </Polygon>
+    <Segment Name="ABt" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="A" />
+      <Dependency Name="Bt" />
+    </Segment>
+    <Segment Name="BtE" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="Bt" />
+      <Dependency Name="E" />
+    </Segment>
+    <Segment Name="CE" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="E" />
+      <Dependency Name="C" />
+    </Segment>
+    <Segment Name="AC" Style="Frame" Step="GroupWithPrevious">
+      <Dependency Name="C" />
+      <Dependency Name="A" />
+    </Segment>
   </Figures>
 </Drawing>
