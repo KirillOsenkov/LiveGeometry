@@ -597,6 +597,26 @@ public partial class PropertyGrid : StackPanel
             .ThenBy(entry => entry.Order)
             .ThenBy(entry => entry.Index)
             .ToList();
+
+        // the buttons of the Arrange section are on one line, where the first of them
+        // goes: Bring to front beside Send to back
+        var arranging = sorted
+            .Where(entry => entry.Section == PropertyGridSection.Arrange && entry.Control is MethodCallerButton)
+            .ToList();
+        if (arranging.Count > 1)
+        {
+            var line = new WrapPanel();
+            foreach (var entry in arranging)
+            {
+                entry.Control.Margin = new Thickness(0, 4, 6, 4);
+                line.Children.Add(entry.Control);
+            }
+
+            var first = arranging[0];
+            sorted[sorted.IndexOf(first)] = (first.Section, first.Order, first.Index, line);
+            sorted.RemoveAll(entry => arranging.Contains(entry));
+        }
+
         var result = sorted
             .Where(entry => entry.Section != PropertyGridSection.Delete)
             .Select(entry => entry.Control)

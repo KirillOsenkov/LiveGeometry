@@ -31,6 +31,8 @@ The property grid (rows, editors, verbs, typed text), where the side panel goes,
   the order of the context menus - at a place in it (smaller first, in tens so a class can
   slot a row between its base's; ties in declaration order). Unmarked, a row is Definition,
   a button Verbs, a destructive one Delete; a group box goes where its first member goes.
+  The buttons of the Arrange section are on one line, Bring to front beside Send to back
+  (`PropertyGrid.Arrange`, a `WrapPanel`: on a narrow panel the second goes under the first).
   So the shared rows are marked once in the base classes (`FigureBase`: Name, Visible,
   Locked, Style, Bring to front...) and every figure's own rows come first. The Header
   section is not on the page but on the title's line: what the figure is
